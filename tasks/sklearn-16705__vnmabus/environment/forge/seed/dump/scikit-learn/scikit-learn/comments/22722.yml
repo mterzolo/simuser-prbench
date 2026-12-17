@@ -1,0 +1,1247 @@
+- issue_index: 22722
+  index: 1
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-07T16:26:17Z'
+  updated: '2022-03-07T16:26:17Z'
+  content: "_Review comment on `sklearn/cluster/_kmeans.py`_\n\nIn this version, `_validate_params` does not handle valid values that depend on the data, like n_clusters should be <= n_samples.\r\n\r\nTo extend this PR, we can imagine calling `_validate_params` after `_validate_data` and accepting specific strings in the Interval bounds like \"n_samples\", \"n_features\" that are resolved at check time."
+  reactions: []
+- issue_index: 22722
+  index: 2
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-07T16:27:52Z'
+  updated: '2022-03-07T16:27:52Z'
+  content: '_Review comment on `sklearn/cluster/_kmeans.py`_
+
+
+    Future work: we can imagine defining the subset of callables with a specific signature to pass here as valid values'
+  reactions: []
+- issue_index: 22722
+  index: 3
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-07T16:30:14Z'
+  updated: '2022-03-07T16:30:14Z'
+  content: '_Review comment on `sklearn/cluster/_kmeans.py`_
+
+
+    When some values for a param are deprecated, I didn''t find nice to show in the error message `should be one of {''lloyd'', ''elkan'', ''auto'', ''full''}`. `DeprecatedParamStr` allows to mark a param as deprecated. It will be printed as `''auto'' (deprecated)`.'
+  reactions: []
+- issue_index: 22722
+  index: 4
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-07T16:31:25Z'
+  updated: '2022-03-07T16:31:25Z'
+  content: '_Review comment on `sklearn/cluster/_kmeans.py`_
+
+
+    This is a second round of checks after data validation that deals with valid values that depend on the data or on other parameters.'
+  reactions:
+  - user_id: 13029839
+    user_name: jjerphan
+    content: '+1'
+- issue_index: 22722
+  index: 5
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-07T16:33:38Z'
+  updated: '2022-03-07T16:33:38Z'
+  content: '[review: COMMENTED]
+
+
+    Here are some comments for possible extensions of this work.'
+  reactions: []
+- issue_index: 22722
+  index: 6
+  comment_type: comment
+  poster_id: 5402633
+  poster_name: thomasjpfan
+  poster_email: ''
+  created: '2022-03-07T16:55:07Z'
+  updated: '2022-03-07T16:55:07Z'
+  content: "[review: COMMENTED]\n\nThanks for opening the PR on this topic!\r\n\r\nThe way the specification is defined is a dictionary of list of tuples where each tuple is: `(valid_type, constraint)`. I like thinking of everything as a constraint.\r\n\r\nAs for the developer API, I see two parts:\r\n\r\n1. Defining the constraints\r\n2. Actually performing the validation.\r\n\r\nIn this PR, item 1 is a dictionary, and item 2 is a function call to `validate_param`. There is also another API for `validate_params` that combines item 1 and item 2 that is used in function calls. My preference is to have one API instead of two.\r\n\r\nAs we are already defining a `Interval` object, I think it's okay to go straight to defining a Validator object:\r\n\r\n```python\r\nvalidator = Validator(\r\n    n_clusters=[Interval(Integral, 1, None, closed=\"left\")],\r\n    init=[Options([\"k-means++\", \"random\"]), callable, \"array-like\")],\r\n    tol=[Interval(Real, 0, None, closed=\"left\")],\r\n    algorithm=[Options([\"lloyd\", \"elkan\", \"auto\", \"full\"], deprecated={\"auto\", \"full\"})],\r\n    max_no_improvement=[None,  Interval(Integral, 0, None, closed=\"left\")]\r\n)\r\nvalidator.validate(n_clusters=2, ...)\r\n```\r\n\r\nThe above can be used directly in functions.\r\n\r\nFor estimators:\r\n\r\n```python\r\nclass MyEstimator:\r\n    _validator = Validator(...)\r\n\r\n    def fit(self, X, y):\r\n        self._validator.validate(self.get_params())\r\n```\r\n\r\nI think the dictionary of lists of tuples has semantics that makes it harder to parse and a validator object makes the semantics clear."
+  reactions: []
+- issue_index: 22722
+  index: 7
+  comment_type: comment
+  poster_id: 5402633
+  poster_name: thomasjpfan
+  poster_email: ''
+  created: '2022-03-09T18:52:44Z'
+  updated: '2022-03-09T18:52:44Z'
+  content: "_Review comment on `sklearn/cluster/_kmeans.py`_\n\nTo have a consistent look with the rest of this dict. Maybe:\r\n\r\n```python\r\n        \"random_state\": [\"random_state\"],\r\n```\r\n\r\nor\r\n\r\n```python\r\n        \"random_state\": [RandomStateConstraint()],\r\n```"
+  reactions: []
+- issue_index: 22722
+  index: 8
+  comment_type: comment
+  poster_id: 5402633
+  poster_name: thomasjpfan
+  poster_email: ''
+  created: '2022-03-09T18:56:00Z'
+  updated: '2022-03-09T18:56:00Z'
+  content: '_Review comment on `sklearn/utils/_param_validation.py`_
+
+
+    I think `closed="neither"` is the best default. This way, `Interval(Real, None, 1)` means "(-inf, 1)", which does not include `-inf`.'
+  reactions: []
+- issue_index: 22722
+  index: 9
+  comment_type: comment
+  poster_id: 5402633
+  poster_name: thomasjpfan
+  poster_email: ''
+  created: '2022-03-09T19:07:51Z'
+  updated: '2022-03-09T19:07:51Z'
+  content: "_Review comment on `sklearn/utils/_param_validation.py`_\n\nCurrently `validate_params` is a decorator and `_validate_params` is a function. Feels like we need a better name to distinguish between them? Maybe:\r\n\r\n1. `validate_params` -> `validate_params_decorator`\r\n2. `_validate_params` -> `validate_params`\r\n\r\n(I am not completely sold on these names either. I'm open to better suggestions. "
+  reactions: []
+- issue_index: 22722
+  index: 10
+  comment_type: comment
+  poster_id: 5402633
+  poster_name: thomasjpfan
+  poster_email: ''
+  created: '2022-03-09T19:11:18Z'
+  updated: '2022-03-09T19:11:18Z'
+  content: '[review: COMMENTED]
+
+
+    I like the dictionary of constraints idea!'
+  reactions: []
+- issue_index: 22722
+  index: 11
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-10T00:03:48Z'
+  updated: '2022-03-10T00:03:48Z'
+  content: "_Review comment on `sklearn/utils/_param_validation.py`_\n\nI don't know. A lot of parameters are positive integers, i.e `[1, inf)`.\r\ninf is actually a valid value in Optics\r\n\r\nI'm thinking of not setting a default value at all to force being explicit when creating an Interval."
+  reactions: []
+- issue_index: 22722
+  index: 12
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-10T00:03:48Z'
+  updated: '2022-03-10T00:03:48Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 13
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-10T00:12:23Z'
+  updated: '2022-03-10T00:12:23Z'
+  content: "_Review comment on `sklearn/utils/_param_validation.py`_\n\nI did a bit of renaming. Now the dev api looks like\r\n`_validate_params` for the params of an estimator (We could make it public maybe ?)\r\n`validate_params_decorator` for functions and methods. I like the idea of it being a decorator to separate the definition of the constraints from the body of the function.\r\n\r\nThe inernal api looks like\r\n`validate_parameter_constraints` is called by both functions above. This is where the actual validation is done."
+  reactions: []
+- issue_index: 22722
+  index: 14
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-10T00:12:23Z'
+  updated: '2022-03-10T00:12:23Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 15
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-10T00:29:14Z'
+  updated: '2022-03-10T00:29:14Z'
+  content: "_Review comment on `sklearn/cluster/_kmeans.py`_\n\nNot sure about this notation. The dict is `param_name : list of constraints` and the parameter is valid if it satisfies one of the constraints. For random_state it's `[None, RandomState, Interval(...)]`. I made this util to avoid typing the same thing everywhere because random_state is a widely used param.\r\n\r\nFormally, the list [a, b, c] is the constraint `a or b or c`. I made the language abuse to name it a list of constraints. It's not perfect but it makes the wording kind of intuitive."
+  reactions: []
+- issue_index: 22722
+  index: 16
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-10T00:29:14Z'
+  updated: '2022-03-10T00:29:14Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 17
+  comment_type: comment
+  poster_id: 13029839
+  poster_name: jjerphan
+  poster_email: ''
+  created: '2022-03-10T15:22:42Z'
+  updated: '2022-03-10T15:22:42Z'
+  content: "_Review comment on `sklearn/utils/_param_validation.py`_\n\n\r\n```suggestion\r\n        if (\r\n            self.type is Integral\r\n            and self.right is not None\r\n            and not isinstance(self.right, Integral)\r\n        ):\r\n            raise TypeError(\r\n                \"Expecting right to be an int for an interval over the integers\"\r\n            )\r\n```"
+  reactions: []
+- issue_index: 22722
+  index: 18
+  comment_type: comment
+  poster_id: 13029839
+  poster_name: jjerphan
+  poster_email: ''
+  created: '2022-03-10T15:25:38Z'
+  updated: '2022-03-10T15:25:38Z'
+  content: '_Review comment on `sklearn/utils/_param_validation.py`_
+
+
+    Strange loopy joke: can we specify `_Constraint`s for `_Constraint`s? :upside_down_face: '
+  reactions: []
+- issue_index: 22722
+  index: 19
+  comment_type: comment
+  poster_id: 13029839
+  poster_name: jjerphan
+  poster_email: ''
+  created: '2022-03-10T15:26:36Z'
+  updated: '2022-03-10T15:26:36Z'
+  content: "_Review comment on `sklearn/utils/_param_validation.py`_\n\n```suggestion\r\n        \"\"\"Convert type into human readable string.\"\"\"\r\n```"
+  reactions: []
+- issue_index: 22722
+  index: 20
+  comment_type: comment
+  poster_id: 13029839
+  poster_name: jjerphan
+  poster_email: ''
+  created: '2022-03-10T15:39:58Z'
+  updated: '2022-03-10T15:39:58Z'
+  content: "_Review comment on `sklearn/utils/_param_validation.py`_\n\nSome interfaces parameters are valid if provided as conventional value. This is for instance the case for `n_jobs` with `-1`.\r\n\r\nDo we want to encode such cases as a `_Constraint`?"
+  reactions: []
+- issue_index: 22722
+  index: 21
+  comment_type: comment
+  poster_id: 15324633
+  poster_name: lorentzenchr
+  poster_email: ''
+  created: '2022-03-10T15:44:58Z'
+  updated: '2022-03-10T15:44:58Z'
+  content: '_Review comment on `sklearn/utils/_param_validation.py`_
+
+
+    Perhaps, we can use or refactor the Interval class of https://github.com/scikit-learn/scikit-learn/blob/98a9ae05ee5b0663f0c4578786bd9a0be6499a9e/sklearn/_loss/link.py#L15-L20'
+  reactions:
+  - user_id: 13029839
+    user_name: jjerphan
+    content: '+1'
+- issue_index: 22722
+  index: 22
+  comment_type: comment
+  poster_id: 15324633
+  poster_name: lorentzenchr
+  poster_email: ''
+  created: '2022-03-10T15:44:58Z'
+  updated: '2022-03-10T15:44:58Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 23
+  comment_type: comment
+  poster_id: 13029839
+  poster_name: jjerphan
+  poster_email: ''
+  created: '2022-03-10T15:45:23Z'
+  updated: '2022-03-10T15:45:23Z'
+  content: "[review: COMMENTED]\n\nThank you for tackling this, @jeremiedbb.\r\n\r\nI think this very valuable for maintenance on the long term.\r\n\r\nHere is a first review."
+  reactions: []
+- issue_index: 22722
+  index: 24
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-10T15:53:01Z'
+  updated: '2022-03-10T15:53:01Z'
+  content: '_Review comment on `sklearn/utils/_param_validation.py`_
+
+
+    yeah... I still need to add tests for this module :)'
+  reactions:
+  - user_id: 13029839
+    user_name: jjerphan
+    content: '+1'
+- issue_index: 22722
+  index: 25
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-10T15:53:01Z'
+  updated: '2022-03-10T15:53:01Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 26
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-10T15:56:08Z'
+  updated: '2022-03-10T15:56:08Z'
+  content: "_Review comment on `sklearn/utils/_param_validation.py`_\n\nI tried to use this api to validate the parameters of this module but I was not successful. \r\nObviously you can't use Interval to validate in the init of Interval otherwise you end up in an infinite loop. But even when trying to avoid these infinite loops I had weird errors that I couldn't solve so I gave up :)"
+  reactions: []
+- issue_index: 22722
+  index: 27
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-10T15:56:09Z'
+  updated: '2022-03-10T15:56:09Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 28
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-10T16:04:47Z'
+  updated: '2022-03-10T16:04:47Z'
+  content: "_Review comment on `sklearn/utils/_param_validation.py`_\n\nActually any integer is valid for n_jobs except 0. So I would set the constraint\r\n```py\r\n\"n_jobs\": [Interval(Integral, None, -1, closed=\"right\"), Interval(Integral, 1, None, closed=\"left\"), None]\r\n```"
+  reactions:
+  - user_id: 13029839
+    user_name: jjerphan
+    content: '+1'
+- issue_index: 22722
+  index: 29
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-10T16:04:47Z'
+  updated: '2022-03-10T16:04:47Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 30
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-14T12:44:12Z'
+  updated: '2022-03-14T12:44:12Z'
+  content: "_Review comment on `sklearn/utils/_param_validation.py`_\n\nRegarding special constraints, there are constraints that are not implemented here like: being an estimator instance, being a CV instance, ...\r\nI think it's better to define new constraint objects as we find new needs, instead of trying to find all special cases in advance and add unused code that will probably be bugged."
+  reactions:
+  - user_id: 13029839
+    user_name: jjerphan
+    content: '+1'
+- issue_index: 22722
+  index: 31
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-14T12:44:12Z'
+  updated: '2022-03-14T12:44:12Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 32
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-14T12:47:04Z'
+  updated: '2022-03-14T12:47:04Z'
+  content: '_Review comment on `sklearn/utils/_param_validation.py`_
+
+
+    I think that it would be better to separate the object representing a mathematical Interval from constraint object. In that case it would definitely make sense to not keep multiple implementations of the same object'
+  reactions: []
+- issue_index: 22722
+  index: 33
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-14T12:47:05Z'
+  updated: '2022-03-14T12:47:05Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 34
+  comment_type: comment
+  poster_id: 1663864
+  poster_name: adrinjalali
+  poster_email: ''
+  created: '2022-03-14T14:38:11Z'
+  updated: '2022-03-14T14:38:11Z'
+  content: '_Review comment on `sklearn/cluster/_kmeans.py`_
+
+
+    I agree with @thomasjpfan here. We can have certain "reserved values" like we have for `"array-like"` and `"random_state"` could be another one.'
+  reactions: []
+- issue_index: 22722
+  index: 35
+  comment_type: comment
+  poster_id: 1663864
+  poster_name: adrinjalali
+  poster_email: ''
+  created: '2022-03-14T14:39:18Z'
+  updated: '2022-03-14T14:39:18Z'
+  content: '[review: COMMENTED]
+
+
+    This looks quite interesting, and I''m quite happy with it. But I really would like to see what @jnothman thinks about it. I don''t think this adds too much complexity and it''s not a required API for developers.'
+  reactions: []
+- issue_index: 22722
+  index: 36
+  comment_type: comment
+  poster_id: 5402633
+  poster_name: thomasjpfan
+  poster_email: ''
+  created: '2022-03-14T14:44:31Z'
+  updated: '2022-03-14T14:44:31Z'
+  content: '_Review comment on `sklearn/utils/_param_validation.py`_
+
+
+    I''m okay with not setting a default. In that case, I would be okay with not making `closed` keyword only. For me, `Interval(Real, None, 1, "neither")` has simple enough semantics.'
+  reactions:
+  - user_id: 34657725
+    user_name: jeremiedbb
+    content: '+1'
+- issue_index: 22722
+  index: 37
+  comment_type: comment
+  poster_id: 5402633
+  poster_name: thomasjpfan
+  poster_email: ''
+  created: '2022-03-14T14:44:31Z'
+  updated: '2022-03-14T14:44:31Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 38
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-14T16:20:56Z'
+  updated: '2022-03-14T16:20:56Z'
+  content: "_Review comment on `sklearn/cluster/_kmeans.py`_\n\nokay okay, I'm out-numbered :smile:\r\nI went for `` \"random_state\": [\"random_state\"]`` but no strong opinion."
+  reactions: []
+- issue_index: 22722
+  index: 39
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-14T16:20:57Z'
+  updated: '2022-03-14T16:20:57Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 40
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-14T16:41:08Z'
+  updated: '2022-03-14T16:41:08Z'
+  content: '_Review comment on `sklearn/utils/_param_validation.py`_
+
+
+    Done'
+  reactions: []
+- issue_index: 22722
+  index: 41
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-14T16:41:08Z'
+  updated: '2022-03-14T16:41:08Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 42
+  comment_type: comment
+  poster_id: 78827
+  poster_name: jnothman
+  poster_email: ''
+  created: '2022-03-15T21:07:41Z'
+  updated: '2022-03-15T21:07:41Z'
+  content: '_Review comment on `sklearn/utils/_param_validation.py`_
+
+
+    "neither" may be reasonably interpretable by the reader without context, but "left" won''t be!'
+  reactions: []
+- issue_index: 22722
+  index: 43
+  comment_type: comment
+  poster_id: 78827
+  poster_name: jnothman
+  poster_email: ''
+  created: '2022-03-15T21:07:42Z'
+  updated: '2022-03-15T21:07:42Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 44
+  comment_type: comment
+  poster_id: 78827
+  poster_name: jnothman
+  poster_email: ''
+  created: '2022-03-15T21:18:04Z'
+  updated: '2022-03-15T21:18:04Z'
+  content: I don't have a problem with this general idea. But it does invent a wheel that's been invented many times before, which makes me wonder if there are pitfalls or clever designs we should know about. How does it relate to type annotations on our roadmap?
+  reactions: []
+- issue_index: 22722
+  index: 45
+  comment_type: comment
+  poster_id: 78827
+  poster_name: jnothman
+  poster_email: ''
+  created: '2022-03-15T21:24:29Z'
+  updated: '2022-03-15T21:24:29Z'
+  content: These discussions do make me long for R's flexibility for defining DSLs... `Validator(n_clusters=Integral > 1)` is a nice way to specify an interval :)
+  reactions: []
+- issue_index: 22722
+  index: 46
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-15T23:17:08Z'
+  updated: '2022-03-15T23:17:08Z'
+  content: "> I don't have a problem with this general idea. But it does invent a wheel that's been invented many times before, which makes me wonder if there are pitfalls or clever designs we should know about. How does it relate to type annotations on our roadmap?\r\n\r\nTo me it's not a matter of typing only. The validation of parameters also involves their actual value: an interval is not a type, a set of strings is not a type, ...\r\n\r\nAlthough I agree that there might be more clever design, smarter implementations, I think the important question is: is it better than what we actually do ? Currently we already do param validation, and it's clearly not the best design already: we only validate a subset of the parameters, checks are spread throughout fit making it harder to follow, these validations are not always tested, when tested the tests are not all in the same place, ...\r\n\r\nIn addition, it has no impact on the public interface of the estimators (I mostly see it as a maintenance tool) so it would not be an issue if we decide to change again to a better design in the future.\r\n\r\nAlso I think it can serve as a base step to experiment programatic introspection of the parameters (https://github.com/scikit-learn/scikit-learn/issues/14063) and parameter annotation (https://github.com/scikit-learn/scikit-learn/issues/17566).\r\n\r\n\r\n"
+  reactions:
+  - user_id: 13029839
+    user_name: jjerphan
+    content: '+1'
+  - user_id: 78827
+    user_name: jnothman
+    content: '+1'
+- issue_index: 22722
+  index: 47
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-15T23:18:11Z'
+  updated: '2022-03-15T23:18:11Z'
+  content: '_Review comment on `sklearn/utils/_param_validation.py`_
+
+
+    Actually I made it work for some of them :)'
+  reactions: []
+- issue_index: 22722
+  index: 48
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-15T23:18:11Z'
+  updated: '2022-03-15T23:18:11Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 49
+  comment_type: comment
+  poster_id: 13029839
+  poster_name: jjerphan
+  poster_email: ''
+  created: '2022-03-16T08:16:49Z'
+  updated: '2022-03-16T08:16:49Z'
+  content: '_Review comment on `sklearn/utils/_param_validation.py`_
+
+
+    Initially, this just was a pun, not an actual suggestion; but if you''ve managed to do so, then I cannot help myself from approving it: that''s nice! :smiley: '
+  reactions: []
+- issue_index: 22722
+  index: 50
+  comment_type: comment
+  poster_id: 13029839
+  poster_name: jjerphan
+  poster_email: ''
+  created: '2022-03-16T08:16:49Z'
+  updated: '2022-03-16T08:16:49Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 51
+  comment_type: comment
+  poster_id: 89061
+  poster_name: ogrisel
+  poster_email: ''
+  created: '2022-03-16T09:17:23Z'
+  updated: '2022-03-16T09:17:23Z'
+  content: "> But it does invent a wheel that's been invented many times before, which makes me wonder if there are pitfalls or clever designs we should know about. How does it relate to type annotations on our roadmap?\r\n\r\nIn Python 3.9+ it is possible to annotate type hints with extra info, typically to specify a range of valid values:\r\n\r\nhttps://docs.python.org/3/library/typing.html#typing.Annotated"
+  reactions: []
+- issue_index: 22722
+  index: 52
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-16T17:46:06Z'
+  updated: '2022-03-16T17:46:06Z'
+  content: "I'm testing type hints. Here's what the `__init__` of KMeans looks like:\r\n```py\r\n    def __init__(\r\n        self,\r\n        n_clusters: Annotated[Integral, interval(1, None, closed=\"left\")] = 8,\r\n        *,\r\n        init: Union[\r\n            Literal[\"k-means++\", \"random\"],\r\n            ArrayLike,\r\n            Callable[\r\n                [Union[np.ndarray, SparseMatrix], Integral, random_state_t],\r\n                np.ndarray,\r\n            ],\r\n        ] = \"k-means++\",\r\n        n_init: Annotated[Integral, interval(1, None, closed=\"left\")] = 10,\r\n        max_iter: Annotated[Integral, interval(1, None, closed=\"left\")] = 300,\r\n        tol: Annotated[Real, interval(0, None, closed=\"left\")] = 1e-4,\r\n        verbose: Integral = 0,\r\n        random_state: random_state_t = None,\r\n        copy_x: bool = True,\r\n        algorithm: Literal[\"lloyd\", \"elkan\", \"auto\", \"full\"] = \"lloyd\",\r\n    ):\r\n```\r\n\r\nIt's a little bit more verbose than the dict of constraints, due to `Union` and `Annotated` but it's kind of similar. What I don't like with type hints is that it makes the default value of parameters not visible at first sight.\r\n\r\nAnother issue is the rendering in the doc (maybe fixable from sphinx ?)\r\n![kmeans_sig](https://user-images.githubusercontent.com/34657725/158653022-3516ec4a-3a4d-464c-b8af-61001661fdc9.png)\r\n\r\nOther than that I think everything we want to achieve is achievable with type hints or with a dict. I don't think it makes much of a difference maintenance-wise and in term of code complexity. We'd still have to implement the validators to have our own probably more informative error messages."
+  reactions: []
+- issue_index: 22722
+  index: 53
+  comment_type: comment
+  poster_id: 5402633
+  poster_name: thomasjpfan
+  poster_email: ''
+  created: '2022-03-16T20:50:15Z'
+  updated: '2022-03-16T20:50:15Z'
+  content: '_Review comment on `sklearn/utils/_param_validation.py`_
+
+
+    Ah I see. I agree that "left" and "right" are unclear enough to make `closed` keyword only.'
+  reactions: []
+- issue_index: 22722
+  index: 54
+  comment_type: comment
+  poster_id: 5402633
+  poster_name: thomasjpfan
+  poster_email: ''
+  created: '2022-03-16T20:50:15Z'
+  updated: '2022-03-16T20:50:15Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 55
+  comment_type: comment
+  poster_id: 1663864
+  poster_name: adrinjalali
+  poster_email: ''
+  created: '2022-03-17T13:53:49Z'
+  updated: '2022-03-17T13:53:49Z'
+  content: I remember @NicolasHug had some experience with type hints and the issues it raises. I guess they were about the pandas community.
+  reactions: []
+- issue_index: 22722
+  index: 56
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-17T14:18:02Z'
+  updated: '2022-03-17T14:18:02Z'
+  content: "> I remember @NicolasHug had some experience with type hints and the issues it raises. I guess they were about the pandas community.\r\n\r\ntbh I didn't want to reopen the type hints discussion here :smile:"
+  reactions: []
+- issue_index: 22722
+  index: 57
+  comment_type: comment
+  poster_id: 1190450
+  poster_name: NicolasHug
+  poster_email: ''
+  created: '2022-03-17T14:27:37Z'
+  updated: '2022-03-17T14:27:37Z'
+  content: "There isn't consensus towards support for typing yet https://github.com/scikit-learn/scikit-learn/issues/16705 and I still think this would require a SLEP.\r\n\r\n> Another issue is the rendering in the doc (maybe fixable from sphinx ?)\r\n\r\nyes the annotations can be hidden from the docstrings with https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html#confval-autodoc_typehints (or something like that)"
+  reactions:
+  - user_id: 89061
+    user_name: ogrisel
+    content: '+1'
+  - user_id: 13029839
+    user_name: jjerphan
+    content: '+1'
+- issue_index: 22722
+  index: 58
+  comment_type: comment
+  poster_id: 89061
+  poster_name: ogrisel
+  poster_email: ''
+  created: '2022-03-17T15:06:12Z'
+  updated: '2022-03-17T15:06:12Z'
+  content: "I think we can move forward this declarative type and range declarations without relying on type hints (and therefore without a SLEP) for now but keep in mind that we could switch to move those declarations as type hints in a future version of scikit-learn (with a SLEP).\r\n\r\nPersonally, I think I would be in favor of using type hints in the long term but we would need extra tooling to make sure that sphinx API doc (and maybe IDEs) can be configured to use black-style multi-line formatting of function signatures and that the rendering looks good enough when we have a mix of Union and range annotations. If multi-line signatures with type-hints are not possible, then `autodoc_typehints='none'` in sphinx would be good enough since our docstrings should be explicit enough.\r\n\r\nIrrespective of whether we use private type / range declarations or public type hints, I think we should thing of a script that would automatically edit our docstrings to use make sure that they stay consistent with the formal type and range declarations while keeping on using English-phrased presentation of this info in the parameters section of the docstring. Once this script is made reliable enough, it could be part of the [scikit-learn format-bot](https://github.com/scikit-learn/scikit-learn/issues/22853#issuecomment-1069334478)."
+  reactions:
+  - user_id: 13029839
+    user_name: jjerphan
+    content: '+1'
+  - user_id: 78827
+    user_name: jnothman
+    content: '+1'
+- issue_index: 22722
+  index: 59
+  comment_type: comment
+  poster_id: 1663864
+  poster_name: adrinjalali
+  poster_email: ''
+  created: '2022-03-17T16:35:43Z'
+  updated: '2022-03-17T16:35:43Z'
+  content: "> I think we can move forward this declarative type and range declarations without relying on type hints (and therefore without a SLEP) for now but keep in mind that we could switch to move those declarations as type hints in a future version of scikit-learn (with a SLEP).\r\n\r\nI agree. It would also be a good exercise for us to explore what we need in a private kinda way. I'm happy to move forward with this. "
+  reactions:
+  - user_id: 34657725
+    user_name: jeremiedbb
+    content: hooray
+- issue_index: 22722
+  index: 60
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-18T14:10:26Z'
+  updated: '2022-03-18T14:10:26Z'
+  content: '_Review comment on `sklearn/utils/_param_validation.py`_
+
+
+    I made closed kwarg only with no default'
+  reactions: []
+- issue_index: 22722
+  index: 61
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-18T14:10:26Z'
+  updated: '2022-03-18T14:10:26Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 62
+  comment_type: comment
+  poster_id: 13029839
+  poster_name: jjerphan
+  poster_email: ''
+  created: '2022-03-23T09:03:42Z'
+  updated: '2022-03-23T09:03:42Z'
+  content: "_Review comment on `sklearn/utils/_param_validation.py`_\n\nIs this correct?\r\n```suggestion\r\n            # Finally, the parameters which have a default and that are unset\r\n```"
+  reactions: []
+- issue_index: 22722
+  index: 63
+  comment_type: comment
+  poster_id: 13029839
+  poster_name: jjerphan
+  poster_email: ''
+  created: '2022-03-23T09:05:47Z'
+  updated: '2022-03-23T09:05:47Z'
+  content: "_Review comment on `sklearn/utils/_param_validation.py`_\n\n```suggestion\r\n        - `\"left\"`: the interval is closed on the left and open on the right.\r\n```"
+  reactions: []
+- issue_index: 22722
+  index: 64
+  comment_type: comment
+  poster_id: 13029839
+  poster_name: jjerphan
+  poster_email: ''
+  created: '2022-03-23T09:21:10Z'
+  updated: '2022-03-23T09:21:10Z'
+  content: "_Review comment on `sklearn/utils/estimator_checks.py`_\n\nI find having a public `generate_invalid_param_val` as a test fixutre be defined on `_Constraints` a bit counter-intuitive especially given that not all `_Constraints` define this method.\r\n\r\nApart from this test, is it used in other places? Would it make sense to make it an utility function?"
+  reactions: []
+- issue_index: 22722
+  index: 65
+  comment_type: comment
+  poster_id: 13029839
+  poster_name: jjerphan
+  poster_email: ''
+  created: '2022-03-23T09:27:26Z'
+  updated: '2022-03-23T09:27:26Z'
+  content: "_Review comment on `sklearn/utils/_param_validation.py`_\n\n```suggestion\r\n            # First, the positional arguments for which we need to parse the signature\r\n            # to recover their names. The signature objects hold the parameters in the\r\n            # same order as in the function definition\r\n```"
+  reactions: []
+- issue_index: 22722
+  index: 66
+  comment_type: comment
+  poster_id: 13029839
+  poster_name: jjerphan
+  poster_email: ''
+  created: '2022-03-23T09:30:34Z'
+  updated: '2022-03-23T09:30:34Z'
+  content: "[review: APPROVED]\n\nApart a few nitpicks and a question regarding a test fixture, this looks good to me.\r\n\r\nThank you, @jeremiedbb."
+  reactions: []
+- issue_index: 22722
+  index: 67
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-25T10:00:03Z'
+  updated: '2022-03-25T10:00:03Z'
+  content: '_Review comment on `sklearn/utils/estimator_checks.py`_
+
+
+    Transformed it into a function'
+  reactions:
+  - user_id: 13029839
+    user_name: jjerphan
+    content: '+1'
+- issue_index: 22722
+  index: 68
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-03-25T10:00:04Z'
+  updated: '2022-03-25T10:00:04Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 69
+  comment_type: comment
+  poster_id: 34613774
+  poster_name: Micky774
+  poster_email: ''
+  created: '2022-03-27T20:32:39Z'
+  updated: '2022-03-27T20:32:39Z'
+  content: "_Review comment on `sklearn/utils/_param_validation.py`_\n\n```suggestion\r\n        - the string \"sparse matrix\"\r\n        - the string \"random_state\"\r\n```"
+  reactions:
+  - user_id: 34657725
+    user_name: jeremiedbb
+    content: '+1'
+- issue_index: 22722
+  index: 70
+  comment_type: comment
+  poster_id: 34613774
+  poster_name: Micky774
+  poster_email: ''
+  created: '2022-03-27T20:45:29Z'
+  updated: '2022-03-27T20:45:29Z'
+  content: "_Review comment on `sklearn/utils/_param_validation.py`_\n\n```suggestion\r\n    strictly speaking, `Interval(numbers.Real, 0, None, closed=\"both\")` corresponds to\r\n```"
+  reactions: []
+- issue_index: 22722
+  index: 71
+  comment_type: comment
+  poster_id: 34613774
+  poster_name: Micky774
+  poster_email: ''
+  created: '2022-03-27T20:50:09Z'
+  updated: '2022-03-27T20:50:09Z'
+  content: "_Review comment on `sklearn/utils/_param_validation.py`_\n\n```suggestion\r\n        return f\"not {' or '.join(constraint.options)}\"\r\n```"
+  reactions: []
+- issue_index: 22722
+  index: 72
+  comment_type: comment
+  poster_id: 34613774
+  poster_name: Micky774
+  poster_email: ''
+  created: '2022-03-27T21:00:51Z'
+  updated: '2022-03-27T21:00:51Z'
+  content: '[review: COMMENTED]
+
+
+    Just some small suggestions regarding clarity -- this is a really exciting feature :)'
+  reactions: []
+- issue_index: 22722
+  index: 73
+  comment_type: comment
+  poster_id: 1663864
+  poster_name: adrinjalali
+  poster_email: ''
+  created: '2022-04-05T13:17:52Z'
+  updated: '2022-04-05T13:17:52Z'
+  content: '_Review comment on `sklearn/utils/_param_validation.py`_
+
+
+    remove?'
+  reactions:
+  - user_id: 34657725
+    user_name: jeremiedbb
+    content: '+1'
+- issue_index: 22722
+  index: 74
+  comment_type: comment
+  poster_id: 1663864
+  poster_name: adrinjalali
+  poster_email: ''
+  created: '2022-04-05T13:20:53Z'
+  updated: '2022-04-05T13:20:53Z'
+  content: '_Review comment on `sklearn/utils/_param_validation.py`_
+
+
+    do we wanna check if keys match?'
+  reactions: []
+- issue_index: 22722
+  index: 75
+  comment_type: comment
+  poster_id: 1663864
+  poster_name: adrinjalali
+  poster_email: ''
+  created: '2022-04-05T14:17:38Z'
+  updated: '2022-04-05T14:17:38Z'
+  content: '_Review comment on `sklearn/utils/_param_validation.py`_
+
+
+    use `inspect.Signature().bind()` instead?'
+  reactions: []
+- issue_index: 22722
+  index: 76
+  comment_type: comment
+  poster_id: 1663864
+  poster_name: adrinjalali
+  poster_email: ''
+  created: '2022-04-05T14:19:21Z'
+  updated: '2022-04-05T14:19:21Z'
+  content: '_Review comment on `sklearn/utils/_param_validation.py`_
+
+
+    We need to make sure this works well with other decorators and with unbound methods.'
+  reactions: []
+- issue_index: 22722
+  index: 77
+  comment_type: comment
+  poster_id: 1663864
+  poster_name: adrinjalali
+  poster_email: ''
+  created: '2022-04-05T14:22:24Z'
+  updated: '2022-04-05T14:22:24Z'
+  content: '_Review comment on `sklearn/utils/estimator_checks.py`_
+
+
+    use ` np.random.RandomState(global_random_seed)` instead. Ref: https://github.com/scikit-learn/scikit-learn/issues/22827'
+  reactions: []
+- issue_index: 22722
+  index: 78
+  comment_type: comment
+  poster_id: 1663864
+  poster_name: adrinjalali
+  poster_email: ''
+  created: '2022-04-05T14:23:06Z'
+  updated: '2022-04-05T14:23:06Z'
+  content: '[review: COMMENTED]
+
+
+    Looks quite nice!'
+  reactions: []
+- issue_index: 22722
+  index: 79
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-04-06T23:00:25Z'
+  updated: '2022-04-06T23:00:25Z'
+  content: '_Review comment on `sklearn/utils/_param_validation.py`_
+
+
+    good idea. Done'
+  reactions: []
+- issue_index: 22722
+  index: 80
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-04-06T23:00:25Z'
+  updated: '2022-04-06T23:00:25Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 81
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-04-06T23:01:30Z'
+  updated: '2022-04-06T23:01:30Z'
+  content: "_Review comment on `sklearn/utils/_param_validation.py`_\n\nI was sure that what I wanted to do already existed but couldn't find it :(\r\nThanks !"
+  reactions: []
+- issue_index: 22722
+  index: 82
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-04-06T23:01:30Z'
+  updated: '2022-04-06T23:01:30Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 83
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-04-06T23:01:54Z'
+  updated: '2022-04-06T23:01:54Z'
+  content: '_Review comment on `sklearn/utils/_param_validation.py`_
+
+
+    I added tests for that'
+  reactions: []
+- issue_index: 22722
+  index: 84
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-04-06T23:01:54Z'
+  updated: '2022-04-06T23:01:54Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 85
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-04-06T23:02:43Z'
+  updated: '2022-04-06T23:02:43Z'
+  content: '_Review comment on `sklearn/utils/_param_validation.py`_
+
+
+    (in python3 unbound methods doesn''t exist anymore, they are just functions)'
+  reactions: []
+- issue_index: 22722
+  index: 86
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-04-06T23:02:43Z'
+  updated: '2022-04-06T23:02:43Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 87
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-04-06T23:03:56Z'
+  updated: '2022-04-06T23:03:56Z'
+  content: '_Review comment on `sklearn/utils/estimator_checks.py`_
+
+
+    This fixture is not meant to be used on tests that checks for errors and basic properties that does not actually depend on the data, so I don''t think it''s necessary here.'
+  reactions: []
+- issue_index: 22722
+  index: 88
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-04-06T23:03:57Z'
+  updated: '2022-04-06T23:03:57Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 89
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-04-06T23:05:31Z'
+  updated: '2022-04-06T23:05:31Z'
+  content: '_Review comment on `sklearn/utils/estimator_checks.py`_
+
+
+    Also, pytest is not required for estimator_checks, so I don''t think it would work anyway'
+  reactions: []
+- issue_index: 22722
+  index: 90
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-04-06T23:05:31Z'
+  updated: '2022-04-06T23:05:31Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 91
+  comment_type: comment
+  poster_id: 1663864
+  poster_name: adrinjalali
+  poster_email: ''
+  created: '2022-04-07T08:04:01Z'
+  updated: '2022-04-07T08:04:01Z'
+  content: "_Review comment on `sklearn/utils/_param_validation.py`_\n\n```suggestion\r\n    if params.keys() != parameter_constraints.keys():\r\n```"
+  reactions: []
+- issue_index: 22722
+  index: 92
+  comment_type: comment
+  poster_id: 1663864
+  poster_name: adrinjalali
+  poster_email: ''
+  created: '2022-04-07T08:07:40Z'
+  updated: '2022-04-07T08:07:40Z'
+  content: '_Review comment on `sklearn/utils/_param_validation.py`_
+
+
+    should `generate_invalid_param_val` be a generator and return a few values, and also return a value which is of the wrong type? And if for a constraint there is no invalid input value, the generator would return nothing'
+  reactions: []
+- issue_index: 22722
+  index: 93
+  comment_type: comment
+  poster_id: 1663864
+  poster_name: adrinjalali
+  poster_email: ''
+  created: '2022-04-07T08:08:00Z'
+  updated: '2022-04-07T08:08:00Z'
+  content: '_Review comment on `sklearn/utils/_param_validation.py`_
+
+
+    seems this needs testing'
+  reactions: []
+- issue_index: 22722
+  index: 94
+  comment_type: comment
+  poster_id: 1663864
+  poster_name: adrinjalali
+  poster_email: ''
+  created: '2022-04-07T08:08:12Z'
+  updated: '2022-04-07T08:08:12Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 95
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-04-08T14:57:09Z'
+  updated: '2022-04-08T14:57:09Z'
+  content: '_Review comment on `sklearn/utils/_param_validation.py`_
+
+
+    Yes. Done.'
+  reactions: []
+- issue_index: 22722
+  index: 96
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-04-08T14:57:09Z'
+  updated: '2022-04-08T14:57:09Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 97
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-04-08T14:59:21Z'
+  updated: '2022-04-08T14:59:21Z'
+  content: "_Review comment on `sklearn/utils/_param_validation.py`_\n\n> should generate_invalid_param_val be a generator and return a few values\r\n\r\nI don't think so. It's only used for the common test where we only need one bad value.\r\n\r\n> and also return a value which is of the wrong type\r\n\r\nFor that I already defined in the common test a type that is for sure an invalid type for all constraints"
+  reactions: []
+- issue_index: 22722
+  index: 98
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-04-08T14:59:22Z'
+  updated: '2022-04-08T14:59:22Z'
+  content: '[review: COMMENTED]'
+  reactions: []
+- issue_index: 22722
+  index: 99
+  comment_type: comment
+  poster_id: 1663864
+  poster_name: adrinjalali
+  poster_email: ''
+  created: '2022-04-14T11:35:41Z'
+  updated: '2022-04-14T11:35:41Z'
+  content: '[review: APPROVED]
+
+
+    This looks really nice. I''m the second approver here, but since it''s quite major, I''d like another set of eyes giving a thumb up before merging.'
+  reactions: []
+- issue_index: 22722
+  index: 100
+  comment_type: comment
+  poster_id: 1663864
+  poster_name: adrinjalali
+  poster_email: ''
+  created: '2022-05-13T11:09:17Z'
+  updated: '2022-05-13T11:09:17Z'
+  content: Seems like there hasn't been any objections since I left my last comment a month ago. Will update the branch, and merge after if CI passes.
+  reactions: []
+- issue_index: 22722
+  index: 101
+  comment_type: comment
+  poster_id: 1663864
+  poster_name: adrinjalali
+  poster_email: ''
+  created: '2022-05-13T11:30:44Z'
+  updated: '2022-05-13T11:30:44Z'
+  content: '@jeremiedbb CI fails here.'
+  reactions: []
+- issue_index: 22722
+  index: 102
+  comment_type: comment
+  poster_id: 15324633
+  poster_name: lorentzenchr
+  poster_email: ''
+  created: '2022-05-13T11:57:41Z'
+  updated: '2022-05-13T11:57:41Z'
+  content: +1 for this change. It is a step in the right direction! Thank @jeremiedbb for your effort!
+  reactions: []
+- issue_index: 22722
+  index: 103
+  comment_type: comment
+  poster_id: 13029839
+  poster_name: jjerphan
+  poster_email: ''
+  created: '2022-05-16T10:09:13Z'
+  updated: '2022-05-16T10:09:13Z'
+  content: "29c12fe53b0509b2569205b7d3eaf456553cee21 resolves the failing tests. Feel free to cherry-pick (I've tried to do a PR on top of the branch of this PR but I can't).\r\n\r\nThank you once again, @jeremiedbb. I am looking forward to the merge. "
+  reactions: []
+- issue_index: 22722
+  index: 104
+  comment_type: comment
+  poster_id: 34657725
+  poster_name: jeremiedbb
+  poster_email: ''
+  created: '2022-05-16T10:15:45Z'
+  updated: '2022-05-16T10:15:45Z'
+  content: "thanks @jjerphan. I was also looking at this :)\r\nIt actually needed a little bit more fixes. Should be ok now"
+  reactions:
+  - user_id: 13029839
+    user_name: jjerphan
+    content: '+1'
+- issue_index: 22722
+  index: 105
+  comment_type: comment
+  poster_id: 13029839
+  poster_name: jjerphan
+  poster_email: ''
+  created: '2022-05-16T11:29:08Z'
+  updated: '2022-05-16T11:29:08Z'
+  content: I would wait for another 3rd approval before merging this one. What do you think, @adrinjalali?
+  reactions: []
+- issue_index: 22722
+  index: 106
+  comment_type: comment
+  poster_id: 1663864
+  poster_name: adrinjalali
+  poster_email: ''
+  created: '2022-05-16T11:54:53Z'
+  updated: '2022-05-16T11:54:53Z'
+  content: We also have @lorentzenchr 's +1 here. I think we can merge. I think there's been enough time to object if there were concerns.
+  reactions:
+  - user_id: 34657725
+    user_name: jeremiedbb
+    content: hooray
+  - user_id: 13029839
+    user_name: jjerphan
+    content: '+1'
+  - user_id: 86408019
+    user_name: ArturoAmorQ
+    content: hooray
+- issue_index: 22722
+  index: 107
+  comment_type: comment
+  poster_id: 15324633
+  poster_name: lorentzenchr
+  poster_email: ''
+  created: '2022-05-16T16:03:56Z'
+  updated: '2022-05-16T16:03:56Z'
+  content: "How about opening a follow-up issue to track progress on the modules (making `PARAM_VALIDATION_ESTIMATORS_TO_IGNORE` smaller)?\r\nMaybe also some PR/issue for the documentation?"
+  reactions:
+  - user_id: 1663864
+    user_name: adrinjalali
+    content: heart
+  - user_id: 89061
+    user_name: ogrisel
+    content: heart
+  - user_id: 13029839
+    user_name: jjerphan
+    content: '+1'

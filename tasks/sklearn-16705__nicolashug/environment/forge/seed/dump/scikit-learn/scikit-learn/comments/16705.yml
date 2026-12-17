@@ -1,0 +1,121 @@
+- issue_index: 16705
+  index: 1
+  comment_type: comment
+  poster_id: 5402633
+  poster_name: thomasjpfan
+  poster_email: ''
+  created: '2020-03-17T01:38:16Z'
+  updated: '2020-03-17T01:38:16Z'
+  content: "I think this is nice to have as long as we restrict it to the `__init__` arguments. Most of our parameters are not long union types, so this is a net benefit.\r\n\r\nThe fun one is to figure out what \"array-like\" is. For example, what would be the type of `OneHotEncoder`'s `categories`? Maybe as a starting point we can have the `array-like` be `Any`."
+  reactions: []
+- issue_index: 16705
+  index: 2
+  comment_type: comment
+  poster_id: 3905501
+  poster_name: bryant1410
+  poster_email: ''
+  created: '2020-03-17T04:39:36Z'
+  updated: '2020-03-17T04:39:36Z'
+  content: What about `Sequence[Any]` for array-like?
+  reactions: []
+- issue_index: 16705
+  index: 3
+  comment_type: comment
+  poster_id: 78827
+  poster_name: jnothman
+  poster_email: ''
+  created: '2020-03-17T23:14:42Z'
+  updated: '2020-03-17T23:14:42Z'
+  content: 'We can just not annotate array-likes yet...
+
+    '
+  reactions: []
+- issue_index: 16705
+  index: 4
+  comment_type: comment
+  poster_id: 3905501
+  poster_name: bryant1410
+  poster_email: ''
+  created: '2020-03-17T23:17:29Z'
+  updated: '2020-03-17T23:17:29Z'
+  content: What problem do you folks see with `Sequence[Any]`? AFAIK, anything with `__getitem__` and `__len__` complies with it.
+  reactions: []
+- issue_index: 16705
+  index: 5
+  comment_type: comment
+  poster_id: 78827
+  poster_name: jnothman
+  poster_email: ''
+  created: '2020-03-17T23:35:19Z'
+  updated: '2020-03-17T23:35:19Z'
+  content: "```\r\n>>> isinstance(np.arange(5), Sequence)\r\nFalse\r\n```"
+  reactions:
+  - user_id: 3905501
+    user_name: bryant1410
+    content: '+1'
+- issue_index: 16705
+  index: 6
+  comment_type: comment
+  poster_id: 3905501
+  poster_name: bryant1410
+  poster_email: ''
+  created: '2020-03-18T00:08:32Z'
+  updated: '2020-03-18T00:08:32Z'
+  content: I see. Don't linters process these annotations (such as `Sequence`) in general as duck types and not as strict subclasses?
+  reactions: []
+- issue_index: 16705
+  index: 7
+  comment_type: comment
+  poster_id: 630936
+  poster_name: rth
+  poster_email: ''
+  created: '2020-03-18T09:30:10Z'
+  updated: '2020-03-18T09:30:10Z'
+  content: "> I see. Don't linters process these annotations (such as Sequence) in general as duck types and not as strict subclasses?\r\n\r\nThe issue is that ndarray is more general (and can besides be a pd.DataFrame or scipy.sparse.csr_matrix for input). So even if it worked it would result in static analysers errors when methods not available in Sequence are used (related https://github.com/scikit-learn/scikit-learn/issues/12953). The long term solution might be https://github.com/numpy/numpy-stubs but for now I would just not type anything that is an array and leave it as `Any` by default.\r\n\r\nAlso see related discussion in https://github.com/scikit-learn/scikit-learn/issues/11170\r\n\r\nWe could also define frequently used types somewhere (e.g. `sklearn.typing`) BTW, `Litteral` is Python 3.8+, and would need backporting cf https://github.com/scikit-learn/scikit-learn/issues/14063 \r\n\r\nYou could propose a PR for one class `__init__` to start to see how it goes. However, it's likely that we would need mypy or another static analyzer running in CI as otherwise I don't see how we can enforce that annotations are correct (and stay correct as code evolve). So https://github.com/scikit-learn/scikit-learn/issues/12953 might need fixing first.\r\n"
+  reactions: []
+- issue_index: 16705
+  index: 8
+  comment_type: comment
+  poster_id: 630936
+  poster_name: rth
+  poster_email: ''
+  created: '2020-03-19T19:44:01Z'
+  updated: '2020-03-19T19:44:01Z'
+  content: "> We could also define frequently used types somewhere (e.g. sklearn.typing) \r\n\r\nhttps://github.com/pandas-dev/pandas/blob/master/pandas/_typing.py Is an example of what this could look like."
+  reactions: []
+- issue_index: 16705
+  index: 9
+  comment_type: comment
+  poster_id: 7454015
+  poster_name: glemaitre
+  poster_email: ''
+  created: '2020-03-20T10:44:23Z'
+  updated: '2020-03-20T10:44:23Z'
+  content: In addition to linter, I really would like that typing to help us to automatically manage some part of the dosctring of the estimators.
+  reactions:
+  - user_id: 1658117
+    user_name: MartinThoma
+    content: '+1'
+- issue_index: 16705
+  index: 10
+  comment_type: comment
+  poster_id: 630936
+  poster_name: rth
+  poster_email: ''
+  created: '2020-03-20T10:46:39Z'
+  updated: '2020-03-20T10:46:39Z'
+  content: "> In addition to linter, I really would like that typing to help us to automatically manage some part of the dosctring of the estimators.\r\n\r\nYes, I'm hoping that as well. See https://github.com/numpy/numpydoc/issues/196 Some work would be needed in numpydoc, but it should be doable I think."
+  reactions:
+  - user_id: 1658117
+    user_name: MartinThoma
+    content: '+1'
+- issue_index: 16705
+  index: 11
+  comment_type: comment
+  poster_id: 3905501
+  poster_name: bryant1410
+  poster_email: ''
+  created: '2020-03-30T19:03:39Z'
+  updated: '2020-03-30T19:03:39Z'
+  content: "> We could also define frequently used types somewhere (e.g. `sklearn.typing`) BTW, `Litteral` is Python 3.8+, and would need backporting cf #14063\r\n\r\nFor `Literal`, `typing_extensions` can be used."
+  reactions: []

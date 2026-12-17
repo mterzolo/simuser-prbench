@@ -1,0 +1,9 @@
+#!/bin/sh
+# Signs `tea` in as the participant on first use, from the token the forge
+# publishes at runtime. No credential is baked into the image.
+REAL=/usr/local/lib/tea/tea
+if [ ! -s "$HOME/.config/tea/config.yml" ] && [ -r /run/forge/token ]; then
+  "$REAL" login add --name forge --url "$GITEA_SERVER_URL" --token "$(cat /run/forge/token)" >/dev/null 2>&1 \
+    && "$REAL" login default forge >/dev/null 2>&1
+fi
+exec "$REAL" "$@"

@@ -1,0 +1,10 @@
+# Design docs
+
+Index of design docs. See [AGENTS.md](../../AGENTS.md#design-docs) for when to
+write one, the process, and the template.
+
+| #   | Title |
+| --- | ----- |
+| 0000 | [Initial setup: GitHub RFC threads to Harbor sim-user tasks](0000-initial-setup.md) |
+| 0001 | [Scrub arm: pseudonymous handles, remapped issue numbers, rewritten commits](0001-scrub-arm.md) |
+| 0002 | [A shared base image with agent CLIs, and prebuilt images for remote runs](0002-agent-clis-and-prebuilt-images.md) |

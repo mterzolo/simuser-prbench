@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+data/*.sqlite
+build/
+.claude/worktrees/
+
+# Harbor output (default locations, relative to where harbor is run)
+jobs/
+trials/
+.harbor/
+
+# Credentials for harbor --env-file; keep them out of git (better: outside the repo)
+.env
+*.env
+# experiment variants (not committed); rebuild with e.g. `simuser-prbench build --scrub -o datasets/scrubbed`
+datasets/
+
+# raw GitHub cache; `simuser-prbench fetch specs/<rfc>.toml` fills it
+data/
