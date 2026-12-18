@@ -27,6 +27,7 @@ scrub_arm = "{{ 'on' if scrub else 'off' }}"
 has_reasoning_ground_truth = {{ 'true' if has_reasoning else 'false' }}
 proposition = {{ proposition | tojson }}
 commit_sha = "{{ commit_sha }}"
+checkouts = [{% for c in checkouts %}"{{ c.repo }}@{{ c.sha }}"{% if not loop.last %}, {% endif %}{% endfor %}]
 
 [verifier]
 timeout_sec = 600.0

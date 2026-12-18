@@ -1,0 +1,11 @@
+{%- macro at(c) -%}
+{% if scrub %}at the last commit on `{{ c.branch }}` before now ({{ c.date }}){% else %}at commit `{{ c.sha[:12] }}` on `{{ c.branch }}` ({{ c.date }}){% endif %}
+{%- endmacro -%}
+{% if checkouts | length == 1 -%}
+- The code is checked out at `{{ checkouts[0].path }}`, {{ at(checkouts[0]) }}.{{ code_suffix }}
+{% else -%}
+- The code is checked out under `/workspace`, one repository per folder, each with the forge as `origin`.{{ code_suffix }}
+{%- for c in checkouts %}
+  - `{{ c.path }}`, {{ at(c) }}: {% if c.primary %}this {{ thread_kind }}'s repository{% else %}{{ c.note or "code only" }}{% endif %}.
+{%- endfor %}
+{% endif -%}
