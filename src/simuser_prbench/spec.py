@@ -17,7 +17,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, Field, PrivateAttr
+from pydantic import BaseModel, Field, PrivateAttr, field_validator
 
 from .models import Reaction, Thread, Vote
 
@@ -39,6 +39,25 @@ class TaskSpec(BaseModel):
         return self.participant.lower()
 
 
+_REPO = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+
+
+class RepoSpec(BaseModel):
+    """A code repository beside the RFC's own: checked out in the workspace and
+    mirrored, code only, into the forge (docs/design/0005-multiple-code-repositories.md)."""
+
+    repo: str  # "owner/name" on GitHub; a GitHub mirror stands in for code hosted elsewhere
+    branch: str | None = None  # default: the repository's default branch
+    note: str = ""  # shown to the agent next to the checkout
+
+    @field_validator("repo")
+    @classmethod
+    def _owner_name(cls, v: str) -> str:
+        if not _REPO.match(v):
+            raise ValueError(f"repo must be 'owner/name': {v!r}")
+        return v
+
+
 _GITHUB_URL = re.compile(r"https://github\.com/([^/]+/[^/]+)/(?:issues|pull)/(\d+)/?$")
 
 
@@ -56,7 +75,7 @@ class RfcSpec(BaseModel):
 
     @property
     def id(self) -> str:
-        """The spec's filename stem, e.g. ``sklearn-16705``; prefixes every task name."""
+        """The spec's filename stem, e.g. ``clc-110``; prefixes every task name."""
         return self._id
 
     @property
@@ -75,14 +94,19 @@ class RfcSpec(BaseModel):
 class Spec(BaseModel):
     rfc: RfcSpec
     tasks: list[TaskSpec]
+    repos: list[RepoSpec] = Field(default_factory=list)
     path: Path | None = None
 
     @classmethod
     def load(cls, path: Path) -> Spec:
         data = tomllib.loads(Path(path).read_text())
         tasks = data.pop("tasks", [])
-        spec = cls.model_validate({"rfc": data, "tasks": tasks})
+        repos = data.pop("repos", [])
+        spec = cls.model_validate({"rfc": data, "tasks": tasks, "repos": repos})
         spec.rfc._match()
+        names = [spec.rfc.repo.lower(), *(r.repo.lower() for r in spec.repos)]
+        if len(set(names)) != len(names):
+            raise ValueError(f"{path}: a repository is listed twice (the RFC's own is always included)")
         spec.rfc._id = Path(path).stem
         spec.path = Path(path)
         return spec

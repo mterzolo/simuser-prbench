@@ -28,6 +28,7 @@ cutoff = "{{ cutoff_iso }}"
 scrub_arm = "{{ 'on' if scrub else 'off' }}"
 proposition = {{ proposition | tojson }}
 commit_sha = "{{ commit_sha }}"
+checkouts = [{% for c in checkouts %}"{{ c.repo }}@{{ c.sha }}"{% if not loop.last %}, {% endif %}{% endfor %}]
 
 [verifier]
 timeout_sec = 600.0

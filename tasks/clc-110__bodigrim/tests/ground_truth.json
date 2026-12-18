@@ -1,0 +1,12 @@
+{
+  "participant": "Bodigrim",
+  "signal": "comment",
+  "cutoff": "2022-12-18T15:09:59Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "I'm fully in favor of the proposal, but I'd like to see an impact assessment. I imagine some packages may import `Data.List` unqualified, but define or use `(!?)` from elsewhere. After all `Data.List` is a part of Haskell Report, so even additive changes are worth additional scrutiny.",
+  "reasoning_url": "https://github.com/haskell/core-libraries-committee/issues/110#issuecomment-1356819090",
+  "reactions": [],
+  "action": null,
+  "polarity": "direct"
+}
