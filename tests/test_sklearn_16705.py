@@ -216,7 +216,7 @@ def test_build_routes_by_quality_and_accepts_a_path(tmp_path, monkeypatch):
     gold_spec.write_text(
         SKLEARN_SPEC.read_text().replace(
             "\n[[tasks]]",
-            '\nquality = "gold"\n\n[review]\nby = "a-reviewer"\ndate = 2026-12-18\nbasis = "human"\n\n[[tasks]]',
+            '\nquality = "gold"\n\n[review]\nby = "a-reviewer"\ndate = 2026-12-18\n\n[[tasks]]',
             1,
         )
     )

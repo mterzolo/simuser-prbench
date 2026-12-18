@@ -10,9 +10,8 @@ Every spec carries a quality label, `silver` or `gold`:
 - **Silver** is the default. The labels come from recorded data (vote
   comments and tallies), and no one has reviewed them. A PR may add many
   silver specs at once.
-- **Gold** specs carry a `[review]` naming the person who promoted them, the
-  date, and the basis: `human` (they read every label and generated task) or
-  `trials` (a record of clean Harbor runs).
+- **Gold** specs carry a `[review]` naming the person who read every label
+  and generated task, and the date.
 
 `build` writes gold tasks to `tasks/`, the benchmark, and silver tasks to
 `silver/`, each with its own `dataset.toml`. Promoting a spec moves its tasks
@@ -30,7 +29,8 @@ them or as runs accumulate.
 
 - Add many tasks at once, clearly marked unreviewed.
 - Keep `harbor run -p tasks` meaning the reviewed benchmark.
-- Promotion is a small, auditable spec edit by a named person.
+- Promotion is a small, auditable spec edit by the person who reviewed the
+  labels.
 - Task names do not change on promotion.
 
 ## Non-goals
@@ -38,7 +38,8 @@ them or as runs accumulate.
 - A spec generator from the candidate data. That is the next PR.
 - Per-task quality inside one spec. Distribution tasks cover every
   participant of a spec, so quality is per spec.
-- Automatic promotion. A person always writes the `[review]`.
+- Automatic or trial-based promotion (Alternatives considered). A person
+  always reviews and writes the `[review]`.
 
 ## Proposed design
 
@@ -50,19 +51,11 @@ quality = "gold"            # default "silver"
 [review]                    # required for gold, refused for silver
 by = "mterzolo"             # GitHub login of the reviewer
 date = 2026-12-18
-basis = "human"             # or "trials"
 notes = ""
-
-[review.trials]             # basis = "trials" only
-agents = ["codex/openrouter/openai/gpt-6.2-sol"]
-min_runs_per_task = 5       # at least MIN_TRIALS_PER_TASK (5)
-exceptions = 0              # must be 0
-oracle = 1.0                # must be 1.0
 ```
 
-`Spec.load` rejects four things: gold without a review, a review on a silver
-spec, a trials basis without a trials record, and a trials record below the
-minimums.
+`Spec.load` rejects gold without a review, a review on a silver spec, a
+review without a reviewer, and any other field in `[review]`.
 
 ### Build
 
@@ -78,27 +71,10 @@ silver dataset is named `simuser-prbench/simuser-prbench-silver`.
 states the quality and, for gold, the review. Neither is agent-visible, so
 the task version moves from 0.9.0 to 0.9.1.
 
-### `simuser-prbench trials`
-
-`simuser-prbench trials <spec> <job dirs>` reads Harbor trial results
-(`result.json`) for the spec's task names. It reports each task's model runs
-and oracle reward, lists exceptions by type, and prints the
-`[review.trials]` block for the reviewer to paste. It warns when the
-minimums are not met.
-
 ### Who may promote
 
 Only a person. `AGENTS.md` says agents may draft silver specs from recorded
 data when asked, but never set `quality = "gold"` or write a `[review]`.
-
-## What trials can and cannot show
-
-Clean trials show that a task builds, runs and grades without errors, and
-that the oracle scores 1.0. They do not show that a label is right: a wrong
-label grades just as cleanly. Trial-based promotion therefore relies on the
-label's provenance. Silver specs should only come from audited extraction
-(see "First silver set"). Agreement between strong models and the label is
-weak evidence and is not a criterion here (Open questions).
 
 ## First silver set
 
@@ -165,6 +141,10 @@ is still TBD for all but #110.
 - **One root, quality as metadata only.** Harbor selects tasks by directory
   and name glob, not by metadata, so `harbor run -p tasks` would mix silver
   into the benchmark.
+- **Promotion on trials.** Gold after N clean Harbor runs (oracle 1.0, no
+  exceptions). Rejected: clean runs show that a task builds, runs and
+  grades, not that its label is right, since a wrong label grades just as
+  cleanly. Run counts can inform a reviewer but do not replace one.
 - **Quality in the task name** (`gold.clc-110__…`). Promotion would rename
   tasks and break comparisons across runs.
 - **Per-task quality.** The labels within an RFC are reviewed together, and
@@ -172,8 +152,7 @@ is still TBD for all but #110.
 
 ## Evaluation and validation
 
-- Unit tests cover the spec rules and the `trials` summary, using fake
-  Harbor results.
+- Unit tests cover the spec rules.
 - The routing test builds the sklearn fixture three ways. Silver goes to
   `silver/`. A promoted copy goes to `tasks/` and leaves nothing in
   `silver/`. `-o` still writes to its own directory.
@@ -189,9 +168,6 @@ Unchanged. The quality label is in the spec, and builds stay deterministic.
 
 - **Silver labels used as if gold.** Silver tasks live outside `tasks/`, and
   each one's README says it is unreviewed.
-- **Trial-based gold with a wrong label.** See "What trials can and cannot
-  show". Prefer `human`, and keep trial-based promotion for specs from
-  audited extraction.
 - **Stale silver copies after promotion.** `build` removes the RFC's tasks
   from the other root.
 
@@ -205,8 +181,6 @@ Unchanged. The quality label is in the spec, and builds stay deterministic.
 
 ## Open questions
 
-- Should trial-based promotion also need model agreement with the label, a
-  no-context baseline below chance, or a second reviewer?
 - Should a demotion record why (a `[demotion]` table), or is git history
   enough?
 - Should heavy-tier participants in silver specs be re-cut automatically and
