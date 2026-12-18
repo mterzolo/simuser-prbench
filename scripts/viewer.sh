@@ -20,25 +20,22 @@ export DOCKER_HOST="$endpoint"
 docker info --format '{{.ServerVersion}}' >/dev/null || fail 'Cannot reach the local Docker engine.'
 
 sha=b853653234b6b0c15b2d2501db2e72041005f813
-matches() {
-    # Restrict output to the pinned non-secret fields.
-    metadata=$(docker image inspect --format '{{.Id}} {{json .Config.Entrypoint}} {{range .Config.Env}}{{if or (eq . "UPSTREAM=scikit-learn/scikit-learn") (eq . "RFC_NUMBER=16705") (eq . "COMMIT_SHA=b853653234b6b0c15b2d2501db2e72041005f813")}}x{{end}}{{end}}' -- "$1") || return 1
-    case "$metadata" in
-        'sha256:'*' ["/opt/forge/start.sh"] xxx') image=${metadata%% *} ;;
-        *) return 1 ;;
-    esac
-}
+candidates=$(python3 -IBS "$(dirname "$0")/forge_image.py" "$@") || fail 'Local image inspection failed.'
+[ -n "$candidates" ] || fail 'No verified image for sklearn #16705 at b853653234b6. No pull or build attempted.'
 image=
-if [ "$#" -eq 1 ]; then
-    matches "$1" || fail 'Expected the local distribution forge image for sklearn-16705.'
-else
-    for candidate in $(docker image ls --quiet --no-trunc | sort -u); do
-        if matches "$candidate"; then
-            break
-        fi
-    done
-    [ -n "$image" ] || fail 'No local sklearn-16705 distribution forge image found. No download or build attempted.'
-fi
+for candidate in $candidates; do
+    # The individual task can share the commit but lacks the distribution observer.
+    if docker run --rm --pull=never --network none --entrypoint /bin/sh "$candidate" \
+        -c 'test -s /data/forge-tokens/forge.observer'; then
+        image=$candidate
+        break
+    else
+        status=$?
+        [ "$status" -eq 1 ] || fail "Docker could not check the distribution marker (status $status)."
+    fi
+done
+[ -n "$image" ] || fail 'The matching local images lack the distribution observer. A seeded distribution image is required.'
+printf 'Selected local distribution image %.19s for sklearn #16705.\n' "$image"
 
 network=
 container=
@@ -78,4 +75,4 @@ if issue["number"] != 16705 or issue["state"] != "open" or issue["comments"] != 
     raise SystemExit("Unexpected issue snapshot")
 '
 printf 'Gitea: %s/%s/issues/16705\nAPI:   %s/issues/16705\nContainer: %s\nPress Ctrl+C to stop.\n' "$url" "$repo" "$api" "$container"
-docker wait "$container" >/dev/null
+while [ "$(docker inspect --format '{{.State.Running}}' "$container")" = true ]; do sleep 2; done
