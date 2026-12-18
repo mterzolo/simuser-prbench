@@ -18,6 +18,14 @@ RUN git init -q -b {{ default_branch }} /workspace/repo \
 RUN --mount=type=bind,source=scrub-build,target=/tmp/scrub-build \
     python3 /tmp/scrub-build/scrub_git.py /tmp/scrub-build/config.json /workspace/repo {{ default_branch }}
 {%- endif %}
+{%- if record_head %}
+# The checkout's commit, root-owned: each step of a multi-step task restores
+# the checkout to it before its agent runs.
+USER root
+RUN mkdir -p /etc/simuser \
+ && git -c safe.directory=/workspace/repo -C /workspace/repo rev-parse HEAD > /etc/simuser/checkout-head
+USER agent
+{%- endif %}
 # Per-participant settings come after the checkout, so the checkout layer is
 # cached across the default build and its variants.
 RUN git config --global user.name "{{ participant }}"

@@ -3,6 +3,9 @@
  "repo": "scikit-learn",
  "default_branch": "main",
  "participant": "lorentzenchr",
+ "identities": [
+  "lorentzenchr"
+ ],
  "users": [
   "0x6d6e647a",
   "AaronPinto",

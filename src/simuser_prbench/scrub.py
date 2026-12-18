@@ -106,5 +106,5 @@ class Scrubber(TextScrubber):
 
     def snapshot(self, snap: Snapshot) -> Snapshot:
         return snap.model_copy(
-            update={"thread": self.thread(snap.thread), "participant": self.handle(snap.participant)}
+            update={"thread": self.thread(snap.thread), "participants": [self.handle(p) for p in snap.participants]}
         )

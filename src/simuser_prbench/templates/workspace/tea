@@ -1,9 +1,15 @@
 #!/bin/sh
-# Signs `tea` in as the participant on first use, from the token the forge
-# publishes at runtime. No credential is baked into the image.
+# Signs `tea` in on first use, from a token the forge publishes at runtime. No
+# credential is baked into the image. The identity is the login named in
+# ~/.forge-user when that file exists (a step of a multi-step task writes it),
+# and the task's default identity otherwise.
 REAL=/usr/local/lib/tea/tea
-if [ ! -s "$HOME/.config/tea/config.yml" ] && [ -r /run/forge/token ]; then
-  "$REAL" login add --name forge --url "$GITEA_SERVER_URL" --token "$(cat /run/forge/token)" >/dev/null 2>&1 \
+TOKEN_FILE=/run/forge/token
+if [ -s "$HOME/.forge-user" ]; then
+  TOKEN_FILE="/run/forge/tokens/$(cat "$HOME/.forge-user")"
+fi
+if [ ! -s "$HOME/.config/tea/config.yml" ] && [ -r "$TOKEN_FILE" ]; then
+  "$REAL" login add --name forge --url "$GITEA_SERVER_URL" --token "$(cat "$TOKEN_FILE")" >/dev/null 2>&1 \
     && "$REAL" login default forge >/dev/null 2>&1
 fi
 exec "$REAL" "$@"

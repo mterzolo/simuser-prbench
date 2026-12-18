@@ -6,10 +6,12 @@ Snapshot rules (docs/design/0000-initial-setup.md, "Snapshot"):
    timeline events, label changes, closed state.
 2. Text is restored *as of the cutoff* from edit history. A comment edited
    after the cutoff with no recoverable history is flagged.
-3. The target participant's own comments and reactions on *this* thread are
-   removed; their activity elsewhere stays.
-4. Quotes of the participant inside other people's comments are redacted, and
-   direct replies to them are dropped.
+3. The target participants' own comments and reactions on *this* thread are
+   removed; their activity elsewhere stays. An individual task has one target
+   participant; a distribution task has every participant in the spec
+   (docs/design/0003-distribution-tasks-top-down-and-bottom-up.md).
+4. Quotes of a target participant inside other people's comments are
+   redacted, and direct replies to them are dropped.
 5. Aggregates such as reaction counts are recomputed from the kept rows,
    never copied from the API (the API's counts are as of *today*).
 
@@ -20,6 +22,7 @@ the cutoff, plus an audit log of every redaction for the task README.
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
 from datetime import datetime
 
 from pydantic import BaseModel, Field
@@ -36,9 +39,14 @@ class Redaction(BaseModel):
 class Snapshot(BaseModel):
     thread: Thread
     cutoff: datetime
-    participant: str | None
+    participants: list[str] = Field(default_factory=list)
     redactions: list[Redaction] = Field(default_factory=list)
     flags: list[str] = Field(default_factory=list)  # things a human must look at
+
+    @property
+    def participant(self) -> str | None:
+        """The single target participant, or None when there are none or several."""
+        return self.participants[0] if len(self.participants) == 1 else None
 
     def counts(self) -> dict[str, int]:
         out: dict[str, int] = {}
@@ -133,9 +141,16 @@ def labels_at(thread: Thread, cutoff: datetime) -> tuple[list[str], list[str]]:
 def build_snapshot(
     thread: Thread,
     cutoff: datetime,
-    participant: str | None,
+    participant: str | Iterable[str] | None,
 ) -> Snapshot:
-    who = participant.lower() if participant else None
+    """Cut `thread` at `cutoff`, removing the activity of `participant`: one handle, several, or none."""
+    if participant is None:
+        targets: list[str] = []
+    elif isinstance(participant, str):
+        targets = [participant]
+    else:
+        targets = list(participant)
+    whos = {p.lower() for p in targets}
     red: list[Redaction] = []
     flags: list[str] = []
 
@@ -146,11 +161,14 @@ def build_snapshot(
     if flag:
         flags.append(f"body: {flag}")
 
-    is_participant_thread = who is not None and thread.author.lower() == who
+    is_participant_thread = thread.author.lower() in whos
 
-    # ---- participant's own comments (needed for quote/reply detection)
-    own = [c for c in thread.comments if who and c.author.lower() == who and c.created_at < cutoff]
+    # ---- participants' own comments (needed for quote/reply detection)
+    own = [c for c in thread.comments if c.author.lower() in whos and c.created_at < cutoff]
     own_texts = [c.body for c in own]
+    first_own: dict[str, datetime] = {}  # each participant's first comment, for reply detection
+    for c in own:
+        first_own.setdefault(c.author.lower(), c.created_at)
     if is_participant_thread:
         # Their own opening post is the RFC itself: it stays (the agent must see
         # what is being decided) but is flagged, because it states their stance.
@@ -162,7 +180,7 @@ def build_snapshot(
         if c.created_at >= cutoff:
             red.append(Redaction(kind="after_cutoff", where=where))
             continue
-        if who and c.author.lower() == who:
+        if c.author.lower() in whos:
             red.append(Redaction(kind="participant_comment", where=where, detail=f"{len(c.body)} chars"))
             continue
         text, flag = text_at(c.body, c.edits, cutoff)
@@ -171,8 +189,9 @@ def build_snapshot(
         elif c.edited_after_creation and not c.edits and c.updated_at >= cutoff:
             # Edited at or after the cutoff with no history: the text shown may carry hindsight.
             flags.append(f"{where}: edited at {c.updated_at.isoformat()} (after cutoff) and no edit history")
-        if who and own:
-            if who in mentions(text) and c.created_at > own[0].created_at:
+        if own:
+            mentioned = mentions(text)
+            if any(p in mentioned and c.created_at > first for p, first in first_own.items()):
                 red.append(Redaction(kind="reply_to_participant", where=where))
                 continue
             text, n = redact_quotes(text, own_texts)
@@ -185,7 +204,7 @@ def build_snapshot(
                 continue
             if r.created_at >= cutoff:
                 continue
-            if who and r.user.lower() == who:
+            if r.user.lower() in whos:
                 red.append(Redaction(kind="participant_reaction", where=where, detail=r.content))
                 continue
             reactions.append(r)
@@ -197,7 +216,7 @@ def build_snapshot(
     for r in thread.body_reactions:
         if r.created_at is None or r.created_at >= cutoff:
             continue
-        if who and r.user.lower() == who:
+        if r.user.lower() in whos:
             red.append(Redaction(kind="participant_reaction", where="body", detail=r.content))
             continue
         body_reactions.append(r)
@@ -226,7 +245,7 @@ def build_snapshot(
             "closed_by": closed_by,
         }
     )
-    return Snapshot(thread=snap_thread, cutoff=cutoff, participant=participant, redactions=red, flags=flags)
+    return Snapshot(thread=snap_thread, cutoff=cutoff, participants=targets, redactions=red, flags=flags)
 
 
 def reaction_summary(reactions) -> dict[str, int]:

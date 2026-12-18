@@ -8,3 +8,4 @@ write one, the process, and the template.
 | 0000 | [Initial setup: GitHub RFC threads to Harbor sim-user tasks](0000-initial-setup.md) |
 | 0001 | [Scrub arm: pseudonymous handles, remapped issue numbers, rewritten commits](0001-scrub-arm.md) |
 | 0002 | [A shared base image with agent CLIs, and prebuilt images for remote runs](0002-agent-clis-and-prebuilt-images.md) |
+| 0003 | [Distribution tasks: top-down and bottom-up from one spec](0003-distribution-tasks-top-down-and-bottom-up.md) |
