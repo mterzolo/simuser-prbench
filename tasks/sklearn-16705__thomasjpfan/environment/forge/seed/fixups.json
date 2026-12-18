@@ -3,6 +3,9 @@
  "repo": "scikit-learn",
  "default_branch": "main",
  "participant": "thomasjpfan",
+ "identities": [
+  "thomasjpfan"
+ ],
  "users": [
   "Shihab-Shahriar",
   "adrinjalali",

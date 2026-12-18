@@ -14,7 +14,9 @@ Why this route (docs/design/0000-initial-setup.md, "Environment"):
 
 Nothing written here is a secret. Credentials are minted inside the forge
 image at build time and handed to the agent container through a shared
-volume at runtime (see build_forge.sh / start.sh).
+volume at runtime (see build_forge.sh / start.sh): one read-only token per
+identity the agent may sign in as, and the default identity's token as
+`/run/forge/token`.
 
 Field names follow gitea/modules/migration/{issue,comment,reaction,label}.go
 (yaml.v3 default naming: lowercased field names unless a yaml tag is set).
@@ -101,8 +103,14 @@ def write_forge_seed(
     snapshots: list[tuple[Snapshot, bool]],  # (snapshot, is_related_pull_request)
     participant: str,
     label_colors: dict[str, str],
+    identities: list[str] | None = None,
 ) -> dict:
-    """Write seed/ under out_dir. Returns the fixups manifest (also written)."""
+    """Write seed/ under out_dir. Returns the fixups manifest (also written).
+
+    `participant` is the default identity; `identities` lists every login that
+    gets a token (the default included), for tasks whose steps sign in as
+    different people.
+    """
     owner, name = repo.split("/")
     dump = out_dir / "seed" / "dump" / owner / name
     (dump / "comments").mkdir(parents=True, exist_ok=True)
@@ -185,15 +193,18 @@ def write_forge_seed(
                         "created": iso(r.created_at),
                     }
                 )
-    users.setdefault(participant, None)
+    logins = sorted({participant, *(identities or [])}, key=str.lower)
+    for login in logins:
+        users.setdefault(login, None)
 
     # No secrets here: Gitea's internal secrets, the admin password and the
-    # participant's API token are all generated inside the forge image at build time.
+    # identities' API tokens are all generated inside the forge image at build time.
     manifest = {
         "owner": owner,
         "repo": name,
         "default_branch": default_branch,
         "participant": gitea_username(participant),
+        "identities": [gitea_username(u) for u in logins],
         "users": sorted({gitea_username(u) for u in users} - {owner}),
         "reactions": reaction_times,
     }

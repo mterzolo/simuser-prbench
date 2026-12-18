@@ -3,6 +3,9 @@
  "repo": "scikit-learn",
  "default_branch": "main",
  "participant": "vnmabus",
+ "identities": [
+  "vnmabus"
+ ],
  "users": [
   "0x6d6e647a",
   "AaronPinto",

@@ -3,6 +3,9 @@
  "repo": "scikit-learn",
  "default_branch": "main",
  "participant": "NicolasHug",
+ "identities": [
+  "NicolasHug"
+ ],
  "users": [
   "Genarito",
   "MartinThoma",
