@@ -1,7 +1,7 @@
 # 0005: Multiple code repositories per task
 
 - **Created:** 2026-12-18
-- **Related:** [0000](0000-initial-setup.md) ("Environment"; its single `/workspace/repo` checkout is superseded here), [0001](0001-scrub-arm.md) ("Git history"), [0003](0003-distribution-tasks-top-down-and-bottom-up.md) (steps restore the checkouts), [0004](0004-seed-spec-clc-110.md) (the CLC seed whose code lives in GHC)
+- **Related:** [0000](0000-initial-setup.md) ("Environment"; its single `/workspace/repo` checkout is superseded here), [0001](0001-scrub-arm.md) ("Git history"), [0003](0003-distribution-tasks-top-down-and-bottom-up.md) (steps restore the checkouts), [0004](0004-seed-spec-clc-110.md) (the CLC seed whose code lives in GHC; lands with this doc)
 
 ## Summary
 
@@ -34,9 +34,9 @@ The workspace held one checkout: the repository whose tracker hosts the RFC.
 For most projects that is the code under discussion. Governance repositories
 break this. The Haskell CLC decides changes to `base` in
 `haskell/core-libraries-committee`, a repository of documents. The code is in
-GHC, on gitlab.haskell.org. An agent playing a CLC member could not read
-`Data.List`, the existing partial `(!!)`, or `git log --author` for the
-committee members' work on `base`. 0004 recorded this as a fidelity gap.
+GHC, on gitlab.haskell.org. With that checkout alone, an agent playing a CLC
+member could not read `Data.List`, the existing partial `(!!)`, or
+`git log --author` for the committee members' work on `base`.
 
 The same pattern recurs elsewhere:
 - Rust RFCs (`rust-lang/rfcs` and `rust-lang/rust`);
