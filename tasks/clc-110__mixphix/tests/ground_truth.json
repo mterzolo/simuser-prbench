@@ -1,0 +1,12 @@
+{
+  "participant": "mixphix",
+  "signal": "comment",
+  "cutoff": "2023-01-07T23:33:45Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "Indexing into a list is a `Natural` thing to want to do. Despite its linear complexity, it seems almost rude not to offer a way to get the `n`th element of `aList :: [a]` without reeling in a `containers` dependency.\r\n\r\n+1",
+  "reasoning_url": "https://github.com/haskell/core-libraries-committee/issues/110#issuecomment-1374653482",
+  "reactions": [],
+  "action": null,
+  "polarity": "direct"
+}

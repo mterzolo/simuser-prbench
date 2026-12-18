@@ -56,7 +56,7 @@ class RfcSpec(BaseModel):
 
     @property
     def id(self) -> str:
-        """The spec's filename stem, e.g. ``sklearn-16705``; prefixes every task name."""
+        """The spec's filename stem, e.g. ``clc-110``; prefixes every task name."""
         return self._id
 
     @property
