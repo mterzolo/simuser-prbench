@@ -1,0 +1,196 @@
+- issue_index: 214
+  index: 1
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-10-13T12:26:36Z'
+  updated: '2023-10-13T12:26:36Z'
+  content: Is there anything I can do to help move this along?
+  reactions: []
+- issue_index: 214
+  index: 2
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2023-10-13T12:30:24Z'
+  updated: '2023-10-13T12:30:24Z'
+  content: Since this is GHC internals, +1 from me
+  reactions: []
+- issue_index: 214
+  index: 3
+  comment_type: comment
+  poster_id: 1216657
+  poster_name: mpickering
+  poster_email: ''
+  created: '2023-10-30T09:31:01Z'
+  updated: '2023-10-30T09:31:01Z'
+  content: Anything that can be done to move this one forward?
+  reactions: []
+- issue_index: 214
+  index: 4
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-11-01T23:14:30Z'
+  updated: '2023-11-01T23:14:30Z'
+  content: "> I propose that we remove it from `GHC.Exts` as nearly all users can instead rely on the safer and more stable `GHC.InfoProv.whereFrom`.\r\n\r\n@bgamari is this implemented in the MR? I do not see any restriction of imports from `GHC.Exts`.\r\n\r\nBut anyway +1 from me, `whereFrom#` is [unused outside of `ghc` itself](https://hackage-search.serokell.io/?q=whereFrom%23).\r\n\r\n@tomjaguarpaw @velveteer @mixphix @angerman @parsonsmatt any more opinions?\r\n"
+  reactions: []
+- issue_index: 214
+  index: 5
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-11-08T19:44:51Z'
+  updated: '2023-11-08T19:44:51Z'
+  content: '@bgamari @mpickering just a reminder about my question [above](https://github.com/haskell/core-libraries-committee/issues/214#issuecomment-1789817360). Clarifying it would help to move the proposal forward.'
+  reactions: []
+- issue_index: 214
+  index: 6
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2023-11-09T18:28:31Z'
+  updated: '2023-11-09T18:28:31Z'
+  content: I have no issue with removing this primop. +1
+  reactions: []
+- issue_index: 214
+  index: 7
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-11-16T17:12:36Z'
+  updated: '2023-11-16T17:12:36Z'
+  content: "> @bgamari is this implemented in the MR? I do not see any restriction of imports from GHC.Exts.\r\n\r\nI have rebased the MR and implemented the import restriction."
+  reactions: []
+- issue_index: 214
+  index: 8
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2024-01-31T21:08:20Z'
+  updated: '2024-01-31T21:08:20Z'
+  content: It would be great to be able to move this forward.
+  reactions: []
+- issue_index: 214
+  index: 9
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-02-01T00:43:36Z'
+  updated: '2024-02-01T00:43:36Z'
+  content: "There is quite a lot going on in the MR, but I imagine it would mostly fall outside of the interests of CLC members. There are two visible changes:\r\n\r\n* The record [`GHC.InfoProv.InfoProv`](https://hackage.haskell.org/package/base-4.19.0.0/docs/GHC-InfoProv.html#t:InfoProv) is extended with a new field `ipUnitId :: String`. This is, strictly speaking, a breaking change. \r\n* [`GHC.Exts.whereFrom#`](https://hackage.haskell.org/package/base-4.19.0.0/docs/GHC-Exts.html#v:whereFrom-35-) is no longer exported, clients are supposed to use [`GHC.InfoProv.whereFrom`](https://hackage.haskell.org/package/base-4.19.0.0/docs/GHC-InfoProv.html#v:whereFrom). This is also a breaking change.\r\n\r\nI seriously doubt that these breaking changes will affect anyone. I'm fine with voting in favor of the proposal, but I'm not sure other CLC members will share this opinion. If there is an interest to proceed with breaking changes the procedure requires an impact assessment.\r\n\r\nWe can make the change non-breaking:\r\n* Provide a pattern-synonym retaining the old structure of `InfoProv`.\r\n* Do not remove `GHC.Exts.whereFrom#` just yet, attach a deprecation warning for now.\r\n\r\n@angerman @tomjaguarpaw @hasufell @mixphix @velveteer @parsonsmatt opinions?"
+  reactions: []
+- issue_index: 214
+  index: 10
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2024-02-01T10:15:55Z'
+  updated: '2024-02-01T10:15:55Z'
+  content: "Personally I'm fine with making this change without any deprecation period. I suspect only experts will be using these features, and they will have very specialised use cases. I'm confident they'll be able to deal with any breakage that arises.\r\n\r\nThat said, I'd ultimately love this functionality to be migrated out of `base` and into a package maintained by GHC HQ. It is GHC-specific and it seems like an unnecessary drag to have this tied to `base` (and therefore to GHC releases) and to have it subject to CLC approval."
+  reactions: []
+- issue_index: 214
+  index: 11
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2024-02-01T10:18:56Z'
+  updated: '2024-02-01T10:18:56Z'
+  content: FWIW I've created a [wherefrom-compat](https://hackage.haskell.org/package/wherefrom-compat) package to export a stable interface for this stuff given that there have already been quite a few breaking changes in previous releases, and to ease migration for my proposal that touches similar code (if it gets accepted) but also ones like this one
+  reactions: []
+- issue_index: 214
+  index: 12
+  comment_type: comment
+  poster_id: 584827
+  poster_name: simonpj
+  poster_email: ''
+  created: '2024-02-01T10:43:47Z'
+  updated: '2024-02-01T10:43:47Z'
+  content: "> That said, I'd ultimately love this functionality to be migrated out of base and into a package maintained by GHC HQ. It is GHC-specific and it seems like an unnecessary drag to have this tied to base (and therefore to GHC releases) and to have it subject to CLC approval.\r\n\r\nDoes it need to be \"ultimately\"?  The CLC could say, today, \"please put all this in `ghc-experimental`, but expose the following smaller, stabler, but less expressive API from `base`\".   Why wait?"
+  reactions: []
+- issue_index: 214
+  index: 13
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2024-02-01T11:01:38Z'
+  updated: '2024-02-01T11:01:38Z'
+  content: "> Does it need to be \"ultimately\"\r\n\r\nIndeed not, I'd love for it to happen as soon as it can. I don't have the spare cycles to push for that myself though.\r\n\r\n>  The CLC could say, today, \"please put all this in `ghc-experimental`\r\n\r\nI've been saying that with varying degrees of success[^1][^2]. Personally I would love this deeply-GHC-coupled stuff to be out of `base`. I don't have the time or energy to oversee its removal, let alone the work required to provide a smooth transition, but I can at least keep an eye out to ensure things don't get significantly worse.\r\n\r\n> but expose the following smaller, stabler, but less expressive API from `base`\r\n\r\nIn general that seems like the right approach, but in this specific case I'm not convinced any form of \"table provenance information\" belongs in `base`. I don't even know what it is! It sounds like something that is only relevant to people doing deeply magical things with the compiler, not everyday Haskell programmers. Please correct me if I'm wrong.\r\n\r\n\r\n[^1]: https://github.com/haskell/core-libraries-committee/issues/230#issuecomment-1831976429\r\n[^2]: https://github.com/haskell/core-libraries-committee/issues/209#issuecomment-1729920377\r\n"
+  reactions: []
+- issue_index: 214
+  index: 14
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2024-02-01T16:36:28Z'
+  updated: '2024-02-01T16:36:28Z'
+  content: Has there been a final decision on this?
+  reactions: []
+- issue_index: 214
+  index: 15
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-02-01T20:36:08Z'
+  updated: '2024-02-01T20:36:08Z'
+  content: "> Does it need to be \"ultimately\"? The CLC could say, today, \"please put all this in `ghc-experimental`, but expose the following smaller, stabler, but less expressive API from `base`\". Why wait?\r\n\r\nWe are half a year past \"split base\" proposal, which several GHC developers were extremely eager to `push --force` for,  yet nothing has changed in GHC HEAD. Because it proved easier to say (and advocate for) than do. \r\n\r\nI was deliberately slow with processing several CLC proposals here in a false hope to see some resolution to `ghc-internal` / `ghc-experimental` split so that we can suggest \"please put all this in `ghc-experimental`\" in good faith. This proved to be a bad decision. \r\n\r\nWe should not assume that `ghc-experimental` is happening until it happens for real. End of digression.\r\n\r\n----\r\n\r\n> Has there been a final decision on this?\r\n\r\nI'd like to hear non-binding opinions of other CLC members if they are happy to vote in favor of the proposed breaking changes. You can trigger a binding vote immediately though, if you wish so."
+  reactions: []
+- issue_index: 214
+  index: 16
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2024-02-02T16:21:28Z'
+  updated: '2024-02-02T16:21:28Z'
+  content: "> Do not remove `GHC.Exts.whereFrom#` just yet, attach a deprecation warning for now.\r\n\r\nTo clarify, it is hard to imagine both implementing the thrust of this change (exposing unit ID in IPE metadata) and also retaining `whereFrom#` as-is. Specifically, adding the unit ID considerably grows the size of the already-large IPE representation fairly considerably. Mitigating this required deeper refactoring which rendered the current `whereFrom#` interface unimplementable.\r\n\r\nConcretely, the type of `whereFrom#` changed from:\r\n```haskell\r\nwhereFrom# :: a -> State# s -> (# State# s, Addr# #)\r\n```\r\nto\r\n```haskell\r\nwhereFrom# :: a -> Addr# -> State# s -> (# State# s, Int# #)\r\n```\r\nsince the caller is now responsible for the lifecycle of the buffer."
+  reactions:
+  - user_id: 1951567
+    user_name: tomjaguarpaw
+    content: '+1'
+- issue_index: 214
+  index: 17
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2024-02-03T10:13:30Z'
+  updated: '2024-02-03T10:13:30Z'
+  content: "> I'd like to hear non-binding opinions of other CLC members\r\n\r\nI'm still fine with this breaking change without deprecation period."
+  reactions: []
+- issue_index: 214
+  index: 18
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2024-02-08T11:01:45Z'
+  updated: '2024-02-08T11:01:45Z'
+  content: "> If there is an interest to proceed with breaking changes the procedure requires an impact assessment.\r\n\r\nAs this is touching the same code as the stuff on my issue, the impact assessment I did for it should also be helpful here: https://github.com/haskell/core-libraries-committee/issues/210#issuecomment-1933827516\r\n\r\nIn short, there is a single transitive use of `whereFrom` on Hackage by `nothunks` and it now goes via my `wherefrom-compat` compatibility package, so it's insulated from this breaking change."
+  reactions:
+  - user_id: 3134804
+    user_name: velveteer
+    content: '+1'
+- issue_index: 214
+  index: 19
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-02-11T22:54:30Z'
+  updated: '2024-02-11T22:54:30Z'
+  content: "Given that no one voiced in favor of a more conservative approach and given the evidence and impact assessment presented (thanks @TeofilC), I guess we can vote as is.\r\n\r\nDear CLC members, let's vote on the proposal to extend [`GHC.InfoProv.InfoProv`](https://hackage.haskell.org/package/base-4.19.0.0/docs/GHC-InfoProv.html#t:InfoProv) with a new field `ipUnitId :: InfoProv -> String` to expose unit ID (aka package ID) + remove [`GHC.Exts.whereFrom#`](https://hackage.haskell.org/package/base-4.19.0.0/docs/GHC-Exts.html#v:whereFrom-35-) being superseded by [`GHC.InfoProv.whereFrom`](https://hackage.haskell.org/package/base-4.19.0.0/docs/GHC-InfoProv.html#v:whereFrom). \r\n\r\nMore specifically, as explained in https://github.com/haskell/core-libraries-committee/issues/214#issuecomment-1924201295, the removal of `whereFrom#` from `GHC.Exts` is caused by the change of the type of the underlying primop. Thus it would be a breaking change anyway, and, given that there are no clients, it seems more prudent to hide `whereFrom#` from `base` altogether. It remains available through `ghc-prim` if one really needs it. \r\n\r\nThe change is implemented (as a part of wider refactoring) in https://gitlab.haskell.org/ghc/ghc/-/merge_requests/11341.\r\n\r\n@tomjaguarpaw @mixphix @hasufell @velveteer @angerman @parsonsmatt \r\n\r\n----\r\n\r\n+1 from me. "
+  reactions: []

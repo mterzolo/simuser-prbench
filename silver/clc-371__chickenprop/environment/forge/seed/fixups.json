@@ -1,0 +1,51 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "ChickenProp",
+ "identities": [
+  "ChickenProp"
+ ],
+ "users": [
+  "ChickenProp",
+  "TeofilC",
+  "doyougnu",
+  "hasufell",
+  "jeltsch",
+  "mmhat",
+  "mpscholten"
+ ],
+ "reactions": [
+  {
+   "issue": 371,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "mmhat",
+   "content": "+1",
+   "created": "2025-10-14T11:30:11Z"
+  },
+  {
+   "issue": 371,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "TeofilC",
+   "content": "+1",
+   "created": "2025-10-20T17:28:20Z"
+  },
+  {
+   "issue": 371,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "hasufell",
+   "content": "+1",
+   "created": "2025-10-28T09:57:46Z"
+  }
+ ]
+}

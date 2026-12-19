@@ -1,0 +1,12 @@
+{
+  "participant": "angerman",
+  "signal": "comment",
+  "cutoff": "2024-02-12T23:10:26Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "+1 \ud83e\udd1e no one relies on the oddities of the current behavior. ",
+  "reasoning_url": "https://github.com/haskell/core-libraries-committee/issues/246#issuecomment-1939760871",
+  "reactions": [],
+  "action": null,
+  "polarity": "direct"
+}

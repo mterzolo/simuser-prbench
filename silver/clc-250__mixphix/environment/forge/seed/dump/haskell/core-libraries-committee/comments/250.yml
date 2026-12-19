@@ -1,0 +1,70 @@
+- issue_index: 250
+  index: 1
+  comment_type: comment
+  poster_id: 7310112
+  poster_name: parsonsmatt
+  poster_email: ''
+  created: '2024-02-06T16:51:09Z'
+  updated: '2024-02-06T16:51:09Z'
+  content: "I think that this is useful right now, even without any exception annotation work being ready and merged. This would be directly useful in at least two contexts - [`hs-opentelemetry` #43](https://github.com/iand675/hs-opentelemetry/issues/43) and [`bugsnag-haskell` #76](https://github.com/pbrisbin/bugsnag-haskell/issues/76#issuecomment-1836780525), both of which are about \"digging through\" the exception hierarchy to see what's underlying.\r\n\r\nI do wonder if a [`Tree`](https://hackage.haskell.org/package/containers-0.7/docs/Data-Tree.html) is a more appropriate data structure. A user could still `toList` it for a totally flat representation. But the tree structure would be useful for understanding the nested nature of the type."
+  reactions: []
+- issue_index: 250
+  index: 2
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-05-07T21:52:02Z'
+  updated: '2024-05-07T21:52:02Z'
+  content: "@parsonsmatt we cannot use `Tree` from `containers` in `base`, unfortunately. In principle one could move its definition into `base` and make `containers` to reuse it, but it's going to be a proposal of its own and a controversial one.\r\n\r\nWhat's the plan here? If it's useful without #202, I guess we can go for a vote."
+  reactions: []
+- issue_index: 250
+  index: 3
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-05-12T10:31:50Z'
+  updated: '2024-05-12T10:31:50Z'
+  content: '@bgamari what''s the plan here? Shall we vote?'
+  reactions: []
+- issue_index: 250
+  index: 4
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-05-20T19:49:56Z'
+  updated: '2024-05-20T19:49:56Z'
+  content: '@bgamari unless there is a feedback from your side on the question above, I''ll close as dormant in two weeks.'
+  reactions: []
+- issue_index: 250
+  index: 5
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2024-05-23T15:32:11Z'
+  updated: '2024-05-23T15:32:11Z'
+  content: I would be fine with moving ahead to a vote. To my mind the proposal is in an acceptable state.
+  reactions: []
+- issue_index: 250
+  index: 6
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-05-23T22:25:01Z'
+  updated: '2024-05-23T22:25:01Z'
+  content: "Dear CLC members, let's vote on the proposal to extend `class Exception` and `class ExceptionAnnotation` with members to extract nested exceptions. This is not a breaking change because new members have default definitions. \r\n\r\n```haskell\r\nclass Exception a where\r\n    ...\r\n    -- | Extract any exceptions nested within an exception.\r\n    nestedExceptions :: a -> [SomeException]\r\n    nestedExceptions = []\r\n\r\nclass ExceptionAnnotation a where\r\n    ...\r\n    -- | Extract any exceptions nested within an annotation.\r\n    exceptionAnnotationNestedExceptions :: a -> [SomeException]\r\n    exceptionAnnotationNestedExceptions _ = []\r\n```\r\n\r\n@tomjaguarpaw @hasufell @mixphix @parsonsmatt @angerman @velveteer \r\n\r\n----\r\n\r\n+1. I don't know much about the area, but I trust on @parsonsmatt's opinion and motivation above in https://github.com/haskell/core-libraries-committee/issues/250#issuecomment-1930345876. "
+  reactions: []
+- issue_index: 250
+  index: 7
+  comment_type: comment
+  poster_id: 40449
+  poster_name: angerman
+  poster_email: ''
+  created: '2024-06-06T04:27:18Z'
+  updated: '2024-06-06T04:27:18Z'
+  content: +1 from me. The fact that @parsonsmatt and @bgamari both consider this useful, makes me believe this is the right direction. While class changes always have me a bit uneasy, as this is not breaking anything right now. I've no objections.
+  reactions: []

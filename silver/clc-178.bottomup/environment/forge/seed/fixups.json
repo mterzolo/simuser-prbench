@@ -1,0 +1,34 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "forge.observer",
+ "identities": [
+  "angerman",
+  "Bodigrim",
+  "chshersh",
+  "forge.observer",
+  "hasufell",
+  "mixphix",
+  "tomjaguarpaw"
+ ],
+ "users": [
+  "Bodigrim",
+  "angerman",
+  "chshersh",
+  "forge.observer",
+  "hasufell",
+  "mixphix",
+  "parsonsmatt",
+  "sheaf",
+  "tomjaguarpaw"
+ ],
+ "reactions": []
+}

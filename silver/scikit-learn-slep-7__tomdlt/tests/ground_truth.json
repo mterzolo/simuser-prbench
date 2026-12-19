@@ -1,0 +1,12 @@
+{
+  "participant": "TomDLT",
+  "signal": "comment",
+  "cutoff": "2021-10-26T17:18:01Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "+1",
+  "reasoning_url": "https://github.com/scikit-learn/enhancement_proposals/pull/59#issuecomment-952147561",
+  "reactions": [],
+  "action": null,
+  "polarity": "direct"
+}

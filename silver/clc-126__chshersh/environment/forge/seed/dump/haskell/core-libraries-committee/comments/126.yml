@@ -1,0 +1,203 @@
+- issue_index: 126
+  index: 1
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2023-02-06T14:38:26Z'
+  updated: '2023-02-06T14:38:26Z'
+  content: Why the !8142 cannot wait for GHC-9.8, can it be postponed?
+  reactions: []
+- issue_index: 126
+  index: 2
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-02-06T16:18:10Z'
+  updated: '2023-02-06T16:18:10Z'
+  content: "> Why the !8142 cannot wait for GHC-9.8, can it be postponed?\r\n\r\n!8142 was needed to address testsuite instability; specifically, we had suspected that some flaky tests were due to issues in finalizer-driven handle flushing. This patch allowed us to test this theory and fulfill an existing feature request (#21336). From the last few months of CI results, I think it's fair to say that we have falsified that hypothesis."
+  reactions: []
+- issue_index: 126
+  index: 3
+  comment_type: comment
+  poster_id: 1297748
+  poster_name: sheaf
+  poster_email: ''
+  created: '2023-02-06T19:27:55Z'
+  updated: '2023-02-06T19:27:55Z'
+  content: Ben pointed out to me that it doesn't make much sense to export `printToStderrFinalizerExceptionHandler` from `GHC.TopHandler` while simultaneously arguing that `GHC.TopHandler` is an internal module. I rewrote the proposal to address this issue.
+  reactions: []
+- issue_index: 126
+  index: 4
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-02-12T18:20:15Z'
+  updated: '2023-02-12T18:20:15Z'
+  content: "> **Proposal:** add `setFinalizerExceptionHandler`, `setFinalizerExceptionHandler` and `printToStderrFinalizerExceptionHandle` to the export list of `System.Mem.Weak`. See [GHC MR !9871](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9871) for details about the implementation of these functions; it's as it says on the tin really.\r\n\r\n@sheaf I'm a bit at loss here: [GHC MR !9871](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9871) does not seem to touch `System.Mem.Weak` at all.\r\n\r\nIs it insufficient to export these functions from [`GHC.Weak.Finalize`](https://ghc.gitlab.haskell.org/ghc/doc/libraries/base-4.18.0.0/GHC-Weak-Finalize.html)?"
+  reactions: []
+- issue_index: 126
+  index: 5
+  comment_type: comment
+  poster_id: 1297748
+  poster_name: sheaf
+  poster_email: ''
+  created: '2023-02-12T19:12:37Z'
+  updated: '2023-02-12T19:12:37Z'
+  content: The proposal is to export these functions from `System.Mem.Weak`, as that would be a non-internal module we can tell users to import. Currently the MR does not export `printToStderrFinalizerExceptionHandle` so as to avoid changing the export list of any module from `base`.
+  reactions: []
+- issue_index: 126
+  index: 6
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-02-13T01:15:13Z'
+  updated: '2023-02-13T01:15:13Z'
+  content: I'm out of my depth here. TBH this is the first time I learned about weak pointers, so sorry for being stupid. I imagine that throwing exceptions is quite a big deal. Why are we hiding them by default? Are they usually irrelevant / harmless for some reason?
+  reactions: []
+- issue_index: 126
+  index: 7
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-02-13T01:16:30Z'
+  updated: '2023-02-13T01:16:30Z'
+  content: How likely are users to set handlers to anything else than `printToStderrFinalizerExceptionHandle`?
+  reactions: []
+- issue_index: 126
+  index: 8
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2023-02-13T01:47:27Z'
+  updated: '2023-02-13T01:47:27Z'
+  content: "> I imagine that throwing exceptions is quite a big deal. Why are we hiding them by default? Are they usually irrelevant / harmless for some reason?\r\n\r\nI can't say why this choice was made, but changing the default would potentially be a breaking change. Perhaps the most obvious default would be to throw an asynchronous exception to the main thread. But if the exception arises cleaning up a child thread that has died, I imagine that's not an obvious choice."
+  reactions: []
+- issue_index: 126
+  index: 9
+  comment_type: comment
+  poster_id: 1297748
+  poster_name: sheaf
+  poster_email: ''
+  created: '2023-02-13T10:08:58Z'
+  updated: '2023-02-13T10:08:58Z'
+  content: "> I imagine that throwing exceptions is quite a big deal. Why are we hiding them by default? Are they usually irrelevant / harmless for some reason?\r\n\r\nGood questions! It can be quite bad to silently ignore them, I agree. In practice, users will usually encounter this behaviour when working with Handles, e.g. a Handle getting flushed and closed after getting GCed. Flushing might fail, and not reporting any error in that situation will lead to silent data loss. This is why we were initially going to report the errors by default (but not rethrow them, as that seems to be a step too far for a change in default behaviour).\r\n\r\nHowever, a lot of the errors one gets are benign and often encountered when piping data in/out of Haskell programs. For example, `grep -q` closes `stdin` as soon as it finds a match, so piping into it can lead to errors of the form `<stdout>: hFlush: resource vanished (Broken pipe)`. Similar behaviour can arise for users of popular programs like `pandoc`, so it seemed more prudent to keep the behaviour as-is for now, at least until we can come up with a better migration story.\r\n\r\n> How likely are users to set handlers to anything else than `printToStderrFinalizerExceptionHandle`?\r\n\r\nI think there are three options users might be interested in: no handler, report the exception but don't rethrow it, and rethrow the exception."
+  reactions: []
+- issue_index: 126
+  index: 10
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-02-15T20:16:09Z'
+  updated: '2023-02-15T20:16:09Z'
+  content: "To expand on @sheaf's comment a bit...\r\n\r\nIndeed ignoring exceptions on can be quite very bad, resulting in resource leakage or silent data loss:\r\n\r\n * An application with strict data consistency needs (e.g. a database backend) may rely on weak pointer finalization to flush and close its backing store file. However, with today's semantics, if the flush fails (e.g. due to file permissions, full disk, or other IO error) the program will currently nevertheless exit successfully despite having lost the user's data.\r\n * An application creating and destroying (via weak pointer finalization) external resources (e.g. foreign memory buffers or EC2 instances) may silently leak resources if finalization fails\r\n \r\n> How likely are users to set handlers to anything else than `printToStderrFinalizerExceptionHandle`?\r\n\r\nThat very much depends upon the context. I can think of several plausible behaviors:\r\n\r\n * The user might choose to log the event with their own logging framework\r\n * They may choose to abort program execution \r\n * They may choose to ignore the exception\r\n * They may choose to do some combination of the above, depending upon the exception type\r\n \r\n\r\n> Why are we hiding them by default? Are they usually irrelevant / harmless for some reason?\r\n\r\nWe are hiding them for historical reasons. However, we are in good company; see this [blog post](https://blog.sunfishcode.online/bugs-in-hello-world/) for a characterisation of the issue and its applicability.\r\n\r\nI am generally sympathetic to the need to change the current behavior. However, as @treeowl says, this change is breaking for users and therefore we believe that we need to consult with users (likely via the CLC) before doing so."
+  reactions: []
+- issue_index: 126
+  index: 11
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-02-16T00:36:59Z'
+  updated: '2023-02-16T00:36:59Z'
+  content: "Thanks for explanations, @sheaf and @bgamari. \r\n\r\n> **Proposal:** add `setFinalizerExceptionHandler`, `setFinalizerExceptionHandler` and `printToStderrFinalizerExceptionHandle` to the export list of `System.Mem.Weak`.\r\n\r\nCould you please make a separate MR (potentially targeting non-`master` branch, if it's easier) which does exactly this?"
+  reactions: []
+- issue_index: 126
+  index: 12
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-03-23T21:09:24Z'
+  updated: '2023-03-23T21:09:24Z'
+  content: '@sheaf unless there is an MR to vote on, I''ll close this in two weeks as abandoned.'
+  reactions: []
+- issue_index: 126
+  index: 13
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-03-24T01:59:41Z'
+  updated: '2023-03-24T01:59:41Z'
+  content: I have opened [GHC!10175](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/10175) implementing this.
+  reactions: []
+- issue_index: 126
+  index: 14
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-05-01T18:46:18Z'
+  updated: '2023-05-01T18:46:18Z'
+  content: Labeling as awaiting MR again, until the proposer and the implementor decide on [`printToStderrFinalizerExceptionHandler`](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/10175#note_488706).
+  reactions: []
+- issue_index: 126
+  index: 15
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-05-09T23:42:50Z'
+  updated: '2023-05-09T23:42:50Z'
+  content: The MR has been brought up to date with the current state of the proposal.
+  reactions: []
+- issue_index: 126
+  index: 16
+  comment_type: comment
+  poster_id: 1297748
+  poster_name: sheaf
+  poster_email: ''
+  created: '2023-05-10T18:44:43Z'
+  updated: '2023-05-10T18:44:43Z'
+  content: I've updated the proposal to change `printToStderrFinalizerExceptionHandler` to `printToHandleFinalizerExceptionHandler`. This is merely a convenience function that facilitates setting the weak pointer exception handling mechanism, but it seems like a better design to allow the `Handle` to be chosen by the user.
+  reactions: []
+- issue_index: 126
+  index: 17
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-05-10T18:53:57Z'
+  updated: '2023-05-10T18:53:57Z'
+  content: To be clear, @sheaf's above change stemmed from a request by me. Not only is it a more general interface, but it is a bit easier to implement as it incurs fewer import cycles within `base`. I am in the process of validating the updated branch.
+  reactions: []
+- issue_index: 126
+  index: 18
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-05-10T19:28:58Z'
+  updated: '2023-05-10T19:28:58Z'
+  content: "Dear CLC members, let's vote on the proposal to add `setFinalizerExceptionHandler`, `setFinalizerExceptionHandler` and `printToStderrFinalizerExceptionHandler` to the export list of `System.Mem.Weak` (and `GHC.Weak`). Full patch is available in https://gitlab.haskell.org/ghc/ghc/-/merge_requests/10175.\r\n\r\nThe detailed motivation can be found in https://github.com/haskell/core-libraries-committee/issues/126#issuecomment-1427666999 and https://github.com/haskell/core-libraries-committee/issues/126#issuecomment-1431972431. \r\n\r\nThe change is not breaking and allows users to customize the behaviour of `WeakPtr` finalizer exceptions, which is a practically important concern.\r\n\r\n@tomjaguarpaw @chshersh @hasufell @mixphix @angerman @parsonsmatt \r\n\r\n----\r\n\r\n+1 from me. "
+  reactions: []
+- issue_index: 126
+  index: 19
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2023-05-11T02:07:41Z'
+  updated: '2023-05-11T02:07:41Z'
+  content: I’m glad to hear that you’ve opted to reduce import cycles with the minor change to the function from the original proposal. +1 from me!
+  reactions:
+  - user_id: 1010174
+    user_name: bgamari
+    content: '+1'
+- issue_index: 126
+  index: 20
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-05-13T10:40:21Z'
+  updated: '2023-05-13T10:40:21Z'
+  content: '@tomjaguarpaw @chshersh @hasufell @angerman @parsonsmatt just a gentle reminder to vote.'
+  reactions: []

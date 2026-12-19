@@ -1,0 +1,59 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "forge.observer",
+ "identities": [
+  "angerman",
+  "ChickenProp",
+  "Daniel-Diaz",
+  "doyougnu",
+  "forge.observer",
+  "mpscholten",
+  "noughtmare",
+  "parsonsmatt",
+  "TeofilC",
+  "velveteer"
+ ],
+ "users": [
+  "Bodigrim",
+  "ChickenProp",
+  "Daniel-Diaz",
+  "TeofilC",
+  "angerman",
+  "doyougnu",
+  "forge.observer",
+  "hasufell",
+  "jforberg",
+  "mmhat",
+  "mpscholten",
+  "noughtmare",
+  "parsonsmatt",
+  "velveteer"
+ ],
+ "reactions": [
+  {
+   "issue": 374,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "mmhat",
+   "content": "+1",
+   "created": "2025-11-16T20:39:24Z"
+  },
+  {
+   "issue": 374,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "Bodigrim",
+   "content": "+1",
+   "created": "2025-11-19T01:06:34Z"
+  }
+ ]
+}

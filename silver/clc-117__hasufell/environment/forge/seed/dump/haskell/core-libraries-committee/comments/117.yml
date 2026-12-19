@@ -1,0 +1,336 @@
+- issue_index: 117
+  index: 1
+  comment_type: comment
+  poster_id: 148037
+  poster_name: nomeata
+  poster_email: ''
+  created: '2023-01-17T19:38:27Z'
+  updated: '2023-01-17T19:38:27Z'
+  content: 'Is that a good name? I was assuming a function of that name to have type `IO ThreadId` maybe.
+
+
+    `threasIdToInt` maybe, as ugly as that is?'
+  reactions: []
+- issue_index: 117
+  index: 2
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2023-01-17T19:40:26Z'
+  updated: '2023-01-17T19:40:26Z'
+  content: I agree with @nomeata .
+  reactions: []
+- issue_index: 117
+  index: 3
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-01-17T19:58:57Z'
+  updated: '2023-01-17T19:58:57Z'
+  content: Sure, I have no strong opinion about the name. I have updated the proposal with this suggestion.
+  reactions: []
+- issue_index: 117
+  index: 4
+  comment_type: comment
+  poster_id: 387658
+  poster_name: arybczak
+  poster_email: ''
+  created: '2023-01-18T16:38:47Z'
+  updated: '2023-01-18T16:38:47Z'
+  content: 'The function should have a type `ThreadId -> Int64`, because [rts_getThreadId returns a `CULLong`](https://hackage.haskell.org/package/base-4.17.0.0/docs/src/GHC.Conc.Sync.html#getThreadId).
+
+
+    Also, for the risk of unnecessary bikeshedding, I had to import this in one in one of my projects and used the name [weakThreadId](https://github.com/haskell-effectful/effectful/blob/d8448f747a61d3c82577565af2b7d821f9ea1854/effectful-core/src/Effectful/Internal/Utils.hs#L38) because it kinda is - it''s a unique thread identifier, but holding onto it (unlike holding onto ThreadId# itself) won''t prevent the thread from getting garbage collected if appropriate.'
+  reactions: []
+- issue_index: 117
+  index: 5
+  comment_type: comment
+  poster_id: 18648043
+  poster_name: chessai
+  poster_email: ''
+  created: '2023-01-18T16:57:08Z'
+  updated: '2023-01-18T16:57:08Z'
+  content: '> The function should have a type `ThreadId -> Int64`, because [rts_getThreadId returns a `CULLong`](https://hackage.haskell.org/package/base-4.17.0.0/docs/src/GHC.Conc.Sync.html#getThreadId).
+
+
+    Shouldn''t that be Word64 then?'
+  reactions: []
+- issue_index: 117
+  index: 6
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2023-01-18T17:55:24Z'
+  updated: '2023-01-18T17:55:24Z'
+  content: 'Yes. Which makes foreign import `rts_getThreadId` use the wrong type. It should use `Word64` as the types defined are
+
+
+    ```haskell
+
+    typedef StgWord64 StgThreadID;
+
+    StgThreadID rts_getThreadId                  (StgPtr tso);
+
+    ```
+
+
+    So it seems that *all* code on Hackage importing `rts_getThreadId` including `base` is using a wrong type. It''s accidental that CULLong is Word64 on all platforms GHC supports :)'
+  reactions: []
+- issue_index: 117
+  index: 7
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-01-18T19:15:36Z'
+  updated: '2023-01-18T19:15:36Z'
+  content: '> See also: [GHC #22700](https://gitlab.haskell.org/ghc/ghc/-/issues/22700)
+
+
+    @bgamari this is a wrong ticket, I think.'
+  reactions: []
+- issue_index: 117
+  index: 8
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-01-19T14:46:29Z'
+  updated: '2023-01-19T14:46:29Z'
+  content: '> The function should have a type `ThreadId -> Int64`, because [rts_getThreadId returns a `CULLong`](https://hackage.haskell.org/package/base-4.17.0.0/docs/src/GHC.Conc.Sync.html#getThreadId).
+
+
+    Yes, a good point. I will update the proposal.
+
+
+    > @bgamari this is a wrong ticket, I think.
+
+
+    Fixed.
+
+    '
+  reactions: []
+- issue_index: 117
+  index: 9
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-01-19T15:02:28Z'
+  updated: '2023-01-19T15:02:28Z'
+  content: "On @phadej's request, I have further updated the proposal such that `threadIdToInt` returns a `Word64`, reflecting the fact that the RTS's internal representation is unsigned.\n\nHowever, this now introduces the awkward fact that `threadIdToInt` doesn't return an `Int`. I suppose we can explain this away by claiming that \"Int\" is in fact short for \"Integer\" and doesn't refer to the `Int` type. However, it does seem a bit odd. Other names that come to mind include:\n\n * `getThreadNumber`\n * `threadIdToWord`\n * `getThreadIdentifier`\n * `threadId`\n * `threadIdId`"
+  reactions: []
+- issue_index: 117
+  index: 10
+  comment_type: comment
+  poster_id: 387658
+  poster_name: arybczak
+  poster_email: ''
+  created: '2023-01-27T20:19:19Z'
+  updated: '2023-01-27T20:19:19Z'
+  content: To be fair, all of these are a bit confusing. It's somewhat unfortunate since at this point you already have the `ThreadId` that supposedly represents the identifier of a thread. Maybe `rtsThreadId` (or `rtsThreadIdentifier`)? Then the name at least points to the origin of the number.
+  reactions:
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: '+1'
+- issue_index: 117
+  index: 11
+  comment_type: comment
+  poster_id: 1216657
+  poster_name: mpickering
+  poster_email: ''
+  created: '2023-01-30T14:00:28Z'
+  updated: '2023-01-30T14:00:28Z'
+  content: Please can we have a resolution on this @haskell/core-language-committee ?
+  reactions: []
+- issue_index: 117
+  index: 12
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-01-30T18:45:51Z'
+  updated: '2023-01-30T18:45:51Z'
+  content: '@mpickering https://github.com/haskell/core-libraries-committee/issues/117#issuecomment-1397113254 looks to me like an invitation for discussion, not the final proposal for a vote. '
+  reactions: []
+- issue_index: 117
+  index: 13
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-01-30T23:05:38Z'
+  updated: '2023-01-30T23:05:38Z'
+  content: '@Bodigrim, to my mind the proposal is done and I think the proposed naming is acceptable. I presented the other alternatives to spur discussion but given that there aren''t any strong opinions on the matter I think it would be fine to put this to a vote.'
+  reactions: []
+- issue_index: 117
+  index: 14
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-01-30T23:48:23Z'
+  updated: '2023-01-30T23:48:23Z'
+  content: CLC is currently on pause anyway until new members are elected, which will hopefully happen somewhere next week.
+  reactions: []
+- issue_index: 117
+  index: 15
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2023-01-31T20:48:20Z'
+  updated: '2023-01-31T20:48:20Z'
+  content: 'Sorry for bringing more unwelcome news, but I was reading `base-4.18.0.0` changelog, and there are few entries mentioning `GHC.Conc.Sync`:
+
+
+    > * `GHC.Conc.Sync.listThreads` was added, allowing the user to list the threads (both running and blocked) of the program.
+
+    > * `GHC.Conc.Sync.labelThreadByteArray#` was added, allowing the user to specify a thread label by way of a `ByteArray#` containing a UTF-8-encoded string. The old `GHC.Conc.Sync.labelThread` is now implemented in terms of this function.
+
+    > * `GHC.Conc.Sync.threadLabel` was added, allowing the user to query the label of a given `ThreadId`.
+
+
+    Which are not unlike this issue.
+
+
+    ---
+
+
+    OTOH, these are good news also, as it seems to be the only entries on the [base-4.18.0.0 changelog](https://gitlab.haskell.org/ghc/ghc/-/blob/ghc-9.6/libraries/base/changelog.md) without CLC Proposal, all others have them, except
+
+    - `Eq Generically` and `Functor (,,,,,)` which I guess are consequences of #10 and #91
+
+    - changes to `GHC.Stats` and `GHC.Weak` which are a borderline cases, would these require CLC proposals too? I hope that CLC, GHC Steering Committee?, HF? figure out whether the do or not (the criteria), so we won''t have to ponder similar stuff for `base-4.19.0.0`.'
+  reactions: []
+- issue_index: 117
+  index: 16
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-01-31T23:42:22Z'
+  updated: '2023-01-31T23:42:22Z'
+  content: '> Sorry for bringing more unwelcome news, but I was reading `base-4.18.0.0` changelog, and there are few entries mentioning `GHC.Conc.Sync`
+
+
+    Thanks for digging it out, it is not unwelcome at all. We should have done a better job with regards to communication and monitoring last year. Reverting the changes and ramming through a proposal in a week or so left before 9.6 RC will be a farce, not a public scrutiny. Given that `GHC.Conc.Sync` is a relatively obscure corner I am inclined to think that it is in the public interest to let them be as is, even while I do not enjoy it. Same for `GHC.Weak.Finalize`.
+
+
+    `GHC.Stats` is a worse example: not only extending a record is a breaking change, but it is also misattributed to `base-4.17`: https://ghc.gitlab.haskell.org/ghc/doc/libraries/base-4.18.0.0/GHC-Stats.html#t:GCDetails. This needs to be fixed before `base-4.18` released.
+
+
+    ----
+
+
+    Back to the topic, `threadIdToInt :: ThreadId -> Word64` looks wrong to me. `threadIdToWord64` is certainly better.'
+  reactions:
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+- issue_index: 117
+  index: 17
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-02-16T00:54:10Z'
+  updated: '2023-02-16T00:54:10Z'
+  content: "The proposal is to export [`rts_getThreadId`](https://hackage.haskell.org/package/base-4.17.0.0/docs/src/GHC.Conc.Sync.html#getThreadId) from [`GHC.Conc.Sync`](https://hackage.haskell.org/package/base-4.17.0.0/docs/GHC-Conc-Sync.html):\n```haskell\nforeign import ccall unsafe \"rts_getThreadId\" getThreadId :: ThreadId# -> CULLong\n```\nStrictly speaking, `CULLong` type here is a mistake, because [according to C sources](https://github.com/haskell/core-libraries-committee/issues/117#issuecomment-1387481877) it should be `Word64`. These types are the same on all platforms GHC supports, but we should take a chance to rectify this as well. \n\nNow, the hardest question of all: naming. It might be suboptimal for a public function of type `ThreadId# -> Word64` to be called `getThreadId` as it is at the moment. After all, it _takes_ `ThreadId#`, not returns. Here are options so far:\n* `threadIdToInt`,\n* `threadIdToWord64`,\n* `getThreadId`,\n* `getThreadNumber`,\n* `threadIdToWord`,\n* `getThreadIdentifier`,\n* `threadId`,\n* `threadIdId`.\n\nDear CLC members, let's help the proposer to choose a name. This is not a vote, just non-binding opinions. Obviously, if you are against exporting this function under any name, please say so as well.\n\n@chshersh @mixphix @angerman @tomjaguarpaw @parsonsmatt @hasufell. "
+  reactions: []
+- issue_index: 117
+  index: 18
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2023-02-16T23:36:06Z'
+  updated: '2023-02-16T23:36:06Z'
+  content: I agree on `fromThreadId`. Prefixing with `get` feels monadic, and the `threadIdToX` becomes either redundant or wrong if `X` changes for some reason.
+  reactions: []
+- issue_index: 117
+  index: 19
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-02-17T21:32:36Z'
+  updated: '2023-02-17T21:32:36Z'
+  content: '@bgamari are you happy with `fromThreadId :: ThreadId -> Word64`? If you update the proposal, we''ll be able to vote.'
+  reactions: []
+- issue_index: 117
+  index: 20
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-03-22T20:35:20Z'
+  updated: '2023-03-22T20:35:20Z'
+  content: '@bgamari could you please update the proposal?'
+  reactions: []
+- issue_index: 117
+  index: 21
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-03-24T01:52:30Z'
+  updated: '2023-03-24T01:52:30Z'
+  content: I have updated the proposal to reflect the `fromThreadId` name.
+  reactions: []
+- issue_index: 117
+  index: 22
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-03-24T02:10:35Z'
+  updated: '2023-03-24T02:10:35Z'
+  content: One remaining question is whether `fromThreadId` should also be exported from `Control.Concurrent` as well since `GHC.Conc.Sync` is currently a grab-bag of various GHC-specific implementation details.
+  reactions: []
+- issue_index: 117
+  index: 23
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-03-24T20:01:33Z'
+  updated: '2023-03-24T20:01:33Z'
+  content: "To a certain extent `fromThreadId :: ThreadId -> Word` **is** a GHC-specific implementation detail, another compiler with another RTS could be doing it differently. If need arises, it can be re-exported from `Control.Concurrent` later. But I'm personally fine either way. \n\nUnless someone feels strongly that re-exporting `fromThreadId` from `Control.Concurrent` is a tangible improvement right now, I'll trigger a vote on the proposal as is soon."
+  reactions: []
+- issue_index: 117
+  index: 24
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-03-25T15:11:43Z'
+  updated: '2023-03-25T15:11:43Z'
+  content: An immediate vote is fine with me.
+  reactions: []
+- issue_index: 117
+  index: 25
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-03-27T19:35:14Z'
+  updated: '2023-03-27T19:35:14Z'
+  content: Dear CLC members, any non-binding opinions on this?
+  reactions: []
+- issue_index: 117
+  index: 26
+  comment_type: comment
+  poster_id: 4276606
+  poster_name: chshersh
+  poster_email: ''
+  created: '2023-03-28T10:08:06Z'
+  updated: '2023-03-28T10:08:06Z'
+  content: 'I''m happy with the name of the function, its type and it being exported from `GHC.Conc.Sync`. I would be fine with reexporting from `Control.Concurrent` as well. But I personally don''t have problems with importing `GHC.Conc.Sync` for this function, and I don''t think it will be used that often by beginners to make imports more beginner-friendly. Besides, the `GHC.*` import does suggest that __this is how GHC represents `ThreadId`__, and its implementation is tied to the GHC internals.
+
+
+    However, the documentation for `ThreadId` could mention this helpful function regardless of reexport.'
+  reactions: []

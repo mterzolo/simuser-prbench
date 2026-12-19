@@ -1,0 +1,231 @@
+- issue_index: 376
+  index: 1
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2025-12-04T14:26:00Z'
+  updated: '2025-12-04T14:26:00Z'
+  content: 'Hackage search for labelThread https://hackage-search.serokell.io/?q=labelThread finds e.g.
+
+    - resource-pool
+
+    - http2
+
+    - warp
+
+    - tasty
+
+
+    E.g. `tasty`, has just `import GHC.Conc (labelThread)` in `Test.Tasty.Run`, i.e. doesn''t otherwise depend on other unstable concurrency stuff.'
+  reactions: []
+- issue_index: 376
+  index: 2
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2025-12-04T23:12:14Z'
+  updated: '2025-12-04T23:12:14Z'
+  content: Yes, it would be nice to get `labelThread` from a non-`GHC` namespace.
+  reactions: []
+- issue_index: 376
+  index: 3
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2025-12-04T23:23:02Z'
+  updated: '2025-12-04T23:23:02Z'
+  content: '`labelThread` isn''t currently documented well enough to be exported publicly. In my opinion, it isn''t even documented well enough to exist at the top level of a private Haskell module. I''m strongly opposed to the proposal unless and until the function is documented well enough for people unfamiliar with its use can easily understand its effects and utility.'
+  reactions:
+  - user_id: 51087
+    user_name: phadej
+    content: eyes
+- issue_index: 376
+  index: 4
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2025-12-05T15:23:01Z'
+  updated: '2025-12-05T15:23:01Z'
+  content: 'Hm, seems pretty much fine to me? The current docs say
+
+
+    > [labelThread](https://hackage.haskell.org/package/base-4.21.0.0/docs/GHC-Conc.html#v:labelThread) stores a string as identifier for this thread. This identifier will be used in the debugging output to make distinction of different threads easier (otherwise you only have the thread state object''s address in the heap). It also emits an event to the RTS eventlog.
+
+
+    I''m not previously familiar with its use, but from that I take away something like "use this to help debug when it''s not clear what''s happening on what thread".
+
+
+    Not opposed to more detail of course, maybe a link to documentation on the eventlog and how one obtains debugging output. But IMO (and assuming my takeaway is correct) it''s not necessary.
+
+
+    (A nitpick is that "for the given thread" would probably be better.)'
+  reactions: []
+- issue_index: 376
+  index: 5
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2025-12-05T16:39:27Z'
+  updated: '2025-12-05T16:39:27Z'
+  content: "> Hm, seems pretty much fine to me? The current docs say\n> \n> > [labelThread](https://hackage.haskell.org/package/base-4.21.0.0/docs/GHC-Conc.html#v:labelThread) stores a string as identifier for this thread. This identifier will be used in the debugging output to make distinction of different threads easier (otherwise you only have the thread state object's address in the heap). It also emits an event to the RTS eventlog.\n> \n> I'm not previously familiar with its use, but from that I take away something like \"use this to help debug when it's not clear what's happening on what thread\".\n> \n> Not opposed to more detail of course, maybe a link to documentation on the eventlog and how one obtains debugging output. But IMO (and assuming my takeaway is correct) it's not necessary.\n> \n> (A nitpick is that \"for the given thread\" would probably be better.)\n\nYes, links to other documentation would be necessary, IMO. This is not a debugging control module; it's a concurrency module. An example of how this function affects that output would also be helpful."
+  reactions: []
+- issue_index: 376
+  index: 6
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2026-01-07T06:21:55Z'
+  updated: '2026-01-07T06:21:55Z'
+  content: '@phadej the next step is to create a GHC MR.
+
+
+    I don''t see a lot of arguments against the proposal, especially if the documentation will be improved.'
+  reactions: []
+- issue_index: 376
+  index: 7
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2026-01-07T17:50:33Z'
+  updated: '2026-01-07T17:50:33Z'
+  content: 'https://gitlab.haskell.org/ghc/ghc/-/merge_requests/15298
+
+
+    I''ll amend it with updated base-export test output once CI is run (I don''t remember the name of it and cannot bother to run full test suite locally)'
+  reactions: []
+- issue_index: 376
+  index: 8
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2026-01-08T16:16:52Z'
+  updated: '2026-01-08T16:16:52Z'
+  content: "The MR passes except for Windows job\n\n```\n--- \"C:/GitLabRunner/builds/0/2383400/tmp/ghctest-qvn0fbhu/test   spaces/testsuite/tests/interface-stability/base-exports.run/base-exports.stdout-mingw32.normalised\"\t2026-01-08 14:48:01.692828000 +0000\n+++ \"C:/GitLabRunner/builds/0/2383400/tmp/ghctest-qvn0fbhu/test   spaces/testsuite/tests/interface-stability/base-exports.run/base-exports.run.stdout.normalised\"\t2026-01-08 14:48:01.694828400 +0000\n```\n\nI don't have access (nor interest to develop) on Windows machine, so I cannot run testsuite there to accept new test output. I'll try to manually edit the expected output, but if it doesn't work, I'll give up.\n\nMaking a single line change in `base` shouldn't take two-three calendar days."
+  reactions: []
+- issue_index: 376
+  index: 9
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2026-01-08T16:21:56Z'
+  updated: '2026-01-08T16:21:56Z'
+  content: 'What I tend to do is:
+
+    ```
+
+    git diff HEAD -- testsuite/tests/interface-stability/base-exports.stdout | patch testsuite/tests/interface-stability/base-exports.stdout-ws-32
+
+    ```
+
+    and then the same thing for the other platforms.
+
+
+    You can also download the outputs from the failed job. But that''s trickier for other platforms, which don''t necessarily run in the default CI.'
+  reactions: []
+- issue_index: 376
+  index: 10
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2026-01-08T16:28:52Z'
+  updated: '2026-01-08T16:28:52Z'
+  content: '@TeofilC are you saying I''ll need to do it for other platforms too? Sorry, I give up. If my recent push doesn''t pass the CI, someone else would need to take over
+
+
+    I repeat, it''s a single line change. It shouldn''t be so damn hard to make it.'
+  reactions: []
+- issue_index: 376
+  index: 11
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2026-01-08T18:32:47Z'
+  updated: '2026-01-08T18:32:47Z'
+  content: I've created a ticket to track this. I agree that it is pretty bad devx https://gitlab.haskell.org/ghc/ghc/-/issues/26752
+  reactions: []
+- issue_index: 376
+  index: 12
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2026-01-08T19:32:40Z'
+  updated: '2026-01-08T19:32:40Z'
+  content: '> I''ve created a ticket to track this. I agree that it is pretty bad devx https://gitlab.haskell.org/ghc/ghc/-/issues/26752
+
+
+    Thanks, I was going to make a similar ticket. I''m very happy I don''t need to.'
+  reactions: []
+- issue_index: 376
+  index: 13
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2026-01-13T15:34:08Z'
+  updated: '2026-01-13T15:34:08Z'
+  content: '> Making a single line change in base shouldn''t take two-three calendar days.
+
+
+    See https://gitlab.haskell.org/ghc/ghc/-/issues/26728 and feel free to add your experience report.
+
+
+    I have ideas how to improve all that, but that requires decoupled base etc.
+
+
+    ----
+
+
+    Regarding on how to proceed... we don''t really require CI to pass to start a vote I think, but we do need to know that the proposer is able to see it through. It sounds like you are not interested to play CI ping pong, which I can absolutely understand.'
+  reactions: []
+- issue_index: 376
+  index: 14
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2026-01-15T11:15:43Z'
+  updated: '2026-01-15T11:15:43Z'
+  content: I am happy to take over the MR if this is accepted
+  reactions: []
+- issue_index: 376
+  index: 15
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2026-01-16T10:34:30Z'
+  updated: '2026-01-16T10:34:30Z'
+  content: The MR CI pipelines is green.
+  reactions: []
+- issue_index: 376
+  index: 16
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2026-01-16T10:39:30Z'
+  updated: '2026-01-16T10:39:30Z'
+  content: "Dear CLC members, let's vote on the proposal to export `labelThread` from `Control.Concurrent`.\n\n@parsonsmatt @velveteer @TeofilC @Daniel-Diaz @ChickenProp @noughtmare @mpscholten @doyougnu \n\n----\n\nWhile new exports can potentially always break code, I think it's better to get rid of instances relying on `GHC.*` modules.\n\n+1"
+  reactions: []
+- issue_index: 376
+  index: 17
+  comment_type: comment
+  poster_id: 2665074
+  poster_name: noughtmare
+  poster_email: ''
+  created: '2026-01-16T10:42:11Z'
+  updated: '2026-01-16T10:42:11Z'
+  content: '+1'
+  reactions: []

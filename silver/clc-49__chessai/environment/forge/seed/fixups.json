@@ -1,0 +1,42 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "chessai",
+ "identities": [
+  "chessai"
+ ],
+ "users": [
+  "AndreasPK",
+  "Bodigrim",
+  "bgamari",
+  "chessai",
+  "sjakobi",
+  "tomjaguarpaw"
+ ],
+ "reactions": [
+  {
+   "issue": 49,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "sjakobi",
+   "content": "+1",
+   "created": "2022-03-06T14:28:10Z"
+  },
+  {
+   "issue": 49,
+   "comment_created": "2022-03-05T19:35:03Z",
+   "comment_poster": "Bodigrim",
+   "user": "sjakobi",
+   "content": "+1",
+   "created": "2022-03-06T14:28:05Z"
+  }
+ ]
+}

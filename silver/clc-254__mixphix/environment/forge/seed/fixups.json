@@ -1,0 +1,25 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "mixphix",
+ "identities": [
+  "mixphix"
+ ],
+ "users": [
+  "Bodigrim",
+  "angerman",
+  "mixphix",
+  "mpickering",
+  "tomjaguarpaw",
+  "velveteer"
+ ],
+ "reactions": []
+}

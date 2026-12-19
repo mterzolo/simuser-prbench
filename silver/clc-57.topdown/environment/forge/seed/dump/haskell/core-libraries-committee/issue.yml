@@ -1,0 +1,46 @@
+- number: 57
+  poster_id: 544744
+  poster_name: cdsmith
+  poster_email: ''
+  title: Explicitly define `length`, `elem`, etc. in `Foldable` instance for `Data.Functor.Compose`
+  content: "Currently, the `Foldable` instance for `Data.Functor.Compose` looks like this:\r\n\r\n``` haskell\r\ninstance (Foldable f, Foldable g) => Foldable (Compose f g) where\r\n    foldMap f (Compose t) = foldMap (foldMap f) t\r\n```\r\n\r\nAll other methods besides `foldMap` get default implementations, which delegate to `foldMap`.  I propose that the following should be added:\r\n\r\n``` haskell\r\n    length (Compose t) = getSum (foldMap' (Sum . length) t)\r\n    elem x (Compose t) = getAny (foldMap' (Any . elem x) t)\r\n    sum (Compose t) = getSum (foldMap' (Sum . sum) t)\r\n    product (Compose t) = getProduct (foldMap' (Product . product) t)\r\n    ... and so on\r\n```\r\n\r\nThe inner container in a `Compose` may have a more efficient implementation for other methods of Foldable.  In case it does, that should be used instead of falling back to `foldMap` as happens now.\r\n\r\nThis applies to all members of `Foldable`, which presumably are in the class precisely because they can have more efficient implementations.  It seems particularly troublesome for `length` and `elem`, which are likely to have much more efficient implementations for commonly used containers."
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2022-05-01T01:31:44Z'
+  updated: '2023-03-21T02:46:09Z'
+  closed: null
+  labels: []
+  reactions:
+  - user_id: 10101851
+    user_name: NoelleBruenker
+    content: '+1'
+  - user_id: 54035
+    user_name: jneira
+    content: '+1'
+  - user_id: 18648043
+    user_name: chessai
+    content: '+1'
+  - user_id: 39803844
+    user_name: szumixie
+    content: '+1'
+  - user_id: 501899
+    user_name: Icelandjack
+    content: '+1'
+  - user_id: 283443
+    user_name: stephen-smith
+    content: '+1'
+  - user_id: 233761
+    user_name: davidsd
+    content: '+1'
+  - user_id: 1362807
+    user_name: blackheaven
+    content: '+1'
+  - user_id: 304657
+    user_name: ekmett
+    content: '+1'
+  - user_id: 1149355
+    user_name: sergv
+    content: '+1'
+  assignees: []

@@ -1,0 +1,106 @@
+- issue_index: 205
+  index: 1
+  comment_type: comment
+  poster_id: 44230978
+  poster_name: konsumlamm
+  poster_email: ''
+  created: '2023-09-19T00:24:56Z'
+  updated: '2023-09-19T00:24:56Z'
+  content: I think it should be "also has a ... instance" instead of "is also a ... instance", since types aren't instances, they have instances.
+  reactions: []
+- issue_index: 205
+  index: 2
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2023-09-19T06:57:51Z'
+  updated: '2023-09-19T06:57:51Z'
+  content: "> types aren't instances, they have instances\r\n\r\nCan you provide a reference for that?"
+  reactions: []
+- issue_index: 205
+  index: 3
+  comment_type: comment
+  poster_id: 44230978
+  poster_name: konsumlamm
+  poster_email: ''
+  created: '2023-09-19T10:33:55Z'
+  updated: '2023-09-19T10:33:55Z'
+  content: "I didn't find a reference for it, but I think it makes more sense to say that a type has an instance. For one, a type can have more than one instance (albeit not in the same module). Then there are multi-parameter type classes, which don't \"belong\" to a single type. Also, under the hood, an instance is a dictionary, not part of the type.\r\n\r\nI think it would be fine to say \"if the type is also a 'Foldable'\", but \"If the type is also a 'Foldable' instance\" somehow implies to me that the type definition itself is also an instance definition."
+  reactions: []
+- issue_index: 205
+  index: 4
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2023-09-19T11:07:00Z'
+  updated: '2023-09-19T11:07:00Z'
+  content: Interesting. I like the "is" wording because a type *should* have at most one instance for any given class. "Has" suggests that orphans are more legitimate than they really are :) But as you say, multi parameter type classes make "is" less convincing (but also "has"). Anyway, this is very tangential, so I won't press the point further than to say I prefer the original wording.
+  reactions: []
+- issue_index: 205
+  index: 5
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2023-09-19T11:15:27Z'
+  updated: '2023-09-19T11:15:27Z'
+  content: 'From the report 7.6.4:
+
+
+    > Each type in a default declaration must be an instance of Num or of IsString.
+
+
+    This suggests that types are instances.'
+  reactions: []
+- issue_index: 205
+  index: 6
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2023-09-19T11:28:00Z'
+  updated: '2023-09-19T11:28:00Z'
+  content: "Ah, then maybe we can split the difference here and change the language to\r\n\r\n> If the type is also an instance of 'Foldable'\r\n\r\nbecause that is consistent with the report and seems to also address @konsumlamm's point:\r\n\r\n>  \"If the type is also a 'Foldable' instance\" somehow implies to me that the type definition itself is also an instance definition"
+  reactions: []
+- issue_index: 205
+  index: 7
+  comment_type: comment
+  poster_id: 12656465
+  poster_name: Topsii
+  poster_email: ''
+  created: '2023-11-01T17:46:01Z'
+  updated: '2023-11-01T17:46:01Z'
+  content: "> (This was originially submitted by @Topsii as a part of #93 / [!9489](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9489/diffs), but I think it's worth its own discussion)\r\n\r\nI have moved the documentation that relates Foldable/Traversable with their Bi- counterparts to a separate commit for the case that this is approved. The merge request is [!11536](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/11536).\r\n\r\n\r\n\r\n\r\n\r\n"
+  reactions: []
+- issue_index: 205
+  index: 8
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-11-01T23:26:01Z'
+  updated: '2023-11-01T23:26:01Z'
+  content: "Thanks @Topsii! \r\n\r\nDear CLC members, let's vote on the proposal to state laws for `Bifoldable` / `Bitraversable` which also happen to be `Foldable` / `Traversable`, as detailed above. The MR is available at https://gitlab.haskell.org/ghc/ghc/-/merge_requests/11536. This is just a documentation change, and up to my best knowledge no existing instances violate the proposed law.\r\n\r\n(We do not normally vote on documentation changes, unless it's about adding new class laws, which is exactly the case)\r\n\r\n@tomjaguarpaw @mixphix @hasufell @angerman @parsonsmatt @velveteer \r\n\r\n----\r\n\r\n+1 from me."
+  reactions: []
+- issue_index: 205
+  index: 9
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2023-11-02T08:15:47Z'
+  updated: '2023-11-02T08:15:47Z'
+  content: '+1'
+  reactions: []
+- issue_index: 205
+  index: 10
+  comment_type: comment
+  poster_id: 7310112
+  poster_name: parsonsmatt
+  poster_email: ''
+  created: '2023-11-02T21:15:31Z'
+  updated: '2023-11-02T21:15:31Z'
+  content: '+1'
+  reactions: []

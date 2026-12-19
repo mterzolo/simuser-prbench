@@ -1,0 +1,118 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "hasufell",
+ "identities": [
+  "hasufell"
+ ],
+ "users": [
+  "Bodigrim",
+  "Ericson2314",
+  "Qqwy",
+  "hasufell",
+  "josephcsible",
+  "maralorn",
+  "mixphix",
+  "mpilgrem",
+  "tomjaguarpaw",
+  "velveteer"
+ ],
+ "reactions": [
+  {
+   "issue": 293,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "maralorn",
+   "content": "+1",
+   "created": "2024-10-07T11:43:57Z"
+  },
+  {
+   "issue": 293,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "Qqwy",
+   "content": "+1",
+   "created": "2024-10-12T07:51:26Z"
+  },
+  {
+   "issue": 293,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "josephcsible",
+   "content": "+1",
+   "created": "2024-10-12T17:48:49Z"
+  },
+  {
+   "issue": 293,
+   "comment_created": "2024-10-07T11:27:54Z",
+   "comment_poster": "mpilgrem",
+   "user": "josephcsible",
+   "content": "+1",
+   "created": "2024-10-12T17:48:59Z"
+  },
+  {
+   "issue": 293,
+   "comment_created": "2024-10-07T12:25:30Z",
+   "comment_poster": "mixphix",
+   "user": "Ericson2314",
+   "content": "heart",
+   "created": "2024-11-03T02:47:46Z"
+  },
+  {
+   "issue": 293,
+   "comment_created": "2024-10-07T12:44:50Z",
+   "comment_poster": "mpilgrem",
+   "user": "mixphix",
+   "content": "rocket",
+   "created": "2024-10-07T13:03:35Z"
+  },
+  {
+   "issue": 293,
+   "comment_created": "2024-10-08T22:51:33Z",
+   "comment_poster": "Bodigrim",
+   "user": "mpilgrem",
+   "content": "+1",
+   "created": "2024-10-08T22:59:51Z"
+  },
+  {
+   "issue": 293,
+   "comment_created": "2024-11-01T20:00:14Z",
+   "comment_poster": "Bodigrim",
+   "user": "mixphix",
+   "content": "heart",
+   "created": "2024-11-01T20:25:42Z"
+  },
+  {
+   "issue": 293,
+   "comment_created": "2024-11-01T20:00:14Z",
+   "comment_poster": "Bodigrim",
+   "user": "tomjaguarpaw",
+   "content": "heart",
+   "created": "2024-11-01T20:37:09Z"
+  },
+  {
+   "issue": 293,
+   "comment_created": "2024-11-01T20:00:14Z",
+   "comment_poster": "Bodigrim",
+   "user": "velveteer",
+   "content": "heart",
+   "created": "2024-11-01T22:06:56Z"
+  },
+  {
+   "issue": 293,
+   "comment_created": "2024-11-01T20:00:14Z",
+   "comment_poster": "Bodigrim",
+   "user": "Ericson2314",
+   "content": "heart",
+   "created": "2024-11-03T02:48:34Z"
+  }
+ ]
+}

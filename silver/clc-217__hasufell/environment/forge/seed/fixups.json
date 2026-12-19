@@ -1,0 +1,62 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "hasufell",
+ "identities": [
+  "hasufell"
+ ],
+ "users": [
+  "NoelleBruenker",
+  "Qqwy",
+  "adamgundry",
+  "bgamari",
+  "emilypi",
+  "hasufell",
+  "konsumlamm",
+  "phadej",
+  "tomjaguarpaw",
+  "velveteer"
+ ],
+ "reactions": [
+  {
+   "issue": 217,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "konsumlamm",
+   "content": "+1",
+   "created": "2023-10-05T10:28:12Z"
+  },
+  {
+   "issue": 217,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "emilypi",
+   "content": "+1",
+   "created": "2023-10-18T20:02:39Z"
+  },
+  {
+   "issue": 217,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "NoelleBruenker",
+   "content": "+1",
+   "created": "2023-12-07T06:40:20Z"
+  },
+  {
+   "issue": 217,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "Qqwy",
+   "content": "+1",
+   "created": "2024-01-13T17:19:23Z"
+  }
+ ]
+}

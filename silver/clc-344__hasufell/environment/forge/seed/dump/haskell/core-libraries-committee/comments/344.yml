@@ -1,0 +1,10 @@
+- issue_index: 344
+  index: 1
+  comment_type: comment
+  poster_id: 21295306
+  poster_name: alt-romes
+  poster_email: ''
+  created: '2025-06-30T13:14:02Z'
+  updated: '2025-06-30T13:14:02Z'
+  content: The implementation is up at [!14419](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/14419)
+  reactions: []

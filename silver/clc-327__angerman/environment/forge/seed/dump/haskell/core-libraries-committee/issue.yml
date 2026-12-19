@@ -1,0 +1,52 @@
+- number: 327
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  title: Add HasCallStack to Control.Monad.fail
+  content: "Let's replace\n```haskell\nclass Monad m => MonadFail m where\n    fail :: String -> m a\n\ninstance MonadFail IO where\n    fail = failIO\n```\nwith\n```haskell\nclass Monad m => MonadFail m where\n    fail :: HasCallStack => String -> m a\n\ninstance MonadFail IO where\n    fail :: HasCallStack => String -> IO a\n    fail = throwIO . userError\n```\nso that failing in monadic context provides a call stack. \n\nThis was previously discussed as a part of https://github.com/haskell/core-libraries-committee/issues/301. Let me copy the motivation section (thanks @arybczak):\n\n> `fail` [signals] failure of some sort, but it's currently impossible to retrieve a meaningful call stack when it happens, making debugging harder than it should be.\n>\n> Moreover, `fail` is used implicitly in pattern match failures in do notation and while the error message includes location of the failing pattern match, it would be much better if there was a possibility of including the call stack. [...]\n> \n> Hopefully it's less controversial than https://github.com/haskell/core-libraries-committee/issues/115, because `fail` [...] unconditionally [signals] failure and [is] generally small, so during compilation either [it is] specialized and inlined, or [it is] not specialized and the overhead of the `HasCallStack` is insignificant when compared to the overhead of being in a polymorphic `Applicative`/`Monad` and calling dictionary functions all the time. [...]\n>\n> This change is fully backwards compatible.\n\nThe MR is available at https://gitlab.haskell.org/ghc/ghc/-/merge_requests/14366."
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2025-04-20T11:22:00Z'
+  updated: '2025-06-09T13:08:30Z'
+  closed: null
+  labels: []
+  reactions:
+  - user_id: 387658
+    user_name: arybczak
+    content: '+1'
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: heart
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: '+1'
+  - user_id: 10537221
+    user_name: mchav
+    content: '+1'
+  - user_id: 3134804
+    user_name: velveteer
+    content: '+1'
+  - user_id: 3134804
+    user_name: velveteer
+    content: heart
+  - user_id: 28897240
+    user_name: matil019
+    content: '+1'
+  - user_id: 20256537
+    user_name: zlonast
+    content: '+1'
+  - user_id: 20256537
+    user_name: zlonast
+    content: heart
+  - user_id: 39803844
+    user_name: szumixie
+    content: '+1'
+  - user_id: 2856188
+    user_name: tbidne
+    content: '+1'
+  assignees: []

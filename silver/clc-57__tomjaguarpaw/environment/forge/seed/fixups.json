@@ -1,0 +1,213 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "tomjaguarpaw",
+ "identities": [
+  "tomjaguarpaw"
+ ],
+ "users": [
+  "AndreasPK",
+  "Bodigrim",
+  "Ericson2314",
+  "Icelandjack",
+  "Kleidukos",
+  "NoelleBruenker",
+  "blackheaven",
+  "cdsmith",
+  "chessai",
+  "chshersh",
+  "davidsd",
+  "ekmett",
+  "hasufell",
+  "jneira",
+  "memowe",
+  "mixphix",
+  "phadej",
+  "ramirez7",
+  "sergv",
+  "sjoerdvisscher",
+  "stephen-smith",
+  "szumixie",
+  "tomjaguarpaw",
+  "treeowl",
+  "ulysses4ever"
+ ],
+ "reactions": [
+  {
+   "issue": 57,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "NoelleBruenker",
+   "content": "+1",
+   "created": "2022-05-01T02:03:28Z"
+  },
+  {
+   "issue": 57,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "jneira",
+   "content": "+1",
+   "created": "2022-05-01T13:34:18Z"
+  },
+  {
+   "issue": 57,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "chessai",
+   "content": "+1",
+   "created": "2022-05-01T22:44:14Z"
+  },
+  {
+   "issue": 57,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "szumixie",
+   "content": "+1",
+   "created": "2022-09-02T22:37:22Z"
+  },
+  {
+   "issue": 57,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "Icelandjack",
+   "content": "+1",
+   "created": "2022-09-14T20:54:28Z"
+  },
+  {
+   "issue": 57,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "stephen-smith",
+   "content": "+1",
+   "created": "2022-09-14T21:12:09Z"
+  },
+  {
+   "issue": 57,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "davidsd",
+   "content": "+1",
+   "created": "2022-09-14T22:05:39Z"
+  },
+  {
+   "issue": 57,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "blackheaven",
+   "content": "+1",
+   "created": "2022-09-15T05:48:35Z"
+  },
+  {
+   "issue": 57,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "ekmett",
+   "content": "+1",
+   "created": "2022-09-15T13:36:54Z"
+  },
+  {
+   "issue": 57,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "sergv",
+   "content": "+1",
+   "created": "2022-09-17T14:13:53Z"
+  },
+  {
+   "issue": 57,
+   "comment_created": "2022-05-01T01:53:48Z",
+   "comment_poster": "treeowl",
+   "user": "cdsmith",
+   "content": "+1",
+   "created": "2022-05-01T01:54:20Z"
+  },
+  {
+   "issue": 57,
+   "comment_created": "2022-09-14T20:21:46Z",
+   "comment_poster": "Bodigrim",
+   "user": "ulysses4ever",
+   "content": "+1",
+   "created": "2022-09-14T20:48:15Z"
+  },
+  {
+   "issue": 57,
+   "comment_created": "2022-09-14T20:21:46Z",
+   "comment_poster": "Bodigrim",
+   "user": "Kleidukos",
+   "content": "+1",
+   "created": "2022-09-14T21:49:54Z"
+  },
+  {
+   "issue": 57,
+   "comment_created": "2022-09-14T20:21:46Z",
+   "comment_poster": "Bodigrim",
+   "user": "memowe",
+   "content": "+1",
+   "created": "2022-09-15T09:29:03Z"
+  },
+  {
+   "issue": 57,
+   "comment_created": "2022-09-14T21:50:26Z",
+   "comment_poster": "Bodigrim",
+   "user": "ramirez7",
+   "content": "+1",
+   "created": "2022-09-14T21:52:29Z"
+  },
+  {
+   "issue": 57,
+   "comment_created": "2022-09-15T01:25:27Z",
+   "comment_poster": "ramirez7",
+   "user": "cdsmith",
+   "content": "hooray",
+   "created": "2022-09-16T18:10:51Z"
+  },
+  {
+   "issue": 57,
+   "comment_created": "2022-09-15T01:25:27Z",
+   "comment_poster": "ramirez7",
+   "user": "cdsmith",
+   "content": "heart",
+   "created": "2022-09-16T18:10:54Z"
+  },
+  {
+   "issue": 57,
+   "comment_created": "2022-09-16T18:07:50Z",
+   "comment_poster": "cdsmith",
+   "user": "ramirez7",
+   "content": "heart",
+   "created": "2022-09-16T21:18:34Z"
+  },
+  {
+   "issue": 57,
+   "comment_created": "2022-10-07T08:24:12Z",
+   "comment_poster": "phadej",
+   "user": "AndreasPK",
+   "content": "+1",
+   "created": "2022-10-20T11:02:10Z"
+  },
+  {
+   "issue": 57,
+   "comment_created": "2022-10-07T10:36:44Z",
+   "comment_poster": "sjoerdvisscher",
+   "user": "phadej",
+   "content": "+1",
+   "created": "2022-10-07T11:09:16Z"
+  },
+  {
+   "issue": 57,
+   "comment_created": "2022-10-07T10:36:44Z",
+   "comment_poster": "sjoerdvisscher",
+   "user": "cdsmith",
+   "content": "+1",
+   "created": "2022-10-09T20:41:03Z"
+  }
+ ]
+}

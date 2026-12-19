@@ -1,0 +1,95 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "mixphix",
+ "identities": [
+  "mixphix"
+ ],
+ "users": [
+  "414owen",
+  "AndreasPK",
+  "Bodigrim",
+  "angerman",
+  "cbrt-x",
+  "mixphix",
+  "parsonsmatt",
+  "sjoerdvisscher",
+  "tomjaguarpaw",
+  "treeowl",
+  "velveteer"
+ ],
+ "reactions": [
+  {
+   "issue": 246,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "AndreasPK",
+   "content": "+1",
+   "created": "2024-01-23T15:42:46Z"
+  },
+  {
+   "issue": 246,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "414owen",
+   "content": "+1",
+   "created": "2024-01-23T19:52:10Z"
+  },
+  {
+   "issue": 246,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "tomjaguarpaw",
+   "content": "+1",
+   "created": "2024-01-24T16:05:13Z"
+  },
+  {
+   "issue": 246,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "parsonsmatt",
+   "content": "+1",
+   "created": "2024-01-24T16:26:13Z"
+  },
+  {
+   "issue": 246,
+   "comment_created": "2024-01-24T16:31:39Z",
+   "comment_poster": "parsonsmatt",
+   "user": "tomjaguarpaw",
+   "content": "+1",
+   "created": "2024-01-24T16:34:10Z"
+  },
+  {
+   "issue": 246,
+   "comment_created": "2024-01-24T16:31:39Z",
+   "comment_poster": "parsonsmatt",
+   "user": "cbrt-x",
+   "content": "+1",
+   "created": "2024-01-24T19:17:52Z"
+  },
+  {
+   "issue": 246,
+   "comment_created": "2024-02-09T01:55:36Z",
+   "comment_poster": "treeowl",
+   "user": "tomjaguarpaw",
+   "content": "+1",
+   "created": "2024-02-09T07:53:58Z"
+  },
+  {
+   "issue": 246,
+   "comment_created": "2024-02-09T01:55:36Z",
+   "comment_poster": "treeowl",
+   "user": "sjoerdvisscher",
+   "content": "+1",
+   "created": "2024-02-14T11:45:28Z"
+  }
+ ]
+}

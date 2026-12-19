@@ -1,0 +1,145 @@
+- issue_index: 54
+  index: 1
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2022-04-14T15:48:00Z'
+  updated: '2022-04-14T15:48:00Z'
+  content: "I've given this a bit more thought. And I've noticed that both `Foldable` and `IsList` have a `toList` method. Furthermore differences in design preclude making `Foldable` a superclass of `IsList` (at least afaict).\r\n\r\nGiven this I'm refining my proposals to re-exporting `IsList` from a new module called `Data.IsList`. This would minimize the risk of ambiguity while still exporting `IsList` from a less internal module, albeit a less discoverable one than I originally suggested. "
+  reactions: []
+- issue_index: 54
+  index: 2
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2022-04-19T18:31:11Z'
+  updated: '2022-04-19T18:31:11Z'
+  content: I'm quite fond of the `IsList` typeclass -- I (ab)use it in my Advent of Code solutions to convert between container types! -- but from my understanding it's designed for the implementation of `-XOverloadedLists`. I'm hesitant to expose this class more prominently in `base` because of its intent as a "library" class rather than an "application" class; but, if there's a strong desire in the community to use `IsList` as a handy list-conversion typeclass, then I'll support it.
+  reactions: []
+- issue_index: 54
+  index: 3
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2022-04-19T18:43:52Z'
+  updated: '2022-04-19T18:43:52Z'
+  content: If it's to be a more libraryish thing, I think it would be nice to add more sequence operations. `cons`, `viewl`, `snoc`, `viewr`, `append`, `reverseOntoL`, `reverseOntoR`, `splitAt`, `spanl`, `spanr`, `takeWhileL`, `takeWhileR`, `dropWhileL`, `dropWhileR`, `foldMappish`, `foldMappish'`, `inits`, `tails`.
+  reactions: []
+- issue_index: 54
+  index: 4
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2022-04-19T19:58:36Z'
+  updated: '2022-04-19T19:58:36Z'
+  content: "> If it's to be a more libraryish thing, I think it would be nice to add more sequence operations. `cons`, `viewl`, `snoc`, `viewr`, `append`, `reverseOntoL`, `reverseOntoR`, `splitAt`, `spanl`, `spanr`, `takeWhileL`, `takeWhileR`, `dropWhileL`, `dropWhileR`, `foldMappish`, `foldMappish'`, `inits`, `tails`.\r\n\r\nDo you mean as class methods? These would all have varying complexities for different container types. It would be a lesson for the user to choose the right data structure for the task at hand; as it is in many other languages. A common interface for \"sequences\" -- separately from things that are `Foldable` -- would dramatically reduce namespace clashing, at the cost of hiding the implementation details under an instance declaration."
+  reactions: []
+- issue_index: 54
+  index: 5
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2022-04-19T20:10:24Z'
+  updated: '2022-04-19T20:10:24Z'
+  content: '@cigsender, once you have `toList` and `fromList`, you can implement the rest, but they''ll  all be inefficient for types that aren''t wrappers around `[]`. Not knowing the performance is unfortunate for sure. One option would be a batch of associated types: `IsConsFast`, `IsSnocFast`, etc., so you can force a type error (or, soon, a warning!) if the selected type doesn''t meet your needs.'
+  reactions: []
+- issue_index: 54
+  index: 6
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2022-04-19T20:25:56Z'
+  updated: '2022-04-19T20:25:56Z'
+  content: Having the methods you listed (among others) as class methods would allow for efficient overrides where possible. Associated types such as `IsConsFast` are IMO an ugly solution to the real problem, which is that Haddock will not display documentation for method implementations.
+  reactions: []
+- issue_index: 54
+  index: 7
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2022-04-19T20:39:05Z'
+  updated: '2022-04-19T20:39:05Z'
+  content: "No, they solve a different problem. Both problems are important.\r\n\r\n1. Documentation should be able to offer method implementation info so users can select an appropriate instance.\r\n2. Users should be able to ensure that they will not unthinkingly use an inefficient method without a warning to make sure they've considered the consequences in context."
+  reactions:
+  - user_id: 18196871
+    user_name: mixphix
+    content: '+1'
+- issue_index: 54
+  index: 8
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-04-19T20:43:22Z'
+  updated: '2022-04-19T20:43:22Z'
+  content: "> Hoogle tells me that the [IsList ](https://hackage.haskell.org/package/base-4.16.1.0/docs/GHC-Exts.html#t:IsList) class is only exported from `GHC.Exts` in `base`. I think this class is quite useful and it would be nice to make it available from a non-internal module... I'd recommend re-exporting `IsList` from `Prelude` or `Data.List`. I think that's the two modules where it makes most sense.\r\n\r\nThe reason is that `IsList` is not supposed to be used outside of `{-# LANGUAGE OverloadedLists #-}`, which is a GHC extension. This makes `GHC.Exts` an appropriate place for it, at least in theory, but I agree that it does not mix well with other contents there. That said, I would not expose it from `Prelude` or `Data.List`. How about `GHC.IsList`?"
+  reactions:
+  - user_id: 10101851
+    user_name: NoelleBruenker
+    content: '+1'
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+  - user_id: 28897240
+    user_name: matil019
+    content: '+1'
+  - user_id: 1699466
+    user_name: michaelpj
+    content: '+1'
+- issue_index: 54
+  index: 9
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2022-04-19T21:11:33Z'
+  updated: '2022-04-19T21:11:33Z'
+  content: "> How about GHC.IsList?\r\n\r\nThat sounds good to me."
+  reactions: []
+- issue_index: 54
+  index: 10
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-05-01T22:48:07Z'
+  updated: '2022-05-01T22:48:07Z'
+  content: '@TeofilC if you''d like to move this forward, please put up a draft MR.'
+  reactions: []
+- issue_index: 54
+  index: 11
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2022-05-02T10:18:57Z'
+  updated: '2022-05-02T10:18:57Z'
+  content: 'GHC MR: https://gitlab.haskell.org/ghc/ghc/-/merge_requests/8124'
+  reactions: []
+- issue_index: 54
+  index: 12
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-05-02T21:15:37Z'
+  updated: '2022-05-02T21:15:37Z'
+  content: "Dear CLC members, let's vote on https://gitlab.haskell.org/ghc/ghc/-/merge_requests/8124, which moves `class IsList` outside of depths of `GHC.Exts`, where only a daring soul guided by experienced hand could find it, into a new shiny `GHC.IsList`. CC @cigsender @tomjaguarpaw @emilypi @chessai @cgibbard \r\n\r\n----\r\n\r\n+1 from me."
+  reactions: []
+- issue_index: 54
+  index: 13
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2022-05-02T21:34:53Z'
+  updated: '2022-05-02T21:34:53Z'
+  content: '+1'
+  reactions: []

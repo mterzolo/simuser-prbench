@@ -1,0 +1,47 @@
+# Silver: drafted from the Proposal 3 candidate data (tasks.csv, haskell-clc-clc-47), not reviewed.
+# Result: accepted 6-0. docs/design/0007-gold-and-silver-labels.md
+url = "https://github.com/haskell/core-libraries-committee/issues/47"
+proposition = "Haskell CLC should adopt the proposal \"Remove default method from Bitraversable\" as put to the vote."
+related = []
+
+quality = "silver"
+
+[[repos]]
+repo = "ghc/ghc"
+note = "the Glasgow Haskell Compiler (mirror of gitlab.haskell.org/ghc/ghc); the `base` library is in `libraries/base`"
+
+[[tasks]]
+participant = "Bodigrim"
+evidence = "comment:1054586845"
+vote = "yes"
+notes = "Silver (rule-based): dataset: Implementation came later."
+
+[[tasks]]
+participant = "mixphix"
+evidence = "comment:1054587790"
+vote = "yes"
+notes = "Silver (rule-based): dataset: Implementation came later."
+
+[[tasks]]
+participant = "tomjaguarpaw"
+evidence = "comment:1054592218"
+vote = "yes"
+notes = "Silver (rule-based): dataset: Implementation came later."
+
+[[tasks]]
+participant = "chessai"
+evidence = "comment:1054619817"
+vote = "yes"
+notes = "Silver (rule-based): dataset: Implementation came later."
+
+[[tasks]]
+participant = "cgibbard"
+evidence = "comment:1054623013"
+vote = "yes"
+notes = "Silver (rule-based): dataset: Implementation came later."
+
+[[tasks]]
+participant = "emilypi"
+evidence = "comment:1054649873"
+vote = "yes"
+notes = "Silver (rule-based): dataset: Implementation came later."

@@ -1,0 +1,166 @@
+- issue_index: 199
+  index: 1
+  comment_type: comment
+  poster_id: 7310112
+  poster_name: parsonsmatt
+  poster_email: ''
+  created: '2023-11-30T15:30:50Z'
+  updated: '2023-11-30T15:30:50Z'
+  content: '+1 '
+  reactions: []
+- issue_index: 199
+  index: 2
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2023-11-30T20:58:47Z'
+  updated: '2023-11-30T20:58:47Z'
+  content: '+1'
+  reactions: []
+- issue_index: 199
+  index: 3
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-11-30T22:45:10Z'
+  updated: '2023-11-30T22:45:10Z'
+  content: "@bgamari \r\n\r\n```haskell\r\ndata Backtraces =\r\n    Backtraces {\r\n        costCentreBacktrace :: Maybe (Ptr CostCentreStack),\r\n        hasCallStackBacktrace :: Maybe GHC.Stack.CallStack,\r\n        executionBacktrace :: Maybe [GHC.ExecutionStack.Location],\r\n        ipeBacktrace :: Maybe [StackEntry]\r\n    }\r\n```\r\n\r\nI think the name of the second field is unfortunate, intuitively I'd expect `hasSmth` to be `:: Bool`. IMO `callStackBacktrace` would be less confusing, even if not matching [`HasCallStack`](https://hackage.haskell.org/package/base-4.19.0.0/docs/GHC-Stack-Types.html#t:HasCallStack). Also how about `btr*` prefix instead of `*Backtrace` suffix? I think it's more common style of field naming.\r\n\r\n```haskell\r\n-- In Control.Exception.Backtrace\r\ndata BacktraceMechanism\r\n  = CostCentreBacktrace\r\n  | HasCallStackBacktrace\r\n  | ExecutionBacktrace\r\n  | IPEBacktrace\r\n  \r\ngetBacktraceMechanismState :: BacktraceMechanism -> IO Bool\r\nsetBacktraceMechanismState :: BacktraceMechanism -> Bool -> IO ()\r\n```\r\n\r\nIs it better than a record `BacktraceMechanismState` with four `Bool` fields, matching `Backtraces` structure? And then \r\n```haskell\r\ngetBacktraceMechanismState :: IO BacktraceMechanismState\r\nsetBacktraceMechanismState :: BacktraceMechanismState -> IO ()\r\n```\r\n"
+  reactions:
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: '+1'
+- issue_index: 199
+  index: 4
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-12-01T03:30:38Z'
+  updated: '2023-12-01T03:30:38Z'
+  content: "Sure, I would be fine with changing `hasCallStackBacktrace` to `btrCallStack` (and the same for the other fields).\r\n\r\n\r\n> Is it better than a record `BacktraceMechanismState` with four `Bool` fields, matching `Backtraces` structure? \r\n\r\nThey are certainly both fine designs; I have no strong opinion in either direction."
+  reactions: []
+- issue_index: 199
+  index: 5
+  comment_type: comment
+  poster_id: 1153317
+  poster_name: adamgundry
+  poster_email: ''
+  created: '2023-12-02T09:43:51Z'
+  updated: '2023-12-02T09:43:51Z'
+  content: "One slight advantage of the current design is that it's very easy to toggle a particular mechanism while otherwise leaving the others at the default, e.g. via `setBacktraceMechanismState CostCentreBacktrace True`. That seems like it will be common and is nicer than\r\n```hs\r\nx <- getBacktraceMechanismState\r\nsetBacktraceMechanismState (x { costCentreBacktraceEnabled = True })\r\n```\r\nThe record-of-booleans design makes it easier to capture or set the state of all the mechanisms at once, but my guess is that's less common."
+  reactions: []
+- issue_index: 199
+  index: 6
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-12-02T14:57:24Z'
+  updated: '2023-12-02T14:57:24Z'
+  content: "One advantage of record-of-booleans is that we can potentially make it match the `Backtraces` by construction so that less vocabulary is needed:\r\n```haskell\r\ndata BacktracesGen a b c d =\r\n    Backtraces {\r\n        costCentreBacktrace :: a,\r\n        hasCallStackBacktrace :: b,\r\n        executionBacktrace :: c,\r\n        ipeBacktrace :: d\r\n    }\r\n\r\ntype Backtraces = BacktracesGen (Ptr CostCentreStack) GHC.Stack.CallStack (Maybe [GHC.ExecutionStack.Location]) (Maybe [StackEntry])\r\n\r\ngetBacktraceMechanismState :: IO (BacktracesGen Bool Bool Bool Bool)\r\nsetBacktraceMechanismState :: BacktracesGen Bool Bool Bool Bool -> IO ()\r\n```\r\nOr is it too arcane?..\r\n\r\n> The record-of-booleans design makes it easier to capture or set the state of all the mechanisms at once, but my guess is that's less common.\r\n\r\nFWIW my guess would be the opposite but we cannot know at the moment.\r\n\r\n@bgamari what's the reason behing `Maybe [GHC.ExecutionStack.Location]` and `Maybe [StackEntry]` in `Backtraces`? Is there a semantic difference between `Nothing` and `Just []`?"
+  reactions: []
+- issue_index: 199
+  index: 7
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2023-12-08T02:19:55Z'
+  updated: '2023-12-08T02:19:55Z'
+  content: 'Does `backtraceDesired` ever examine its'' argument? Shouldn''t it rather be `backtraceDesired :: Proxy# e -> Bool`? E.g. mention of `NoBacktrace` suggests that bactrack desirety is always a property of a type, not values.'
+  reactions: []
+- issue_index: 199
+  index: 8
+  comment_type: comment
+  poster_id: 1153317
+  poster_name: adamgundry
+  poster_email: ''
+  created: '2023-12-08T21:05:42Z'
+  updated: '2023-12-08T21:05:42Z'
+  content: "> what's the reason behing `Maybe [GHC.ExecutionStack.Location]` and `Maybe [StackEntry]` in `Backtraces`? Is there a semantic difference between `Nothing` and `Just []`?\r\n\r\nI would expect that `Nothing` means \"no backtrace was collected\" whereas `Just []` means \"a backtrace was collected, but it happened to be empty\". I'm not sure if any of the existing backtrace mechanisms can generate an empty backtrace, but it doesn't seem fundamentally implausible? And it seems more consistent to use `Maybe` in all cases.\r\n\r\n> Does `backtraceDesired` ever examine its' argument?\r\n\r\nIt looks like this doesn't happen in the built-in instances (except `SomeException`, and I think that can be worked around if you use the proxy approach). So I guess it's a question of whether we want to force this to be a property of the type, or allow it to be determined by the specific exception constructor. The existing approach is more flexible; is there a downside to it?"
+  reactions: []
+- issue_index: 199
+  index: 9
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-12-18T16:30:29Z'
+  updated: '2023-12-18T16:30:29Z'
+  content: "Just to confirm, @adamgundry's expectation is correct. `Nothing` means that \"we cannot collect a backtrace with this means\" (e.g. due to missing library support) whereas `Just []` means that a backtrace was collected but was empty. Both of these things can happen with the DWARF mechanism since a) we need `libdw` in order to collect DWARF backtraces, and b) the backtrace will be empty if program was compiled without debug information.\r\n\r\n> Does `backtraceDesired` ever examine its' argument?\r\n\r\nAs usual, Adam's analysis is exactly right. It's not clear to me that you will never want to depend upon the constructor.\r\n"
+  reactions: []
+- issue_index: 199
+  index: 10
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2024-01-07T11:53:41Z'
+  updated: '2024-01-07T11:53:41Z'
+  content: '@bodigrim, just a gentle ping.'
+  reactions: []
+- issue_index: 199
+  index: 11
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-01-09T00:43:56Z'
+  updated: '2024-01-09T00:43:56Z'
+  content: "> Sure, I would be fine with changing `hasCallStackBacktrace` to `btrCallStack` (and the same for the other fields).\r\n\r\n@bgamari did you make your mind one way or another? Please update the top post. \r\n\r\n----\r\n\r\nDear CLC members, last chance to opine before we vote."
+  reactions: []
+- issue_index: 199
+  index: 12
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2024-01-09T02:15:41Z'
+  updated: '2024-01-09T02:15:41Z'
+  content: "> @bgamari did you make your mind one way or another? Please update the top post.\r\n\r\nDone."
+  reactions: []
+- issue_index: 199
+  index: 13
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2024-01-09T16:34:53Z'
+  updated: '2024-01-09T16:34:53Z'
+  content: I have to say, thanks for this series of referenced proposals! Through them I'm convinced I'll be a happier Haskeller with these changes, especially since the migration is minimal.
+  reactions:
+  - user_id: 1010174
+    user_name: bgamari
+    content: heart
+- issue_index: 199
+  index: 14
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-01-13T12:37:04Z'
+  updated: '2024-01-13T12:37:04Z'
+  content: "Dear CLC members let's vote on the proposal to extend `class Exception` with a new member `backtraceDesired :: e -> Bool` with a default implementation `backTraceDesired _ = True` and provide mechanisms to select which backtrace mechanisms to capture. As an exception, these proposals for exceptions go without an MR upfront, because they depend on lots of internal work in the compiler (already approved by GHC SC). Please refer to the top post for details. This is a non-breaking change.\r\n\r\n@tomjaguarpaw @mixphix @hasufell @angerman @parsonsmatt @velveteer \r\n\r\n----\r\n\r\n+1 from me, I'm convinced by the discussion above."
+  reactions: []
+- issue_index: 199
+  index: 15
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2024-01-13T12:59:44Z'
+  updated: '2024-01-13T12:59:44Z'
+  content: "+1\r\n\r\n----\r\n\r\nSome comments/observations\r\n\r\n> we propose adding a `NoBacktrace` `newtype`\r\n\r\nI can't see a technical reason why we couldn't have a `throwWithBacktrace` function. Is there one? If not then I would suggest that would be a better API to this functionality than a `newtype`\r\n\r\n> This is controlled via global state\r\n\r\nIt's unfortunate to introduce global state but I suppose that it's inevitable if we want the functionality in question to be picked up by the standard `throw` and `throwIO` functions."
+  reactions: []
+- issue_index: 199
+  index: 16
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-01-15T19:50:24Z'
+  updated: '2024-01-15T19:50:24Z'
+  content: '@mixphix @hasufell @angerman @parsonsmatt @velveteer just a gentle reminder to vote.'
+  reactions: []

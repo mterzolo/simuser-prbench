@@ -1,0 +1,12 @@
+{
+  "participant": "angerman",
+  "signal": "comment",
+  "cutoff": "2023-10-06T01:50:22Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "+1, as it doesn't break existing code. I see the concern for potential change in runtime behavior. That does however rather lead me to believe we should have an additional exploit api to let the end user chose rather than rely on a heuristic.",
+  "reasoning_url": "https://github.com/haskell/core-libraries-committee/issues/166#issuecomment-1749879154",
+  "reactions": [],
+  "action": null,
+  "polarity": "direct"
+}

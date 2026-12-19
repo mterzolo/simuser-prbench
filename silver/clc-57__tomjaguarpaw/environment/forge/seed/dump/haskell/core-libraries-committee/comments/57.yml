@@ -1,0 +1,406 @@
+- issue_index: 57
+  index: 1
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2022-05-01T01:53:48Z'
+  updated: '2022-05-01T01:53:48Z'
+  content: I think it should be `foldMap'`.
+  reactions:
+  - user_id: 544744
+    user_name: cdsmith
+    content: '+1'
+- issue_index: 57
+  index: 2
+  comment_type: comment
+  poster_id: 544744
+  poster_name: cdsmith
+  poster_email: ''
+  created: '2022-05-01T10:55:41Z'
+  updated: '2022-05-01T10:55:41Z'
+  content: Yes, you are right.  I edited my proposal to use `foldMap'` for `length`.
+  reactions: []
+- issue_index: 57
+  index: 3
+  comment_type: comment
+  poster_id: 544744
+  poster_name: cdsmith
+  poster_email: ''
+  created: '2022-05-01T22:30:24Z'
+  updated: '2022-05-01T22:30:24Z'
+  content: On further reflection, I realized that essentially the same situation applies to `elem` and other members, so I have updated this issue to also include them.
+  reactions: []
+- issue_index: 57
+  index: 4
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-05-01T22:47:18Z'
+  updated: '2022-05-01T22:47:18Z'
+  content: '@cdsmith could you please put up a draft MR?'
+  reactions: []
+- issue_index: 57
+  index: 5
+  comment_type: comment
+  poster_id: 544744
+  poster_name: cdsmith
+  poster_email: ''
+  created: '2022-05-02T00:21:32Z'
+  updated: '2022-05-02T00:21:32Z'
+  content: '@Bodigrim Is `libraries/base` at https://gitlab.haskell.org/ghc/ghc the right place to do so?'
+  reactions: []
+- issue_index: 57
+  index: 6
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-05-02T00:41:56Z'
+  updated: '2022-05-02T00:41:56Z'
+  content: 'Yes'
+  reactions: []
+- issue_index: 57
+  index: 7
+  comment_type: comment
+  poster_id: 544744
+  poster_name: cdsmith
+  poster_email: ''
+  created: '2022-05-02T03:15:13Z'
+  updated: '2022-05-02T03:15:13Z'
+  content: I probably cannot put up a draft MR in a timely fashion.  I spent some time this evening trying to figure out how to get that checked out and building.  Among the things that stumped me were how to get HLS working (it complains about missing a file related to hadrian), how to build just base (instead of rebuilding all of GHC and everything), where to put tests (I can barely find any tests in `libraries` now)... hopefully there's someone else interested in this that is already familiar with developing in base, and for whom the hours it would take me to figure this stuff out would not be required.
+  reactions: []
+- issue_index: 57
+  index: 8
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-05-10T21:33:32Z'
+  updated: '2022-05-10T21:33:32Z'
+  content: '@cdsmith you do not even need to build GHC yourself, CI will do it for you; and at this stage tests are not obligatory. '
+  reactions: []
+- issue_index: 57
+  index: 9
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-08-31T19:31:36Z'
+  updated: '2022-08-31T19:31:36Z'
+  content: '@cdsmith unless there is a progress within two weeks, I''ll close this as abandoned. If anyone else has bandwidth to create an MR, feel free to do so.'
+  reactions: []
+- issue_index: 57
+  index: 10
+  comment_type: comment
+  poster_id: 544744
+  poster_name: cdsmith
+  poster_email: ''
+  created: '2022-09-01T17:20:49Z'
+  updated: '2022-09-01T17:20:49Z'
+  content: I will try to work on this over the weekend.  It would be a shame to lose what seems like a clear improvement, and I should get better at working in the GHC tree anyway.
+  reactions: []
+- issue_index: 57
+  index: 11
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-09-10T20:42:31Z'
+  updated: '2022-09-10T20:42:31Z'
+  content: "@cdsmith ping. Feel free to advertise this job on irc / twitter / discourse / reddit, but if there is no MR very soon, I'll close. \r\nhttps://github.com/haskell/core-libraries-committee/blob/dcaf3f217d286e046494d7c48deb7ca8d46f0c1d/PROPOSALS.md?plain=1#L54-L57"
+  reactions: []
+- issue_index: 57
+  index: 12
+  comment_type: comment
+  poster_id: 544744
+  poster_name: cdsmith
+  poster_email: ''
+  created: '2022-09-10T22:49:45Z'
+  updated: '2022-09-10T22:49:45Z'
+  content: Is there a more traditional issue tracker for base somewhere where I can file this, then?  I'm not trying to force anyone else to implement anything, but if this were any other library, I'd think it's worth having an open issue.  I cannot seem to find such a thing for base.
+  reactions: []
+- issue_index: 57
+  index: 13
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-09-10T22:55:18Z'
+  updated: '2022-09-10T22:55:18Z'
+  content: "Dunno, you can probably open an issue at GHC bug tracker, linking this discussion. \r\n\r\nWhat's your main friction point here? You can copy the source of `Data.Functor.Compose` into your own `Compose.hs`, write `instance Foldable` and check locally that the file produced is syntactically correct. Then implant it blindly into GHC source tree, raise an MR and wait for CI results. You don't need to build GHC locally."
+  reactions: []
+- issue_index: 57
+  index: 14
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-09-14T20:21:46Z'
+  updated: '2022-09-14T20:21:46Z'
+  content: 'I posted a call for help: https://www.reddit.com/r/haskell/comments/xec5xj/explicitly_define_length_elem_etc_in_foldable/'
+  reactions:
+  - user_id: 6832600
+    user_name: ulysses4ever
+    content: '+1'
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: '+1'
+  - user_id: 25008
+    user_name: memowe
+    content: '+1'
+- issue_index: 57
+  index: 15
+  comment_type: comment
+  poster_id: 3903788
+  poster_name: ramirez7
+  poster_email: ''
+  created: '2022-09-14T21:47:22Z'
+  updated: '2022-09-14T21:47:22Z'
+  content: 'I can take a stab at implementing this. `Compose` has served me well for years, so I''d love to give it some love :v:'
+  reactions: []
+- issue_index: 57
+  index: 16
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-09-14T21:50:26Z'
+  updated: '2022-09-14T21:50:26Z'
+  content: '@ramirez7 please go ahead with an MR.'
+  reactions:
+  - user_id: 3903788
+    user_name: ramirez7
+    content: '+1'
+- issue_index: 57
+  index: 17
+  comment_type: comment
+  poster_id: 3903788
+  poster_name: ramirez7
+  poster_email: ''
+  created: '2022-09-15T01:25:27Z'
+  updated: '2022-09-15T01:25:27Z'
+  content: "[Here is the MR.](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9001) It is the code in this proposal verbatim.\r\n\r\n@cdsmith I had never made any modifications to GHC before (only built forks from source), so I wanted to share what I learned that made developing this change in-repo easy:\r\n\r\n* I used `ghc.nix` and [these instructions.](https://gitlab.haskell.org/ghc/ghc/-/wikis/building/preparation/linux#nixnixos)\r\n* Running `hadrian/build stage1:lib:base` gave me minimal & incremental compiles of `base`. So the feedback loop was fast."
+  reactions:
+  - user_id: 544744
+    user_name: cdsmith
+    content: hooray
+  - user_id: 544744
+    user_name: cdsmith
+    content: heart
+- issue_index: 57
+  index: 18
+  comment_type: comment
+  poster_id: 544744
+  poster_name: cdsmith
+  poster_email: ''
+  created: '2022-09-16T18:07:50Z'
+  updated: '2022-09-16T18:07:50Z'
+  content: '@ramirez7 Thank you so much!  I had intended to get to this, but it was becoming a source of a lot of stress for me, so you have no idea how grateful I am that you checked it off my list for me. :)'
+  reactions:
+  - user_id: 3903788
+    user_name: ramirez7
+    content: heart
+- issue_index: 57
+  index: 19
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-09-17T16:44:14Z'
+  updated: '2022-09-17T16:44:14Z'
+  content: "Thanks @ramirez7, much appreciated. \r\n\r\n@phadej raised a good point about definitions for partial methods. I’m ambivalent here: I’m ready to approve the proposal as is, but also fine with leaving partial methods to default implementations. What are others thinking?"
+  reactions: []
+- issue_index: 57
+  index: 20
+  comment_type: comment
+  poster_id: 1055245
+  poster_name: Ericson2314
+  poster_email: ''
+  created: '2022-09-17T19:15:37Z'
+  updated: '2022-09-17T19:15:37Z'
+  content: "Good question. It's very hard to tell what the ramification are!\r\n\r\n(Regardless of the fate of `head` and `tail`, it would be nice to warn or deprecate those methods in lieu off `Foldable1`!)"
+  reactions: []
+- issue_index: 57
+  index: 21
+  comment_type: comment
+  poster_id: 3903788
+  poster_name: ramirez7
+  poster_email: ''
+  created: '2022-09-17T19:57:21Z'
+  updated: '2022-09-17T19:57:21Z'
+  content: "I think `minimum` and `maximum` should definitely leverage inner optimizations for `Compose`. Those frequently have big asymptotic differences.\r\n\r\nI could go either way on the `1`s. I implemented them mostly for completeness and as an exercise."
+  reactions: []
+- issue_index: 57
+  index: 22
+  comment_type: comment
+  poster_id: 3903788
+  poster_name: ramirez7
+  poster_email: ''
+  created: '2022-09-17T19:58:22Z'
+  updated: '2022-09-17T19:58:22Z'
+  content: Do I think `minumumMay` and `maximumMay` should be the real class methods? Sure - but that would be a different proposal entirely 😁
+  reactions: []
+- issue_index: 57
+  index: 23
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2022-09-17T20:07:46Z'
+  updated: '2022-09-17T20:07:46Z'
+  content: "My point is: don't spend effort on `minimum` etc in `Foldable`. Rather improve `minimum` etc in `Foldable1`. \r\n\r\n(FWIW, `Foldable1` had tests: https://github.com/phadej/foldable1/blob/master/test/Tests.hs, but introducing that to `base` had lost that battery :( )"
+  reactions: []
+- issue_index: 57
+  index: 24
+  comment_type: comment
+  poster_id: 544744
+  poster_name: cdsmith
+  poster_email: ''
+  created: '2022-09-17T20:47:16Z'
+  updated: '2022-09-17T20:47:16Z'
+  content: Is there anything wrong with @ramirez7's implementations?  If not, then there's not really any effort remaining to be spent, and there's definitely an opportunity to benefit with, for example, `minimum` in a `Compose f Set`.  Doing the same for `Foldable1` sounds like a great idea.
+  reactions: []
+- issue_index: 57
+  index: 25
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-10-07T06:40:06Z'
+  updated: '2022-10-07T06:40:06Z'
+  content: "I tend to agree with @cdsmith here: since @ramirez7 has already spent a considerable effort on implementing partial members of `Foldable` and they are strictly better than default implementations, let's go. Implementing `instance Foldable1 Compose` would be a topic for another proposal. \r\n\r\nDear CLC members, before we vote on this, please take a moment to look at the MR: https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9001/diffs, as it offers an opportunity for a technical review and nitpicking. @tomjaguarpaw @chessai @cgibbard @mixphix @emilypi "
+  reactions: []
+- issue_index: 57
+  index: 26
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2022-10-07T08:24:12Z'
+  updated: '2022-10-07T08:24:12Z'
+  content: "> has already spent a considerable effort on implementing partial members of Foldable\r\n\r\nSunken-cost fallacy.\r\n\r\nThere is no tests nor benchmarks.\r\n\r\nConsider `Compose [] []`, and `foldl1`.\r\n\r\nThere is good `foldr`:\r\n\r\n```haskell\r\nfoldr f b (Compose fga) = foldr (\\ga acc -> foldr f acc ga) b fga\r\n```\r\n\r\n`foldr1` is proposed to be defined as\r\n\r\n```haskell\r\n    foldr1 f (Compose fga) =\r\n      fromMaybe (error \"foldr1: empty structure\") $\r\n        foldr (\\ga acc -> if null ga then acc else Just $ let a = foldr1 f ga in maybe a (a `f`) acc) Nothing fga\r\n```\r\n\r\nis it really better than the default\r\n\r\n```haskell\r\n    foldr1 :: (a -> a -> a) -> t a -> a\r\n    foldr1 f xs = fromMaybe (errorWithoutStackTrace \"foldr1: empty structure\")\r\n                    (foldr mf Nothing xs)\r\n```\r\n\r\nNote that inner `foldr` for inner `[]` already does `if null ga then acc else Just $ foldr1 ...` conditional, so\r\nIMO the specialized version is just an extra code which people have to test. (which they don't)."
+  reactions:
+  - user_id: 5500646
+    user_name: AndreasPK
+    content: '+1'
+- issue_index: 57
+  index: 27
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2022-10-07T08:39:07Z'
+  updated: '2022-10-07T08:39:07Z'
+  content: "> Do I think minumumMay and maximumMay should be the real class methods? Sure \r\n\r\nThese couldn't have efficient implementations for any container. `minimum` and `maximum` can e.g. for `Set`. I think that's the reasoning while `minimum` and `maximum` are `Foldable` methods but `*By` aren't."
+  reactions: []
+- issue_index: 57
+  index: 28
+  comment_type: comment
+  poster_id: 45567
+  poster_name: sjoerdvisscher
+  poster_email: ''
+  created: '2022-10-07T10:36:44Z'
+  updated: '2022-10-07T10:36:44Z'
+  content: '@phadej, @ramirez7 said `*May` not `*By`.'
+  reactions:
+  - user_id: 51087
+    user_name: phadej
+    content: '+1'
+  - user_id: 544744
+    user_name: cdsmith
+    content: '+1'
+- issue_index: 57
+  index: 29
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2023-01-26T05:31:31Z'
+  updated: '2023-01-26T05:31:31Z'
+  content: This one seems to have slipped under the radar. It seems we never actually ran a vote!
+  reactions: []
+- issue_index: 57
+  index: 30
+  comment_type: comment
+  poster_id: 18648043
+  poster_name: chessai
+  poster_email: ''
+  created: '2023-01-27T07:44:13Z'
+  updated: '2023-01-27T07:44:13Z'
+  content: "> There is no tests nor benchmarks.\n\nI would also like to see some before voting on the MR. \n\n> \n> Consider `Compose [] []`, and `foldl1`.\n> \n> There is good `foldr`:\n> \n> ```haskell\n> foldr f b (Compose fga) = foldr (\\ga acc -> foldr f acc ga) b fga\n> ```\n> \n> `foldr1` is proposed to be defined as\n> \n> ```haskell\n>     foldr1 f (Compose fga) =\n>       fromMaybe (error \"foldr1: empty structure\") $\n>         foldr (\\ga acc -> if null ga then acc else Just $ let a = foldr1 f ga in maybe a (a `f`) acc) Nothing fga\n> ```\n> \n> is it really better than the default\n> \n> ```haskell\n>     foldr1 :: (a -> a -> a) -> t a -> a\n>     foldr1 f xs = fromMaybe (errorWithoutStackTrace \"foldr1: empty structure\")\n>                     (foldr mf Nothing xs)\n> ```\n> \n> Note that inner `foldr` for inner `[]` already does `if null ga then acc else Just $ foldr1 ...` conditional, so\n> IMO the specialized version is just an extra code which people have to test. (which they don't).\n\nI agree that there's not really a reason to approximate the wheel here, and we should just remove the unnecessary specialised version"
+  reactions: []
+- issue_index: 57
+  index: 31
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-03-07T20:39:05Z'
+  updated: '2023-03-07T20:39:05Z'
+  content: '@ramirez7 I left suggestions in the [MR](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9001). Please signal if you prefer someone to take over.'
+  reactions: []
+- issue_index: 57
+  index: 32
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-03-21T01:49:25Z'
+  updated: '2023-03-21T01:49:25Z'
+  content: "In the interest of reaping some fruits of the long discussion here and as an exception to general practices, I rebased the MR of @ramirez7 in https://gitlab.haskell.org/ghc/ghc/-/merge_requests/10145 and applied suggestions from comments above. I don't have any more time to spend on this, so I'd like to trigger a vote as is. I'm fine if someone votes -1 on the basis of insufficient effort, I'm neither the original proposer nor the original implementer.\r\n\r\nDear CLC members, let's finish this up one way or another. The proposal is to define methods of `instance Foldable (Compose f g)` explicitly so that they can benefit from efficient implementations of relevant methods in underlying `Foldable f` and `Foldable g` instead of going all the way through `foldMap` as the default implementation does. The MR is https://gitlab.haskell.org/ghc/ghc/-/merge_requests/10145, and an earlier discussion of the chosen implementation can be found in https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9001. This is a backwards-compatible change.\r\n\r\nCC @tomjaguarpaw @chshersh @mixphix @parsonsmatt @angerman @hasufell \r\n\r\n----\r\n\r\n+1 from me."
+  reactions: []
+- issue_index: 57
+  index: 33
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2023-03-21T02:12:19Z'
+  updated: '2023-03-21T02:12:19Z'
+  content: '> I''m fine if someone votes -1 on the basis of insufficient effort, I''m neither the original proposer nor the original implementer.
+
+
+    So who will take the MR over the finish line?'
+  reactions: []
+- issue_index: 57
+  index: 34
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-03-21T02:31:12Z'
+  updated: '2023-03-21T02:31:12Z'
+  content: 'If MR !10145 gets approved, I’ll take it over the finish line myself. The only thing it lacks is a changelog. '
+  reactions: []
+- issue_index: 57
+  index: 35
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2023-03-21T02:46:09Z'
+  updated: '2023-03-21T02:46:09Z'
+  content: "> If MR !10145 gets approved, I’ll take it over the finish line myself. The only thing it lacks is a changelog. \n\nIn that case I'm +1"
+  reactions: []
+- issue_index: 57
+  index: 36
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2023-03-21T20:24:14Z'
+  updated: '2023-03-21T20:24:14Z'
+  content: '+1'
+  reactions: []
+- issue_index: 57
+  index: 37
+  comment_type: comment
+  poster_id: 4276606
+  poster_name: chshersh
+  poster_email: ''
+  created: '2023-03-22T11:28:20Z'
+  updated: '2023-03-22T11:28:20Z'
+  content: "+1\r\n\r\nThanks, @Bodigrim, for pushing the proposal over the finish line! \U0001F44F\U0001F3FB \r\n\r\n<hr>\r\n\r\nIn the future, I suggest to label proposals as ![abandoned][label:abandoned] and close them if the original author doesn't have the capacity for implementing the MR and steering the proposal till the end.\r\n\r\n[label:abandoned]: https://img.shields.io/github/labels/haskell/core-libraries-committee/abandoned\r\n\r\nI don't think that implementation of proposals should be a CLC responsibility. I'm okay to make this one an exception because a lot of work already was put into it and only CHANGELOG entry is required (and Andrew kindly offered his valuable time to finish the PR)."
+  reactions: []

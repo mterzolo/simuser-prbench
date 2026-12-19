@@ -1,0 +1,95 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "emilypi",
+ "identities": [
+  "emilypi"
+ ],
+ "users": [
+  "Bodigrim",
+  "NoelleBruenker",
+  "TeofilC",
+  "andreasabel",
+  "emilypi",
+  "jneira",
+  "matil019",
+  "michaelpj",
+  "mixphix",
+  "treeowl",
+  "ulysses4ever"
+ ],
+ "reactions": [
+  {
+   "issue": 54,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "andreasabel",
+   "content": "+1",
+   "created": "2022-04-13T10:19:31Z"
+  },
+  {
+   "issue": 54,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "ulysses4ever",
+   "content": "+1",
+   "created": "2022-04-13T12:56:39Z"
+  },
+  {
+   "issue": 54,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "jneira",
+   "content": "+1",
+   "created": "2022-04-13T13:16:20Z"
+  },
+  {
+   "issue": 54,
+   "comment_created": "2022-04-19T20:39:05Z",
+   "comment_poster": "treeowl",
+   "user": "mixphix",
+   "content": "+1",
+   "created": "2022-04-19T21:30:19Z"
+  },
+  {
+   "issue": 54,
+   "comment_created": "2022-04-19T20:43:22Z",
+   "comment_poster": "Bodigrim",
+   "user": "NoelleBruenker",
+   "content": "+1",
+   "created": "2022-04-19T20:47:29Z"
+  },
+  {
+   "issue": 54,
+   "comment_created": "2022-04-19T20:43:22Z",
+   "comment_poster": "Bodigrim",
+   "user": "TeofilC",
+   "content": "+1",
+   "created": "2022-04-19T20:58:14Z"
+  },
+  {
+   "issue": 54,
+   "comment_created": "2022-04-19T20:43:22Z",
+   "comment_poster": "Bodigrim",
+   "user": "matil019",
+   "content": "+1",
+   "created": "2022-04-20T01:45:43Z"
+  },
+  {
+   "issue": 54,
+   "comment_created": "2022-04-19T20:43:22Z",
+   "comment_poster": "Bodigrim",
+   "user": "michaelpj",
+   "content": "+1",
+   "created": "2022-04-21T09:03:39Z"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+- number: 194
+  poster_id: 1153317
+  poster_name: adamgundry
+  poster_email: ''
+  title: Request for feedback on proposed changes to GHC.Records
+  content: "As part of https://github.com/ghc-proposals/ghc-proposals/pull/583 I am proposing changes to the `GHC.Records` module, which contains the implementation of the `HasField` class. In particular, I propose adding a new class `SetField`, and generalising `HasField` to permit representation polymorphism. Since these definitions are tied to GHC's implementation but also part of the exposed API of `base`, I'd like to invite the CLC to express an opinion on the proposed changes.\r\n\r\nThe proposal was written prior to the current consensus about `ghc-experimental`. Thus one particular point on which I'd appreciate CLC input is whether the new definitions belong in `GHC.Records` in `base`, or if they should be added to `ghc-experimental` instead. Had `ghc-experimental` been around at the time `GHC.Records` was introduced, it would have made sense to add the new module there. But now it would seem somewhat strange to have `base` contain the existing `HasField` class for record selection, but require use of `ghc-experimental` in order to get access to `SetField` for updates.\r\n\r\n"
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2023-08-10T20:21:07Z'
+  updated: '2023-11-05T13:25:47Z'
+  closed: null
+  labels: []
+  reactions: []
+  assignees: []

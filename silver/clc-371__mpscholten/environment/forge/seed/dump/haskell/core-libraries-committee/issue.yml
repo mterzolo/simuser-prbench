@@ -1,0 +1,31 @@
+- number: 371
+  poster_id: 5949153
+  poster_name: jeltsch
+  poster_email: ''
+  title: Make `hIsReadable` and `hIsWritable` always check for closedness
+  content: 'Inspecting the implementations of `hIsReadable` and `hIsWritable` in `ghc-internal-9.1201.0`, I found that these implementations are incorrect for duplex handles. Both use a shortcut for the `DuplexHandle` case: they just return `True` for duplex handles. This seems plausible at first sight, given that duplex handles always have a reading and a writing part and thus should be usable for reading and writing. However, this shortcut misses the check for whether the handle is closed or semi-closed, which is performed in the `FileHandle` case.
+
+
+    I propose to let `hIsReadable` and `hIsWritable` treat duplex handles similarly to file handles. Beware, however, that the solution is not to simply drop the special treatment of duplex handles, at least not for `hIsWritable`, because the `withHandle_` operation, currently used for the `FileHandle` case, always operates on the reading part of a duplex handle.'
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2025-10-08T10:38:36Z'
+  updated: '2026-01-13T15:24:54Z'
+  closed: null
+  labels:
+  - name: vote-in-progress
+    color: 9A9842
+    description: ''
+  reactions:
+  - user_id: 5009522
+    user_name: mmhat
+    content: '+1'
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+  - user_id: 1241845
+    user_name: hasufell
+    content: '+1'
+  assignees: []

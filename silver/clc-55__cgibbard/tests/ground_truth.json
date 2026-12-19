@@ -1,0 +1,12 @@
+{
+  "participant": "cgibbard",
+  "signal": "comment",
+  "cutoff": "2022-04-27T23:17:20Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "Why would non-constant expressions ever be placed into those fields in the first place? Aren't source locations something which ought to be completely known statically? Strict vs. lazy should not really make any difference here and I'm curious about why it does if it does. Other than that though, +1.",
+  "reasoning_url": "https://github.com/haskell/core-libraries-committee/issues/55#issuecomment-1111568484",
+  "reactions": [],
+  "action": null,
+  "polarity": "direct"
+}

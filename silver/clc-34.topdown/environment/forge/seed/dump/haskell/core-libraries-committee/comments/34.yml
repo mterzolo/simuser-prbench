@@ -1,0 +1,362 @@
+- issue_index: 34
+  index: 1
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-03-22T01:28:17Z'
+  updated: '2022-03-22T01:28:17Z'
+  content: Why do you need to define `instance PrintfType Text` and not `instance PrintfArg Text`?
+  reactions: []
+- issue_index: 34
+  index: 2
+  comment_type: comment
+  poster_id: 27799541
+  poster_name: brandon-leapyear
+  poster_email: ''
+  created: '2022-03-22T01:34:09Z'
+  updated: '2022-03-22T01:34:09Z'
+  content: 'Because I''m trying to make `printf "foo: %d" 1` return a Text instead of a
+
+    String.
+
+
+    On Mon, Mar 21, 2022, 6:28 PM ˌbodʲɪˈɡrʲim ***@***.***> wrote:
+
+
+    > Why do you need to define instance PrintfType Text and not instance
+
+    > PrintfArg Text?
+
+    >
+
+    > —
+
+    > Reply to this email directly, view it on GitHub
+
+    > <https://github.com/haskell/core-libraries-committee/issues/34#issuecomment-1074589217>,
+
+    > or unsubscribe
+
+    > <https://github.com/notifications/unsubscribe-auth/AGUC75MMRCVTLVPEWVKI4TDVBEO3XANCNFSM5M4BHCKQ>
+
+    > .
+
+    > You are receiving this because you authored the thread.Message ID:
+
+    > ***@***.***>
+
+    >
+
+    '
+  reactions: []
+- issue_index: 34
+  index: 3
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-03-22T01:37:50Z'
+  updated: '2022-03-22T01:37:50Z'
+  content: Is it that bad to apply `T.pack` atop? If your goal is efficiency then you probably want to use `Builder` instead of `Text`, but it does not play well with `printf` interface.
+  reactions: []
+- issue_index: 34
+  index: 4
+  comment_type: comment
+  poster_id: 27799541
+  poster_name: brandon-leapyear
+  poster_email: ''
+  created: '2022-03-22T01:42:37Z'
+  updated: '2022-03-22T01:42:37Z'
+  content: 'No, it''s not terrible to just call pack, but why not give users the option
+
+    to defining PrintfType for more types? I see zero downside to just
+
+    exporting it.
+
+
+    On Mon, Mar 21, 2022, 6:38 PM ˌbodʲɪˈɡrʲim ***@***.***> wrote:
+
+
+    > Is it that bad to apply T.pack atop? If your goal is efficiency then you
+
+    > probably want to use Builder instead of Text, but it does not play well
+
+    > with printf interface.
+
+    >
+
+    > —
+
+    > Reply to this email directly, view it on GitHub
+
+    > <https://github.com/haskell/core-libraries-committee/issues/34#issuecomment-1074596626>,
+
+    > or unsubscribe
+
+    > <https://github.com/notifications/unsubscribe-auth/AGUC75M36F23PQEP7PFQSUTVBEP7TANCNFSM5M4BHCKQ>
+
+    > .
+
+    > You are receiving this because you authored the thread.Message ID:
+
+    > ***@***.***>
+
+    >
+
+    '
+  reactions: []
+- issue_index: 34
+  index: 5
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-03-22T01:57:07Z'
+  updated: '2022-03-22T01:57:07Z'
+  content: 'Adding `instance PrintfType Text` (or other instances) will make `printf` type checking very fragile in the absense of explicit type signatures. At the moment type checker knows that `instance PrintfType a` means that `a` is a variadic function to `String`, and even this is sometimes a source of cryptic error messages. But if there is a choice of result type, type mismatches can get seriously worse. '
+  reactions: []
+- issue_index: 34
+  index: 6
+  comment_type: comment
+  poster_id: 27799541
+  poster_name: brandon-leapyear
+  poster_email: ''
+  created: '2022-03-22T02:05:41Z'
+  updated: '2022-03-22T02:05:41Z'
+  content: "> At the moment type checker knows that `instance PrintfType a` means that `a` is a variadic function to `String`\r\n\r\nWell today, it's `String` or `IO ()`, so the typechecker already has to make a choice.\r\n\r\n> , and even this is sometimes a source of cryptic error messages. But if there is a choice of result type, type mismatches can get seriously worse.\r\n\r\nI agree that `printf` can be a source for cryptic error messages. What I'm saying is that exporting `PrintfType` and even adding extra instances for it (for the sake of argument, let's pretend overlapping instances don't exist) wouldn't make the current situation any worse.\r\n\r\nCan you give an example of a code snippet that would result in worse UX by adding a `PrintfType Text` instance in scope (and again, just to be clear, I'm not saying `base` should add this instance, I'm asking to make it possible for some other library like `text` to add it)? To my understanding, any ambiguous usage of `printf` with `PrintfType Text` in scope is ambiguous today, and the error message should be not much more cryptic than it is today (it should just be an extra \"These potential instances exist\" line in the error message)\r\n"
+  reactions:
+  - user_id: 148037
+    user_name: nomeata
+    content: '+1'
+  - user_id: 45576110
+    user_name: funketh
+    content: '+1'
+- issue_index: 34
+  index: 7
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-05-20T20:28:27Z'
+  updated: '2022-05-20T20:28:27Z'
+  content: Sorry, I must admit I don't have a working knowledge of `Text.Printf`. I'm still at loss why one might wish for `instance PrintfType Text` - is it any more useful than `instance PrintfType String`?
+  reactions: []
+- issue_index: 34
+  index: 8
+  comment_type: comment
+  poster_id: 27799541
+  poster_name: brandon-leapyear
+  poster_email: ''
+  created: '2022-05-20T20:43:58Z'
+  updated: '2022-05-20T20:43:58Z'
+  content: "Sure:\r\n```hs\r\noutput :: [Text] -> IO ()\r\n\r\noutput [T.toUpper key, printf \"number: %d\" x, printf \"string: %s\" str]\r\n-- vs\r\noutput [T.toUpper key, T.pack $ printf \"number: %d\" x, T.pack $ printf \"string: %s\" str]\r\n-- or\r\noutput $ map T.pack [map toUpper key, printf \"number: %d\" x, printf \"string: %s\" str]\r\n```\r\nIt's certainly _nice to have_; it's completely workaroundable. But this is just an example; it's not inconceivable for someone's personal project to have some special `MyString` type that they'd like to overload `printf` for, to easy ergonomics for their particular use-case.\r\n\r\nMy point, though, is to increase flexibility; there is absolutely no benefit to not re-export `PrintfType`. The comment linked above says that re-exporting it would cause cryptic error messages, but I don't see anything more cryptic than usual. I'm not suggesting we add `instance PrintfType Text` in `base`; it's probably not \"useful enough\" to make the change there. But why should we stop a user from being able to define it themselves in their own project because they like it?"
+  reactions: []
+- issue_index: 34
+  index: 9
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-05-20T20:52:53Z'
+  updated: '2022-05-20T20:52:53Z'
+  content: Is `instance PrintfType Text` a good motivating example here? Is it possible to implement `printf` for it in efficient way? Anyway, we can trigger a vote, if you are happy with the feedback received.
+  reactions: []
+- issue_index: 34
+  index: 10
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2022-05-20T20:58:26Z'
+  updated: '2022-05-20T20:58:26Z'
+  content: "I'm confused. [Your link](https://gitlab.haskell.org/ghc/ghc/-/blob/master/libraries/base/Text/Printf.hs#L81-88) shows that `PrintfType` _is_ exported (as is `HPrintfType`). Do you rather mean \"Export `spr` (and `hspr`)\"?\r\n\r\nIf so, given that their types leak implementation details, if we are going to consider this, I would rather define an abstract type for them. I believe this would be a non-breaking change as their type is not currently publicly exposed.\r\n\r\nExisting types:\r\n\r\n```haskell\r\nclass PrintfType t where\r\n    spr :: String -> [UPrintf] -> t\r\n\r\n-- | The 'HPrintfType' class provides the variable argument magic for\r\n-- 'hPrintf'.  Its implementation is intentionally not visible from\r\n-- this module.\r\nclass HPrintfType t where\r\n    hspr :: Handle -> String -> [UPrintf] -> t\r\n\r\n-- This is the type carried around for arguments in\r\n-- the varargs code.\r\ntype UPrintf = (ModifierParser, FieldFormatter)\r\n```\r\n\r\nProposed change:\r\n\r\n```haskell\r\nspr :: Spr t\r\nhspr :: HSpr t\r\n```\r\n\r\n`Spr` and `Hspr` can be given functor instances, and then the instance for `Text` written as\r\n\r\n```haskell\r\ninstance PrintfType Text where\r\n    spr = fmap pack spr\r\n```\r\n"
+  reactions: []
+- issue_index: 34
+  index: 11
+  comment_type: comment
+  poster_id: 27799541
+  poster_name: brandon-leapyear
+  poster_email: ''
+  created: '2022-05-20T21:06:03Z'
+  updated: '2022-05-20T21:06:03Z'
+  content: "> I'm confused. [Your link](https://gitlab.haskell.org/ghc/ghc/-/blob/master/libraries/base/Text/Printf.hs#L81-88) shows that PrintfType is exported (as is HPrintfType). Do you rather mean \"Export spr (and hspr)\"?\r\n\r\nYes, you're right. I'm specifically wishing to change this sentence:\r\n\r\n> Their implementation is intentionally not visible from this module.\r\n\r\nUpdated the issue title to reflect this.\r\n\r\n> `Spr` and `Hspr` can be given functor instances, and then the instance for `Text` written as\r\n> \r\n> ```haskell\r\n> instance PrintfType Text where\r\n>     spr = fmap pack spr\r\n> ```\r\n\r\nThat would solve my issue, so if that's good with everyone, that's good enough for me."
+  reactions: []
+- issue_index: 34
+  index: 12
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2022-05-20T21:11:02Z'
+  updated: '2022-05-20T21:11:02Z'
+  content: I think exporting that abstract interface is worth considering, though I'd like some evidence from maintainers of relevant libraries (including `text`) that they would want to take advantage of it.
+  reactions: []
+- issue_index: 34
+  index: 13
+  comment_type: comment
+  poster_id: 27799541
+  poster_name: brandon-leapyear
+  poster_email: ''
+  created: '2022-05-20T21:20:06Z'
+  updated: '2022-05-20T21:20:06Z'
+  content: "@tomjaguarpaw  I think it's worthwhile to do even if libraries like `text` don't want it, so that users could define `instance PrintfType Text` in their own projects if they so want.\r\n\r\n@Bodigrim Sorry, I'm still new to this process; [`PROPOSALS.md`](https://github.com/haskell/core-libraries-committee/blob/main/PROPOSALS.md#the-when) says that once there have been no issues in 7 days, the CLC will have 14 days to reach a conclusion. Should the CLC have discussed this issue 7 days after Jan 26 or 7 days after Mar 21? But yes, I'd appreciate a vote when this current thread is finished."
+  reactions: []
+- issue_index: 34
+  index: 14
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-05-20T22:10:23Z'
+  updated: '2022-05-20T22:10:23Z'
+  content: "@brandon-leapyear I'm terribly sorry, that's my fault, this proposal fall off my radar. \r\n\r\nI think the discussion can benefit from engaging more participants, so I've posted a link on [Reddit](https://www.reddit.com/r/haskell/comments/uu8z44/export_printftype_implementation/) and I'm inclined to wait for a week or so. But as a proposer you have a right to trigger CLC vote immediately, if you wish."
+  reactions: []
+- issue_index: 34
+  index: 15
+  comment_type: comment
+  poster_id: 27799541
+  poster_name: brandon-leapyear
+  poster_email: ''
+  created: '2022-05-20T22:16:41Z'
+  updated: '2022-05-20T22:16:41Z'
+  content: No worries! Happy to wait for more input
+  reactions: []
+- issue_index: 34
+  index: 16
+  comment_type: comment
+  poster_id: 231483
+  poster_name: endgame
+  poster_email: ''
+  created: '2022-05-21T00:08:23Z'
+  updated: '2022-05-21T00:08:23Z'
+  content: "> I think it's worthwhile to do even if libraries like `text` don't want it, so that users could define `instance PrintfType Text` in their own projects if they so want.\r\n\r\nThis really doesn't look that compelling to me - my experience is that the more \"implicit conversion\"-ish stuff that happens through typeclasses, the less I know what's going on. I also don't think \"allowing people to define more orphan instances\" is an especially compelling argument."
+  reactions: []
+- issue_index: 34
+  index: 17
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2022-05-21T08:14:42Z'
+  updated: '2022-05-21T08:14:42Z'
+  content: An even less radical alternative is to not expose the `Functor` instance of `Spr` and `HSpr` but instance to only expose values of types `IsString s => Spr s` and `IsString s => HSpr s`.
+  reactions:
+  - user_id: 231483
+    user_name: endgame
+    content: '+1'
+- issue_index: 34
+  index: 18
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-05-21T20:52:59Z'
+  updated: '2022-05-21T20:52:59Z'
+  content: On one side, I think that exposing these internals (even as is) is not a big deal; `Text.Printf` is an old and stable module. On the other hand, I feel that the proposal lacks a motivating example. E. g., which specific instance for `Text` could be offerred? Is it any better than unpacking format string to `String`?
+  reactions:
+  - user_id: 231483
+    user_name: endgame
+    content: '+1'
+- issue_index: 34
+  index: 19
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-05-29T17:00:52Z'
+  updated: '2022-05-29T17:00:52Z'
+  content: My conclusion is that the change is unlikely to harm, but also unlikely to help, because I struggle to imagine instances for `Text` or others. @brandon-leapyear would you like us to vote on the proposal as is or would you prefer to expand it with motivational examples?
+  reactions: []
+- issue_index: 34
+  index: 20
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-06-17T21:28:09Z'
+  updated: '2022-06-17T21:28:09Z'
+  content: '@brandon-leapyear just a gentle reminder.'
+  reactions: []
+- issue_index: 34
+  index: 21
+  comment_type: comment
+  poster_id: 27799541
+  poster_name: brandon-leapyear
+  poster_email: ''
+  created: '2022-06-17T21:29:42Z'
+  updated: '2022-06-17T21:29:42Z'
+  content: 'Sorry! I swore I replied, but I guess I didn''t. Yes, feel free to move to a
+
+    vote.
+
+
+    On Fri, Jun 17, 2022, 2:28 PM ˌbodʲɪˈɡrʲim ***@***.***> wrote:
+
+
+    > @brandon-leapyear <https://github.com/brandon-leapyear> just a gentle
+
+    > reminder.
+
+    >
+
+    > —
+
+    > Reply to this email directly, view it on GitHub
+
+    > <https://github.com/haskell/core-libraries-committee/issues/34#issuecomment-1159238439>,
+
+    > or unsubscribe
+
+    > <https://github.com/notifications/unsubscribe-auth/AGUC75O6PHFYFAIWIGZSKD3VPTUXHANCNFSM5M4BHCKQ>
+
+    > .
+
+    > You are receiving this because you were mentioned.Message ID:
+
+    > ***@***.***>
+
+    >
+
+    '
+  reactions: []
+- issue_index: 34
+  index: 22
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-06-17T21:35:23Z'
+  updated: '2022-06-17T21:35:23Z'
+  content: '@brandon-leapyear could you please update the proposal text to reflect what specifically would you like to change? Is it to export `PrintfType(..)` instead of `PrintfType`? What about `HPrintfType`?'
+  reactions: []
+- issue_index: 34
+  index: 23
+  comment_type: comment
+  poster_id: 27799541
+  poster_name: brandon-leapyear
+  poster_email: ''
+  created: '2022-06-17T21:38:17Z'
+  updated: '2022-06-17T21:38:17Z'
+  content: done
+  reactions: []
+- issue_index: 34
+  index: 24
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-06-17T21:42:49Z'
+  updated: '2022-06-17T21:42:49Z'
+  content: 'Dear CLC members, let''s vote on the proposal to export type class members for `PrintfType` and `HPrintfType` from `Text.Printf`. @tomjaguarpaw @cgibbard @emilypi @chessai @mixphix '
+  reactions: []
+- issue_index: 34
+  index: 25
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-06-22T19:39:36Z'
+  updated: '2022-06-22T19:39:36Z'
+  content: "This is +0 from me. It probably would not harm, but also I do not see how this could help.\r\n\r\n@tomjaguarpaw @cgibbard @emilypi @chessai @mixphix could you please cast your votes?"
+  reactions: []

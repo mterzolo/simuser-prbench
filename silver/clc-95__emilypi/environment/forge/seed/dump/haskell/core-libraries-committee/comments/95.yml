@@ -1,0 +1,63 @@
+- issue_index: 95
+  index: 1
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2022-10-05T15:24:08Z'
+  updated: '2022-10-05T15:24:08Z'
+  content: MR https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9112
+  reactions: []
+- issue_index: 95
+  index: 2
+  comment_type: comment
+  poster_id: 501854
+  poster_name: monoidal
+  poster_email: ''
+  created: '2022-10-17T00:09:36Z'
+  updated: '2022-10-17T00:09:36Z'
+  content: "Could you explain the motivation more? In the MR the module `GHC.Base` already imports `stimesIdempotentMonoid` and adding an additional import of the simpler function `stimesIdempotent` shouldn't change much. Or am I missing something?\r\n\r\nLooks like the default was changed in https://github.com/ekmett/semigroups/commit/bb03b9365a5708ec382f7d8ec3f37000e201fa67. I guess it was for consistency with other semigroup instances (like `Last a` or `Min a`), where it makes more sense to fail for n <= 0 than to return `x`.\r\n\r\n>  An alternative is to change `stimes @()` to also fail for non-positive integral values.\r\n\r\n`()` forms a group (like `Sum a`) so it makes sense to support negative exponents. For `Void`, there's no neutral element and this reasoning is shakier.\r\n\r\nThis proposal is just trading one `_|_` for another `_|_` - I'm not objecting, just poking at the design space."
+  reactions: []
+- issue_index: 95
+  index: 3
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2022-10-17T07:55:35Z'
+  updated: '2022-10-17T07:55:35Z'
+  content: "> In the MR the module GHC.Base already imports stimesIdempotentMonoid and adding an additional import of the simpler function stimesIdempotent shouldn't change much. \r\n\r\nYes. That's what I ended up doing in other branch for now\r\n\r\n> This proposal is just trading one _|_ for another _|_ \r\n\r\nYes. But the `_|_ :: Void` is probably more interesting than `-1 :: Natural`. "
+  reactions: []
+- issue_index: 95
+  index: 4
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-10-17T17:57:36Z'
+  updated: '2022-10-17T17:57:36Z'
+  content: 'I''m mildly in favor: trading one bottom for another makes the change non-breaking (anything which was not broken before) and `stimes = const id` should generate slightly less code than `stimesIdempotent` with two branches.'
+  reactions:
+  - user_id: 304657
+    user_name: ekmett
+    content: '+1'
+- issue_index: 95
+  index: 5
+  comment_type: comment
+  poster_id: 304657
+  poster_name: ekmett
+  poster_email: ''
+  created: '2022-10-17T20:24:31Z'
+  updated: '2022-10-17T20:24:31Z'
+  content: no objection here
+  reactions: []
+- issue_index: 95
+  index: 6
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-10-21T21:27:06Z'
+  updated: '2022-10-21T21:27:06Z'
+  content: "Dear CLC members, let's vote on the proposal to change `stimes @Void n x` to be simply `x` instead of calling [`stimesIdempotent`](https://hackage.haskell.org/package/base-4.17.0.0/docs/src/Data.Semigroup.Internal.html#stimesIdempotent) (which throws an error when `n <= 0`). @tomjaguarpaw @cgibbard @chessai @emilypi @mixphix \r\n\r\n----\r\n\r\n+1 from me."
+  reactions: []

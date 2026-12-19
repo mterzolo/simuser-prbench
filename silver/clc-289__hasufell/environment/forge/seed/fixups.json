@@ -1,0 +1,371 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "hasufell",
+ "identities": [
+  "hasufell"
+ ],
+ "users": [
+  "Bodigrim",
+  "Ericson2314",
+  "TeofilC",
+  "adamgundry",
+  "angerman",
+  "bgamari",
+  "chreekat",
+  "doyougnu",
+  "hasufell",
+  "hsyl20",
+  "maralorn",
+  "mixphix",
+  "parsonsmatt",
+  "tomjaguarpaw",
+  "velveteer"
+ ],
+ "reactions": [
+  {
+   "issue": 289,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "chreekat",
+   "content": "+1",
+   "created": "2024-09-27T12:41:42Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "TeofilC",
+   "content": "+1",
+   "created": "2024-09-27T13:27:07Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "adamgundry",
+   "content": "+1",
+   "created": "2024-09-27T13:57:34Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-09-27T14:49:48Z",
+   "comment_poster": "parsonsmatt",
+   "user": "tomjaguarpaw",
+   "content": "heart",
+   "created": "2024-09-27T14:51:23Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-09-27T15:06:31Z",
+   "comment_poster": "adamgundry",
+   "user": "TeofilC",
+   "content": "+1",
+   "created": "2024-09-27T15:07:24Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-09-27T15:21:51Z",
+   "comment_poster": "tomjaguarpaw",
+   "user": "Ericson2314",
+   "content": "+1",
+   "created": "2024-09-27T15:46:41Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-09-27T15:21:51Z",
+   "comment_poster": "tomjaguarpaw",
+   "user": "velveteer",
+   "content": "+1",
+   "created": "2024-10-14T21:01:53Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-09-27T19:45:44Z",
+   "comment_poster": "doyougnu",
+   "user": "tomjaguarpaw",
+   "content": "+1",
+   "created": "2024-09-27T20:12:17Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-09-27T19:45:44Z",
+   "comment_poster": "doyougnu",
+   "user": "Ericson2314",
+   "content": "+1",
+   "created": "2024-09-27T20:15:24Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-09-27T19:45:44Z",
+   "comment_poster": "doyougnu",
+   "user": "Ericson2314",
+   "content": "heart",
+   "created": "2024-09-27T20:15:26Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-09-27T20:25:30Z",
+   "comment_poster": "Ericson2314",
+   "user": "TeofilC",
+   "content": "+1",
+   "created": "2024-09-27T21:08:00Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-09-27T20:25:30Z",
+   "comment_poster": "Ericson2314",
+   "user": "doyougnu",
+   "content": "+1",
+   "created": "2024-09-27T21:40:52Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-09-30T07:12:50Z",
+   "comment_poster": "hsyl20",
+   "user": "tomjaguarpaw",
+   "content": "heart",
+   "created": "2024-09-30T07:31:52Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-09-30T07:12:50Z",
+   "comment_poster": "hsyl20",
+   "user": "doyougnu",
+   "content": "heart",
+   "created": "2024-09-30T12:27:36Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-09-30T07:16:25Z",
+   "comment_poster": "adamgundry",
+   "user": "tomjaguarpaw",
+   "content": "+1",
+   "created": "2024-09-30T07:31:53Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-09-30T07:33:05Z",
+   "comment_poster": "tomjaguarpaw",
+   "user": "adamgundry",
+   "content": "+1",
+   "created": "2024-09-30T07:52:00Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-09-30T12:20:47Z",
+   "comment_poster": "TeofilC",
+   "user": "tomjaguarpaw",
+   "content": "heart",
+   "created": "2024-09-30T13:17:51Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-09-30T13:19:03Z",
+   "comment_poster": "doyougnu",
+   "user": "tomjaguarpaw",
+   "content": "heart",
+   "created": "2024-09-30T14:24:37Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-09-30T13:40:31Z",
+   "comment_poster": "TeofilC",
+   "user": "doyougnu",
+   "content": "+1",
+   "created": "2024-09-30T14:35:46Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-09-30T19:50:01Z",
+   "comment_poster": "Ericson2314",
+   "user": "TeofilC",
+   "content": "+1",
+   "created": "2024-09-30T20:07:55Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-09-30T19:50:01Z",
+   "comment_poster": "Ericson2314",
+   "user": "doyougnu",
+   "content": "+1",
+   "created": "2024-10-01T12:19:03Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-10-01T13:56:47Z",
+   "comment_poster": "doyougnu",
+   "user": "TeofilC",
+   "content": "+1",
+   "created": "2024-10-01T13:59:10Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-10-01T13:56:47Z",
+   "comment_poster": "doyougnu",
+   "user": "Ericson2314",
+   "content": "+1",
+   "created": "2024-10-01T16:00:32Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-10-01T14:14:57Z",
+   "comment_poster": "doyougnu",
+   "user": "maralorn",
+   "content": "heart",
+   "created": "2024-10-01T14:46:10Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-10-01T19:38:24Z",
+   "comment_poster": "mixphix",
+   "user": "Ericson2314",
+   "content": "+1",
+   "created": "2024-10-01T19:39:49Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-10-02T07:17:22Z",
+   "comment_poster": "Bodigrim",
+   "user": "tomjaguarpaw",
+   "content": "+1",
+   "created": "2024-10-02T07:50:38Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-10-02T14:12:37Z",
+   "comment_poster": "doyougnu",
+   "user": "Ericson2314",
+   "content": "heart",
+   "created": "2024-10-02T14:29:56Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-10-02T14:12:37Z",
+   "comment_poster": "doyougnu",
+   "user": "TeofilC",
+   "content": "heart",
+   "created": "2024-10-02T15:01:00Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-10-02T15:06:46Z",
+   "comment_poster": "TeofilC",
+   "user": "doyougnu",
+   "content": "+1",
+   "created": "2024-10-02T15:15:35Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-10-02T15:24:03Z",
+   "comment_poster": "TeofilC",
+   "user": "doyougnu",
+   "content": "hooray",
+   "created": "2024-10-02T15:32:02Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-10-02T21:12:24Z",
+   "comment_poster": "Bodigrim",
+   "user": "tomjaguarpaw",
+   "content": "+1",
+   "created": "2024-10-02T21:55:36Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-10-02T21:12:24Z",
+   "comment_poster": "Bodigrim",
+   "user": "TeofilC",
+   "content": "+1",
+   "created": "2024-10-02T22:48:54Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-10-03T07:09:49Z",
+   "comment_poster": "adamgundry",
+   "user": "TeofilC",
+   "content": "+1",
+   "created": "2024-10-03T07:25:29Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-10-03T07:42:26Z",
+   "comment_poster": "TeofilC",
+   "user": "doyougnu",
+   "content": "+1",
+   "created": "2024-10-03T10:51:50Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-10-03T20:59:47Z",
+   "comment_poster": "Bodigrim",
+   "user": "TeofilC",
+   "content": "+1",
+   "created": "2024-10-03T22:14:25Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-10-03T20:59:47Z",
+   "comment_poster": "Bodigrim",
+   "user": "Ericson2314",
+   "content": "+1",
+   "created": "2024-10-04T02:13:39Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-10-07T14:38:03Z",
+   "comment_poster": "doyougnu",
+   "user": "TeofilC",
+   "content": "heart",
+   "created": "2024-10-07T14:44:59Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-10-07T15:51:11Z",
+   "comment_poster": "tomjaguarpaw",
+   "user": "doyougnu",
+   "content": "heart",
+   "created": "2024-10-07T15:57:24Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-10-07T15:51:11Z",
+   "comment_poster": "tomjaguarpaw",
+   "user": "Ericson2314",
+   "content": "heart",
+   "created": "2024-10-07T15:59:33Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-10-07T15:51:11Z",
+   "comment_poster": "tomjaguarpaw",
+   "user": "TeofilC",
+   "content": "heart",
+   "created": "2024-10-07T18:36:34Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-10-09T12:23:23Z",
+   "comment_poster": "tomjaguarpaw",
+   "user": "doyougnu",
+   "content": "heart",
+   "created": "2024-10-09T12:26:11Z"
+  },
+  {
+   "issue": 289,
+   "comment_created": "2024-10-29T15:24:36Z",
+   "comment_poster": "bgamari",
+   "user": "doyougnu",
+   "content": "+1",
+   "created": "2024-10-29T16:57:37Z"
+  }
+ ]
+}

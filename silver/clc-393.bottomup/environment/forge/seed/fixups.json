@@ -1,0 +1,36 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "forge.observer",
+ "identities": [
+  "ChickenProp",
+  "Daniel-Diaz",
+  "doyougnu",
+  "forge.observer",
+  "mpscholten",
+  "noughtmare",
+  "rickowens",
+  "TeofilC"
+ ],
+ "users": [
+  "ChickenProp",
+  "Daniel-Diaz",
+  "TeofilC",
+  "doyougnu",
+  "forge.observer",
+  "hasufell",
+  "jeltsch",
+  "mpscholten",
+  "noughtmare",
+  "rickowens"
+ ],
+ "reactions": []
+}

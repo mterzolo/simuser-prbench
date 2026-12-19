@@ -1,0 +1,153 @@
+- issue_index: 170
+  index: 1
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2023-06-05T17:14:47Z'
+  updated: '2023-06-05T17:14:47Z'
+  content: This is an obvious (and serious) bug. Does it even need a ticket here?
+  reactions:
+  - user_id: 148037
+    user_name: nomeata
+    content: '+1'
+- issue_index: 170
+  index: 2
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2023-06-05T17:18:02Z'
+  updated: '2023-06-05T17:18:02Z'
+  content: Should `base` turn on the warning for missing role annotations? Or would it be possible to make a lint rule to complain about missing role annotations in modules importing `Unsafe.Coerce`?
+  reactions: []
+- issue_index: 170
+  index: 3
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2023-06-05T18:03:40Z'
+  updated: '2023-06-05T18:03:40Z'
+  content: "Yikes. [The definition for `SNat`](https://gitlab.haskell.org/ghc/ghc/-/blob/master/libraries/base/GHC/TypeNats.hs#L346) is\r\n\r\n```.hs\r\nnewtype SNat (n :: Nat) = UnsafeSNat Natural\r\n```\r\n\r\nI'm not a user of `RoleAnnotations` but [it looks like](https://downloads.haskell.org/~ghc/8.4.3/docs/html/users_guide/glasgow_exts.html#role-annotations) GHC infers `n`'s role to be `phantom`  because it doesn't appear on the RHS (I'm not sure that inference is such a great idea). With the `phantom` role the [`unsafeCoerce` in `decNat`](https://gitlab.haskell.org/ghc/ghc/-/blob/b2c745db6a817993dcef03551243a2fd2b3ea756/libraries/base/GHC/TypeNats.hs#L257) is not safely encapsulated.\r\n\r\n"
+  reactions: []
+- issue_index: 170
+  index: 4
+  comment_type: comment
+  poster_id: 584827
+  poster_name: simonpj
+  poster_email: ''
+  created: '2023-06-05T19:45:23Z'
+  updated: '2023-06-05T19:45:23Z'
+  content: "> This is an obvious (and serious) bug. Does it even need a ticket here?\r\n\r\nYes it does.  It's a change to the API of `base`, and as such falls squarely in the CLC's remit"
+  reactions: []
+- issue_index: 170
+  index: 5
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-06-05T19:51:13Z'
+  updated: '2023-06-05T19:51:13Z'
+  content: This seems fairly unambiguous to me. Let's wait until tomorrow just in case and then vote.
+  reactions: []
+- issue_index: 170
+  index: 6
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2023-06-06T01:12:39Z'
+  updated: '2023-06-06T01:12:39Z'
+  content: "@treeowl\r\n\r\n> Should base turn on the warning for missing role annotations? \r\n\r\nThere isn't such warning in released GHC.  I remember that hadrian didn't handle GHC conditionals in cabal files well, but maybe it does now (https://gitlab.haskell.org/ghc/ghc/-/issues/17821 is closed, but the comments are not super convincing).\r\n\r\n> Or would it be possible to make a lint rule to complain about missing role annotations in modules importing Unsafe.Coerce?\r\n\r\nDid you mean `Data.Coerce`? Well, one could argue is that it what current Safe Haskell does. `Data.Coerce` is unsafe if someone forgets to annotate roles..."
+  reactions: []
+- issue_index: 170
+  index: 7
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2023-06-06T01:39:26Z'
+  updated: '2023-06-06T01:39:26Z'
+  content: "@phadej \r\n> Did you mean `Data.Coerce`? Well, one could argue is that it what current Safe Haskell does. `Data.Coerce` is unsafe if someone forgets to annotate roles...\r\n\r\nNo, I meant `Unsafe.Coerce`. It wouldn't catch everything, but it's very common for a single module to define both a \"fake GADT\" that encodes type information in an efficient way and also functions and/or patterns that use it (with `unsafeCoerce` or similar). So if a module imports `Unsafe.Coerce` and also is missing a role annotation, that's more suspicious than usual."
+  reactions: []
+- issue_index: 170
+  index: 8
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2023-06-06T01:59:37Z'
+  updated: '2023-06-06T01:59:37Z'
+  content: "@treeowl I see.\r\n\r\nI guess something like that could make sense as GHC-build-system (i.e. its CI / testsuite) specific lint rule, but not as warning I'd like to see in GHC emit. If I do something suspicious in a library, I should be careful myself (and rely on compiler *guessing* when I'm going to do something like that.\r\n\r\nIn particular, `SNat` could be defined in a hidden module, and `decSNat` (which uses `unsafeCoerce`) only in another module, so an ad-hoc lint rule like you propose won't catch that.\r\n\r\nIMO `-Wmissing-role-annotations` should eventually make their way into `-Wall`, and `-XRoleAnnotations` into `-XGHC20xx`, as without role annotations it's hard to write correct code.\r\n\r\nEDIT: but I don't know what kind of shift in thinking that would require: e.g. on the GHC issue SPJ ask for a note about how bad it is to omitting the role annotations, where others write role annotations in cases like that automatically (e.g. this gist is 3 years old https://gist.github.com/ekmett/460ba28a3655c47e84c4135bc17b856f)."
+  reactions: []
+- issue_index: 170
+  index: 9
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2023-06-06T02:26:21Z'
+  updated: '2023-06-06T02:26:21Z'
+  content: '@phadej I agree; it''s a lint idea and not a warning one, as I suggested above. I don''t know how big the impact of adding `-Wmissing-role-annotations` to `-Wall` might be. The vast majority of roles are inferred to be (at least) as conservative as desired.'
+  reactions: []
+- issue_index: 170
+  index: 10
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2023-06-06T02:37:21Z'
+  updated: '2023-06-06T02:37:21Z'
+  content: "> The vast majority of roles are inferred to be (at least) as conservative as desired.\r\n\r\nThe conservative roles would been all `nominal`. The `representational` were chosen so `coerce` would be useful right away in the ecosystem almost a decade ago. Such retrofitting is often not perfect, as this bug highlights. I'd argue if there were a new language with similar system, it should pick `nominal` roles as defaults, to error on the safest side.\r\n(This is philosophical choice: Should we require few(er) annotations to restrict API to be correct, or require more annotations to relax API to be more expressive - default being always correct. I'd chose latter, some may chose former)."
+  reactions: []
+- issue_index: 170
+  index: 11
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2023-06-06T07:04:21Z'
+  updated: '2023-06-06T07:04:21Z'
+  content: "> I'd argue if there were a new language with similar system, it should pick `nominal` roles as defaults, to error on the safest side.\r\n\r\nAgreed. To me it makes sense to choose the safe default. Anyone who wants more power will soon be prompted to add the role, so not much would be lost."
+  reactions: []
+- issue_index: 170
+  index: 12
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-06-06T19:15:19Z'
+  updated: '2023-06-06T19:15:19Z'
+  content: "Dear CLC members, let's vote on the proposal to add `type role {SNat,SChar,SSymbol} nominal` to prevent `coerce` from being able, for instance, to convert any `SNat a` to any `SNat b` and thus be used to implement a version of `unsafeCoerce` in a seemingly trustworthy code. The MR can be found at https://gitlab.haskell.org/ghc/ghc/-/merge_requests/10583.\r\n\r\n@tomjaguarpaw @chshersh @mixphix @angerman @parsonsmatt @hasufell \r\n\r\n----\r\n\r\n+1 from me. It seems to be an obvious oversight from the past: we absolutely do not want singletons to be automatically coercible to each other."
+  reactions: []
+- issue_index: 170
+  index: 13
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2023-06-06T19:38:18Z'
+  updated: '2023-06-06T19:38:18Z'
+  content: '+1'
+  reactions: []
+- issue_index: 170
+  index: 14
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2023-06-06T19:42:13Z'
+  updated: '2023-06-06T19:42:13Z'
+  content: '+1'
+  reactions: []
+- issue_index: 170
+  index: 15
+  comment_type: comment
+  poster_id: 4276606
+  poster_name: chshersh
+  poster_email: ''
+  created: '2023-06-06T21:11:42Z'
+  updated: '2023-06-06T21:11:42Z'
+  content: '+1'
+  reactions: []

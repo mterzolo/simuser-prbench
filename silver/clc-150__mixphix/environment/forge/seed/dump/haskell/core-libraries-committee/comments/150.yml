@@ -1,0 +1,244 @@
+- issue_index: 150
+  index: 1
+  comment_type: comment
+  poster_id: 29253044
+  poster_name: Kleidukos
+  poster_email: ''
+  created: '2023-03-21T13:33:25Z'
+  updated: '2023-03-21T13:33:25Z'
+  content: I'm not CLC and this is a fairly naive question so feel free to ignore it, but shouldn't this live under the `Foreign.*` module hierarchy?
+  reactions: []
+- issue_index: 150
+  index: 2
+  comment_type: comment
+  poster_id: 1741327
+  poster_name: JoshMeredith
+  poster_email: ''
+  created: '2023-03-21T13:37:33Z'
+  updated: '2023-03-21T13:37:33Z'
+  content: I think you're right that that's one correct place for it to live, but IMO since it's more about defining functions as a JavaScript "primitive" type, it's good for it to live near `GHC.JS.Prim`.
+  reactions: []
+- issue_index: 150
+  index: 3
+  comment_type: comment
+  poster_id: 4276606
+  poster_name: chshersh
+  poster_email: ''
+  created: '2023-03-22T11:55:57Z'
+  updated: '2023-03-22T11:55:57Z'
+  content: '@JoshMeredith Could you provide motivation for this change? Currently the proposal doesn''t mention why you need to move this module to `base` from `ghcjs-base`.
+
+
+    <hr>
+
+
+    In the context of the current discussion about the `base` split, it looks like the current mood of the crowd is to move GHC internal stuff from `base` somewhere else. And therefore, `ghcjs-base` sounds like the best place to have a module with name like `GHC.JS.Foreign.Callback`.
+
+
+    * https://github.com/haskell/core-libraries-committee/issues/145
+
+
+    If there''re any technical challenges that require to move this module to `base`, I believe @Ericson2314 would love to hear about them.'
+  reactions: []
+- issue_index: 150
+  index: 4
+  comment_type: comment
+  poster_id: 1741327
+  poster_name: JoshMeredith
+  poster_email: ''
+  created: '2023-03-22T12:04:03Z'
+  updated: '2023-03-22T12:04:03Z'
+  content: '`ghcjs-base` as a package existed for GHCJS (forked GHC), and doesn''t support the upstreamed JavaScript backend for GHC - so rather than being a "move" of the module, it''s part of the upstreaming effort of GHCJS into GHC.
+
+
+    While I personally agree with such split-base proposals, the upsteaming began previous to these, and as such we already have a significant proportion of `ghcjs-base` upsteamed - so this proposal seeks to continue the upstreaming and keep the code together.'
+  reactions: []
+- issue_index: 150
+  index: 5
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2023-03-22T12:12:21Z'
+  updated: '2023-03-22T12:12:21Z'
+  content: I agree that the base split shouldn't be a blocker for this. This should be voted on as per the status quo.
+  reactions: []
+- issue_index: 150
+  index: 6
+  comment_type: comment
+  poster_id: 115330
+  poster_name: david-christiansen
+  poster_email: ''
+  created: '2023-03-22T13:51:33Z'
+  updated: '2023-03-22T13:51:33Z'
+  content: This also seems orthogonal to me, based on my understanding of the other proposal.
+  reactions: []
+- issue_index: 150
+  index: 7
+  comment_type: comment
+  poster_id: 1055245
+  poster_name: Ericson2314
+  poster_email: ''
+  created: '2023-03-22T14:04:01Z'
+  updated: '2023-03-22T14:04:01Z'
+  content: 'Yeah this is just an example of the issue that a `ghc-base` is trying to fix: for now this stuff falls under CLC purview for little good reason, but with a split base it could be internal only (at least initially).
+
+
+    Agreed for now just carry on ignoring splitting base, but remember this thing as motivation for split base thereafter.
+
+
+    `ghcjs-base` having a similar name is completely coincidental; it depended on `base` not the other way around.'
+  reactions: []
+- issue_index: 150
+  index: 8
+  comment_type: comment
+  poster_id: 1741327
+  poster_name: JoshMeredith
+  poster_email: ''
+  created: '2023-03-22T14:12:22Z'
+  updated: '2023-03-22T14:12:22Z'
+  content: '> Yeah this is just an example of the issue that a `ghc-base` is trying to fix: for now this stuff falls under CLC purview for little good reason, but with a split base it could be internal only (at least initially).
+
+
+    Yes, I think that the JavaScript modules being conditionally compiled in `base`''s cabal file are somewhat indicative of this being the case.'
+  reactions:
+  - user_id: 1055245
+    user_name: Ericson2314
+    content: heart
+- issue_index: 150
+  index: 9
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-03-26T14:25:31Z'
+  updated: '2023-03-26T14:25:31Z'
+  content: AFAIU we are upstreaming a stable, battle-tested module from `ghcjs-base` to `base` as a part of efforts for JavaScript backend. The module is supposed to used by clients and forms a very `base` functionality for anyone intercting with JS FFI. I think that's fine and happy to +1, but would like to hear from other CLC members.
+  reactions: []
+- issue_index: 150
+  index: 10
+  comment_type: comment
+  poster_id: 1741327
+  poster_name: JoshMeredith
+  poster_email: ''
+  created: '2023-03-28T08:57:14Z'
+  updated: '2023-03-28T08:57:14Z'
+  content: '> [quoted text removed]
+
+
+    It''s critical for Haskell programs.
+
+
+    GHC''s JavaScript backend doesn''t require any of the functionality implemented by this module. Rather, it is an entirely user-facing module that provides users with a way to interact with the browser (and JavaScript libraries in general - given the prevalence of callbacks). To not supply this functionality in `base` would be less ergonomic to most users of the JavaScript backend.
+
+
+    The examples provided in the description are demonstrations of usage in user code.'
+  reactions: []
+- issue_index: 150
+  index: 11
+  comment_type: comment
+  poster_id: 4276606
+  poster_name: chshersh
+  poster_email: ''
+  created: '2023-03-28T10:33:58Z'
+  updated: '2023-03-28T10:33:58Z'
+  content: "@JoshMeredith Thanks for clarifying the motivation behind this change and confirming that this module is indeed for `base` users and not GHC devs \U0001F60C \n\nI'm +1 on this.\n\n<hr>\n\nIn general, it's an interesting design challenge. `base` is a standard Haskell library but GHC has multiple backends nowadays (native, JS, WASM), and different programs targetting different backends need different modules.\n\nI would love to have `base` (or maybe some new `core`) to be something that is portable and works across all backends. So I would love to hear more why having a separate package like `ghcjs-base` with JS only modules is not the way forward.\n\nBut since the transition was already made with `base` having it all, let's not allow perfect be the enemy of good. I'm happy to proceed with the existing approach until we figure out something better."
+  reactions: []
+- issue_index: 150
+  index: 12
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-03-28T19:02:28Z'
+  updated: '2023-03-28T19:02:28Z'
+  content: '> I would love to have `base` (or maybe some new `core`) to be something that is portable and works across all backends. So I would love to hear more why having a separate package like `ghcjs-base` with JS only modules is not the way forward.
+
+
+    I assume the new module is to be guarded by `if arch(javascript)` similar to [existing modules](https://hackage.haskell.org/package/base-4.18.0.0/base.cabal) in `GHC.JS` hierarchy. Thus it is invisible for non-JS users, and JS users can reasonably argue that when `arch(javascript)` this is a very `base` module.'
+  reactions: []
+- issue_index: 150
+  index: 13
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-04-01T23:49:09Z'
+  updated: '2023-04-01T23:49:09Z'
+  content: 'Dear CLC members, any more non-binding opinions on this?
+
+    @hasufell @parsonsmatt @angerman @tomjaguarpaw '
+  reactions: []
+- issue_index: 150
+  index: 14
+  comment_type: comment
+  poster_id: 40449
+  poster_name: angerman
+  poster_email: ''
+  created: '2023-04-02T03:55:44Z'
+  updated: '2023-04-02T03:55:44Z'
+  content: '+1'
+  reactions: []
+- issue_index: 150
+  index: 15
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2023-04-02T05:40:55Z'
+  updated: '2023-04-02T05:40:55Z'
+  content: '+1'
+  reactions: []
+- issue_index: 150
+  index: 16
+  comment_type: comment
+  poster_id: 1741327
+  poster_name: JoshMeredith
+  poster_email: ''
+  created: '2023-04-03T16:09:12Z'
+  updated: '2023-04-03T16:09:12Z'
+  content: '> [quoted text removed]
+
+
+    This is indeed the case in the linked merge request.'
+  reactions: []
+- issue_index: 150
+  index: 17
+  comment_type: comment
+  poster_id: 4276606
+  poster_name: chshersh
+  poster_email: ''
+  created: '2023-04-03T20:05:37Z'
+  updated: '2023-04-03T20:05:37Z'
+  content: '+1'
+  reactions: []
+- issue_index: 150
+  index: 18
+  comment_type: comment
+  poster_id: 7310112
+  poster_name: parsonsmatt
+  poster_email: ''
+  created: '2023-04-03T21:24:13Z'
+  updated: '2023-04-03T21:24:13Z'
+  content: '+1'
+  reactions: []
+- issue_index: 150
+  index: 19
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2023-04-04T10:16:55Z'
+  updated: '2023-04-04T10:16:55Z'
+  content: '+1'
+  reactions: []
+- issue_index: 150
+  index: 20
+  comment_type: comment
+  poster_id: 40449
+  poster_name: angerman
+  poster_email: ''
+  created: '2023-04-04T10:38:18Z'
+  updated: '2023-04-04T10:38:18Z'
+  content: '+1'
+  reactions: []

@@ -1,0 +1,73 @@
+- number: 50
+  poster_id: 1155218
+  poster_name: andreasabel
+  poster_email: ''
+  title: Export `liftA2` from `Prelude`
+  content: "(Transfered from https://gitlab.haskell.org/ghc/ghc/-/issues/20945):\r\nAs alternative to `<*>` method `liftA2` can be used to instantiate `Applicative`, but only the former is exported from `Prelude`.  I propose to also export the latter, for reasons of symmetry and clarity of error messages.\r\n\r\nDetailed, anecdotic motivation:  Consider:\r\n```haskell\r\n{-# LANGUAGE DeriveFunctor #-}\r\n\r\ndata Foo a = Foo a deriving (Functor)\r\n\r\ninstance Applicative (Foo) where\r\n  pure = Foo\r\n```\r\nSince `base` shipped with GHC 8.2, this gives the following warning:\r\n```\r\nwarning: [-Wmissing-methods]\r\n    • No explicit implementation for\r\n        either ‘<*>’ or ‘GHC.Base.liftA2’\r\n    • In the instance declaration for ‘Applicative Foo’\r\n```\r\n\r\nTrying to follow up on this literally,\r\n```haskell\r\ninstance Applicative Foo where\r\n  pure = Foo\r\n  GHC.Base.liftA2 f (Foo a) (Foo b) = Foo $ f a b\r\n```\r\nI get other errors:\r\n```\r\n    ‘GHC.Base.liftA2’ is not a (visible) method of class ‘Applicative’\r\n   |\r\n10 |   GHC.Base.liftA2 f (Foo a) (Foo b) = Foo $ f a b\r\n   |   ^^^^^^^^^^^^^^^\r\n\r\n    Qualified name in binding position: GHC.Base.liftA2\r\n   |\r\n10 |   GHC.Base.liftA2 f (Foo a) (Foo b) = Foo $ f a b\r\n   |   ^^^^^^^^^^^^^^^\r\n```\r\n\r\nGHC is giving me contradictory information here.  \r\nThe workaround is `import Control.Applicative`, but it seems inconsistent that some methods of `Applicative` are exported by `Prelude` and some not, especially those that comprise a `MINIMAL` definition of an instance.\r\n\r\nProposal: export `liftA2` also from Prelude.\r\n\r\nRelated, find some discussion there: \r\n- https://gitlab.haskell.org/ghc/ghc/-/issues/13191, referenced in https://hackage.haskell.org/package/base-4.10.0.0/changelog\r\n- MR https://gitlab.haskell.org/ghc/ghc/-/merge_requests/6468 (Note: this one is on `liftA2` _and_ `join`)"
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2022-03-08T05:00:52Z'
+  updated: '2022-06-15T07:08:35Z'
+  closed: null
+  labels:
+  - name: awaits-impact-assessment
+    color: EA7154
+    description: ''
+  reactions:
+  - user_id: 1893117
+    user_name: treeowl
+    content: '+1'
+  - user_id: 3842915
+    user_name: wismill
+    content: '+1'
+  - user_id: 2856188
+    user_name: tbidne
+    content: '+1'
+  - user_id: 148037
+    user_name: nomeata
+    content: '+1'
+  - user_id: 8667384
+    user_name: googleson78
+    content: '+1'
+  - user_id: 8667384
+    user_name: googleson78
+    content: heart
+  - user_id: 1336440
+    user_name: Daniel-Diaz
+    content: '+1'
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: '+1'
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: heart
+  - user_id: 57271
+    user_name: ChickenProp
+    content: '+1'
+  - user_id: 22380201
+    user_name: adelon
+    content: '+1'
+  - user_id: 486682
+    user_name: dpwiz
+    content: '+1'
+  - user_id: 10101851
+    user_name: NoelleBruenker
+    content: '+1'
+  - user_id: 1313787
+    user_name: Gabriella439
+    content: '+1'
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+  - user_id: 29600376
+    user_name: Boarders
+    content: '+1'
+  - user_id: 45567
+    user_name: sjoerdvisscher
+    content: '+1'
+  - user_id: 6832600
+    user_name: ulysses4ever
+    content: '+1'
+  assignees: []

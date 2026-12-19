@@ -1,0 +1,81 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "TeofilC",
+ "identities": [
+  "TeofilC"
+ ],
+ "users": [
+  "Bodigrim",
+  "ChickenProp",
+  "Daniel-Diaz",
+  "TeofilC",
+  "angerman",
+  "hasufell",
+  "jokesper",
+  "maralorn",
+  "meooow25",
+  "mpilgrem",
+  "mpscholten",
+  "phadej",
+  "treeowl"
+ ],
+ "reactions": [
+  {
+   "issue": 292,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "Bodigrim",
+   "content": "+1",
+   "created": "2024-10-06T12:26:27Z"
+  },
+  {
+   "issue": 292,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "jokesper",
+   "content": "+1",
+   "created": "2025-03-12T10:36:52Z"
+  },
+  {
+   "issue": 292,
+   "comment_created": "2024-10-06T17:11:22Z",
+   "comment_poster": "Bodigrim",
+   "user": "phadej",
+   "content": "+1",
+   "created": "2024-10-07T10:50:17Z"
+  },
+  {
+   "issue": 292,
+   "comment_created": "2024-11-09T00:41:20Z",
+   "comment_poster": "Bodigrim",
+   "user": "mpilgrem",
+   "content": "+1",
+   "created": "2024-11-09T22:47:42Z"
+  },
+  {
+   "issue": 292,
+   "comment_created": "2025-03-06T10:37:52Z",
+   "comment_poster": "Daniel-Diaz",
+   "user": "ChickenProp",
+   "content": "+1",
+   "created": "2025-03-06T16:32:44Z"
+  },
+  {
+   "issue": 292,
+   "comment_created": "2025-03-06T10:37:52Z",
+   "comment_poster": "Daniel-Diaz",
+   "user": "maralorn",
+   "content": "+1",
+   "created": "2025-03-06T23:03:58Z"
+  }
+ ]
+}

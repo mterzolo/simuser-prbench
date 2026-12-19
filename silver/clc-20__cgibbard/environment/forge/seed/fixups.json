@@ -1,0 +1,104 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "cgibbard",
+ "identities": [
+  "cgibbard"
+ ],
+ "users": [
+  "Bodigrim",
+  "ambroslins",
+  "cgibbard",
+  "chreekat",
+  "goldfirere",
+  "googleson78",
+  "konsumlamm",
+  "mixphix",
+  "simonpj",
+  "tomjaguarpaw",
+  "tscholak",
+  "vdukhovni"
+ ],
+ "reactions": [
+  {
+   "issue": 20,
+   "comment_created": "2021-11-26T10:48:29Z",
+   "comment_poster": "simonpj",
+   "user": "tscholak",
+   "content": "+1",
+   "created": "2021-11-26T19:20:09Z"
+  },
+  {
+   "issue": 20,
+   "comment_created": "2021-11-26T11:52:44Z",
+   "comment_poster": "tomjaguarpaw",
+   "user": "tscholak",
+   "content": "eyes",
+   "created": "2021-11-26T19:21:41Z"
+  },
+  {
+   "issue": 20,
+   "comment_created": "2021-11-26T16:49:35Z",
+   "comment_poster": "goldfirere",
+   "user": "tscholak",
+   "content": "+1",
+   "created": "2021-11-26T19:27:32Z"
+  },
+  {
+   "issue": 20,
+   "comment_created": "2021-11-26T18:36:43Z",
+   "comment_poster": "vdukhovni",
+   "user": "tscholak",
+   "content": "+1",
+   "created": "2021-11-26T19:29:53Z"
+  },
+  {
+   "issue": 20,
+   "comment_created": "2021-11-26T18:47:51Z",
+   "comment_poster": "vdukhovni",
+   "user": "tscholak",
+   "content": "+1",
+   "created": "2021-11-26T19:31:45Z"
+  },
+  {
+   "issue": 20,
+   "comment_created": "2021-11-26T20:27:32Z",
+   "comment_poster": "vdukhovni",
+   "user": "tomjaguarpaw",
+   "content": "+1",
+   "created": "2021-11-26T20:28:48Z"
+  },
+  {
+   "issue": 20,
+   "comment_created": "2021-11-26T20:27:32Z",
+   "comment_poster": "vdukhovni",
+   "user": "googleson78",
+   "content": "+1",
+   "created": "2021-11-29T10:28:39Z"
+  },
+  {
+   "issue": 20,
+   "comment_created": "2021-11-26T21:09:48Z",
+   "comment_poster": "goldfirere",
+   "user": "ambroslins",
+   "content": "+1",
+   "created": "2021-11-27T16:27:34Z"
+  },
+  {
+   "issue": 20,
+   "comment_created": "2021-11-29T17:32:28Z",
+   "comment_poster": "simonpj",
+   "user": "konsumlamm",
+   "content": "+1",
+   "created": "2021-11-29T23:21:09Z"
+  }
+ ]
+}

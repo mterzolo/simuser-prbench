@@ -1,0 +1,88 @@
+- issue_index: 442
+  index: 1
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2026-09-16T15:43:50Z'
+  updated: '2026-09-16T15:43:50Z'
+  content: Sounds reasonable to me. The next step is to make an MR. Could this break user code?
+  reactions: []
+- issue_index: 442
+  index: 2
+  comment_type: comment
+  poster_id: 18737248
+  poster_name: BinderDavid
+  poster_email: ''
+  created: '2026-09-16T16:04:52Z'
+  updated: '2026-09-16T16:04:52Z'
+  content: '>  Could this break user code?
+
+
+    I think the only case where that might break code is if a user has an unqualified import of `Data.Tuple` AND a different type or constructor `Unit` or `TupleN` in scope. In that case the solution is to qualify the import or to hide one of the conflicting constructors. The term constructors of those types are `()` and `(,...,)`, respectively, so they can''t clash with anything the user can define.'
+  reactions:
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+- issue_index: 442
+  index: 3
+  comment_type: comment
+  poster_id: 18737248
+  poster_name: BinderDavid
+  poster_email: ''
+  created: '2026-09-22T17:05:07Z'
+  updated: '2026-09-22T17:05:07Z'
+  content: MR open at https://gitlab.haskell.org/ghc/ghc/-/merge_requests/16718
+  reactions: []
+- issue_index: 442
+  index: 4
+  comment_type: comment
+  poster_id: 2632
+  poster_name: tek
+  poster_email: ''
+  created: '2026-09-23T11:18:10Z'
+  updated: '2026-09-23T11:18:10Z'
+  content: Note that these are exposed from [`ghc-experimental`](https://gitlab.haskell.org/ghc/ghc/-/blob/master/libraries/ghc-experimental/src/Data/Tuple/Experimental.hs) by convention, not just `ghc-prim`. I think the process here would be to decide that the feature isn't considered "experimental" anymore, though I don't know if that has ever been discussed.
+  reactions:
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+- issue_index: 442
+  index: 5
+  comment_type: comment
+  poster_id: 18737248
+  poster_name: BinderDavid
+  poster_email: ''
+  created: '2026-09-24T09:59:27Z'
+  updated: '2026-09-24T09:59:27Z'
+  content: '> Note that these are exposed from [`ghc-experimental`](https://gitlab.haskell.org/ghc/ghc/-/blob/master/libraries/ghc-experimental/src/Data/Tuple/Experimental.hs) by convention, not just `ghc-prim`. I think the process here would be to decide that the feature isn''t considered "experimental" anymore, though I don''t know if that has ever been discussed.
+
+
+    Do you think this should have any influence on how this change is implemented? E.g. should we deprecate or warn against using `Tuple2` from  `Data.Tuple.Experimental` instead of `Data.Tuple`?'
+  reactions: []
+- issue_index: 442
+  index: 6
+  comment_type: comment
+  poster_id: 2632
+  poster_name: tek
+  poster_email: ''
+  created: '2026-09-24T12:32:53Z'
+  updated: '2026-09-24T12:32:53Z'
+  content: '> Do you think this should have any influence on how this change is implemented?
+
+
+    My assumption is that there might be people who wouldn''t want an experimental feature to be standardized without addressing this transition explicitly. Since this would also be a CLC issue, discussing it here might just be sufficient, now that you''ve been made aware.'
+  reactions:
+  - user_id: 18737248
+    user_name: BinderDavid
+    content: '+1'
+- issue_index: 442
+  index: 7
+  comment_type: comment
+  poster_id: 18737248
+  poster_name: BinderDavid
+  poster_email: ''
+  created: '2026-10-28T12:01:45Z'
+  updated: '2026-10-28T12:01:45Z'
+  content: The proposal does not seem to be very controversial, so if possible I would like to ask @TeofilC to put this up for a vote :)
+  reactions: []

@@ -1,0 +1,149 @@
+- issue_index: 245
+  index: 1
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2024-02-16T19:52:23Z'
+  updated: '2024-02-16T19:52:23Z'
+  content: "This is a breaking change, as the current type application order for `flip` is:\r\n\r\n```hs\r\nflip @a @b @c :: (a -> b -> c) -> (b -> a -> c)\r\n```"
+  reactions:
+  - user_id: 1951567
+    user_name: tomjaguarpaw
+    content: '+1'
+- issue_index: 245
+  index: 2
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2024-02-16T20:02:42Z'
+  updated: '2024-02-16T20:02:42Z'
+  content: My vote will be -1, similar to https://github.com/haskell/core-libraries-committee/issues/132#issuecomment-1485331648 and https://github.com/haskell/core-libraries-committee/issues/158#issuecomment-1538458756.
+  reactions: []
+- issue_index: 245
+  index: 3
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2024-02-17T00:04:54Z'
+  updated: '2024-02-17T00:04:54Z'
+  content: 'Unfortunately the same fact eluded me in #158!'
+  reactions: []
+- issue_index: 245
+  index: 4
+  comment_type: comment
+  poster_id: 45567
+  poster_name: sjoerdvisscher
+  poster_email: ''
+  created: '2024-02-19T14:27:00Z'
+  updated: '2024-02-19T14:27:00Z'
+  content: "Should it maybe be\r\n```haskell\r\nflip :: forall {r} a b (c :: TYPE r). (a -> b -> c) -> b -> a -> c\r\nflip f x y = f y x\r\n```\r\nto prevent this from being a breaking change?"
+  reactions:
+  - user_id: 1570964
+    user_name: rhendric
+    content: '+1'
+- issue_index: 245
+  index: 5
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-02-19T20:58:31Z'
+  updated: '2024-02-19T20:58:31Z'
+  content: "@mixphix thanks for noticing it. I think it's exceedingly rare to use visible type applications with `flip`, because one would be better off to specify type of `flip`'s argument. But I'll prepare an impact assessment to be sure.\r\n\r\n@sjoerdvisscher that's a good idea, I keep forgetting about the curly syntax. OTOH it would be not consistent with the current definitions of `($)` and `(&)`."
+  reactions: []
+- issue_index: 245
+  index: 6
+  comment_type: comment
+  poster_id: 45567
+  poster_name: sjoerdvisscher
+  poster_email: ''
+  created: '2024-02-20T12:14:02Z'
+  updated: '2024-02-20T12:14:02Z'
+  content: It's probably a good rule of thumb to use curly braces on all type arguments that can be inferred from the kinds of other type arguments. The types of `($)` and `(&)` really should be changed too in my opinion.
+  reactions:
+  - user_id: 18196871
+    user_name: mixphix
+    content: '+1'
+- issue_index: 245
+  index: 7
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2024-04-25T11:03:20Z'
+  updated: '2024-04-25T11:03:20Z'
+  content: "This isn't just levity polymorphic, right? It's polymorphic over all representations. I think a levity polymorphic `flip` would be more restrictive:\r\n\r\n```.hs\r\nflip :: forall (lev :: Levity) a b (c :: TYPE (BoxedRep lev)). (a -> b -> c) -> b -> a -> c\r\nflip f x y = f y x\r\n```\r\n"
+  reactions: []
+- issue_index: 245
+  index: 8
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2024-04-25T14:11:15Z'
+  updated: '2024-04-25T14:11:15Z'
+  content: "> It's probably a good rule of thumb to use curly braces on all type arguments that can be inferred from the kinds of other type arguments.\r\n\r\nI slightly disagree. As GHC doesn't give a way to explicitly apply curly type arguments, it's not an easy choice when designing the API. Not being able to explicitly type apply can be quite annoying when you really need that."
+  reactions: []
+- issue_index: 245
+  index: 9
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2024-04-25T14:31:09Z'
+  updated: '2024-04-25T14:31:09Z'
+  content: I agree with @phadej. Having an argument which is *impossible* to supply manually is actually extremely annoying in some cases.
+  reactions: []
+- issue_index: 245
+  index: 10
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-04-25T18:59:52Z'
+  updated: '2024-04-25T18:59:52Z'
+  content: "> This isn't just levity polymorphic, right? It's polymorphic over all representations.\r\n\r\nYou are right, let me update the title.\r\n\r\n----\r\n\r\nGiven that there was no backlash for representational polymorphism changes to `($)` and `(&)` and there are zero known examples of breakage, I'd rather keep things explicit and pursue for `flip :: forall r a b (c :: TYPE r). ...` without curly braces. I have to prepare an impact assessment though."
+  reactions: []
+- issue_index: 245
+  index: 11
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-06-08T08:21:57Z'
+  updated: '2024-06-08T08:21:57Z'
+  content: I've updated the proposal. The impact assessment did not reveal anything, so I believe it is good to go without "curly braces" contraption.
+  reactions: []
+- issue_index: 245
+  index: 12
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-06-10T20:15:42Z'
+  updated: '2024-06-10T20:15:42Z'
+  content: If there are no further comments, I'll trigger a vote soon.
+  reactions: []
+- issue_index: 245
+  index: 13
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-06-12T20:38:06Z'
+  updated: '2024-06-12T20:38:06Z'
+  content: "Dear CLC members, let's vote on the proposal to make [`flip`](https://hackage.haskell.org/package/base-4.20.0.1/docs/Data-Function.html#v:flip) representation-polymorphic, so that the return value is not limited to [lifted data](https://hackage.haskell.org/package/base-4.20.0.1/docs/Data-Kind.html#t:Type):\r\n```haskell\r\nflip :: forall repc a b (c :: TYPE repc). (a -> b -> c) -> b -> a -> c\r\nflip f x y = f y x\r\n```\r\nThe change is a continuation of earlier proposals #132 and #158 and aims to make `flip` more consistent with `($)` and `(&)`. The impact assessment did not reveal any breakage. \r\n\r\n@hasufell @mixphix @velveteer @angerman @parsonsmatt @tomjaguarpaw \r\n\r\n----\r\n\r\n+1 from me, unsuprisingly."
+  reactions: []
+- issue_index: 245
+  index: 14
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2024-06-13T07:40:21Z'
+  updated: '2024-06-13T07:40:21Z'
+  content: "-1\r\n\r\n----\r\n\r\nas per https://github.com/haskell/core-libraries-committee/issues/245#issuecomment-1949244983"
+  reactions: []

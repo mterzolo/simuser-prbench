@@ -1,0 +1,168 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "mixphix",
+ "identities": [
+  "mixphix"
+ ],
+ "users": [
+  "Bodigrim",
+  "Ericson2314",
+  "angerman",
+  "bgamari",
+  "googleson78",
+  "hasufell",
+  "jonathanknowles",
+  "mixphix",
+  "parsonsmatt",
+  "tbidne",
+  "tomjaguarpaw",
+  "velveteer"
+ ],
+ "reactions": [
+  {
+   "issue": 200,
+   "comment_created": "2023-10-12T18:03:17Z",
+   "comment_poster": "Bodigrim",
+   "user": "bgamari",
+   "content": "heart",
+   "created": "2023-10-12T22:12:23Z"
+  },
+  {
+   "issue": 200,
+   "comment_created": "2023-10-12T18:03:17Z",
+   "comment_poster": "Bodigrim",
+   "user": "googleson78",
+   "content": "heart",
+   "created": "2023-10-13T05:51:20Z"
+  },
+  {
+   "issue": 200,
+   "comment_created": "2023-10-17T14:23:19Z",
+   "comment_poster": "tomjaguarpaw",
+   "user": "Ericson2314",
+   "content": "+1",
+   "created": "2023-10-17T14:24:40Z"
+  },
+  {
+   "issue": 200,
+   "comment_created": "2023-10-17T14:39:49Z",
+   "comment_poster": "angerman",
+   "user": "jonathanknowles",
+   "content": "+1",
+   "created": "2023-10-21T14:53:04Z"
+  },
+  {
+   "issue": 200,
+   "comment_created": "2023-10-17T14:53:59Z",
+   "comment_poster": "Ericson2314",
+   "user": "tomjaguarpaw",
+   "content": "+1",
+   "created": "2023-10-17T14:54:17Z"
+  },
+  {
+   "issue": 200,
+   "comment_created": "2023-10-17T15:42:07Z",
+   "comment_poster": "tomjaguarpaw",
+   "user": "velveteer",
+   "content": "+1",
+   "created": "2023-10-17T17:03:31Z"
+  },
+  {
+   "issue": 200,
+   "comment_created": "2023-10-17T23:42:30Z",
+   "comment_poster": "angerman",
+   "user": "jonathanknowles",
+   "content": "+1",
+   "created": "2023-10-21T14:54:30Z"
+  },
+  {
+   "issue": 200,
+   "comment_created": "2023-10-21T07:43:36Z",
+   "comment_poster": "bgamari",
+   "user": "tomjaguarpaw",
+   "content": "+1",
+   "created": "2023-10-21T09:40:35Z"
+  },
+  {
+   "issue": 200,
+   "comment_created": "2023-10-21T09:55:31Z",
+   "comment_poster": "angerman",
+   "user": "tomjaguarpaw",
+   "content": "+1",
+   "created": "2023-10-21T10:02:44Z"
+  },
+  {
+   "issue": 200,
+   "comment_created": "2023-10-21T09:55:31Z",
+   "comment_poster": "angerman",
+   "user": "bgamari",
+   "content": "+1",
+   "created": "2023-10-21T19:40:05Z"
+  },
+  {
+   "issue": 200,
+   "comment_created": "2023-10-21T10:02:37Z",
+   "comment_poster": "Bodigrim",
+   "user": "tomjaguarpaw",
+   "content": "+1",
+   "created": "2023-10-21T10:02:50Z"
+  },
+  {
+   "issue": 200,
+   "comment_created": "2023-10-21T13:51:18Z",
+   "comment_poster": "hasufell",
+   "user": "tomjaguarpaw",
+   "content": "+1",
+   "created": "2023-10-21T13:58:00Z"
+  },
+  {
+   "issue": 200,
+   "comment_created": "2023-10-21T14:27:31Z",
+   "comment_poster": "hasufell",
+   "user": "tomjaguarpaw",
+   "content": "+1",
+   "created": "2023-10-21T14:30:11Z"
+  },
+  {
+   "issue": 200,
+   "comment_created": "2023-10-21T14:27:31Z",
+   "comment_poster": "hasufell",
+   "user": "tbidne",
+   "content": "+1",
+   "created": "2023-10-22T04:49:22Z"
+  },
+  {
+   "issue": 200,
+   "comment_created": "2023-11-12T12:05:35Z",
+   "comment_poster": "Bodigrim",
+   "user": "angerman",
+   "content": "+1",
+   "created": "2023-11-12T13:56:59Z"
+  },
+  {
+   "issue": 200,
+   "comment_created": "2023-11-12T12:05:35Z",
+   "comment_poster": "Bodigrim",
+   "user": "angerman",
+   "content": "heart",
+   "created": "2023-11-12T13:57:01Z"
+  },
+  {
+   "issue": 200,
+   "comment_created": "2023-11-12T12:05:35Z",
+   "comment_poster": "Bodigrim",
+   "user": "googleson78",
+   "content": "+1",
+   "created": "2023-11-14T14:02:54Z"
+  }
+ ]
+}

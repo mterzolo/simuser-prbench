@@ -1,0 +1,20 @@
+- issue_index: 393
+  index: 1
+  comment_type: comment
+  poster_id: 5949153
+  poster_name: jeltsch
+  poster_email: ''
+  created: '2026-01-25T15:24:21Z'
+  updated: '2026-01-25T15:24:21Z'
+  content: An implementation of this proposal is in [GHC merge request !15418](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/15418).
+  reactions: []
+- issue_index: 393
+  index: 2
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2026-02-25T05:50:47Z'
+  updated: '2026-02-25T05:50:47Z'
+  content: Any more comments before we move to a vote?
+  reactions: []

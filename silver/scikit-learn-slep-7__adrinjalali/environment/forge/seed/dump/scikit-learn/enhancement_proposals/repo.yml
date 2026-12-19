@@ -1,0 +1,14 @@
+name: enhancement_proposals
+owner: scikit-learn
+description: 'Enhancement proposals for scikit-learn: structured discussions and rational for large additions and modifications'
+website: ''
+original_url: ''
+is_private: false
+default_branch: main
+issues: true
+labels: true
+comments: true
+milestones: false
+releases: false
+pulls: false
+wiki: false

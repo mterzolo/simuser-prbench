@@ -1,0 +1,141 @@
+- issue_index: 293
+  index: 1
+  comment_type: comment
+  poster_id: 14206448
+  poster_name: mpilgrem
+  poster_email: ''
+  created: '2024-10-07T11:27:54Z'
+  updated: '2024-10-07T11:27:54Z'
+  content: "There is one other use of `List.{init,last}` in existing `Data.List.NonEmpty`, namely:\r\n~~~haskell\r\n-- | The 'tails1' function takes a 'NonEmpty' stream @xs@ and returns all the\r\n-- non-empty suffixes of @xs@, starting with the longest.\r\n--\r\n-- > tails1 (1 :| [2,3]) == (1 :| [2,3]) :| [2 :| [3], 3 :| []]\r\n-- > tails1 (1 :| []) == (1 :| []) :| []\r\n--\r\n-- @since 4.18\r\ntails1 :: NonEmpty a -> NonEmpty (NonEmpty a)\r\ntails1 =\r\n  -- fromList is an unsafe function, but this usage should be safe, since:\r\n  -- * `tails xs = [xs, tail xs, tail (tail xs), ..., []]`\r\n  -- * If `xs` is nonempty, it follows that `tails xs` contains at least one nonempty\r\n  --   list, since `head (tails xs) = xs`.\r\n  -- * The only empty element of `tails xs` is the last one (by the definition of `tails`)\r\n  -- * Therefore, if we take all but the last element of `tails xs` i.e.\r\n  --   `init (tails xs)`, we have a nonempty list of nonempty lists\r\n  fromList . Prelude.map fromList . List.init . List.tails . Foldable.toList\r\n~~~\r\n\r\nTo eliminate that also, I think you could specify:\r\n~~~haskell\r\ntails1 :: NonEmpty a -> NonEmpty (NonEmpty a)\r\ntails1 (a :| []) = (a :| []) :| []\r\ntails1 as@(_ :| (a2 : as')) = as <| tails1 (a2 :| as')\r\n~~~"
+  reactions:
+  - user_id: 16061266
+    user_name: josephcsible
+    content: '+1'
+- issue_index: 293
+  index: 2
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2024-10-07T12:25:30Z'
+  updated: '2024-10-07T12:25:30Z'
+  content: I'm open to removing uses of partial functions from `Data.List` from `Data.List.NonEmpty`. This would promote good programming styles within `base`, of which I am in favour. I just want to gently remind the proposal author that votes occur on merge requests.
+  reactions:
+  - user_id: 1055245
+    user_name: Ericson2314
+    content: heart
+- issue_index: 293
+  index: 3
+  comment_type: comment
+  poster_id: 14206448
+  poster_name: mpilgrem
+  poster_email: ''
+  created: '2024-10-07T12:44:50Z'
+  updated: '2024-10-07T12:44:50Z'
+  content: '@mixphix, am I doing something that is not in accordance with `PROPOSALS.md`? I understood: ''raise issue first'', ''implementation only if requested''.'
+  reactions:
+  - user_id: 18196871
+    user_name: mixphix
+    content: rocket
+- issue_index: 293
+  index: 4
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-10-08T22:06:33Z'
+  updated: '2024-10-08T22:06:33Z'
+  content: "> To eliminate that also, I think you could specify:\r\n\r\nIt would be simpler to use [`Data.List.tails1`](https://ghc.gitlab.haskell.org/ghc/doc/libraries/base-4.20.0.0-inplace/Data-List.html#v:tails1), to be released in `base-4.21`.\r\n\r\nIn the same vein, one can use `Data.List.unsnoc` to impement `Data.List.NonEmpty.{init,last}`. Not sure it it's worth it and does not cause circular dependency."
+  reactions: []
+- issue_index: 293
+  index: 5
+  comment_type: comment
+  poster_id: 14206448
+  poster_name: mpilgrem
+  poster_email: ''
+  created: '2024-10-08T22:43:20Z'
+  updated: '2024-10-08T22:43:20Z'
+  content: "EDIT: The following is a bad point - I had not understood correctly what was meant (see [below](https://github.com/haskell/core-libraries-committee/issues/293#issuecomment-2400952692)).\r\n\r\nIf you use `Data.List.tails1 :: [a] -> [NonEmpty a]` to implement `Data.List.NonEmpty.tails1 :: NonEmpty a -> NonEmpty (NonEmpty a)`, don't you still need to use a partial function (`fromList :: [NonEmpty a] -> NonEmpty (NonEmpty a)`) - and apply the 'off-compiler' reasoning that it is safe to do so reflected in the code comment to the existing `Data.List.NonEmpty.tails1`? Whereas the 'recursive' specification uses types to check that all is well?"
+  reactions: []
+- issue_index: 293
+  index: 6
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-10-08T22:51:33Z'
+  updated: '2024-10-08T22:51:33Z'
+  content: "I meant something like \r\n```haskell\r\nData.List.NonEmpty.tails1 :: NonEmpty a -> NonEmpty (NonEmpty a)\r\nData.List.NonEmpty.tails1 xs = xs :| Data.List.tails1 (Data.List.NonEmpty.tail xs)\r\n```"
+  reactions:
+  - user_id: 14206448
+    user_name: mpilgrem
+    content: '+1'
+- issue_index: 293
+  index: 7
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-10-09T20:33:36Z'
+  updated: '2024-10-09T20:33:36Z'
+  content: '@mpilgrem I think it would be helpful for futher evaluation if you prepare a GHC MR.'
+  reactions: []
+- issue_index: 293
+  index: 8
+  comment_type: comment
+  poster_id: 14206448
+  poster_name: mpilgrem
+  poster_email: ''
+  created: '2024-10-09T22:41:03Z'
+  updated: '2024-10-09T22:41:03Z'
+  content: "@Bodigrim, I've tried to so so with https://gitlab.haskell.org/ghc/ghc/-/merge_requests/13402.\r\n\r\nI targetted the `master` branch. I don't know if that is correct; I do not know how the GHC project uses branches."
+  reactions: []
+- issue_index: 293
+  index: 9
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-11-01T20:00:14Z'
+  updated: '2024-11-01T20:00:14Z'
+  content: "Let's compare Core using `{-# OPTIONS_GHC -O2 -ddump-simpl -dsuppress-all -dno-suppress-type-signatures #-}` before and after https://gitlab.haskell.org/ghc/ghc/-/merge_requests/13402.\r\n\r\n### `last`\r\n\r\nBefore:\r\n\r\n```haskell\r\ninit :: forall a. NonEmpty a -> [a]\r\ninit\r\n  = \\ (@a_a11E) (ds_X1 :: NonEmpty a_a11E) ->\r\n      case ds_X1 of { :| a1_aD2 as_aD3 ->\r\n      GHC.Internal.List.init1 a1_aD2 as_aD3\r\n      }\r\n```\r\n\r\nwhere `GHC.Internal.List.init1` is \r\n\r\n```haskell\r\n  init' _ []     = []\r\n  init' y (z:zs) = y : init' z zs\r\n```\r\n\r\nTwo things to notice: \r\n* Despite lazy pattern match in `last ~(a :| as)` it has no effect indeed: Core is strict in the constructor.\r\n* With `-O2` GHC was able to specialise constructors and actually avoids any references to `error`.\r\n\r\nAfter:\r\n\r\n```haskell\r\nRec {\r\n$winit :: forall a. a -> [a] -> [a]\r\n$winit\r\n  = \\ (@a_sEm) (ww_sEp :: a_sEm) (ww1_sEq :: [a_sEm]) ->\r\n      case ww1_sEq of {\r\n        [] -> [];\r\n        : a2_aBa as_aBb -> : ww_sEp ($winit a2_aBa as_aBb)\r\n      }\r\nend Rec }\r\n\r\ninit :: forall a. NonEmpty a -> [a]\r\ninit\r\n  = \\ (@a_sEm) (ds_sEn :: NonEmpty a_sEm) ->\r\n      case ds_sEn of { :| ww_sEp ww1_sEq -> $winit ww_sEp ww1_sEq }\r\n```\r\n\r\nHere `$winit` is equivalent to `GHC.Internal.List.init1` above.\r\n\r\nConclusion:\r\n\r\n* We did not lose any performance in Core.\r\n* We no longer use unsafe functions in the surface Haskell.\r\n\r\n### `init`\r\n\r\nBefore:\r\n\r\n```haskell\r\nRec {\r\nlast_$spoly_go1 :: forall a. a -> [a] -> a -> a\r\nlast_$spoly_go1\r\n  = \\ (@a_a11U) (sc_s1jP :: a_a11U) (sc1_s1jQ :: [a_a11U]) _ ->\r\n      poly_go1_r1km sc1_s1jQ sc_s1jP\r\n\r\npoly_go1_r1km :: forall a. [a] -> a -> a\r\npoly_go1_r1km\r\n  = \\ (@a_a11U) (ds_a1ir :: [a_a11U]) (eta_B0 :: a_a11U) ->\r\n      case ds_a1ir of {\r\n        [] -> eta_B0;\r\n        : y_a1iu ys_a1iv -> poly_go1_r1km ys_a1iv y_a1iu\r\n      }\r\nend Rec }\r\n\r\nlast :: forall a. NonEmpty a -> a\r\nlast\r\n  = \\ (@a_a11U) (ds_X1 :: NonEmpty a_a11U) ->\r\n      last_$spoly_go1\r\n        (case ds_X1 of { :| a1_alR as_alS -> a1_alR })\r\n        (case ds_X1 of { :| a1_alR as_alS -> as_alS })\r\n        last1\r\n```\r\n\r\nwhere `last1` is essentially `error`.\r\n\r\nThis looks bad:\r\n* `last` pattern matches on `case ds_X1 of` twice because of lazy pattern matching in the surface Haskell. However, `last_$spoly_go1` would not return anything lazily before forcing its first argument, so we just waste our time.\r\n* `last_$spoly_go1` takes three arguments only to discard the third one immediately.\r\n\r\nAfter:\r\n\r\n```haskell\r\nRec {\r\n$wlast :: forall a. a -> [a] -> a\r\n$wlast\r\n  = \\ (@a_sEd) (ww_sEg :: a_sEd) (ww1_sEh :: [a_sEd]) ->\r\n      case ww1_sEh of {\r\n        [] -> ww_sEg;\r\n        : a1_alJ as_alK -> $wlast a1_alJ as_alK\r\n      }\r\nend Rec }\r\n\r\nlast :: forall a. NonEmpty a -> a\r\nlast\r\n  = \\ (@a_sEd) (ds_sEe :: NonEmpty a_sEd) ->\r\n      case ds_sEe of { :| ww_sEg ww1_sEh -> $wlast ww_sEg ww1_sEh }\r\n```\r\n\r\nThis is nice and clean, I cannot spot any inefficiency.\r\n\r\nConclusion:\r\n\r\n* We improved the performance of Core.\r\n* We no longer use unsafe functions in the surface Haskell.\r\n\r\n### `tails1`\r\n\r\nBefore:\r\n\r\n```haskell\r\nRec {\r\ntails3 :: forall a. [a] -> [NonEmpty a]\r\ntails3\r\n  = \\ (@a_s1iU) (ds_a1ay :: [a_s1iU]) ->\r\n      case ds_a1ay of {\r\n        [] -> [];\r\n        : x_a1aB xs_a1aC -> : (:| x_a1aB xs_a1aC) (tails3 xs_a1aC)\r\n      }\r\nend Rec }\r\n\r\ntails1 :: forall a. NonEmpty a -> NonEmpty (NonEmpty a)\r\ntails1\r\n  = \\ (@a_s1iU) (x_s1iV :: NonEmpty a_s1iU) ->\r\n      case tails3 ($fFoldableNonEmpty_$ctoList x_s1iV) of {\r\n        [] -> case tails2 of {};\r\n        : a1_a1ap as_a1aq -> :| a1_a1ap as_a1aq\r\n      }\r\n```\r\n\r\nwhere `tails2` is essentially `error`.\r\n\r\nThis is not too bad, but:\r\n* Passing around dead code for `error` does not help anyone.\r\n* Instead of simply pattern matching on `x_s1iV` we go through `$fFoldableNonEmpty_$ctoList` (not even inlined!) only to pattern match on the resulting list immediately.\r\n\r\nAfter:\r\n\r\n```haskell\r\ntails1 :: forall a. NonEmpty a -> NonEmpty (NonEmpty a)\r\ntails1\r\n  = \\ (@a_aC0) (xs_aBc :: NonEmpty a_aC0) ->\r\n      :| xs_aBc (case xs_aBc of { :| ds1_aE2 as_aE3 -> Data.List.tails1 as_aE3 })\r\n```\r\n\r\nAll heavy lifting is outsourced to `Data.List.tails1`, which we discussed at length recently in https://github.com/haskell/core-libraries-committee/issues/252 and implemented as efficiently as possibly.\r\n\r\nConclusion:\r\n\r\n* We improved the performance of Core.\r\n* We no longer use unsafe functions in the surface Haskell.\r\n\r\n----\r\n\r\nAltogether I see no drawbacks in the proposal: on contrary, it's an improvement in every aspect.\r\n"
+  reactions:
+  - user_id: 18196871
+    user_name: mixphix
+    content: heart
+  - user_id: 3134804
+    user_name: velveteer
+    content: heart
+  - user_id: 1055245
+    user_name: Ericson2314
+    content: heart
+- issue_index: 293
+  index: 10
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-11-02T21:48:18Z'
+  updated: '2024-11-02T21:48:18Z'
+  content: "Dear CLC members, let's vote on the proposal to avoid partial functions in the definitions of `Data.List.NonEmpty.{init,last,tails1}`. The MR is available at https://gitlab.haskell.org/ghc/ghc/-/merge_requests/13402. This is not a breaking change. \r\n\r\n@tomjaguarpaw @mixphix @velveteer @parsonsmatt @angerman @hasufell \r\n\r\n----\r\n\r\n+1 from me, see my analysis [above](https://github.com/haskell/core-libraries-committee/issues/293#issuecomment-2452507793)."
+  reactions: []
+- issue_index: 293
+  index: 11
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2024-11-02T23:44:26Z'
+  updated: '2024-11-02T23:44:26Z'
+  content: +1, this is great!
+  reactions: []
+- issue_index: 293
+  index: 12
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2024-11-03T03:49:22Z'
+  updated: '2024-11-03T03:49:22Z'
+  content: '+1'
+  reactions: []

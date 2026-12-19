@@ -1,0 +1,23 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "tomjaguarpaw",
+ "identities": [
+  "tomjaguarpaw"
+ ],
+ "users": [
+  "Bodigrim",
+  "jship",
+  "mixphix",
+  "tomjaguarpaw"
+ ],
+ "reactions": []
+}

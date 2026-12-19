@@ -1,0 +1,93 @@
+- issue_index: 387
+  index: 1
+  comment_type: comment
+  poster_id: 7310112
+  poster_name: parsonsmatt
+  poster_email: ''
+  created: '2026-01-20T20:29:41Z'
+  updated: '2026-01-20T20:29:41Z'
+  content: +1 from me!
+  reactions: []
+- issue_index: 387
+  index: 2
+  comment_type: comment
+  poster_id: 387658
+  poster_name: arybczak
+  poster_email: ''
+  created: '2026-01-20T22:23:52Z'
+  updated: '2026-01-20T22:23:52Z'
+  content: 'Yes please, this toExceptionWithBacktrace/collectExceptionAnnotation clutter is quite annoying to look at.
+
+
+    Don''t forget ~~`throwIO`~~ (this one already has frozen call stack), `error`, `undefined` and possibly a few other functions that use `raise#` directly though.'
+  reactions: []
+- issue_index: 387
+  index: 3
+  comment_type: comment
+  poster_id: 8463814
+  poster_name: fendor
+  poster_email: ''
+  created: '2026-01-21T08:04:31Z'
+  updated: '2026-01-21T08:04:31Z'
+  content: '@arybczak In the PR, I''ve added regression tests for:
+
+
+    * `error`
+
+    * `undefined`
+
+    * `throw`
+
+    * `throwIO`
+
+    * `throwSTM`
+
+
+    that''s all I could think of, and every occurrence of `toExceptionWithBacktrace`.
+
+
+    This ensures that the backtrace of all of these is exactly the throw site.'
+  reactions:
+  - user_id: 387658
+    user_name: arybczak
+    content: heart
+- issue_index: 387
+  index: 4
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2026-01-21T12:42:09Z'
+  updated: '2026-01-21T12:42:09Z'
+  content: Seems like a no-brainer to me. Let's give it a couple of days before we vote.
+  reactions: []
+- issue_index: 387
+  index: 5
+  comment_type: comment
+  poster_id: 8463814
+  poster_name: fendor
+  poster_email: ''
+  created: '2026-02-02T10:29:07Z'
+  updated: '2026-02-02T10:29:07Z'
+  content: A week has passed, anything I can do to help this proposal forward?
+  reactions: []
+- issue_index: 387
+  index: 6
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2026-02-02T10:36:15Z'
+  updated: '2026-02-02T10:36:15Z'
+  content: "Dear CLC members, let's vote on the proposal to hide implementation details when throwing exceptions in `throw` and `throwSTM`.\n\nMR here: https://gitlab.haskell.org/ghc/ghc/-/merge_requests/15395\n\n@parsonsmatt @velveteer @TeofilC @Daniel-Diaz @ChickenProp @noughtmare @mpscholten @doyougnu \n\n----\n\n+1 from me"
+  reactions: []
+- issue_index: 387
+  index: 7
+  comment_type: comment
+  poster_id: 2665074
+  poster_name: noughtmare
+  poster_email: ''
+  created: '2026-02-02T10:39:41Z'
+  updated: '2026-02-02T10:39:41Z'
+  content: '+1'
+  reactions: []

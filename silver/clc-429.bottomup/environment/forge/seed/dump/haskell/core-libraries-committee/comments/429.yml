@@ -1,0 +1,45 @@
+- issue_index: 429
+  index: 1
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2026-06-30T13:19:29Z'
+  updated: '2026-06-30T13:19:29Z'
+  content: 'Could you check that there are no users on Hackage, if so then I think it''s (at least IMO) uncontroversial to remove. Otherwise we should deprecate and remove it in a few releases time.
+
+
+    Any thoughts @velveteer @Daniel-Diaz @ChickenProp @noughtmare @mpscholten @parsonsmatt @jeltsch @rickowens? I think we can put this to a vote in a weeks time potentially.'
+  reactions: []
+- issue_index: 429
+  index: 2
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2026-06-30T13:21:34Z'
+  updated: '2026-06-30T13:21:34Z'
+  content: Could you link to the MR?
+  reactions: []
+- issue_index: 429
+  index: 3
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2026-07-22T09:12:49Z'
+  updated: '2026-07-22T09:12:49Z'
+  content: 'I had a quick look and I couldn''t find any usage of these on Hackage other than ghc/base/etc.
+
+    '
+  reactions: []
+- issue_index: 429
+  index: 4
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2026-07-22T09:12:56Z'
+  updated: '2026-07-22T09:12:56Z'
+  content: "Let's vote @velveteer @Daniel-Diaz @ChickenProp @noughtmare @mpscholten @parsonsmatt @jeltsch @rickowens \n\n+1 from me"
+  reactions: []

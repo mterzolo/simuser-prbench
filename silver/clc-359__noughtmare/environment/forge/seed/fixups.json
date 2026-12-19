@@ -1,0 +1,102 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "noughtmare",
+ "identities": [
+  "noughtmare"
+ ],
+ "users": [
+  "ChickenProp",
+  "Daniel-Diaz",
+  "Ericson2314",
+  "TeofilC",
+  "hasufell",
+  "konsumlamm",
+  "noughtmare",
+  "phadej",
+  "tomjaguarpaw",
+  "velveteer"
+ ],
+ "reactions": [
+  {
+   "issue": 359,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "tomjaguarpaw",
+   "content": "heart",
+   "created": "2025-08-23T06:15:17Z"
+  },
+  {
+   "issue": 359,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "konsumlamm",
+   "content": "+1",
+   "created": "2025-12-04T12:44:03Z"
+  },
+  {
+   "issue": 359,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "Ericson2314",
+   "content": "heart",
+   "created": "2025-12-04T14:18:12Z"
+  },
+  {
+   "issue": 359,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "Ericson2314",
+   "content": "+1",
+   "created": "2025-12-04T14:18:12Z"
+  },
+  {
+   "issue": 359,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "Daniel-Diaz",
+   "content": "+1",
+   "created": "2026-01-07T09:38:38Z"
+  },
+  {
+   "issue": 359,
+   "comment_created": "2025-12-03T18:32:38Z",
+   "comment_poster": "TeofilC",
+   "user": "Ericson2314",
+   "content": "hooray",
+   "created": "2025-12-04T14:18:33Z"
+  },
+  {
+   "issue": 359,
+   "comment_created": "2025-12-03T18:32:38Z",
+   "comment_poster": "TeofilC",
+   "user": "velveteer",
+   "content": "hooray",
+   "created": "2025-12-04T15:04:39Z"
+  },
+  {
+   "issue": 359,
+   "comment_created": "2025-12-12T12:52:56Z",
+   "comment_poster": "TeofilC",
+   "user": "hasufell",
+   "content": "+1",
+   "created": "2025-12-12T12:54:40Z"
+  },
+  {
+   "issue": 359,
+   "comment_created": "2026-01-04T19:34:04Z",
+   "comment_poster": "phadej",
+   "user": "TeofilC",
+   "content": "+1",
+   "created": "2026-01-04T19:58:06Z"
+  }
+ ]
+}

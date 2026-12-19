@@ -1,0 +1,277 @@
+- issue_index: 252
+  index: 1
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2024-02-06T07:58:44Z'
+  updated: '2024-02-06T07:58:44Z'
+  content: "It seems these identities hold (could someone double check?)\r\n\r\n```.hs\r\nList.inits == Foldable.toList . NonEmpty.inits\r\nnonEmptyInits == Foldable.toList . NonEmpty.inits1\r\n```\r\n\r\nIf that's so, then perhaps this new combinator should be called `List.inits1`? "
+  reactions:
+  - user_id: 2632
+    user_name: tek
+    content: '+1'
+- issue_index: 252
+  index: 2
+  comment_type: comment
+  poster_id: 1570964
+  poster_name: rhendric
+  poster_email: ''
+  created: '2024-02-06T21:31:15Z'
+  updated: '2024-02-06T21:31:15Z'
+  content: Putting the new functions in `Data.List` would introduce a circular dependency with `Data.List.NonEmpty`.
+  reactions: []
+- issue_index: 252
+  index: 3
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2024-02-07T23:56:00Z'
+  updated: '2024-02-07T23:56:00Z'
+  content: -1. Just use `toList` if you're comfortable using `NonEmpty`.
+  reactions: []
+- issue_index: 252
+  index: 4
+  comment_type: comment
+  poster_id: 1570964
+  poster_name: rhendric
+  poster_email: ''
+  created: '2024-02-07T23:59:19Z'
+  updated: '2024-02-07T23:59:19Z'
+  content: '@mixphix, if my input is a possibly-empty list, `toList . NonEmpty.inits1` doesn''t suffice. Is that what you''re recommending or have I misunderstood?'
+  reactions: []
+- issue_index: 252
+  index: 5
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2024-02-08T18:37:32Z'
+  updated: '2024-02-08T18:37:32Z'
+  content: "Excuse me?\r\n\r\n```hs\r\nghci> :m +Data.Foldable Data.List Data.List.NonEmpty\r\n-- 1\r\nghci> Data.List.tails [1, 2, 3, 4]\r\n[[1,2,3,4],[2,3,4],[3,4],[4],[]]\r\n-- 2\r\nghci> Data.List.NonEmpty.tails (1 :| [2, 3, 4])\r\n[1,2,3,4] :| [[2,3,4],[3,4],[4],[]]\r\n-- 3\r\nghci> Data.List.NonEmpty.tails1 (1 :| [2, 3, 4])\r\n(1 :| [2,3,4]) :| [2 :| [3,4],3 :| [4],4 :| []]\r\n-- 4\r\nghci> Data.List.NonEmpty.toList $ Data.List.NonEmpty.tails1 (1 :| [2, 3, 4])\r\n[1 :| [2,3,4],2 :| [3,4],3 :| [4],4 :| []]\r\n-- 5\r\nghci> Data.List.NonEmpty.toList <$> Data.List.NonEmpty.tails1 (1 :| [2, 3, 4])\r\n[1,2,3,4] :| [[2,3,4],[3,4],[4]]\r\n\r\nghci> let nonEmptyTails = fmap Data.List.NonEmpty.fromList . Data.List.init . Data.List.tails . Data.Foldable.toList\r\nghci> nonEmptyTails (1 :| [2, 3, 4])\r\n[1 :| [2,3,4],2 :| [3,4],3 :| [4],4 :| []] -- same as 4\r\nghci> nonEmptyTails [1, 2, 3, 4]\r\n[1 :| [2,3,4],2 :| [3,4],3 :| [4],4 :| []] -- same as 4\r\n```"
+  reactions: []
+- issue_index: 252
+  index: 6
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2024-02-08T19:02:18Z'
+  updated: '2024-02-08T19:02:18Z'
+  content: But `nonEmptyTails` also works on `[a]`; `toList . tails1` doesn't.
+  reactions:
+  - user_id: 1570964
+    user_name: rhendric
+    content: '+1'
+  - user_id: 18196871
+    user_name: mixphix
+    content: '-1'
+  - user_id: 52280455
+    user_name: Litoprobka
+    content: '+1'
+- issue_index: 252
+  index: 7
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2024-02-08T20:46:11Z'
+  updated: '2024-02-08T20:46:11Z'
+  content: "`mapMaybe nonEmpty . Data.List.tails`\r\n\r\nThis is not primitive, not useful, and not hard to get by without."
+  reactions: []
+- issue_index: 252
+  index: 8
+  comment_type: comment
+  poster_id: 1570964
+  poster_name: rhendric
+  poster_email: ''
+  created: '2024-02-08T21:21:57Z'
+  updated: '2024-02-08T21:21:57Z'
+  content: "Again, these functions appear as subexpressions of the existing `inits1` and `tails1` implementations, which seems like evidence of usefulness to me, as well as evidence that these are, if not ‘primitive’, at least more so than the approved `inits1` and `tails1`.\r\n\r\nI agree we can get by without it. It's not hard to implement, but neither is it hard to implement `inits1` or `tails1`. There are, I think, interesting performance questions for these functions—namely, do they interfere with list fusion, and do they waste cycles checking at run time emptiness properties that can be known at compile time. I don't think answering these questions is trivial. So the actual thing I would hope to save users from doing by including `nonEmptyInits` and `nonEmptyTails` in `base` is not the cost of implementing them, but the cost of determining which of their possible implementations works best with the rest of `base` for optimization purposes. (I don't claim that my proposed implementation is at all optimal in this sense, but once the CLC approves *some* implementation I can iterate with GHC on getting the *best* implementation.)\r\n\r\nRegardless, `base` already contains an implementation of both functions. They're just contained within the definitions of `inits1` and `tails1`. I would think that the barrier to exposing an existing implementation should be lower than the barrier to taking on an additional function.\r\n\r\nSorry if this is too trivial a thing to suggest."
+  reactions: []
+- issue_index: 252
+  index: 9
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-02-11T18:52:29Z'
+  updated: '2024-02-11T18:52:29Z'
+  content: "Prior art is [`Data.ByteString.initsNE`](https://hackage.haskell.org/package/bytestring-0.12.0.2/docs/Data-ByteString.html#v:initsNE) and [`Data.ByteString.tailsNE`](https://hackage.haskell.org/package/bytestring-0.12.0.2/docs/Data-ByteString.html#v:tailsNE) and work-in-progress PR, adding the same functions to `text`: https://github.com/haskell/text/pull/558. \r\n\r\nI personally think that this is a useful addition. It's fairly common to encounter things like `tail . inits`, which would be nice to rewrite without partial functions as `NE.tail . initsNE`.\r\n"
+  reactions: []
+- issue_index: 252
+  index: 10
+  comment_type: comment
+  poster_id: 1570964
+  poster_name: rhendric
+  poster_email: ''
+  created: '2024-02-11T19:58:26Z'
+  updated: '2024-02-11T19:58:26Z'
+  content: Sadly for me, those functions are analogous to the existing `NonEmpty.inits`, not my proposed variants. The `ByteString` analog of `nonEmptyInits` would return `[NonEmptyByteString]`, if such a type were to exist.
+  reactions: []
+- issue_index: 252
+  index: 11
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-02-11T20:06:13Z'
+  updated: '2024-02-11T20:06:13Z'
+  content: "Ah, my bad, sorry. \r\n\r\nI'm not really sure about it then. If we can come up with good, self-explaining names then improving consistency and symmetry would be nice. But otherwise - as one can guess from my mistake above - there is a cost of offering users too many confusingly similar alternatives."
+  reactions:
+  - user_id: 18196871
+    user_name: mixphix
+    content: '+1'
+- issue_index: 252
+  index: 12
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-05-12T10:30:43Z'
+  updated: '2024-05-12T10:30:43Z'
+  content: '@rhendric how would you like to proceed? If you would like us to vote as is, please raise an MR.'
+  reactions: []
+- issue_index: 252
+  index: 13
+  comment_type: comment
+  poster_id: 1570964
+  poster_name: rhendric
+  poster_email: ''
+  created: '2024-05-18T07:35:33Z'
+  updated: '2024-05-18T07:35:33Z'
+  content: "> If that's so, then perhaps this new combinator should be called `List.inits1`?\r\n\r\n@tomjaguarpaw, I owe you an apology. I didn't consider this proposal seriously enough because I wasn't aware of how list types and functions are distributed among the various internal modules, and now that I've taken a look I see it's possible for things in `Data.List` to depend on the `NonEmpty` type. I've adopted your approach; reusing the `inits1` and `tails1` names in the `List` namespace strikes me as much clearer than any alternative.\r\n\r\nMR is here: https://gitlab.haskell.org/ghc/ghc/-/merge_requests/12659"
+  reactions:
+  - user_id: 1951567
+    user_name: tomjaguarpaw
+    content: '+1'
+- issue_index: 252
+  index: 14
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-05-23T21:00:58Z'
+  updated: '2024-05-23T21:00:58Z'
+  content: "Dear CLC members, any non-binding opinions on this?\r\n\r\n@tomjaguarpaw @mixphix @hasufell @angerman @parsonsmatt @velveteer "
+  reactions: []
+- issue_index: 252
+  index: 15
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2024-06-01T11:46:25Z'
+  updated: '2024-06-01T11:46:25Z'
+  content: Are those expressions common idioms? I find it hard to follow the motivation. "Symmetry" is a bit vague.
+  reactions:
+  - user_id: 1951567
+    user_name: tomjaguarpaw
+    content: '+1'
+- issue_index: 252
+  index: 16
+  comment_type: comment
+  poster_id: 1570964
+  poster_name: rhendric
+  poster_email: ''
+  created: '2024-06-03T01:30:06Z'
+  updated: '2024-06-03T01:30:06Z'
+  content: "The motivation is identical to that in #67, because these `inits1` and `tails1` are the same functions as those `inits1` and `tails1`, just with the surrounding `NonEmpty.fromList .` / `. Foldable.toList` removed. There's no reason why the desire to get only non-empty inits/tails should be limited to inputs that are themselves non-empty.\r\n\r\nI can quote the example from that earlier proposal verbatim, with one edit:\r\n\r\n> A concrete example where this would be useful is in the PureScript compiler: https://github.com/purescript/purescript/blob/8181c4fee34fdfa576ad7029ec2303f71020e1b6/src/Language/PureScript/TypeChecker/Entailment.hs#L261-L273\r\n> At the moment, we have code that uses regular lists, and does\r\n> \r\n> ```haskell\r\n> for (init $ tails chain) $ \\(tcd:tl) -> ...\r\n> ```\r\n>\r\n> where `chain` is a regular list which is known to be nonempty, and where we have an unsafe incomplete pattern match which doesn't blow up at runtime because of the `init` (which removes the empty list at the end of `tails`). With `tails1`, we could <s>change `chain` to be a `NonEmpty`, and</s> change the above line to\r\n> \r\n> ```haskell\r\n> for (tails1 chain) $ \\(tcd :| tl) -> ...\r\n> ```\r\n>\r\n> and have all of the non-emptiness facts that we are relying on tracked safely in the types.\r\n\r\nThe struck-out bit is the point of this proposal."
+  reactions: []
+- issue_index: 252
+  index: 17
+  comment_type: comment
+  poster_id: 40449
+  poster_name: angerman
+  poster_email: ''
+  created: '2024-06-06T04:32:30Z'
+  updated: '2024-06-06T04:32:30Z'
+  content: Weak +1 for symmetry (as in less surprising behaviour for the consumer). I guess I'm fundamentally not fully convinced that I want *1 shorthands over explicit composition of more basic building blocks. However that's mostly a very personal preference for me. Hence weak +1 if it helps others. It doesn't seem to be breaking existing code.
+  reactions: []
+- issue_index: 252
+  index: 18
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-06-15T16:05:31Z'
+  updated: '2024-06-15T16:05:31Z'
+  content: '@rhendric would you like to trigger a vote? Or is there more to discuss?'
+  reactions: []
+- issue_index: 252
+  index: 19
+  comment_type: comment
+  poster_id: 1570964
+  poster_name: rhendric
+  poster_email: ''
+  created: '2024-06-15T16:23:21Z'
+  updated: '2024-06-15T16:23:21Z'
+  content: Yes, vote please. I've tried to amend the original description to reflect the points I raised along the way. I'm still not confident I have a good read on what's important to the CLC in terms of motivation, but there are both aesthetic (‘symmetry’) and practical arguments for these functions, and I may have given too much precedence to the former. Please review the top comment and vote on that and not on anything you thought I may have been selling over the last several months.
+  reactions: []
+- issue_index: 252
+  index: 20
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-06-16T16:29:38Z'
+  updated: '2024-06-16T16:29:38Z'
+  content: "Dear CLC members, let's vote on the proposal to add `inits1, tails1 :: [a] -> [NonEmpty a]` to `Data.List`, which concludes work started in #67 to provide complete set of variants of `inits` and `tails` for empty and non-empty lists. Please read the executive summary in https://github.com/haskell/core-libraries-committee/issues/252#issue-2119832504 for more details.\r\n\r\n@tomjaguarpaw @mixphix @angerman @hasufell @parsonsmatt @velveteer\r\n"
+  reactions: []
+- issue_index: 252
+  index: 21
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-06-19T23:11:09Z'
+  updated: '2024-06-19T23:11:09Z'
+  content: "I've been somewhat sceptical of the proposal, but today accidentally I was trying to build a certain variation of [`span`](https://hackage.haskell.org/package/base-4.20.0.1/docs/Data-List.html#v:span) and realised that I lack `tails1 :: [a] -> NonEmpty a` to avoid manual recursion. \r\n\r\nThe reason is that functions which return a tail of the list untouched (`drop`, `splitAt`, `dropWhile`, `span`, `break`, `stripPrefix`, `deleteBy`, `insertBy` to name a few) are usually expressible via _paramorphism_, which is a fold having access not only to the current element and accumulator but also to the rest of the list:\r\n\r\n```haskell\r\npara :: forall a b. (a -> [a] -> b -> b) -> b -> [a] -> b\r\npara f z = go\r\n  where\r\n    go :: [a] -> b\r\n    go [] = z\r\n    go (x : xs) = f x xs (go xs)\r\n```\r\n\r\nFor example,\r\n```haskell\r\nspan :: (a -> Bool) -> [a] -> ([a], [a])\r\nspan p = para (\\x xs -> if p x then first (x :) else const ([], x : xs)) ([], [])\r\n```\r\n\r\nWe could have expressed `span` via `foldr`, but it would be inefficient, because it would have to traverse and rebuild the entire suffix of the list. But `para` allows us to shortcut and return the suffix untouched as soon as we reach it.\r\n\r\nNow we don't have `para` anywhere near `base`, but what I realised is that `para` is just `tails1 :: [a] -> NonEmpty a` in disguise:\r\n```haskell\r\npara :: forall a b. (a -> [a] -> b -> b) -> b -> [a] -> b\r\npara f z = foldr (\\(x :| xs) -> x `f` xs) z . tails1\r\n```\r\n(...list paramorphism is a composition of list catamorphism applied to `NonEmpty` catamorphism and `tails1`...)\r\n\r\nSo we can write \r\n```haskell\r\nspan :: (a -> Bool) -> [a] -> ([a], [a])\r\nspan p = foldr (\\(x :| xs) -> if p x then first (x :) else const ([], x : xs)) ([], []) . tails1\r\n```\r\n\r\nGiven that `tails1` is defined via [`build`](https://hackage.haskell.org/package/base-4.20.0.1/docs/GHC-List.html#v:build), it all fuses perfectly well, eliminating any overhead for `(:|)`. Let me demonstrate it on a simpler function:\r\n\r\n```haskell\r\ndropWhile :: (a -> Bool) -> [a] -> [a]\r\ndropWhile p = foldr (\\(x :| xs) -> if p x then id else const (x : xs)) [] . tails1\r\n```\r\n\r\nbecomes\r\n\r\n```haskell\r\ndropWhile :: forall a. (a -> Bool) -> [a] -> [a]\r\ndropWhile\r\n  = \\ (@a_a1bp) (p_a10U :: a_a1bp -> Bool) (eta_B0 :: [a_a1bp]) ->\r\n      joinrec {\r\n        tails1Go_s1h6 :: [a_a1bp] -> [a_a1bp]\r\n        tails1Go_s1h6 (ds_d1cJ :: [a_a1bp])\r\n          = case ds_d1cJ of wild_X1 {\r\n              [] -> [];\r\n              : x_aBK xs_aBL ->\r\n                case p_a10U x_aBK of {\r\n                  False -> wild_X1;\r\n                  True -> jump tails1Go_s1h6 xs_aBL\r\n                }\r\n            }; } in\r\n      jump tails1Go_s1h6 eta_B0\r\n```\r\n\r\nSo I'm strongly +1."
+  reactions:
+  - user_id: 3134804
+    user_name: velveteer
+    content: heart
+  - user_id: 18196871
+    user_name: mixphix
+    content: heart
+- issue_index: 252
+  index: 22
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2024-06-20T10:31:04Z'
+  updated: '2024-06-20T10:31:04Z'
+  content: '+1'
+  reactions: []
+- issue_index: 252
+  index: 23
+  comment_type: comment
+  poster_id: 3134804
+  poster_name: velveteer
+  poster_email: ''
+  created: '2024-06-20T14:32:03Z'
+  updated: '2024-06-20T14:32:03Z'
+  content: '+1'
+  reactions: []
+- issue_index: 252
+  index: 24
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2024-06-20T15:38:04Z'
+  updated: '2024-06-20T15:38:04Z'
+  content: Thanks for the exposition, @Bodigrim. I've come around on this proposal. +1
+  reactions: []
+- issue_index: 252
+  index: 25
+  comment_type: comment
+  poster_id: 40449
+  poster_name: angerman
+  poster_email: ''
+  created: '2024-06-20T15:40:53Z'
+  updated: '2024-06-20T15:40:53Z'
+  content: Still +1
+  reactions: []

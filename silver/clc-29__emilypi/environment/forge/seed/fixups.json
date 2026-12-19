@@ -1,0 +1,78 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "emilypi",
+ "identities": [
+  "emilypi"
+ ],
+ "users": [
+  "Bodigrim",
+  "cgibbard",
+  "chessai",
+  "emilypi",
+  "konsumlamm",
+  "mixphix",
+  "nomeata",
+  "phadej",
+  "tomjaguarpaw",
+  "treeowl"
+ ],
+ "reactions": [
+  {
+   "issue": 29,
+   "comment_created": "2022-01-10T10:04:09Z",
+   "comment_poster": "nomeata",
+   "user": "konsumlamm",
+   "content": "+1",
+   "created": "2022-01-14T12:25:44Z"
+  },
+  {
+   "issue": 29,
+   "comment_created": "2022-01-10T10:50:47Z",
+   "comment_poster": "nomeata",
+   "user": "konsumlamm",
+   "content": "+1",
+   "created": "2022-01-14T12:25:09Z"
+  },
+  {
+   "issue": 29,
+   "comment_created": "2022-01-10T10:56:13Z",
+   "comment_poster": "phadej",
+   "user": "nomeata",
+   "content": "laugh",
+   "created": "2022-01-10T11:03:52Z"
+  },
+  {
+   "issue": 29,
+   "comment_created": "2022-01-10T23:40:56Z",
+   "comment_poster": "Bodigrim",
+   "user": "nomeata",
+   "content": "+1",
+   "created": "2022-01-11T08:38:36Z"
+  },
+  {
+   "issue": 29,
+   "comment_created": "2022-01-10T23:40:56Z",
+   "comment_poster": "Bodigrim",
+   "user": "konsumlamm",
+   "content": "+1",
+   "created": "2022-01-14T12:24:36Z"
+  },
+  {
+   "issue": 29,
+   "comment_created": "2022-03-03T18:37:36Z",
+   "comment_poster": "Bodigrim",
+   "user": "treeowl",
+   "content": "+1",
+   "created": "2022-03-03T19:20:41Z"
+  }
+ ]
+}

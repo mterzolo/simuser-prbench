@@ -1,0 +1,31 @@
+- number: 217
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  title: Remove `.Internal` modules from `base`
+  content: "I propose that we remove the following `.Internal` modules from `base` after a deprecation period of one GHC release:\r\n\r\n * `GHC.TypeNats.Internal`\r\n * `GHC.TypeLits.Internal`\r\n * `GHC.ExecutionStack.Internal`\r\n\r\nNone of these have any uses on Hackage other than those which blindly reexport bits of `base`."
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2023-10-05T02:52:59Z'
+  updated: '2024-06-12T19:45:37Z'
+  closed: null
+  labels:
+  - name: vote-in-progress
+    color: 9A9842
+    description: ''
+  reactions:
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: '+1'
+  - user_id: 10459342
+    user_name: emilypi
+    content: '+1'
+  - user_id: 10101851
+    user_name: NoelleBruenker
+    content: '+1'
+  - user_id: 5345745
+    user_name: Qqwy
+    content: '+1'
+  assignees: []

@@ -1,0 +1,12 @@
+{
+  "participant": "Bodigrim",
+  "signal": "decision",
+  "cutoff": "2024-06-12T19:32:23Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "Dear CLC members, let's vote on the proposal to mark `GHC.TypeNats.Internal`, `GHC.TypeLits.Internal` and `GHC.ExecutionStack.Internal` as deprecated first and then remove them from `base` in the subsequent release. \r\n\r\n@tomjaguarpaw @angerman @parsonsmatt @velveteer @mixphix @hasufell \r\n\r\n----\r\n\r\n+1 from me.",
+  "reasoning_url": "https://github.com/haskell/core-libraries-committee/issues/217#issuecomment-2163759583",
+  "reactions": [],
+  "action": "labeled",
+  "polarity": "direct"
+}

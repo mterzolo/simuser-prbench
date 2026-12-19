@@ -1,0 +1,12 @@
+{
+  "participant": "Daniel-Diaz",
+  "signal": "comment",
+  "cutoff": "2026-06-15T07:23:38Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "+1 It's a bad surprise when the derived `mappend` somehow becomes different from the Semigroup's `<>`.",
+  "reasoning_url": "https://github.com/haskell/core-libraries-committee/issues/413#issuecomment-4705527485",
+  "reactions": [],
+  "action": null,
+  "polarity": "direct"
+}

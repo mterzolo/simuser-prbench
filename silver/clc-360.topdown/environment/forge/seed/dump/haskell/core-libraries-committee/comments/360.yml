@@ -1,0 +1,56 @@
+- issue_index: 360
+  index: 1
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2025-12-11T20:07:54Z'
+  updated: '2025-12-11T20:07:54Z'
+  content: "GHC MR is here: https://gitlab.haskell.org/ghc/ghc/-/merge_requests/15156\n\nAs this is merely a deprecation, no libraries will be broken by this.\n\nA subset of: \n- constraints\n- aeson-jsonpath\n- bencoding\n- Mantissa\n- text-show\n- flatparse\n- mempack\n\nwill gain new warnings, and I will fix those if this is accepted.\n\nI am proposing to keep conversion functions in the interface as they are actually used and they should be very stable."
+  reactions:
+  - user_id: 1951567
+    user_name: tomjaguarpaw
+    content: heart
+  - user_id: 5009522
+    user_name: mmhat
+    content: heart
+- issue_index: 360
+  index: 2
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2025-12-12T10:52:03Z'
+  updated: '2025-12-12T10:52:03Z'
+  content: 'Good spot! I''ve fixed that. '
+  reactions: []
+- issue_index: 360
+  index: 3
+  comment_type: comment
+  poster_id: 1055245
+  poster_name: Ericson2314
+  poster_email: ''
+  created: '2025-12-14T15:40:17Z'
+  updated: '2025-12-14T15:40:17Z'
+  content: If we can't deprecate the constructors by themselves, we should just implement that in GHC if it's not too hard.
+  reactions: []
+- issue_index: 360
+  index: 4
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2025-12-14T18:58:12Z'
+  updated: '2025-12-14T18:58:12Z'
+  content: Another great spot! I've updated the MR to fix this. It seems that we can support this by placing the deprecation pragma just on the export that we want to warn on.
+  reactions: []
+- issue_index: 360
+  index: 5
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2026-01-05T10:14:33Z'
+  updated: '2026-01-05T10:14:33Z'
+  content: '@hasufell let''s trigger a vote'
+  reactions: []

@@ -1,0 +1,16 @@
+- number: 29
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  title: Re-export build from GHC.List
+  content: "This would resolve https://gitlab.haskell.org/ghc/ghc/-/issues/19127 issue\r\n\r\n> GHC.Exts.build should be exported from a module marked {-# LANGUAGE Safe #-} (or Trustworthy)\r\n\r\n> Otherwise it forces all downstream users to smash {-# LANGUAGE Trustworthy #-} on what is perfectly safe (inferrable) modules.\r\n\r\n`GHC.List` seems a natural place for `build`.\r\n\r\nAn alternative is a new module, like `GHC.List.Fusion` which would be marked Trustworthy, that would be maybe more correct, and not step on Report land, but Data.List has left that already.\r\n\r\nMR: https://gitlab.haskell.org/ghc/ghc/-/merge_requests/7321"
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2022-01-09T21:30:29Z'
+  updated: '2022-03-08T21:47:16Z'
+  closed: null
+  labels: []
+  reactions: []
+  assignees: []

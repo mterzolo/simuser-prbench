@@ -1,0 +1,12 @@
+{
+  "participant": "cgibbard",
+  "signal": "comment",
+  "cutoff": "2022-05-31T19:40:52Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "+1, including the comment about the instance for Float/Double.",
+  "reasoning_url": "https://github.com/haskell/core-libraries-committee/issues/58#issuecomment-1142572080",
+  "reactions": [],
+  "action": null,
+  "polarity": "direct"
+}

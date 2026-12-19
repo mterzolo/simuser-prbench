@@ -1,0 +1,12 @@
+{
+  "participant": "mixphix",
+  "signal": "comment",
+  "cutoff": "2022-01-19T17:26:38Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "I'm in favour of clarifying the semantics to the weakest definition as described in the MR. +1",
+  "reasoning_url": "https://github.com/haskell/core-libraries-committee/issues/21#issuecomment-1016696297",
+  "reactions": [],
+  "action": null,
+  "polarity": "direct"
+}

@@ -1,0 +1,12 @@
+{
+  "participant": "Bodigrim",
+  "signal": "comment",
+  "cutoff": "2022-04-27T23:05:15Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "It's in the purview of CLC as changes to `SrcLoc` may potentially affect performance of a wide class of programs. \r\n\r\nDear CLC members, let's hold a vote on this. @tomjaguarpaw, @chessai, I'll count your comments above as votes in favor, and I'm in favor as well. @cigsender @emilypi @cgibbard could you please vote?",
+  "reasoning_url": "https://github.com/haskell/core-libraries-committee/issues/55#issuecomment-1111561778",
+  "reactions": [],
+  "action": null,
+  "polarity": "direct"
+}

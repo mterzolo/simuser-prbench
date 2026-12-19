@@ -1,0 +1,38 @@
+- number: 436
+  poster_id: 5949153
+  poster_name: jeltsch
+  poster_email: ''
+  title: Add `rethrowSTM`
+  content: 'For `IO`, we have `throwIO`, `rethrowIO`, and `catchIO`; for `STM`, we have only `throwSTM` and `catchSTM`. I propose to add `rethrowSTM` as an analog of `rethrowIO`.
+
+
+    * GHC work item: [#26758](https://gitlab.haskell.org/ghc/ghc/-/work_items/26758)
+
+    * GHC merge request: [!16501](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/16501)
+
+    * `stm` pull request: [#100](https://github.com/haskell/stm/pull/100)'
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2026-08-11T18:03:38Z'
+  updated: '2026-08-17T18:57:19Z'
+  closed: null
+  labels: []
+  reactions:
+  - user_id: 57271
+    user_name: ChickenProp
+    content: '+1'
+  - user_id: 40720523
+    user_name: MangoIV
+    content: '+1'
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+  - user_id: 3874017
+    user_name: jappeace
+    content: '+1'
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: '+1'
+  assignees: []
