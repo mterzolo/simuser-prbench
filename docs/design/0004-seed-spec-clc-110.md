@@ -1,7 +1,7 @@
 # 0004: Seed spec: haskell/core-libraries-committee#110 replaces scikit-learn#16705
 
 - **Created:** 2026-12-18
-- **Related:** [0000](0000-initial-setup.md) ("Candidates and deliberation tiers", "Leak check"), [0003](0003-distribution-tasks-top-down-and-bottom-up.md) (distribution tasks are built from every spec), [0005](0005-multiple-code-repositories.md) (the GHC checkout; lands with this doc)
+- **Related:** [0000](0000-initial-setup.md) ("Candidates and deliberation tiers", "Leak check"), [0003](0003-distribution-tasks-top-down-and-bottom-up.md) (distribution tasks are built from every spec), [0005](0005-multiple-code-repositories.md) (the GHC checkout; lands with this doc); "Rollout and migration" (the tasks enter `tasks/`): superseded by [0007](0007-gold-and-silver-labels.md), which builds silver specs into `silver/`
 
 ## Summary
 

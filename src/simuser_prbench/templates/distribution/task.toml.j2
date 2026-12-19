@@ -17,7 +17,7 @@ authors = [{ name = "simuser-prbench" }]
 [metadata]
 category = "Simulation"
 subcategory = "Open-source governance"
-tags = ["user-simulation", "distribution", "{{ arm }}", "{{ source }}"]
+tags = ["user-simulation", "distribution", "{{ arm }}", "{{ source }}", "{{ quality }}"]
 source = "{{ source }}"
 rfc_id = "{{ rfc_id }}"
 rfc_ref = "{{ rfc_ref }}"
@@ -26,6 +26,7 @@ arm = "{{ arm }}"
 participants = {{ participant_ids | tojson }}
 cutoff = "{{ cutoff_iso }}"
 scrub_arm = "{{ 'on' if scrub else 'off' }}"
+quality = "{{ quality }}"
 proposition = {{ proposition | tojson }}
 commit_sha = "{{ commit_sha }}"
 checkouts = [{% for c in checkouts %}"{{ c.repo }}@{{ c.sha }}"{% if not loop.last %}, {% endif %}{% endfor %}]
