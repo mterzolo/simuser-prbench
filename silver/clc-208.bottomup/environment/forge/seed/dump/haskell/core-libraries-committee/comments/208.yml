@@ -1,0 +1,99 @@
+- issue_index: 208
+  index: 1
+  comment_type: comment
+  poster_id: 4061728
+  poster_name: int-index
+  poster_email: ''
+  created: '2023-09-25T08:11:08Z'
+  updated: '2023-09-25T08:11:08Z'
+  content: 'Why the name `enumerate`? I expected `enumerate = zip [0..]` because there is a similar function in Python. '
+  reactions: []
+- issue_index: 208
+  index: 2
+  comment_type: comment
+  poster_id: 29253044
+  poster_name: Kleidukos
+  poster_email: ''
+  created: '2023-09-25T08:48:09Z'
+  updated: '2023-09-25T08:48:09Z'
+  content: Ah indeed that would be not too great to have a conflict on this. I've seen [`universe`](https://hackage.haskell.org/package/relude-1.2.0.0/docs/Relude-Enum.html#v:universe) in Relude. That would be a reasonable alternative?
+  reactions:
+  - user_id: 148037
+    user_name: nomeata
+    content: '+1'
+- issue_index: 208
+  index: 3
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2023-09-25T08:52:50Z'
+  updated: '2023-09-25T08:52:50Z'
+  content: I think discussion about a new function needs a new proposal. Can we please avoid scope creep in this discussion?
+  reactions:
+  - user_id: 8667384
+    user_name: googleson78
+    content: '+1'
+- issue_index: 208
+  index: 4
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-09-25T12:49:10Z'
+  updated: '2023-09-25T12:49:10Z'
+  content: Given there is some disagreement on the details here, I have dropped `enumerate` from the proposal. As I don't have a particular interest here, I will leave a proposal introducing it to someone else (but they should feel free to reference [!11321](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/11321)).
+  reactions: []
+- issue_index: 208
+  index: 5
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2023-09-25T12:57:44Z'
+  updated: '2023-09-25T12:57:44Z'
+  content: I'm confused. [ghc-!0422](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/10422) looks like it has already been merged.
+  reactions: []
+- issue_index: 208
+  index: 6
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-09-25T13:16:47Z'
+  updated: '2023-09-25T13:16:47Z'
+  content: '@tomjaguarpaw , yes, this proposal arose out of a [miscommunication ](https://github.com/haskell/core-libraries-committee/issues/146#issuecomment-1728483612)  in #146.'
+  reactions: []
+- issue_index: 208
+  index: 7
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2023-09-25T13:50:24Z'
+  updated: '2023-09-25T13:50:24Z'
+  content: Aha, I see. Thanks!
+  reactions: []
+- issue_index: 208
+  index: 8
+  comment_type: comment
+  poster_id: 20878
+  poster_name: ocharles
+  poster_email: ''
+  created: '2023-09-25T14:33:30Z'
+  updated: '2023-09-25T14:33:30Z'
+  content: Does `Bounded` make sense to be in `Data.Enum`? An alternative is to house that in `Data.Bounded`.
+  reactions:
+  - user_id: 1951567
+    user_name: tomjaguarpaw
+    content: '+1'
+- issue_index: 208
+  index: 9
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-09-25T15:01:06Z'
+  updated: '2023-09-25T15:01:06Z'
+  content: My initial thought was that `Enum` and `Bounded` tend to appear together (and indeed they are both defined in the `GHC.Enum` module) but yes, I agree that exposing them as separate modules makes some amount of sense. I have amended the proposal to do so.
+  reactions: []

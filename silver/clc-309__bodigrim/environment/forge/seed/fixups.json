@@ -1,0 +1,31 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "Bodigrim",
+ "identities": [
+  "Bodigrim"
+ ],
+ "users": [
+  "Bodigrim",
+  "alt-romes",
+  "parsonsmatt"
+ ],
+ "reactions": [
+  {
+   "issue": 309,
+   "comment_created": "2024-11-27T16:42:00Z",
+   "comment_poster": "parsonsmatt",
+   "user": "alt-romes",
+   "content": "+1",
+   "created": "2024-11-27T16:53:01Z"
+  }
+ ]
+}

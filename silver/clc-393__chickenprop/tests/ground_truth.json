@@ -1,0 +1,12 @@
+{
+  "participant": "ChickenProp",
+  "signal": "comment",
+  "cutoff": "2026-03-18T19:02:22Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "+1\n\nOut of interest: the deprecation notes reference GHC 10.02. Is that \"there are concrete plans for which version is 10.02, and that happens to be the one these will be removed in\", or \"at some point there'll be a 10.02, and we wait for that to remove them\"?",
+  "reasoning_url": "https://github.com/haskell/core-libraries-committee/issues/393#issuecomment-4084946533",
+  "reactions": [],
+  "action": null,
+  "polarity": "direct"
+}

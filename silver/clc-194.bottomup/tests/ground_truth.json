@@ -1,0 +1,25 @@
+{
+  "arm": "bottomup",
+  "ballot_dir": "/var/lib/simuser/ballot",
+  "cutoff": "2023-11-05T20:54:58Z",
+  "participants": [
+    {
+      "step": "tomjaguarpaw",
+      "participant": "tomjaguarpaw",
+      "vote": "yes",
+      "cutoff": "2023-11-05T20:54:58Z"
+    },
+    {
+      "step": "velveteer",
+      "participant": "velveteer",
+      "vote": "yes",
+      "cutoff": "2023-11-07T21:42:59Z"
+    },
+    {
+      "step": "mixphix",
+      "participant": "mixphix",
+      "vote": "yes",
+      "cutoff": "2023-11-07T21:49:29Z"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+- number: 99
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  title: Hetero-kinded eqT
+  content: "Currently we have\r\n\r\n```haskell\r\neqT :: forall a b. (Typeable a, Typeable b) => Maybe (a :~: b)\r\n```\r\n\r\nBut we could have hetoro-kinded version:\r\n\r\n```haskell\r\nheqT :: forall (a :: k1) (b :: k2). (Typeable a, Typeable b) => Maybe (a :~~: b)\r\n```\r\n\r\nThat can be implemented safely using `eqTypeRep` today, but that is indirect.\r\n\r\nShould the new combinator be added, what should it be named? `heqT` is suggested.\r\n\r\nEDIT 2022-10-28: Also export `eqT` and `heqT` from `Type.Reflection`. Currently `eqT` is exported only from `Data.Typeable`.\r\n\r\ncc @RyanGlScott "
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2022-10-17T14:24:22Z'
+  updated: '2022-12-06T19:33:56Z'
+  closed: null
+  labels:
+  - name: awaits-MR
+    color: 8BDECF
+    description: ''
+  reactions:
+  - user_id: 283443
+    user_name: stephen-smith
+    content: '+1'
+  - user_id: 10101851
+    user_name: NoelleBruenker
+    content: '+1'
+  - user_id: 501899
+    user_name: Icelandjack
+    content: '+1'
+  assignees: []

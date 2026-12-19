@@ -1,0 +1,121 @@
+- issue_index: 369
+  index: 1
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-10-28T09:52:31Z'
+  updated: '2025-10-28T09:52:31Z'
+  content: Since I'm maintaining [file-io](https://github.com/haskell/file-io) I'd be interested in a PR/patch.
+  reactions: []
+- issue_index: 369
+  index: 2
+  comment_type: comment
+  poster_id: 5949153
+  poster_name: jeltsch
+  poster_email: ''
+  created: '2025-10-28T11:58:54Z'
+  updated: '2025-10-28T11:58:54Z'
+  content: "Is `file-io` affected by this? According to [my data collection](https://gitlab.haskell.org/jeltsch/ghc-module-data/-/blob/master/Hackage%20uses%20of%20modules%20that%20should%20be%20internal/Stability%20risk%C2%A03/by%20module%20and%20using%20package.md), `file-io-0.1.5` has only the following uses of modules that should be internal and whose internalization carries stability risk 3, which includes `GHC.IO.Handle.Types` and `GHC.IO.Handle.Internals`:\n\n`GHC.IO.Handle.Internals`\n-------------------------\n\n  * Uses `debugIO`\n      - Does so for automatic finalization of handles\n\n`GHC.IO.Handle.Types`\n---------------------\n\n  * Uses `Handle`\n      - Can be imported from `System.IO`\n  * Uses `Handle`’s data constructors\n      - Does so for automatic finalization of handles\n  * Uses `Handle__`\n      - Does so for automatic finalization of handles\n\n`GHC.IO.SubSystem`\n------------------\n\n  * Uses `ioSubSystem` in tests on Windows\n      - Does so for selectively setting `FILE_FLAG_OVERLAPPED`\n      - Can use `(<!>)` instead"
+  reactions: []
+- issue_index: 369
+  index: 3
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-10-28T12:12:58Z'
+  updated: '2025-10-28T12:12:58Z'
+  content: 'Well, you''re saying that `GHC.IO.Handle.Types` and `GHC.IO.Handle.Internals` ought to be removed (although not in this proposal). So how do I future proof myself?
+
+
+    And what about `GHC.IO.Handle.FD`? Will it stay?'
+  reactions: []
+- issue_index: 369
+  index: 4
+  comment_type: comment
+  poster_id: 5949153
+  poster_name: jeltsch
+  poster_email: ''
+  created: '2025-10-30T10:57:07Z'
+  updated: '2025-10-30T10:57:07Z'
+  content: '> Well, you''re saying that `GHC.IO.Handle.Types` and `GHC.IO.Handle.Internals` ought to be removed (although not in this proposal). So how do I future-proof myself?
+
+
+    The plan is to provide more higher-level operations beyond what this CLC proposal is about and to remove `GHC.IO.Handle.Types` and `GHC.IO.Handle.Internals` only once most of their uses have become superfluous because enough such operations have been added. Even then, the functionality of `GHC.IO.Handle.Types` and `GHC.IO.Handle.Internals` may still be provided by `ghc-internal` and therefore continue to be usable where absolutely needed.
+
+
+    Providing appropriate patches for `file-io` is not possible at this point, because the necessary high-level operations do not yet exist.
+
+
+    The scope of this CLC proposal is really only the addition of the operations for obtaining operating-system handles. I mentioned the planned removal of certain GHC-specific modules from `base` only to provide context for this proposal.
+
+
+    > And what about `GHC.IO.Handle.FD`? Will it stay?
+
+
+    Likely it will, because it is marked as having stability risk 1 in [the table on `base` module stability](https://docs.google.com/spreadsheets/d/1WmyYLbJIMk9Q-vK4No5qvKIIdIZwhhFFlw6iVWd1xNQ). The present removal plan is only about modules with stability risk 3.'
+  reactions: []
+- issue_index: 369
+  index: 5
+  comment_type: comment
+  poster_id: 5949153
+  poster_name: jeltsch
+  poster_email: ''
+  created: '2025-12-18T17:23:58Z'
+  updated: '2025-12-18T17:23:58Z'
+  content: This proposal has been around for quite some while. Is there anything left that should be addressed from my side? The corresponding merge request [!14732](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/14732) can be considered finalized by now.
+  reactions: []
+- issue_index: 369
+  index: 6
+  comment_type: comment
+  poster_id: 5949153
+  poster_name: jeltsch
+  poster_email: ''
+  created: '2026-01-07T18:39:23Z'
+  updated: '2026-01-07T18:39:23Z'
+  content: Happy New Year, everyone. @hasufell, let me just send this friendly reminder that the merge request related to this proposal is ready. What would be the next steps regarding this proposal?
+  reactions: []
+- issue_index: 369
+  index: 7
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2026-01-08T05:56:24Z'
+  updated: '2026-01-08T05:56:24Z'
+  content: Thanks, I want to take a closer look at the MR. I'm sorry for the delay.
+  reactions:
+  - user_id: 5949153
+    user_name: jeltsch
+    content: '+1'
+- issue_index: 369
+  index: 8
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2026-01-13T15:23:02Z'
+  updated: '2026-01-13T15:23:02Z'
+  content: "Dear CLC members, let's vote on the proposal to add operations for obtaining operating-system handles.\n\n@parsonsmatt @velveteer @TeofilC @Daniel-Diaz @ChickenProp @noughtmare @mpscholten @doyougnu \n\n----\n\n+1"
+  reactions: []
+- issue_index: 369
+  index: 9
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2026-01-13T15:25:03Z'
+  updated: '2026-01-13T15:25:03Z'
+  content: '+1'
+  reactions: []
+- issue_index: 369
+  index: 10
+  comment_type: comment
+  poster_id: 2072185
+  poster_name: mpscholten
+  poster_email: ''
+  created: '2026-01-13T15:30:28Z'
+  updated: '2026-01-13T15:30:28Z'
+  content: '+1'
+  reactions: []

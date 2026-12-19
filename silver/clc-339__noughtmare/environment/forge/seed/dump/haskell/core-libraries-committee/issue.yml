@@ -1,0 +1,16 @@
+- number: 339
+  poster_id: 1149355
+  poster_name: sergv
+  poster_email: ''
+  title: Make Bifunctor instances for tuples less gratuitously lazy
+  content: "In a fashion similar to #107 it's proposed to amend all `Bifunctor` instances for tuples defined in `base`, currently up to 7 elements, to avoid lazy patternmatches. I.e.\n\n```haskell\n-- | @since 4.8.0.0\ninstance Bifunctor ((,,,,,,) x1 x2 x3 x4 x5) where\n    bimap f g ~(x1, x2, x3, x4, x5, a, b) = (x1, x2, x3, x4, x5, f a, g b)\n\n===>\n\ninstance Bifunctor ((,,,,,,) x1 x2 x3 x4 x5) where\n    bimap f g (x1, x2, x3, x4, x5, a, b) = (x1, x2, x3, x4, x5, f a, g b)\n```\n\nThis will bring the `Bifunctor` instances in line with the corresponding `Functor` instances for tuples, e.g.\n\n```haskell\n-- | @since base-4.18.0.0\ninstance Functor ((,,,,,,) a b c d e f) where\n    fmap fun (a, b, c, d, e, f, g) = (a, b, c, d, e, f, fun g)\n```\n\nProposed GHC MR is at https://gitlab.haskell.org/ghc/ghc/-/merge_requests/14671."
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2025-05-31T14:54:18Z'
+  updated: '2025-08-27T16:23:10Z'
+  closed: null
+  labels: []
+  reactions: []
+  assignees: []

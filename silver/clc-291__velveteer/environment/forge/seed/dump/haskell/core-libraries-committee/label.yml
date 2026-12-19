@@ -1,0 +1,5 @@
+- name: vote-in-progress
+  color: 9A9842
+  description: ''
+  exclusive: false
+  archived: false

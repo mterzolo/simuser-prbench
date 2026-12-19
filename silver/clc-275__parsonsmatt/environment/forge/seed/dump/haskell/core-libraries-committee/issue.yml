@@ -1,0 +1,31 @@
+- number: 275
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  title: Add `HasCallStack` constraint to `ioError`
+  content: "I propose that the type of `ioError` as exposed by `Control.Exception` and `System.IO.Error` be augmented with a `HasCallStack` constraint:\r\n```haskell\r\nioError         :: HasCallStack => IOError -> IO a\r\n```\r\n\r\nThis will allow `HasCallStack` constraints to be propagated to exception backtraces from callsites.\r\n\r\nImplementation: https://gitlab.haskell.org/ghc/ghc/-/merge_requests/12861"
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2024-06-11T15:42:56Z'
+  updated: '2024-06-21T00:47:56Z'
+  closed: null
+  labels:
+  - name: vote-in-progress
+    color: 9A9842
+    description: ''
+  reactions:
+  - user_id: 1362807
+    user_name: blackheaven
+    content: '+1'
+  - user_id: 1241845
+    user_name: hasufell
+    content: '+1'
+  - user_id: 3134804
+    user_name: velveteer
+    content: '+1'
+  - user_id: 28897240
+    user_name: matil019
+    content: '+1'
+  assignees: []

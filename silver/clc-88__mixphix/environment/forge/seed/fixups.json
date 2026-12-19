@@ -1,0 +1,203 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "mixphix",
+ "identities": [
+  "mixphix"
+ ],
+ "users": [
+  "Abastro",
+  "Bodigrim",
+  "Ericson2314",
+  "Kleidukos",
+  "TheMC47",
+  "alexfmpe",
+  "blackheaven",
+  "ekmett",
+  "emilypi",
+  "friedbrice",
+  "jappeace",
+  "jcarr-awake",
+  "kamek-pf",
+  "martin-bednar-decathlon",
+  "mixphix",
+  "nomeata",
+  "ocharles",
+  "phadej",
+  "sfultong",
+  "stephen-smith",
+  "tomjaguarpaw",
+  "treeowl",
+  "xplat"
+ ],
+ "reactions": [
+  {
+   "issue": 88,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "martin-bednar-decathlon",
+   "content": "+1",
+   "created": "2022-09-12T08:13:51Z"
+  },
+  {
+   "issue": 88,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "blackheaven",
+   "content": "+1",
+   "created": "2022-09-13T06:14:35Z"
+  },
+  {
+   "issue": 88,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "kamek-pf",
+   "content": "+1",
+   "created": "2022-10-02T01:29:46Z"
+  },
+  {
+   "issue": 88,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "sfultong",
+   "content": "+1",
+   "created": "2022-10-02T21:15:58Z"
+  },
+  {
+   "issue": 88,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "TheMC47",
+   "content": "+1",
+   "created": "2022-10-02T21:19:11Z"
+  },
+  {
+   "issue": 88,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "jappeace",
+   "content": "+1",
+   "created": "2022-10-02T21:21:33Z"
+  },
+  {
+   "issue": 88,
+   "comment_created": "2022-09-12T15:19:52Z",
+   "comment_poster": "ekmett",
+   "user": "Ericson2314",
+   "content": "+1",
+   "created": "2022-09-13T02:17:25Z"
+  },
+  {
+   "issue": 88,
+   "comment_created": "2022-09-12T15:19:52Z",
+   "comment_poster": "ekmett",
+   "user": "jcarr-awake",
+   "content": "+1",
+   "created": "2022-09-16T15:33:45Z"
+  },
+  {
+   "issue": 88,
+   "comment_created": "2022-09-12T15:19:52Z",
+   "comment_poster": "ekmett",
+   "user": "emilypi",
+   "content": "+1",
+   "created": "2022-12-09T02:16:05Z"
+  },
+  {
+   "issue": 88,
+   "comment_created": "2022-09-13T20:49:13Z",
+   "comment_poster": "Ericson2314",
+   "user": "Kleidukos",
+   "content": "+1",
+   "created": "2022-10-02T09:05:06Z"
+  },
+  {
+   "issue": 88,
+   "comment_created": "2022-09-13T20:49:13Z",
+   "comment_poster": "Ericson2314",
+   "user": "jappeace",
+   "content": "+1",
+   "created": "2022-10-02T14:24:07Z"
+  },
+  {
+   "issue": 88,
+   "comment_created": "2022-09-13T20:49:13Z",
+   "comment_poster": "Ericson2314",
+   "user": "xplat",
+   "content": "+1",
+   "created": "2022-10-02T14:26:09Z"
+  },
+  {
+   "issue": 88,
+   "comment_created": "2022-09-13T20:49:13Z",
+   "comment_poster": "Ericson2314",
+   "user": "stephen-smith",
+   "content": "+1",
+   "created": "2022-10-03T18:57:01Z"
+  },
+  {
+   "issue": 88,
+   "comment_created": "2022-09-14T08:37:44Z",
+   "comment_poster": "phadej",
+   "user": "friedbrice",
+   "content": "+1",
+   "created": "2022-10-02T18:34:23Z"
+  },
+  {
+   "issue": 88,
+   "comment_created": "2022-09-14T09:16:50Z",
+   "comment_poster": "phadej",
+   "user": "nomeata",
+   "content": "+1",
+   "created": "2022-09-14T09:30:01Z"
+  },
+  {
+   "issue": 88,
+   "comment_created": "2022-09-14T09:53:22Z",
+   "comment_poster": "tomjaguarpaw",
+   "user": "Abastro",
+   "content": "+1",
+   "created": "2022-10-02T02:24:30Z"
+  },
+  {
+   "issue": 88,
+   "comment_created": "2022-09-14T09:54:53Z",
+   "comment_poster": "ocharles",
+   "user": "tomjaguarpaw",
+   "content": "+1",
+   "created": "2022-09-14T09:56:14Z"
+  },
+  {
+   "issue": 88,
+   "comment_created": "2022-09-14T16:36:56Z",
+   "comment_poster": "ekmett",
+   "user": "phadej",
+   "content": "+1",
+   "created": "2022-09-14T16:38:50Z"
+  },
+  {
+   "issue": 88,
+   "comment_created": "2022-09-14T16:36:56Z",
+   "comment_poster": "ekmett",
+   "user": "xplat",
+   "content": "+1",
+   "created": "2022-10-02T14:33:47Z"
+  },
+  {
+   "issue": 88,
+   "comment_created": "2022-09-14T16:43:07Z",
+   "comment_poster": "ekmett",
+   "user": "jcarr-awake",
+   "content": "+1",
+   "created": "2022-09-16T15:38:02Z"
+  }
+ ]
+}

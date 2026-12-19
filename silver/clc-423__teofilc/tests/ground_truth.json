@@ -1,0 +1,12 @@
+{
+  "participant": "TeofilC",
+  "signal": "decision",
+  "cutoff": "2026-06-16T21:16:55Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "Cool let's vote then @velveteer @Daniel-Diaz @ChickenProp @noughtmare @mpscholten @parsonsmatt @jeltsch @rickowens\n\n+1",
+  "reasoning_url": "https://github.com/haskell/core-libraries-committee/issues/423#issuecomment-4723724452",
+  "reactions": [],
+  "action": "labeled",
+  "polarity": "direct"
+}

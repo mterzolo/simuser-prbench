@@ -1,0 +1,385 @@
+- issue_index: 118
+  index: 1
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-01-17T21:04:14Z'
+  updated: '2023-01-17T21:04:14Z'
+  content: "@bgamari how about `Foreign.C.ConstPtr`? \r\n\r\n`Foreign.C.Types` is dedicated to platform-specific types (like `CLong`) and is a part of Haskell Report. A new module with a clear remit would avoid both complications. "
+  reactions: []
+- issue_index: 118
+  index: 2
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-01-17T21:04:43Z'
+  updated: '2023-01-17T21:04:43Z'
+  content: '@Bodigrim, that sounds good to me.'
+  reactions: []
+- issue_index: 118
+  index: 3
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2023-01-17T21:07:28Z'
+  updated: '2023-01-17T21:07:28Z'
+  content: "Are we talking about constant pointers\r\n\r\n```c\r\nint * const p\r\n```\r\n\r\nor pointers to constants?\r\n\r\n```c\r\nconst int *p\r\n```\r\n\r\nPresumably we want both?"
+  reactions: []
+- issue_index: 118
+  index: 4
+  comment_type: comment
+  poster_id: 898989
+  poster_name: thielema
+  poster_email: ''
+  created: '2023-01-17T21:10:45Z'
+  updated: '2023-01-17T21:10:45Z'
+  content: "\nOn Tue, 17 Jan 2023, Ben Gamari wrote:\n\n> As noted in ghc#22043, foreign imports using the CApiFFI extension must \n> match the imported function's C signature in const-ness lest the \n> compiler-generated wrapper may produce compile-time errors. However, \n> currently base offers no means of expressing const pointers.\n> \n> I propose that we introduce the following in Foreign.C.Types:\n> \n> type ConstPtr :: Type -> Type\n> type role ConstPtr phantom\n> newtype ConstPtr a = ConstPtr { unConstPtr :: Ptr a }\n\n\nWhat about a pointer type with a phantom for the readability of the Ptr, \ni.e.\n\nnewtype BlaPtr mode a = BlaPtr (Ptr a)\n\nwhere 'mode' can be Const or just left as type variable.\n\nThis would simplify passing a read/write pointer to a constant pointer \nargument.\n"
+  reactions: []
+- issue_index: 118
+  index: 5
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-01-17T21:19:28Z'
+  updated: '2023-01-17T21:19:28Z'
+  content: "@treeowl we are referring to pointers to constants. The fact that an argument of non-pointer type is declared as `const` is a detail of its implementation does not change its ABI. For this reason, signatures needn't include such `const` occurrences and typically don't. For instance, it is fine to write:\r\n```c\r\nint hello(int *c);\r\nint hello(int *const c) { return *c; }\r\n```\r\n\r\nBy contrast, the following will be rejected:\r\n```c\r\nint hello(int *c);\r\nint hello(const int * c) { return *c; }\r\n```"
+  reactions:
+  - user_id: 15369874
+    user_name: amesgen
+    content: '+1'
+  - user_id: 283443
+    user_name: stephen-smith
+    content: '+1'
+- issue_index: 118
+  index: 6
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-01-17T21:28:40Z'
+  updated: '2023-01-17T21:28:40Z'
+  content: "@thielema I am rather skeptical of the phantom approach as it (in conjunction with `TypeFamilies`) allows programs to be written that do not have clear behavior. For instance,\r\n```haskell\r\ntype family F a where\r\n    F Int = Const\r\n    F a = a\r\n\r\nforeign import ccall \"hi\"\r\n    hi :: PerhapsConstPtr (F a) a -> IO ()\r\n```\r\nWhat is C type of `hi`? We don't know until it is instantiated. Moreover, even if we knew the compiler would need to generate a  bit of code for each instantiation."
+  reactions: []
+- issue_index: 118
+  index: 7
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2023-01-17T22:06:27Z'
+  updated: '2023-01-17T22:06:27Z'
+  content: '@bgamari Should it be called `ConstPtr` or `PtrConst`? I don''t have a strong opinion, but the latter seems slightly more intuitive to me. What makes the ABI different?'
+  reactions: []
+- issue_index: 118
+  index: 8
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2023-01-17T22:08:00Z'
+  updated: '2023-01-17T22:08:00Z'
+  content: Oh, I see; a pointer to a constant may point to non-writable memory.
+  reactions: []
+- issue_index: 118
+  index: 9
+  comment_type: comment
+  poster_id: 231483
+  poster_name: endgame
+  poster_email: ''
+  created: '2023-01-17T22:09:10Z'
+  updated: '2023-01-17T22:09:10Z'
+  content: I remember @ekmett writing https://github.com/ekmett/codex/tree/master/const a while back, but I don't know if there's anything there that you might want to use, or whether he has other comments on this proposal.
+  reactions: []
+- issue_index: 118
+  index: 10
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-01-17T22:23:14Z'
+  updated: '2023-01-17T22:23:14Z'
+  content: "> What makes the ABI different?\r\n>\r\nWhoops, I should have said API here, not ABI. C doesn't define an ABI, although under the System V ABI there is no difference between `const` and non-`const` pointer arguments.\r\n\r\n> Oh, I see; a pointer to a constant may point to non-writable memory.\r\n\r\nCorrect. The types are making different promises. If I have functions,\r\n```c\r\nvoid f(int *x);\r\nvoid g(const int *x);\r\n```\r\nI can call `g(y)` and have assurance that the evaluation of `*y` didn't change (aliasing notwithstanding). This is not true of `f`, however."
+  reactions: []
+- issue_index: 118
+  index: 11
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-01-17T22:25:36Z'
+  updated: '2023-01-17T22:25:36Z'
+  content: '@endgame, thanks for the reference. This is indeed a useful reference. I suppose the question here is what fraction of the functionality of `Foreign.Ptr` we want to replicate for `ConstPtr`.'
+  reactions: []
+- issue_index: 118
+  index: 12
+  comment_type: comment
+  poster_id: 3065072
+  poster_name: bgasiorzewski
+  poster_email: ''
+  created: '2023-01-18T00:51:23Z'
+  updated: '2023-01-18T00:51:23Z'
+  content: "> I can call `g(y)` and have assurance that the evaluation of `*y` didn't change (aliasing notwithstanding).\r\n\r\nNot sure if my comment adds to the discussion, but I wanted to point out that generally there is no such guarantee. `g` may cast away constness and modify the value of `*y`. The compiler will typically need to load `*y` from memory after the call to `g` if `*y` is used again later."
+  reactions: []
+- issue_index: 118
+  index: 13
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2023-01-18T02:23:44Z'
+  updated: '2023-01-18T02:23:44Z'
+  content: "@bgasiorzewski , couldn't you have this?\r\n\r\n```c\r\nconst int a = 3;\r\nconst int *p = &a;\r\n```\r\n\r\nIn that case, I believe `a` could be in memory marked read-only, and something like `*((int *)p) = 4` will dump core. Presumably we'd like to avoid that. On the flip side, I imagine we would *often* want to cast *on* constness."
+  reactions: []
+- issue_index: 118
+  index: 14
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-01-18T14:27:36Z'
+  updated: '2023-01-18T14:27:36Z'
+  content: "> `g` may cast away constness and modify the value of `*y`.\r\n\r\nBy my understanding, under the C standard such a cast is undefined behavior. Yes, in practice it will often work and the prevalence of such casts is one consideration that prevent compilers from being able to exploit `const`ness (the other being that `const` is merely a local property of a pointer; other non-const pointers to the same object may exist in the program). However, semantically, such a program has no meaning."
+  reactions: []
+- issue_index: 118
+  index: 15
+  comment_type: comment
+  poster_id: 3065072
+  poster_name: bgasiorzewski
+  poster_email: ''
+  created: '2023-01-18T16:26:22Z'
+  updated: '2023-01-18T16:26:22Z'
+  content: "> By my understanding, under the C standard such a cast is undefined behavior\r\n\r\nJust a cast is always okay. Some standard library functions such as `strstr` do that.\r\n\r\nModifying a non-const object via such pointer might be bad style, but it's not forbidden by the standard as far as I'm aware.\r\n\r\nModifing a const object as in @treeowl's example is UB though. Quote from the C17 standard:\r\n\r\n> If an attempt is made to modify an object defined with a const-qualified type through use of an lvalue with non-const-qualified type, the behavior is undefined. "
+  reactions: []
+- issue_index: 118
+  index: 16
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2023-01-18T17:11:25Z'
+  updated: '2023-01-18T17:11:25Z'
+  content: The phantom approach sounds very attractive, with liberal use of casts inserted on the C side.
+  reactions: []
+- issue_index: 118
+  index: 17
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-01-18T17:22:53Z'
+  updated: '2023-01-18T17:22:53Z'
+  content: "I'll admit, I am having a hard time seeing what the phantom approach is buying us here. Nearly all FFI programs are quite monomorphic and rarely does polymorphism in `const`ness in particular make much sense. If a user *did* need such polymorphism they could simply use `Coercible` to coerce between `Ptr` and `ConstPtr`..\r\n\r\nDoes someone have an example of a useful concrete program which this more elaborate mechanism would allow us to write?"
+  reactions: []
+- issue_index: 118
+  index: 18
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-01-18T19:14:43Z'
+  updated: '2023-01-18T19:14:43Z'
+  content: "As a point of order, due to the interaction with GHC release cycle we need to come to a resolution on this quickly. I'll keep the floor open until the end of the week. @bgamari could you please update the proposal and prepare an MR by next Monday? Then we'll be able to vote next week.\r\n\r\nBack to the proposal, I think it's better to have a simple robust solution with a newtype first. If in future there appears a justification for a more arcane approach with phantom types, it can be dealt with separately."
+  reactions: []
+- issue_index: 118
+  index: 19
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-01-18T19:27:05Z'
+  updated: '2023-01-18T19:27:05Z'
+  content: I have updated the proposal. I will prepare an MR now.
+  reactions: []
+- issue_index: 118
+  index: 20
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2023-01-18T19:56:45Z'
+  updated: '2023-01-18T19:56:45Z'
+  content: '@bgamari Aren''t function inputs (that the function doesn''t edit) polymorphic in constness?'
+  reactions: []
+- issue_index: 118
+  index: 21
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-01-18T20:56:28Z'
+  updated: '2023-01-18T20:56:28Z'
+  content: I have opened [!9749](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9749) implementing this proposal.
+  reactions: []
+- issue_index: 118
+  index: 22
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2023-01-18T21:40:56Z'
+  updated: '2023-01-18T21:40:56Z'
+  content: "A small nitpick:\r\n\r\n> however, this seems too GHC-specific for a type that addresses a deficiency in the Report's FFI specification.\r\n\r\nIt's a deficiency in GHC's `CApiFFI` implementation. Reports FFI calling conventions don't need `ConstPtr`, Report puts the burden of matching the types on the programmer, *constness* does affect calling convention.\r\n\r\nOTOH `CApiFFI` is GHC specific calling convention.\r\n\r\nAnother way to solve constness-issues would be to use explicit casts in CApiFFI generated stubs, but it's would be clearly worse, and in fact defy the purpose of `CApiFFI` (as there isn't specific constness cast like `const_cast` in C, AFAIK) "
+  reactions: []
+- issue_index: 118
+  index: 23
+  comment_type: comment
+  poster_id: 544744
+  poster_name: cdsmith
+  poster_email: ''
+  created: '2023-01-19T09:04:23Z'
+  updated: '2023-01-19T09:04:23Z'
+  content: I don't think the desirability of `ConstPtr` is specific to `capi`.  I would also hope, for instance, that a `foreign export ccall` of a function with `ConstPtr` in its type would generate a stub with the const qualifier on arguments, avoiding the need to cast away constness in C even for arguments that are pointers to constant values.
+  reactions: []
+- issue_index: 118
+  index: 24
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2023-01-19T09:11:34Z'
+  updated: '2023-01-19T09:11:34Z'
+  content: "AFAIK `foreign export ccall` doesn't generate any stubs, it just generates a call directly to the C function. That's why anything like `ConstPtr` wasn't required (until lately as usage of `CApiFFI` was advertised more).\r\n\r\n---\r\n\r\nFor example\r\n\r\n```haskell\r\nmodule Main where\r\n\r\nimport Foreign.C.Types\r\n\r\nforeign import ccall \"putchar\" c_putchar :: CInt -> IO CInt\r\n\r\nmain :: IO ()\r\nmain = do\r\n    _ <- c_putchar 60\r\n    _ <- c_putchar 10\r\n    return ()\r\n```\r\n\r\nGenerates (`-dump-cmm`):\r\n\r\n```\r\n(_u2V4::I64) = call \"ccall\" arg hints:  [PtrHint,]  result hints:  [PtrHint] suspendThread(BaseReg, 0);\r\n(_s2Ts::I64) = call \"ccall\" arg hints:  [‘signed’]  result hints:  [‘signed’] putchar(60);\r\n(_u2V5::I64) = call \"ccall\" arg hints:  [PtrHint]  result hints:  [PtrHint] resumeThread(_u2V4::I64);\r\n...\r\n(_u2UU::I64) = call \"ccall\" arg hints:  [PtrHint,]  result hints:  [PtrHint] suspendThread(BaseReg, 0);\r\n(_s2Tw::I64) = call \"ccall\" arg hints:  [‘signed’]  result hints:  [‘signed’] putchar(10);\r\n(_u2UV::I64) = call \"ccall\" arg hints:  [PtrHint]  result hints:  [PtrHint] resumeThread(_u2UU::I64);\r\n```\r\n\r\nBut the CApiFFI version with\r\n\r\n```haskell\r\nforeign import capi \"stdio.h putchar\" c_putchar :: CInt -> IO CInt\r\n```\r\n\r\ngenerates a stub, the corresponding lines in C-- are:\r\n\r\n```\r\n(_u2V4::I64) = call \"ccall\" arg hints:  [PtrHint,]  result hints:  [PtrHint] suspendThread(BaseReg, 0);\r\n(_s2Ts::I64) = call \"capi\" arg hints:  [‘signed’]  result hints:  [‘signed’] ghczuwrapperZC0ZCmainZCMainZCputchar(60);\r\n(_u2V5::I64) = call \"ccall\" arg hints:  [PtrHint]  result hints:  [PtrHint] resumeThread(_u2V4::I64);\r\n...\r\n(_u2UU::I64) = call \"ccall\" arg hints:  [PtrHint,]  result hints:  [PtrHint] suspendThread(BaseReg, 0);\r\n(_s2Tw::I64) = call \"capi\" arg hints:  [‘signed’]  result hints:  [‘signed’] ghczuwrapperZC0ZCmainZCMainZCputchar(10);\r\n(_u2UV::I64) = call \"ccall\" arg hints:  [PtrHint]  result hints:  [PtrHint] resumeThread(_u2UU::I64);\r\n```"
+  reactions: []
+- issue_index: 118
+  index: 25
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2023-01-19T09:46:10Z'
+  updated: '2023-01-19T09:46:10Z'
+  content: "@bgamari is there a `-ddump-*` flag to dump `CApiFFI` generated stubs?\r\n\r\nEDIT: `-ddump-foreign`\r\n\r\nSo for above example, the `CApiFFI` generates:\r\n\r\n```c\r\n#include \"stdio.h\"\r\nHsInt32 ghczuwrapperZC0ZCmainZCMainZCputchar(HsInt32 a1) {return putchar(a1);}\r\n```\r\n\r\n(EDIT: on my 64bit machine `newtype CInt = CInt GHC.Int.Int32`) \r\n\r\nbut with `ccall` Foreign export stubs are empty."
+  reactions: []
+- issue_index: 118
+  index: 26
+  comment_type: comment
+  poster_id: 304657
+  poster_name: ekmett
+  poster_email: ''
+  created: '2023-01-19T14:40:13Z'
+  updated: '2023-01-19T14:40:13Z'
+  content: I think the main issue with `const` is that, as always, it is a bit of a backwards guarantee. You really want to know that what is what is on the other side won't be changed, so you can safely `peek`  without side-effects, but all `const` tells you is that _you_ won't change it, so you need to be careful about layering that extra level of meaning on yourself, on a case-by-case basis.
+  reactions: []
+- issue_index: 118
+  index: 27
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2023-01-19T14:44:41Z'
+  updated: '2023-01-19T14:44:41Z'
+  content: "@ekmett, yes, but how it is related? If some third party api (e.g. `libpq`) has `const` all over their API and I want to use `CApiFFI`, we are out of luck.\r\n\r\nNo-one is proposing changing `peek` to have `ConstPtr a -> IO a` signature."
+  reactions: []
+- issue_index: 118
+  index: 28
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2023-01-19T14:47:54Z'
+  updated: '2023-01-19T14:47:54Z'
+  content: "EDIT: I think that we & @bgamari should clarify in `ConstPtr` haddocks that there is no guarantees about \"constness\" of the pointer. That it's sole purpose is to provide `const` in the `CApiFFi` stubs, i.e. that there are no semantics in \"Haskell Land\".\r\n\r\nThat makes me think that `Foreign.C.ConstPtr` is not the best place for such specific type, nor the `ConstPtr` name. But I have no better ideas."
+  reactions: []
+- issue_index: 118
+  index: 29
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-01-19T14:49:47Z'
+  updated: '2023-01-19T14:49:47Z'
+  content: "> That makes me think that `Foreign.C.ConstPtr` is not the best place for such specific type, nor the `ConstPtr` name. But I have no better ideas.\r\n\r\nPerhaps these names aren't ideal, but I think they are acceptable and ultimately documentation can fill in any gaps and ambiguities that they may introduce."
+  reactions: []
+- issue_index: 118
+  index: 30
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-01-19T14:52:37Z'
+  updated: '2023-01-19T14:52:37Z'
+  content: Regarding @ekmett's comment, I agree with @phadej here. The goal of this proposal is not to introduce `const` because it is an incredibly useful language construct that we want to carry over from C. Rather it merely seeks to address the fact that `const` is a reality of dealing with C interfaces and, when using the `foreign import capi`, it must be correctly represented in the Haskell type of the import. Perhaps the proposal should make this more explicit.
+  reactions:
+  - user_id: 51087
+    user_name: phadej
+    content: '+1'
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: '+1'
+  - user_id: 28897240
+    user_name: matil019
+    content: '+1'
+- issue_index: 118
+  index: 31
+  comment_type: comment
+  poster_id: 544744
+  poster_name: cdsmith
+  poster_email: ''
+  created: '2023-01-20T18:04:10Z'
+  updated: '2023-01-20T18:04:10Z'
+  content: "@phadej \r\n\r\n> AFAIK `foreign export ccall` doesn't generate any stubs, it just generates a call directly to the C function.\r\n\r\nI think I wrote `foreign export ccall` and you misread it as `foreign import ccall`?  Otherwise, I'm just very confused.  I agree that const is not needed for ccall imports."
+  reactions: []
+- issue_index: 118
+  index: 32
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2023-01-20T18:14:47Z'
+  updated: '2023-01-20T18:14:47Z'
+  content: "@cdsmith Sorry, i missed that.\r\n\r\nforeign export stub generation could use `ConstPtr` as well, indeed. But it doesn't in the current implementation.\r\n\r\nThat said, `export ccall` generates terrible stubs. `CInt` is converted to `HsInt32` on my machine for example, i.e. the stubs are good starting point, but IMHO not usable as is.\r\n\r\n"
+  reactions: []
+- issue_index: 118
+  index: 33
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-01-22T21:17:56Z'
+  updated: '2023-01-22T21:17:56Z'
+  content: "Dear CLC members, let's vote on the proposal to add a new module `Foreign.C.ConstPtr`, exporting `newtype ConstPtr` as detailed in https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9749. The goal of this addition is to make more foreign functions available for `foreign import capi` (as opposed to `foreign import ccall`), which is a [recommended way](https://www.haskell.org/ghc/blog/20210709-capi-usage.html) to use FFI in Haskell. See https://gitlab.haskell.org/ghc/ghc/-/issues/22043 for more details.\r\n\r\n@tomjaguarpaw @chessai @cgibbard @emilypi @mixphix \r\n\r\n----\r\n\r\n+1 from me."
+  reactions: []
+- issue_index: 118
+  index: 34
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2023-01-22T21:27:51Z'
+  updated: '2023-01-22T21:27:51Z'
+  content: +1 from me!
+  reactions: []
+- issue_index: 118
+  index: 35
+  comment_type: comment
+  poster_id: 7033452
+  poster_name: cgibbard
+  poster_email: ''
+  created: '2023-01-23T20:49:16Z'
+  updated: '2023-01-23T20:49:16Z'
+  content: '+1'
+  reactions: []
+- issue_index: 118
+  index: 36
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-01-24T22:47:09Z'
+  updated: '2023-01-24T22:47:09Z'
+  content: '@emilypi @chessai @tomjaguarpaw just a gentle reminder to vote.'
+  reactions: []
+- issue_index: 118
+  index: 37
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2023-01-25T10:00:29Z'
+  updated: '2023-01-25T10:00:29Z'
+  content: This is far from my area of expertise so I'd prefer to withhold my vote unless it's needed to break a tie.
+  reactions: []

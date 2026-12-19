@@ -1,0 +1,25 @@
+- number: 117
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  title: Export getThreadId from GHC.Conc.Sync
+  content: "Currently `GHC.Conc.Sync.ThreadId` is nearly entirely opaque, supporting only `Eq`, `Ord`, and `Show`. Such a restrictive interface is quite limiting and precludes the user providing instances like `Hashable` without relying on GHC's internals (e.g. see https://hackage-search.serokell.io/?q=rts_getThreadId). Moreover, this is quite silly as GHC already associates a unique integer identifier with each thread.\r\n\r\nI propose exporting the following from `GHC.Conc.Sync`:\r\n\r\n```haskell\r\nfromThreadId :: ThreadId -> Word64\r\n```\r\nThis will expose the thread identifier to the user.\r\n\r\nSee also: [GHC #22700](https://gitlab.haskell.org/ghc/ghc/-/issues/22706)"
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2023-01-17T19:31:30Z'
+  updated: '2023-04-14T02:54:22Z'
+  closed: null
+  labels:
+  - name: awaits-MR
+    color: 8BDECF
+    description: ''
+  reactions:
+  - user_id: 51087
+    user_name: phadej
+    content: '+1'
+  - user_id: 1362807
+    user_name: blackheaven
+    content: '+1'
+  assignees: []

@@ -1,0 +1,949 @@
+- issue_index: 132
+  index: 1
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-02-11T16:46:05Z'
+  updated: '2023-02-11T16:46:05Z'
+  content: Why not `($) = id`?
+  reactions:
+  - user_id: 51087
+    user_name: phadej
+    content: '+1'
+- issue_index: 132
+  index: 2
+  comment_type: comment
+  poster_id: 40720523
+  poster_name: MangoIV
+  poster_email: ''
+  created: '2023-02-11T16:47:55Z'
+  updated: '2023-02-11T16:47:55Z'
+  content: 'I thought it would be nicer not to rely on the properties of `id`, e.g. if we wanted to change `($)` to be multiplicity polymorphic, we would first have to change `id` to be. Also, same number of chars, so, we neither win nor lose anything. '
+  reactions:
+  - user_id: 10101851
+    user_name: NoelleBruenker
+    content: '+1'
+- issue_index: 132
+  index: 3
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2023-02-11T17:03:53Z'
+  updated: '2023-02-11T17:03:53Z'
+  content: '> Why not `($) = id`?
+
+
+    I remember discussion why we don''t have `($) :: a -> a; ($) = \x -> x`. That would solve plenty of problems (e.g. it becomes multiplicity polymorphic as well, i.e. maps ordinary functions to ordinary functions and linear functions to linear functions). https://github.com/ghc-proposals/ghc-proposals/pull/274#issuecomment-529894345 - And I actually don''t buy an argument that having `($)` with "restricted" type helps type-inference/errors that much.'
+  reactions:
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: '-1'
+- issue_index: 132
+  index: 4
+  comment_type: comment
+  poster_id: 40720523
+  poster_name: MangoIV
+  poster_email: ''
+  created: '2023-02-11T17:08:49Z'
+  updated: '2023-02-11T17:08:49Z'
+  content: '> And I actually don''t buy an argument that having ($) with "restricted" type helps type-inference/errors that much.
+
+
+    it might be worth considering that there might be beginners who do not immediately understand how `($) :: a -> a` can be specialized to the current type of `($)`. Given that the implementer of the current `($)` neither seemed to have realized this, that doesn''t seem to be completely absurd. '
+  reactions:
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: '+1'
+  - user_id: 28897240
+    user_name: matil019
+    content: '+1'
+- issue_index: 132
+  index: 5
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2023-02-11T17:11:35Z'
+  updated: '2023-02-11T17:11:35Z'
+  content: "> it might be worth considering that there might be beginners who do not immediately understand how ($) :: a -> a can be specialized to the current type of \n\nBeginner argument can be used to argue against you as well: `($)` type should stay at (be reverted to) `forall (a b :: Type). (a -> b) -> (a -> b)` type. If you need fancier representation, multiplicity, etc generalization, define your own.\n\nE.g. in haddocks it is currently displayed in its full glory\n![Screenshot from 2023-02-11 19-11-49](https://user-images.githubusercontent.com/51087/218271383-87562d5d-afb3-4324-8a8b-fd79304296bb.png)\n\nTerrible for beginners, and you want to make it even worse!"
+  reactions: []
+- issue_index: 132
+  index: 6
+  comment_type: comment
+  poster_id: 40720523
+  poster_name: MangoIV
+  poster_email: ''
+  created: '2023-02-11T17:18:10Z'
+  updated: '2023-02-11T17:18:10Z'
+  content: '> E.g. in haddocks it is currently displayed in its full glory
+
+
+    Right, I’d really consider this a problem in the UI of haddock, tbh, given that :t doesn’t yield the most general type without flags, but I get your point.  '
+  reactions:
+  - user_id: 10101851
+    user_name: NoelleBruenker
+    content: '+1'
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: '+1'
+  - user_id: 7945623
+    user_name: dixonary
+    content: '+1'
+  - user_id: 39803844
+    user_name: szumixie
+    content: '+1'
+- issue_index: 132
+  index: 7
+  comment_type: comment
+  poster_id: 7945623
+  poster_name: dixonary
+  poster_email: ''
+  created: '2023-02-11T17:44:39Z'
+  updated: '2023-02-11T17:44:39Z'
+  content: To be honest, the haddocks for `($)` are already not great even outside of the displayed type signature. It's flatly wrong and confusing to say that `($)` is redundant.
+  reactions:
+  - user_id: 8667384
+    user_name: googleson78
+    content: '+1'
+- issue_index: 132
+  index: 8
+  comment_type: comment
+  poster_id: 29253044
+  poster_name: Kleidukos
+  poster_email: ''
+  created: '2023-02-11T17:54:52Z'
+  updated: '2023-02-11T17:54:52Z'
+  content: '@dixonary please ping me when you open a merge request to improve these docs, I''ll review it :) '
+  reactions:
+  - user_id: 7945623
+    user_name: dixonary
+    content: '+1'
+- issue_index: 132
+  index: 9
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2023-02-11T18:05:41Z'
+  updated: '2023-02-11T18:05:41Z'
+  content: 'I very much like `($) :: a -> a`. One thing to look out for is how this change will affect arity analysis. Today, `(f $)` is analysed as having an arity of at least 1, even if nothing is known about `f`. If `($) = id`, then `(f $) = f`. That''s sure to be an improvement in many cases, but might it be worse in others?'
+  reactions: []
+- issue_index: 132
+  index: 10
+  comment_type: comment
+  poster_id: 29253044
+  poster_name: Kleidukos
+  poster_email: ''
+  created: '2023-02-11T18:39:29Z'
+  updated: '2023-02-11T18:39:29Z'
+  content: '@dixonary documentation ticket opened at https://gitlab.haskell.org/ghc/ghc/-/issues/22963'
+  reactions:
+  - user_id: 7945623
+    user_name: dixonary
+    content: rocket
+- issue_index: 132
+  index: 11
+  comment_type: comment
+  poster_id: 6840701
+  poster_name: Vlix
+  poster_email: ''
+  created: '2023-02-12T01:49:49Z'
+  updated: '2023-02-12T01:49:49Z'
+  content: '> I very much like `($) :: a -> a`. One thing to look out for is how this change will affect arity analysis. Today, `(f $)` is analysed as having an arity of at least 1, even if nothing is known about `f`. If `($) = id`, then `(f $) = f`. That''s sure to be an improvement in many cases, but might it be worse in others?
+
+
+    Would that break something like `($ 5) <$> [(5 +), (5 -), (5 *)]`? Or does that just get reduced to `(\x -> ($) x 5)`?'
+  reactions: []
+- issue_index: 132
+  index: 12
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2023-02-12T02:43:12Z'
+  updated: '2023-02-12T02:43:12Z'
+  content: '@Vlix It wouldn''t *break* anything (aside from potential type inference issues). The question is how it could affect performance. It won''t change performance in your example.'
+  reactions: []
+- issue_index: 132
+  index: 13
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2023-02-12T03:13:24Z'
+  updated: '2023-02-12T03:13:24Z'
+  content: '> aside from potential type inference issues
+
+
+    Seems like a huge footnote.
+
+
+    ----
+
+
+    Wrt the actual proposal, can we get the input from @goldfirere since he''s been involved in that?
+
+
+    I also find there''s lack of motivation. The [discourse thread](https://discourse.haskell.org/t/why-is-not-fully-representation-polymorphic/5705) links to a theoretical [code example](https://paste.sr.ht/~mangoiv/983fe65c218bcdcc1019a746cd9b53c0d2b9c395).
+
+
+    However, that''s not really sufficient motivation, IMO. Do users use existing workarounds (such as re-defining `($)`) right now due to this issue? What is the actual value, regardless of "we could have been more general"?
+
+
+    Even if it doesn''t break anything and has zero performance impact... it will change the type signature of one of the **most used functions** in Haskell... *again*. This shouldn''t be something we regularly iterate over.'
+  reactions: []
+- issue_index: 132
+  index: 14
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2023-02-12T09:39:47Z'
+  updated: '2023-02-12T09:39:47Z'
+  content: "I run into this issue in a non+theoretical example recently.\n\nThe definition of `ResultType` in `ghc` was changed to be unlifted type (using `UnliftedNewtypes` and `UnboxedSums`), the pattern synonyms made it look almost like the previous definition. However I had to change \n\n```diff\n-fromParseResult dflags $ parseFile (toFilePath modpath) dflags contents'\n+fromParseResult dflags (parseFile (toFilePath modpath) dflags contents')\n```\n\nYes, there's an easy work-around, but I did wonder why the previous definition just not work out of the box.\n\n---\n\n> This shouldn't be something we regularly iterate over.\n\nThat's why change to `($) :: a -> a` is tempting!"
+  reactions: []
+- issue_index: 132
+  index: 15
+  comment_type: comment
+  poster_id: 40720523
+  poster_name: MangoIV
+  poster_email: ''
+  created: '2023-02-12T10:50:22Z'
+  updated: '2023-02-12T10:50:22Z'
+  content: "> I also find there's lack of motivation. The discourse thread links to a theoretical code example.\n\n@hasufell its not purely theoretic (although I guess I should make a better example), I encountered this issue when I tried to pass a Proxy# instead of a Proxy and use `($)` for that. So the motivation is not theoretical but really practical. The reason why I even thought about it is because of something I need not kindchecking. \n\n---\n\nWrt changing it to `a -> a`, I just have to reiterate, it's tempting but I think it wouldn't solve as many issues as @phadej is saying at the cost of being really confusing to newcomers. E.g. it would now allow to pass multiplicity polymorphic functions but it would itself not be multiplicity polymorphic. I'd say my proposal is a lot less intrusive than that. I understand that it's annoying that we'd have to change the implementation of `($)` but I think the signature as it is now is a bug, it's inconsistent and it's unnecessary and it can cause unintuitive issues. \n\n--- \n\nAlso wrt @phadej's point, consider that we, after all, even have monadic versions of some functions that only need Applicative, I think this falls in the same range - although the simplification would be possible, it might cause confusion so we keep it. "
+  reactions: []
+- issue_index: 132
+  index: 16
+  comment_type: comment
+  poster_id: 40720523
+  poster_name: MangoIV
+  poster_email: ''
+  created: '2023-02-12T12:53:30Z'
+  updated: '2023-02-12T12:53:30Z'
+  content: 'I yesterday built GHC 9.4.4 with this change, I''ve yet to try it out on the `clc-hackage` though, as it doesn''t support ghc 9.4.4 yet (https://github.com/Bodigrim/clc-stackage/issues/6). '
+  reactions: []
+- issue_index: 132
+  index: 17
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2023-02-12T13:18:00Z'
+  updated: '2023-02-12T13:18:00Z'
+  content: '> even have monadic versions of some functions that only need Applicative
+
+
+    This is not as simple as that.
+
+
+    - We keep their names.
+
+    - `liftM2` is defined using `>>=`, *which* is different than using `<$>` and `<*>`; for some `Monad`s that makes a difference.
+
+    - `mapM` is a method of `Traversable`, as there can be more efficient implementation (e.g. [`Vector`](https://hackage.haskell.org/package/vector-0.13.0.0/docs/src/Data.Vector.html#line-461))
+
+
+    OTOH, e.g. `forever` was generalized to use `Applicative` instead of `Monad`, as having `>>` as something else than `*>` is probably not a good idea.
+
+
+    ---
+
+
+    `($) :: a -> a` serves the purpose of *$ has low, right-associative binding precedence, so it sometimes allows parentheses to be omitted* as well.
+
+
+    Instead of thinking of `f $ ...` like "f applied to ...", you may think it as `id f (...)` (which is `f (...)`) but in infix form to omit parentheses.'
+  reactions: []
+- issue_index: 132
+  index: 18
+  comment_type: comment
+  poster_id: 40720523
+  poster_name: MangoIV
+  poster_email: ''
+  created: '2023-02-12T13:47:44Z'
+  updated: '2023-02-12T13:47:44Z'
+  content: "As this was requested by @hasufell, here is the actual motivation for this and the reasoning summarized. I will attach this to the original post. \n\n```haskell\n{-# LANGUAGE DataKinds #-}\n{-# LANGUAGE MagicHash #-}\n{-# LANGUAGE TypeFamilies #-}\n{-# OPTIONS_GHC -Wall #-}\n\nmodule Dollar where\n\nimport Data.Kind (Type)\nimport GHC.Exts (Proxy#, TYPE, proxy#)\nimport Prelude hiding (($))\n\n-- allows @a@ and @b@ to be representation polymorphic\n-- doesn't allow the arrow from @a@ to @b@ to be multiplicity\n-- polymorphic\n($)\n  :: forall\n    repa\n    repb\n    (a :: TYPE repa)\n    (b :: TYPE repb)\n   . (a -> b)\n  -> a\n  -> b\n($) f = f\n{-# INLINE ($) #-}\n\ninfixr 0 $\n\n-- does allow for a function @a -> b@ to be multiplicity and\n-- representation polymorphic, but is itself not multiplicity\n-- polymorphic until we have something like @id :: forall m a. a %m -> a@\n-- this consideration would go away if we'd implement it like\n-- @\\x -> x@ (same argument for why to use @($) f = f@ instead of\n-- @($) = id@)\ndollar :: forall (a :: Type). a -> a\ndollar = id\n{-# INLINE dollar #-}\n\ninfixr 0 `dollar`\n\n-- for a motivation on why this is useful and how I encountered\n-- this issue with @($)@, consider the following (more contrived,\n-- but less complicated than the original) example\n\ntype family TF a\n\nclass C a where\n  ca :: Proxy# a -> TF a\n\n-- this would err when using the @($)@ provided by Prelude, although\n-- it should literally act as  @`id`@\nca' :: forall {proxy} a. C a => proxy a -> TF a\nca' _ = ca $ proxy# @a\n``` \n\nhttps://paste.sr.ht/~mangoiv/6fef7284c59202b63de7f26c962ad605b39f7b7f"
+  reactions: []
+- issue_index: 132
+  index: 19
+  comment_type: comment
+  poster_id: 40720523
+  poster_name: MangoIV
+  poster_email: ''
+  created: '2023-02-13T00:01:14Z'
+  updated: '2023-02-13T00:01:14Z'
+  content: 'evil idea to solve @phadej issues - how about *additionally* proposing to give `id` an `infixr 0`? '
+  reactions: []
+- issue_index: 132
+  index: 20
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2023-02-13T00:12:58Z'
+  updated: '2023-02-13T00:12:58Z'
+  content: '@MangoIV some people would prefer an application operator that''s `infixl 0`.'
+  reactions: []
+- issue_index: 132
+  index: 21
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-02-13T01:04:46Z'
+  updated: '2023-02-13T01:04:46Z'
+  content: "I usually find free-flowing discussions very fruitful, but I know that it can be intimidating / overwhelming for proposers. As a point of order, @MangoIV, you are not obliged to answer every suggestion / generalization / counterproposal. \n\n> I yesterday built GHC 9.4.4 with this change, I've yet to try it out on the `clc-hackage` though, as it doesn't support ghc 9.4.4 yet (https://github.com/Bodigrim/clc-stackage/issues/6).\n\nThe latter is not going to change by magic. In the meantime you can backport your changes to `ghc-9.2` branch and give it a try.\n\n> However, that's not really sufficient motivation, IMO. Do users use existing workarounds (such as re-defining `($)`) right now due to this issue? What is the actual value, regardless of \"we could have been more general\"?\n\nI work a lot with low-level primops and it is very annoying indeed that one cannot use `($)` with `Int#`, `Word#`, etc. I can vouch that the pain is real. "
+  reactions:
+  - user_id: 40720523
+    user_name: MangoIV
+    content: heart
+  - user_id: 234955
+    user_name: davean
+    content: heart
+- issue_index: 132
+  index: 22
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2023-02-13T01:49:05Z'
+  updated: '2023-02-13T01:49:05Z'
+  content: '@Bodigrim , how much pain would this change alleviate? Wouldn''t `(.)` still fail to work with those things?'
+  reactions: []
+- issue_index: 132
+  index: 23
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2023-02-13T03:06:43Z'
+  updated: '2023-02-13T03:06:43Z'
+  content: '> I work a lot with low-level primops and it is very annoying indeed that one cannot use ($) with Int#, Word#, etc. I can vouch that the pain is real.
+
+
+    What do you usually do then? Use parentheses or locally define an operator?'
+  reactions: []
+- issue_index: 132
+  index: 24
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-02-13T20:43:55Z'
+  updated: '2023-02-13T20:43:55Z'
+  content: '> What do you usually do then? Use parentheses or locally define an operator?
+
+
+    I was too stupid to realise that I can redefine `($)` locally in a representation-polymorphic way, so I used parentheses.'
+  reactions: []
+- issue_index: 132
+  index: 25
+  comment_type: comment
+  poster_id: 234955
+  poster_name: davean
+  poster_email: ''
+  created: '2023-02-14T01:34:24Z'
+  updated: '2023-02-14T01:34:24Z'
+  content: 'I often have to code around this issue also. Sadly most of the Haskell ''base'' library doesn''t work well with this stuff, so my code is often very custom.
+
+
+    I don''t think you''ll see much code that can use this in the wild until you fix the problems because it makes it very expensive to write in Haskell and end up as a custom parallel micro-ecosystem in my experience.'
+  reactions:
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: '+1'
+  - user_id: 40720523
+    user_name: MangoIV
+    content: '+1'
+  - user_id: 22075344
+    user_name: L-as
+    content: '+1'
+- issue_index: 132
+  index: 26
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-03-13T22:58:43Z'
+  updated: '2023-03-13T22:58:43Z'
+  content: '@MangoIV how would you like to proceed? Please raise an MR with your preferred version of `($)` and complete impact assessment to learn if any packages are broken by increased polymorphism.'
+  reactions: []
+- issue_index: 132
+  index: 27
+  comment_type: comment
+  poster_id: 40720523
+  poster_name: MangoIV
+  poster_email: ''
+  created: '2023-03-14T00:45:01Z'
+  updated: '2023-03-14T00:45:01Z'
+  content: 'Hi, I''d like to make an impact assessment, but should I build that against ghc 927 or am I blocked until clc stackage has been upgraded to 944 or 961 respectively? If so, I guess I''d volunteer helping to fix it. '
+  reactions: []
+- issue_index: 132
+  index: 28
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-03-14T00:46:41Z'
+  updated: '2023-03-14T00:46:41Z'
+  content: You can use GHC 9.2.7, I would not expect a material difference for this proposal.
+  reactions:
+  - user_id: 40720523
+    user_name: MangoIV
+    content: '+1'
+- issue_index: 132
+  index: 29
+  comment_type: comment
+  poster_id: 40720523
+  poster_name: MangoIV
+  poster_email: ''
+  created: '2023-03-15T13:25:44Z'
+  updated: '2023-03-15T13:25:44Z'
+  content: "I guess this is the \"success\" screen: \n\n```\n[1 of 1] Compiling Lib              ( src/Lib.hs, /home/mangoiv/Devel/clc-stackage/dist-newstyle/build/x86_64-linux/ghc-9.2.7/clc-stackage-0.1.0.0/build/Lib.o, /home/mangoiv/Devel/clc-stackage/dist-newstyle/build/x86_64-linux/ghc-9.2.7/clc-stackage-0.1.0.0/build/Lib.dyn_o )\ngcc: fatal error: cannot execute ‘/nix/store/qm03mh5x2j4ls0y80y8h3zsyj4hb52w2-gcc-11.3.0/libexec/gcc/x86_64-unknown-linux-gnu/11.3.0/collect2’: execv: Argument list too long\ncompilation terminated.\n`cc' failed in phase `Linker'. (Exit code: 1)\n```\n\nHow do I proceed? "
+  reactions: []
+- issue_index: 132
+  index: 30
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-03-15T22:46:29Z'
+  updated: '2023-03-15T22:46:29Z'
+  content: "Yes, that's a \"success\" :) \n\nCould you please raise a GHC MR with your changes?"
+  reactions: []
+- issue_index: 132
+  index: 31
+  comment_type: comment
+  poster_id: 18648043
+  poster_name: chessai
+  poster_email: ''
+  created: '2023-03-15T22:58:41Z'
+  updated: '2023-03-15T22:58:41Z'
+  content: "> I often have to code around this issue also. Sadly most of the Haskell 'base' library doesn't work well with this stuff, so my code is often very custom.\n> \n> I don't think you'll see much code that can use this in the wild until you fix the problems because it makes it very expensive to write in Haskell and end up as a custom parallel micro-ecosystem in my experience.\n\nSeconded. I've felt this pain very much. "
+  reactions: []
+- issue_index: 132
+  index: 32
+  comment_type: comment
+  poster_id: 40720523
+  poster_name: MangoIV
+  poster_email: ''
+  created: '2023-03-15T23:25:34Z'
+  updated: '2023-03-15T23:25:34Z'
+  content: I have [opened an MR as requested](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/10131)
+  reactions: []
+- issue_index: 132
+  index: 33
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-03-16T00:20:45Z'
+  updated: '2023-03-16T00:20:45Z'
+  content: "Dear CLC members. We have all prerequisites for the vote: [the proposal](https://github.com/haskell/core-libraries-committee/issues/132#issue-1580919593), [the motivational example](https://github.com/haskell/core-libraries-committee/issues/132#issuecomment-1427038142), the impact assessment (all green), and [the MR](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/10131). There are also multiple testimonials in this thread from potential users. \n\nLet's keep the floor open until the end of the week and use it as an opportunity to polish the proposal if there are any more questions / suggestions. "
+  reactions: []
+- issue_index: 132
+  index: 34
+  comment_type: comment
+  poster_id: 501854
+  poster_name: monoidal
+  poster_email: ''
+  created: '2023-03-16T06:46:48Z'
+  updated: '2023-03-16T06:46:48Z'
+  content: 'This is making `($)` more strict: `seq (($) undefined) ()` will now be `_|_` instead of `()`. This can potentially break existing code but I don''t know if it actually does.'
+  reactions:
+  - user_id: 40720523
+    user_name: MangoIV
+    content: eyes
+- issue_index: 132
+  index: 35
+  comment_type: comment
+  poster_id: 40720523
+  poster_name: MangoIV
+  poster_email: ''
+  created: '2023-03-16T10:04:07Z'
+  updated: '2023-03-16T10:04:07Z'
+  content: '@monoidal thank you for the note; I built the clc stackage against this change and it didn''t report any failure so at least none of the libraries in there rely on this. Can you elaborate why this makes it more strict? I don''t think I understand it, tbh, is it generally more strict or is it due to how `undefined` gets typed in your example (it''s itself representation polymorphic afaiu)? '
+  reactions: []
+- issue_index: 132
+  index: 36
+  comment_type: comment
+  poster_id: 501854
+  poster_name: monoidal
+  poster_email: ''
+  created: '2023-03-16T11:00:43Z'
+  updated: '2023-03-16T11:00:43Z'
+  content: 'If you have
+
+
+    ```
+
+    f :: Int -> Int
+
+    f = f
+
+    ```
+
+
+    then `seq (newdollar f) () = seq f () = _|_` while `seq (olddollar f) = seq (\x -> f x) () = ()`. Eta expansion changes strictness. This is not related to representation polymorphism of `undefined`.
+
+
+    Granted, it makes little sense to write `($) f` or `(f $)` since you can just write `f`. But this is a proposal changing strictness of one of the most used functions, that has been there for more than 20 years. I am not saying we can''t do that, but the bar should be high. The fact that nobody has pointed out this fact for a month makes me uneasy.
+
+
+    Also note that the proposal affects VTA, although I''m less concerned about this.'
+  reactions:
+  - user_id: 40720523
+    user_name: MangoIV
+    content: '+1'
+  - user_id: 3842915
+    user_name: wismill
+    content: '+1'
+  - user_id: 3874017
+    user_name: jappeace
+    content: '+1'
+  - user_id: 28897240
+    user_name: matil019
+    content: '+1'
+- issue_index: 132
+  index: 37
+  comment_type: comment
+  poster_id: 29253044
+  poster_name: Kleidukos
+  poster_email: ''
+  created: '2023-03-16T11:05:30Z'
+  updated: '2023-03-16T11:05:30Z'
+  content: hmm, could we perhaps introduce this change for `($!)` then, if the change in strictness definitely affects the runtime semantics of the programs?
+  reactions: []
+- issue_index: 132
+  index: 38
+  comment_type: comment
+  poster_id: 501854
+  poster_name: monoidal
+  poster_email: ''
+  created: '2023-03-16T11:10:40Z'
+  updated: '2023-03-16T11:10:40Z'
+  content: '`($!)` forces its second argument, which means it cannot be made representation polymorphic.'
+  reactions: []
+- issue_index: 132
+  index: 39
+  comment_type: comment
+  poster_id: 29253044
+  poster_name: Kleidukos
+  poster_email: ''
+  created: '2023-03-16T11:11:27Z'
+  updated: '2023-03-16T11:11:27Z'
+  content: Ah curse. thanks!
+  reactions: []
+- issue_index: 132
+  index: 40
+  comment_type: comment
+  poster_id: 40720523
+  poster_name: MangoIV
+  poster_email: ''
+  created: '2023-03-16T11:22:28Z'
+  updated: '2023-03-16T11:22:28Z'
+  content: '> Eta expansion changes strictness. This is not related to representation polymorphism of undefined.
+
+
+    Right. Now that you say it it''s obvious and I feel dumb. Thank you for noticing. This changes it quite a bit. I wonder now why nothing breaks. Are all test suites run when building the clc stackage as prescribed?'
+  reactions: []
+- issue_index: 132
+  index: 41
+  comment_type: comment
+  poster_id: 40720523
+  poster_name: MangoIV
+  poster_email: ''
+  created: '2023-03-16T11:26:01Z'
+  updated: '2023-03-16T11:26:01Z'
+  content: '@monoidal perhaps you know; if this were to break nothing, would it improve performance? '
+  reactions: []
+- issue_index: 132
+  index: 42
+  comment_type: comment
+  poster_id: 4276606
+  poster_name: chshersh
+  poster_email: ''
+  created: '2023-03-16T12:07:09Z'
+  updated: '2023-03-16T12:07:09Z'
+  content: "TIL: I was today-years-old when I learned that you can't define levity-polymorphic variables in Haskell \U0001F62E‍\U0001F4A8 \n\nAnother potential breaking change if someone does something weird with inferring the type of `($)` during code generation, and this code does no longer work because the AST of `($)` has changed.\n\nStill, I think the benefits of making `($)` levity-polymorphic outweigh the drawbacks of supporting one weird use-case nobody probably uses (and unless someone writes a good example of why you may want to write `($) undefined`, I'm not convinced it's worth it to support backwards compatibility in this edge case).\n\nSo as long as this is documented, I'm +1 on this proposal.\n\n<hr>\n\nThe `($)` operator always had a tragic story when it looks like a syntactic sugar that helps removing extra `()`, in practice it requires special handling in multiple several places (`ApplicativeDo`, HLS, maybe Haddock, now this levity-polymorphism). I appreciate any proposal that helps dropping `f $ x` instead of `f (x)` and make it as invisible to the end user as possible.\n\n<hr>\n\nOn a separate note, the [linked GHC User Guide page](https://downloads.haskell.org/~ghc/9.2.1-alpha1/docs/html/users_guide/exts/levity_polymorphism.html#no-levity-polymorphic-variables-or-arguments) make it sound like it's impossible to define `($)` fully levity-polymorphic, however, as this proposal shows, it is indeed possible with a minor change of semantics. So I would encourage to update the GHC User Guide regardless."
+  reactions: []
+- issue_index: 132
+  index: 43
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2023-03-16T12:15:21Z'
+  updated: '2023-03-16T12:15:21Z'
+  content: 'I''d still like a comment from @goldfirere '
+  reactions: []
+- issue_index: 132
+  index: 44
+  comment_type: comment
+  poster_id: 3874017
+  poster_name: jappeace
+  poster_email: ''
+  created: '2023-03-16T12:16:16Z'
+  updated: '2023-03-16T12:16:16Z'
+  content: I'd say it's a pretty major concern because it may break programs silently. You could introduce a bug to someone's program after an upgrade and they get no automated warning for that before deploying.
+  reactions: []
+- issue_index: 132
+  index: 45
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-03-19T22:24:39Z'
+  updated: '2023-03-19T22:24:39Z'
+  content: "> This is making `($)` more strict: `seq (($) undefined) ()` will now be `_|_` instead of `()`. This can potentially break existing code but I don't know if it actually does.\n\nThanks for pointing this out. It's technically true, but it's just that eta-expansion and eta-reduction change laziness:\n```haskell\n> undefined `seq` ()\n*** Exception: Prelude.undefined\n> (\\x -> undefined x) `seq` ()\n()\n```\nIf anyone is at fault here, it is `seq`, not `$`. \n\nAs a funny manifestation of the similar phenomenon, the following program's output depends on `-O`:\n```haskell\nimport GHC.Exts (build)\nmain = print $ foldr undefined () (build seq) `seq` ()\n```\n```\n$ ghc -v0 Lazy.hs && ./Lazy\n()\n$ ghc -v0 -O Lazy.hs && ./Lazy\nLazy: Prelude.undefined\n```\n\n----\n\n> [quoted text removed]\n\nWhile recent GHCs extended the variety of unlifted data with `{-# LANGUAGE UnliftedDatatypes, UnliftedNewtypes #-}`, primitive unlifted types  such as `Int#` are an integral part of `base` since inception. "
+  reactions: []
+- issue_index: 132
+  index: 46
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2023-03-19T23:16:21Z'
+  updated: '2023-03-19T23:16:21Z'
+  content: '> Thanks for pointing this out. It''s technically true, but it''s just that eta-expansion and eta-reduction change laziness
+
+
+    Sure, but that still seems like a huge caveat for one of the most used functions in Haskell.
+
+
+    I do not feel comfortable changing this behavior. '
+  reactions: []
+- issue_index: 132
+  index: 47
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-03-19T23:23:45Z'
+  updated: '2023-03-19T23:23:45Z'
+  content: Can someone demonstrate at least relatively realistic example when this "huge caveat" matters? Do you ever `seq` functions? Or supply literal `undefined` as the first argument of `$`?
+  reactions: []
+- issue_index: 132
+  index: 48
+  comment_type: comment
+  poster_id: 7310112
+  poster_name: parsonsmatt
+  poster_email: ''
+  created: '2023-03-21T13:09:53Z'
+  updated: '2023-03-21T13:09:53Z'
+  content: '> OTOH, e.g. forever was generalized to use Applicative instead of Monad, as having >> as something else than *> is probably not a good idea.
+
+
+    This *did* result in a space leak in `transformers` due to `(*>)` having a default definition of `liftA2 (flip const)` which would hold on to the value of the first computation until the second had completed - so sometimes trivial improvements like that can have surprising negative effects.
+
+
+    I am +1 on this proposal, including making `($) :: a -> a`. Types are a good *starting* point for documentation, but if the docs for `$` are confusing, then we should improve them independently of this - and, as has already been pointed out, it *is* confusing.
+
+
+    I cannot imagine a scenario where the laziness of `$` would matter. `$` is almost more of a syntactic construct than a regular function - it''s sole purpose is to avoid writing parentheses. If your code somehow relies on `f $ g $ x` having different laziness behavior than `f (g x)` then I want to hear about it!'
+  reactions: []
+- issue_index: 132
+  index: 49
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2023-03-21T13:19:19Z'
+  updated: '2023-03-21T13:19:19Z'
+  content: '> it''s sole purpose is to avoid writing parentheses. If your code somehow relies on f $ g $ x having different laziness behavior than f (g x) then I want to hear about it!
+
+
+    Yes, I''d also be surprised. But I don''t feel like I can reason about this manually to a point where I''m confident to say "yes, this really will have no negative impact". As you just said, trivial improvements can have surprising effects. I don''t know GHC well enough and the optimizations that it applies. The only reason I''m voicing concerns is that this is (probably) the most used function in Haskell, maybe even before `(.)`.
+
+
+    I''m not really `+` nor `-` on this, so I might be convinced either way. I really wanted to have Richards input on this, but it seems he''s not keen to chime in.'
+  reactions: []
+- issue_index: 132
+  index: 50
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2023-03-21T14:55:32Z'
+  updated: '2023-03-21T14:55:32Z'
+  content: Very few care about the strictness of `$`—except the optimizer. I simply don't know what subtle performance effects there may be when passing either `($)` or `(f $)` to a HOF, where the compiler doesn't know anything about `f` and doesn't know much about the HOF. I still like this proposal though.
+  reactions: []
+- issue_index: 132
+  index: 51
+  comment_type: comment
+  poster_id: 8667384
+  poster_name: googleson78
+  poster_email: ''
+  created: '2023-03-22T09:32:59Z'
+  updated: '2023-03-22T09:32:59Z'
+  content: '> This did result in a space leak in transformers due to (*>) having a default definition of
+
+
+    Sidetrack: Chiming in to say that a very similar thing happened in `polysemy`, iirc. This might be cause enough to warrant a separate discussion on the default implementation of `(*>)`'
+  reactions: []
+- issue_index: 132
+  index: 52
+  comment_type: comment
+  poster_id: 4290
+  poster_name: cartazio
+  poster_email: ''
+  created: '2023-03-22T17:31:13Z'
+  updated: '2023-03-22T17:31:13Z'
+  content: "One issue that hasn’t been discussed: at least historically (and currently too I believe), $ has some special treatment by the type checker do that it can be instantiated impredicatively.  \n\nThis typically only gets noticed by folks who are trying to rewrite code that uses $ and function application into point free style with compose (.)\n\na trivial example might be \n`f :: (forall a . a-> a) -> Int  $ \\ x -> x `\n\ncan this more representation polymorphic $ keep its impredicativity? I’m pretty sure this is a pretty important footnote, and may require tickling some spot in ghc internals.  Or perhaps things have changed. "
+  reactions: []
+- issue_index: 132
+  index: 53
+  comment_type: comment
+  poster_id: 40720523
+  poster_name: MangoIV
+  poster_email: ''
+  created: '2023-03-22T17:43:10Z'
+  updated: '2023-03-22T17:43:10Z'
+  content: 'I haven’t noticed any difference. Neither when trying it out with `-XImpredicativeTypes` nor when compiling the clc stackage against this version of `($)` with ghc inserted impredicativity '
+  reactions: []
+- issue_index: 132
+  index: 54
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-03-22T18:56:31Z'
+  updated: '2023-03-22T18:56:31Z'
+  content: "> Or perhaps things have changed.\n\nThey did, `GHC.Tc.Gen.App` says:\n\n> Note [Quick Look for particular Ids]\n>\n> We switch on Quick Look (regardless of `-XImpredicativeTypes`) for certain\n> particular Ids:\n> \n> `($)`: For a long time GHC has had a special typing rule for `($)`, that\n>   allows it to type `(runST $ foo)`, which requires impredicative instantiation\n>   of `($)`, without language flags.  It's a bit ad-hoc, but it's been that\n>   way for ages.  Using `quickLookKeys` is the only special treatment `($)` needs\n>   now, which is a lot better.\n\nThere is also a bunch of tests for `($)` and impredicativity under `ghc/testsuite/tests/impredicative`, all of which pass for the updated definition."
+  reactions: []
+- issue_index: 132
+  index: 55
+  comment_type: comment
+  poster_id: 3874017
+  poster_name: jappeace
+  poster_email: ''
+  created: '2023-03-22T20:12:25Z'
+  updated: '2023-03-22T20:12:25Z'
+  content: 'I couldn''t think of an example that makes it crash with the new definition but works with the old, you''ve my blessing. :relieved: '
+  reactions: []
+- issue_index: 132
+  index: 56
+  comment_type: comment
+  poster_id: 1958003
+  poster_name: goldfirere
+  poster_email: ''
+  created: '2023-03-24T21:12:22Z'
+  updated: '2023-03-24T21:12:22Z'
+  content: 'Sorry for not seeing the tags of my name -- it seems my email filter to flag such things is not working.
+
+
+    I''m happy with this proposal:
+
+    - It improves the language for some users.
+
+    - While the fully glorious type of `($)` is scary, this actually makes it less scary than it was previously, because it makes the type symmetric.
+
+    - I don''t see any claims here (on a quick scroll through) that this makes the language worse for anyone.
+
+
+    I *do* see a lot of worry that this proposal makes things worse for someone. But no one has come forward as someone who is harmed by this proposal, and the scenario where someone gets harmed seems quite unusual.
+
+
+    I would not be as supportive without the impact assessment, but that quells my worries.'
+  reactions: []
+- issue_index: 132
+  index: 57
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2023-03-24T21:22:17Z'
+  updated: '2023-03-24T21:22:17Z'
+  content: Which proposal is being voted on?
+  reactions: []
+- issue_index: 132
+  index: 58
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-03-24T21:40:00Z'
+  updated: '2023-03-24T21:40:00Z'
+  content: '> Which proposal is being voted on?
+
+
+    https://gitlab.haskell.org/ghc/ghc/-/merge_requests/10131
+
+
+    ```haskell
+
+    ($) :: forall repa repb (a :: TYPE repa) (b :: TYPE repb). (a -> b) -> a -> b
+
+    ($) f = f
+
+    ```'
+  reactions: []
+- issue_index: 132
+  index: 59
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-03-25T22:35:06Z'
+  updated: '2023-03-25T22:35:06Z'
+  content: '@MangoIV could you please document the difference in laziness in the MR before we vote? Something along these lines will do:
+
+
+    > Before `base-4.19` this function was not representation polymorphic in the return type. The generalization changed laziness of `(undefined $)`: before `base-4.19` the expression ``(undefined $) `seq` ()`` was equivalent to ``(\x -> undefined x) `seq` ()`` and thus just `()`, but now it is equivalent to ``undefined `seq` ()`` which diverges.'
+  reactions: []
+- issue_index: 132
+  index: 60
+  comment_type: comment
+  poster_id: 40720523
+  poster_name: MangoIV
+  poster_email: ''
+  created: '2023-03-25T23:11:37Z'
+  updated: '2023-03-25T23:11:37Z'
+  content: "@Bodigrim , sure, I will do that. One thing that I'm a bit worried about is that the impact assessment doesn't quite test this change in laziness as afaik `cabal` doesn't actually run the testsuites and this only affects runtime. I don't know if running the `test-suite`s is in any way feasible though as we don't have any guarantees they were working before and I'd guess that would increase the running time of compiling the stackage to unbearable amounts. \nI don't want this to be the reason some downstream consumer suddenly has a (forced) endless loop in their program as I think that would be incredibly hard to trace back to the change of `($)`, however, arguably it would only be as hard to trouble shoot their unintended endless loop (i.e. a bug) and if they actually *rely* on the laziness of `($)` (i.e. this was an intended use of it) they would probably look up whether it changed and will find the documentation. "
+  reactions: []
+- issue_index: 132
+  index: 61
+  comment_type: comment
+  poster_id: 40720523
+  poster_name: MangoIV
+  poster_email: ''
+  created: '2023-03-25T23:26:52Z'
+  updated: '2023-03-25T23:26:52Z'
+  content: "I have not made it part of the `haddock` as I'm guessing that is a bit overly specific information that you don't want to normally see as a user, I have also changed the text slightly, it now looks like this: \n```haskell\n-- Note: Before base-4.19, ($) was not representation polymorphic\n-- in both type parameters but only in the return type.\n-- The generalization forced a change to the implementation,\n-- changing its laziness, affecting expressions like (($) undefined): before\n-- base-4.19 the expression (($) undefined) `seq` () was equivalent to\n-- (\\x -> undefined x) `seq` () and thus would just evaluate to (), but now\n-- it is equivalent to undefined `seq` () which diverges.\n\n-- | Application operator.  This operator is redundant, since ordinary\n-- application @(f x)@ means the same as @(f '$' x)@. However, '$' has\n-- low, right-associative binding precedence, so it sometimes allows\n-- parentheses to be omitted; for example:\n--\n-- > f $ g $ h x  =  f (g (h x))\n--\n-- It is also useful in higher-order situations, such as @'map' ('$' 0) xs@,\n-- or @'Data.List.zipWith' ('$') fs xs@.\n--\n-- Note that @('$')@ is representation-polymorphic, so that\n-- @foo '$' 4#@ where @foo :: Int# -> Int#@ is well-typed.\n{-# INLINE ($) #-}\n($) :: forall repa repb (a :: TYPE repa) (b :: TYPE repb). (a -> b) -> a -> b\n($) f = f\n```\n\nThis change can be found in [this commit on my PR.](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/10131/diffs?commit_id=ffa08fe0328285bc4778023633af0ea844fdda66)"
+  reactions: []
+- issue_index: 132
+  index: 62
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-03-25T23:30:27Z'
+  updated: '2023-03-25T23:30:27Z'
+  content: 'I do not think anyone ever relied on the laziness of `($)` in this aspect: it would require to get a hold of an explicit infinite loop, apply it to `($)`, but never ever apply it to an argument, and yet still force its WHNF evaluation somehow. I cannot imagine this situation outside of theoretical examples (and neither other people in this thread can come up with an example), and if anything I''d be grateful for this change to uncover such nonsence in my code than keep it hidden.
+
+
+    That said, you are the proposer, I should not be convincing you, rather vice versa ;)'
+  reactions:
+  - user_id: 40720523
+    user_name: MangoIV
+    content: laugh
+- issue_index: 132
+  index: 63
+  comment_type: comment
+  poster_id: 40720523
+  poster_name: MangoIV
+  poster_email: ''
+  created: '2023-03-25T23:33:31Z'
+  updated: '2023-03-25T23:33:31Z'
+  content: 'Yeah, I mainly wanted to note that this change is not covered by the impact assessment (as e.g. @goldfirere seemed to rely on that in his judgement of the proposal). I completely agree with you otherwise. '
+  reactions: []
+- issue_index: 132
+  index: 64
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-03-25T23:51:08Z'
+  updated: '2023-03-25T23:51:08Z'
+  content: "IMO the main purpose of impact assessment was to check that the added polymorphism does not get GHC typechecker stuck or undecided on real world code. \n\nHappy to trigger a vote?"
+  reactions: []
+- issue_index: 132
+  index: 65
+  comment_type: comment
+  poster_id: 40720523
+  poster_name: MangoIV
+  poster_email: ''
+  created: '2023-03-25T23:59:12Z'
+  updated: '2023-03-25T23:59:12Z'
+  content: "> IMO the main purpose of impact assessment was to check that the added polymorphism does not get GHC typechecker stuck or undecided on real world code.\n\nyeah, I thought so, too. Yeah, I wanted to note this and give it a thought mainly because I wasn't aware if everybody was thinking alike, I don't want to provoke misunderstandings. \n\n> Happy to trigger a vote?\n\nif you mean as in \"I'm ready for the clc to vote on this\", then yes, I am. :) "
+  reactions: []
+- issue_index: 132
+  index: 66
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2023-03-26T15:10:51Z'
+  updated: '2023-03-26T15:10:51Z'
+  content: I think it would be hilarious if this change triggers an actual bug, so +1 from me.
+  reactions:
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: laugh
+  - user_id: 3874017
+    user_name: jappeace
+    content: laugh
+  - user_id: 46154511
+    user_name: pnotequalnp
+    content: laugh
+- issue_index: 132
+  index: 67
+  comment_type: comment
+  poster_id: 1369693
+  poster_name: edmundnoble
+  poster_email: ''
+  created: '2023-03-26T17:51:47Z'
+  updated: '2023-03-26T17:51:47Z'
+  content: "I love laziness and I see this change as a net positive. We don't need any more unnecessary eta expansion in this world. \n\n---\n\nArity analysis hopefully can see through the definition of `$` regardless to see the arity of `f`. If anything, this proposal seems *more* likely to make sure that happens."
+  reactions: []
+- issue_index: 132
+  index: 68
+  comment_type: comment
+  poster_id: 7310112
+  poster_name: parsonsmatt
+  poster_email: ''
+  created: '2023-03-26T18:31:49Z'
+  updated: '2023-03-26T18:31:49Z'
+  content: '+1'
+  reactions: []
+- issue_index: 132
+  index: 69
+  comment_type: comment
+  poster_id: 30397247
+  poster_name: mb64
+  poster_email: ''
+  created: '2023-03-26T18:49:11Z'
+  updated: '2023-03-26T18:49:11Z'
+  content: 'I''d like to assuage the worries about `(undefined $)` changing behavior by pointing out that it *doesn''t* actually change behavior :joy: (at least not without `-XPostfixOperators`): `(f $)` still desugars to `\x -> f $ x`; only `(($) undefined)` behaves differently under this proposal.
+
+
+    On the other hand, it''s probably worth mentioning that for the specific code `zipWith ($)`, the proposed change would incur a performance penalty (I measured ~30% in an unscientific microbenchmark) in the very unlikely event that `zipWith` doesn''t get inlined.  (But of course `zipWith` and the like do inline in practice.)'
+  reactions: []
+- issue_index: 132
+  index: 70
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-03-26T18:51:55Z'
+  updated: '2023-03-26T18:51:55Z'
+  content: '> I measured ~30% in an unscientific microbenchmark
+
+
+    This sounds weird. Could you share your benchmark?'
+  reactions: []
+- issue_index: 132
+  index: 71
+  comment_type: comment
+  poster_id: 40720523
+  poster_name: MangoIV
+  poster_email: ''
+  created: '2023-03-26T19:18:03Z'
+  updated: '2023-03-26T19:18:03Z'
+  content: '> I''d like to assuage the worries about (undefined $) changing behavior by pointing out that it doesn''t actually change behavior
+
+
+    `-XPostfixOperators` is on with `GHC2021`, I have changed this in the documentation, such that the example also works with `Haskell2010` and earlier'
+  reactions: []
+- issue_index: 132
+  index: 72
+  comment_type: comment
+  poster_id: 30397247
+  poster_name: mb64
+  poster_email: ''
+  created: '2023-03-26T19:53:46Z'
+  updated: '2023-03-26T19:53:46Z'
+  content: "I'll first apologize that the wording of my comment was rude. I intended it merely to point out a technical edge case, and hope that my comment wasn't taken as offensive.\n\n@Bodigrim Here's the code I used -- the goal is just to force `zipWith` to do an unknown function call to `($)`. I am also surprised the difference is so much, and I'd guess it is mostly an artifact of the very artificial microbenchmark.\n<details>\n<summary>bench.hs</summary>\n\n```haskell\n{-# LANGUAGE LambdaCase #-}\nimport System.Environment\nimport Data.Functor\n\n{-# NOINLINE weird #-}\nweird :: ((Int -> Int) -> Int -> Int) -> Int\nweird dollar = sum $ zipWith dollar (repeat (2 *)) [1..100000000]\n\nmain = do\n  func <- getArgs <&> \\case\n    [\"$\"] -> ($)\n    [\"id\"] -> id\n    _ -> error \"Please say $ or id\"\n  print $ weird func\n```\n\n</details>\n\nThe reason it's slower is because with current `($)`, an arity-2 unknown call to `($) f x` hits the fast path. With proposed `($)`, an arity-2 unknown call to `($) f x` is overapplied, so it has to go through the generic apply function. `zipWith ($)` that doesn't inline is the only case I can think of where this might happen in practice."
+  reactions: []

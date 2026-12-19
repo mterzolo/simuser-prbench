@@ -1,0 +1,96 @@
+- issue_index: 230
+  index: 1
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2023-11-29T14:14:34Z'
+  updated: '2023-11-29T14:14:34Z'
+  content: This sounds like a great candidate to go into `ghc-internal` to me.
+  reactions: []
+- issue_index: 230
+  index: 2
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2023-11-29T14:23:36Z'
+  updated: '2023-11-29T14:23:36Z'
+  content: "Could expand on what you mean @tomjaguarpaw? \r\n\r\nMuch like the currently exposed functions, the intention would be that end users would make use of this function.\r\nAs GHC specific things go, I don't think this is all too tightly coupled to internals. It just assumes whatever runtime you've got has got a GC.\r\n\r\nIn any case it would be a shame I think to split up these functions. I think they should all be in the same package whatever that is."
+  reactions: []
+- issue_index: 230
+  index: 3
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2023-11-29T14:30:16Z'
+  updated: '2023-11-29T14:30:16Z'
+  content: I suppose that, as we already have a lot of similar functions in `System.Mem`, there's a good argument to say that your suggested function belongs there. On the other hand, I personally am inclined to set a very high bar for what we expose from base, and I don't like exposing something from `base` that's never been exposed, nor used, anywhere else. (Other CLC members may take different views, but that's mine.)
+  reactions: []
+- issue_index: 230
+  index: 4
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2023-11-29T14:46:10Z'
+  updated: '2023-11-29T14:46:10Z'
+  content: "I'm quite sympathetic to that! It's a bit of a shame that a bunch of the stable API of the rts is exposed through `base`.\r\n\r\nFWIW while this variant itself isn't used the `performMajorGC` one (and `performGC` which is an alias for the former) is used quite extensively on Hackage. https://hackage-search.serokell.io/?q=perform%28Major%29%3FGC. Looks to be about 160 packages.\r\n\r\nI think the majority of those should really be using `performBlockingMajorGC` instead if they wanted to be compatible with the nonmoving GC, since it looks like a bunch of the following code is depending on the invariant \"a GC has just run\" rather than \"a GC has been started and is maybe running in the background\""
+  reactions:
+  - user_id: 1951567
+    user_name: tomjaguarpaw
+    content: '+1'
+- issue_index: 230
+  index: 5
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-02-11T21:15:27Z'
+  updated: '2024-02-11T21:15:27Z'
+  content: "> I think the majority of those should really be using `performBlockingMajorGC` instead if they wanted to be compatible with the nonmoving GC, since it looks like a bunch of the following code is depending on the invariant \"a GC has just run\" rather than \"a GC has been started and is maybe running in the background\"\r\n\r\nThat's a very interesting point. A common use of `performMajorGC` is for benchmarking, when you want to measure timings from a clean slate. A GC running in the background would be disaster here, and that's exactly what would happen with non-moving GC running in another thread. \r\n\r\nI strongly agree that `performBlockingMajorGC` should be exported from the same module as `performMajorGC` / `performGC`. The latter are commonly used by end users and I do not perceive it being hidden from them into the depth of `ghc-internal` any time soon. \r\n\r\nUnless there is any further discussion, I'll open the vote soon."
+  reactions:
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+- issue_index: 230
+  index: 6
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-02-13T22:28:16Z'
+  updated: '2024-02-13T22:28:16Z'
+  content: "Dear CLC members, let's vote on the proposal to add `System.Mem.performBlockingMajorGC` to accompany existing [`performMajorGC`](https://hackage.haskell.org/package/base-4.19.0.0/docs/System-Mem.html#v:performMajorGC), [`performMinorGC`](https://hackage.haskell.org/package/base-4.19.0.0/docs/System-Mem.html#v:performMinorGC), etc. The MR is available at https://gitlab.haskell.org/ghc/ghc/-/merge_requests/11693.\r\n\r\nThe motivation is that in the presence of [non-moving GC](https://downloads.haskell.org/ghc/latest/docs/users_guide/runtime_control.html#rts-flag---nonmoving-gc) triggering garbage collection in multithreaded program may proceed to the next statement before garbage collection finishes. This is a good thing in general because of decreased latency, but users often trigger `performMajorGC` to get a clean state of RTS not obstructed by GC (e. g., for benchmarking or before performing heavy allocations which might get close to the heap limit). The proposed `performBlockingMajorGC` fixes this gap. \r\n\r\n@tomjaguarpaw @parsonsmatt @angerman @mixphix @velveteer @hasufell \r\n\r\n----\r\n\r\n+1 from me, cannot wait to use it in [`tasty-bench`](https://hackage.haskell.org/package/tasty-bench)."
+  reactions: []
+- issue_index: 230
+  index: 7
+  comment_type: comment
+  poster_id: 3134804
+  poster_name: velveteer
+  poster_email: ''
+  created: '2024-02-14T05:10:58Z'
+  updated: '2024-02-14T05:10:58Z'
+  content: '+1'
+  reactions: []
+- issue_index: 230
+  index: 8
+  comment_type: comment
+  poster_id: 7310112
+  poster_name: parsonsmatt
+  poster_email: ''
+  created: '2024-02-14T17:17:34Z'
+  updated: '2024-02-14T17:17:34Z'
+  content: '+1'
+  reactions: []
+- issue_index: 230
+  index: 9
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2024-02-14T21:48:05Z'
+  updated: '2024-02-14T21:48:05Z'
+  content: "+1\r\n\r\n----\r\n\r\nIn an ideal world this would be made available in package maintained by GHC HQ but in the meantime it seems sensible to expose this from the same place that its family members are exposed."
+  reactions: []

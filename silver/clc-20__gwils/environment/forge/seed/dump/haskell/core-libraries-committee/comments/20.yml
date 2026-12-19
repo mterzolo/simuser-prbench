@@ -1,0 +1,517 @@
+- issue_index: 20
+  index: 1
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2021-11-26T00:31:39Z'
+  updated: '2021-11-26T00:31:39Z'
+  content: "Suspiciously `instance Foldable []` does not define `foldr'`:\r\n\r\n```haskell\r\ninstance Foldable [] where\r\n    elem    = List.elem\r\n    foldl   = List.foldl\r\n    foldl'  = List.foldl'\r\n    foldl1  = List.foldl1\r\n    foldr   = List.foldr\r\n    foldr1  = List.foldr1\r\n    length  = List.length\r\n    maximum = List.maximum\r\n    minimum = List.minimum\r\n    null    = List.null\r\n    product = List.product\r\n    sum     = List.sum\r\n    toList  = id\r\n```\r\n\r\nThe default definition of `Foldable.foldr'` has recently changed (https://gitlab.haskell.org/ghc/ghc/-/commit/88d8a0ed387cef8ee45aa3c1b3bc22d5d9d5e51a) between `base-4.16` and `base-4.17` from \r\n\r\n```haskell\r\n    foldr' f z0 xs = foldl f' id xs z0\r\n      where f' k x z = k $! f x z\r\n```\r\n\r\nto \r\n\r\n```haskell\r\n    foldr' f z0 = \\ xs ->\r\n        foldl (\\ k x -> oneShot (\\ z -> z `seq` k (f x z))) id xs z0\r\n```\r\n\r\nThe comment \"this is rarely what you want\" was added by @vdukhovni in https://gitlab.haskell.org/ghc/ghc/-/commit/f9605e1a34e7586c371b3c4b7fdbfb8743ad6861. @vdukhovni do you possibly know more about this stuff?\r\n"
+  reactions: []
+- issue_index: 20
+  index: 2
+  comment_type: comment
+  poster_id: 1107986
+  poster_name: vdukhovni
+  poster_email: ''
+  created: '2021-11-26T01:40:08Z'
+  updated: '2021-11-26T01:40:08Z'
+  content: "It looks to me like both the original and new`foldr'` definitions are similarly suboptimal for lists. The changes in master just mirrored the arity reduction in `foldl'` to `foldr'`, and at the same time updated the definition to be strict in the accumulator as promised, as opposed to the result, mirroring the definition of `foldl'` more closely.\r\n\r\nFor lists, I get much better performance from:\r\n\r\nfoldr' f z = foldr (\\ x r -> r `seq` f x r)\r\n\r\navoiding indirection via `foldl` entirely.   The generic definition in `Foldable` has the advantage that for symmetric structures (binary trees, sets, ...) where access from right to left is efficient, the definition via foldl performant if the structure defines an efficient `foldl` that access the *rightmost* element in constant time.\r\n\r\nPerhaps such structures can be expected to also define `foldr'` to be sure, but that has not been the case to date.\r\n\r\nSo at the very least there should be an explicit `foldr'` for lists.  As for whether the change in the default implementation was well motivated, we'd need to measure its performance on symmetric structures to see any real improvements, and consider whether in practice those are rare enough to revert to the original definition, but I'm not seeing the original to be much better even on lists, the performance looks rather similar, but there does appear to be some more allocation happening in the new version (without much impact on runtime or overall asymptotics).\r\n\r\nOf course for the example of a sum computed by folding `(+)` indeed `foldr'` is rarely what you want, the correct (I almost said \"right\") choice is `foldl'`.  Taking a look at the upstream ticket now...\r\n"
+  reactions: []
+- issue_index: 20
+  index: 3
+  comment_type: comment
+  poster_id: 584827
+  poster_name: simonpj
+  poster_email: ''
+  created: '2021-11-26T10:48:29Z'
+  updated: '2021-11-26T10:48:29Z'
+  content: ">  The generic definition in Foldable has the advantage that for symmetric structures (binary trees, sets, ...) where access from right to left is efficient, the definition via foldl performant if the structure defines an efficient foldl that access the left element in constant time.\r\n\r\nWhat is missing for me is *any intuition* about the expected behaviour of foldr'.   The Haddock comments don't say, so the author of Foldable clearly takes it for granted.  But it's not obvious to me.\r\n\r\nI think it may be something like this.   For a container whose elements are `x1`, `x2`, ... `xn`:\r\n\r\n\r\n* `foldl k z xs` computes\r\n  ```\r\n  ((..((z `k` x1) `k` x2) ...) `k` xn)\r\n  ```\r\n* `foldl'` additionally makes `k` strict in its first argument, thus:\r\n  ```\r\n  foldl' k z xs = foldl (\\a b. a `seq` k a b) z xs\r\n  ```\r\n  Because of this strictness, we don't get a big build-up of thunks of as-yet-unevaluated calls to `k`.  [This could be explained better.]\r\n\r\n* `foldr k z xs` computes\r\n  ```\r\n  (x1 `k` (x2 `k` (... (xn `k` z)...)))\r\n  ```\r\n* `foldr'` additionally makes `k` strict, in its second argument, thus:\r\n  ```\r\n  foldr' k z xs = foldr (\\a b. b `seq` k a b) z xs\r\n  ```\r\n\r\nI'm not sure if that's right, or that's all, but I'd love to see something like that in the documentation.\r\n\r\nI have no idea why \"foldr' is probably not what you want\".\r\n"
+  reactions:
+  - user_id: 1568873
+    user_name: tscholak
+    content: '+1'
+- issue_index: 20
+  index: 4
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2021-11-26T11:52:44Z'
+  updated: '2021-11-26T11:52:44Z'
+  content: "> `foldl'` additionally makes `k` strict in its first argument\r\n\r\nNo, `foldl'` cannot be written in terms of `foldl`. (If it could we probably wouldn't bother having `foldl'` at all.)\r\n\r\nBut this observations raises more questions than it answers. The denotational semantics of `foldl` and `foldl'` are the same; only their operational semantics differ. So what *should* be their operational semantics? For lists the operation semantics of `foldl` is as you give above and for `foldl'` is as I write below. But what about for other instances of `Foldable`? Specifying `Foldable` operational behaviour is harder (perhaps impossible). For `Foldable`s that don't allow access to their \"head\" and \"tail\" in constant time neither of our two descriptions are particularly fitting as descriptions of *operational* semantics.\r\n\r\n```haskell\r\nlet r0 = z\r\n    !r1 = r0 `k` x1\r\n    !r2 = r1 `k` x2\r\n    ...\r\n    !rn = rn-1 `k` xn\r\nin rn \r\n```\r\n\r\n> I have no idea why \"foldr' is probably not what you want\".\r\n\r\nWell, sometimes it is. For example for `SnocList` below `foldr'` is exactly what you want (it operates in constant stack) and `foldl'` is exactly what you don't want (it consumes linear stack).\r\n\r\n```haskell\r\ndata SnocList a = Nil | Snoc (SnocList a) a deriving Foldable\r\n```\r\n\r\nI do not see how to conclude other than that `Foldable` is useless for generic programming. You really need to know how the exact instance in question is implemented in order to determine whether you will get sensible space usage.\r\n\r\nSee also: https://github.com/haskell/core-libraries-committee/issues/9#issuecomment-970343356"
+  reactions:
+  - user_id: 1568873
+    user_name: tscholak
+    content: eyes
+- issue_index: 20
+  index: 5
+  comment_type: comment
+  poster_id: 584827
+  poster_name: simonpj
+  poster_email: ''
+  created: '2021-11-26T14:23:45Z'
+  updated: '2021-11-26T14:23:45Z'
+  content: "could we make progress by saying that for every container you could imagine (thought experiment) producing a tree of the values, thus\r\n```\r\ndata Tree a = Nil | Node a (Tree a) (Tree a)\r\n```\r\nDifferent containers might map to very differently-balanced trees.\r\n\r\nNow we can define foldr, foldl, foldr’, foldl’ on these trees.  Example\r\n```\r\nfoldl' :: (b -> a -> b) -> b -> Tree a -> b\r\nfoldl’ k z t = go z t\r\n  where\r\n\tgo acc Nil = acc\r\n\tgo acc (Node x t1 t2) = let !acc1 = go acc t1\r\n\t\t\t\t\t    !acc2 = acc1 `k` x\r\n\t\t\t\t\tin\r\n \t\t\tgo acc2 t2\r\n```\r\nSimilarly the other three functions.\r\n\r\nNow all we have to do is say, for each container, how its element can be serialised as a Tree\r\n\r\nWould that help?  (I’m thinking of this as a specification of heap and stack behaviour; not as a requirement that Tree should ever exist.)\r\n\r\n\r\n\r\n"
+  reactions: []
+- issue_index: 20
+  index: 6
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2021-11-26T14:55:03Z'
+  updated: '2021-11-26T14:55:03Z'
+  content: "Yes, something of that sort will work, because that's exactly what `foldMap :: (Monoid m, Foldable t) => (a -> m) -> t a -> m` provides. In particular, if you provide the instance below, then\r\n\r\n```haskell\r\nfoldmap leaf :: Foldable t => t a -> Tree a\r\n```\r\n\r\nThat is, it grants your wish for \"for each container, how its elements can be serialised as a `Tree`\".\r\n\r\n```haskell\r\n-- This is not a law-abiding instance, but\r\n-- I'm not sure that matters for this discussion\r\ninstance Monoid Tree where\r\n    mappend = Node\r\n    mempty = Nil\r\n\r\nleaf :: a -> Tree a\r\nleaf a = Tree a Nil Nil\r\n```\r\n\r\nAnd indeed the [`Foldable` class](https://hackage.haskell.org/package/base-4.16.0.0/docs/Data-Foldable.html#t:Foldable) gives default definitions in terms (sometimes indirectly) of `foldMap` (see below). So in effect this does provide your desired \"specification of heap and stack behaviour\". The `Tree` doesn't appear directly. It is fused away and turns into `Endo` etc..\r\n\r\n```haskell\r\nfoldl f z t = appEndo (getDual (foldMap (Dual . Endo . flip f) t)) z\r\nfoldl' f z0 xs = foldr f' id xs z0\r\n\r\nfoldr f z t = appEndo (foldMap (Endo #. f) t) z\r\nfoldr' f z0 xs = foldl f' id xs z0\r\n```\r\n\r\nBut although this is a specification, it's not a very useful one in practice. It's very hard to any general property of operation behaviour from this specification. Indeed still `foldr'` is stack-consuming on `[]` but not on `SnocList`."
+  reactions: []
+- issue_index: 20
+  index: 7
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2021-11-26T14:56:06Z'
+  updated: '2021-11-26T14:56:06Z'
+  content: (Now that I'm here, I can't help thinking that `Dual . Endo . flip f` would be more efficiently written as `Dual .# Endo .# flip f`).
+  reactions: []
+- issue_index: 20
+  index: 8
+  comment_type: comment
+  poster_id: 584827
+  poster_name: simonpj
+  poster_email: ''
+  created: '2021-11-26T15:03:04Z'
+  updated: '2021-11-26T15:03:04Z'
+  content: "> Indeed still foldr' is stack-consuming on [] but not on SnocList\r\n\r\nAh yes, that's true.   I can write\r\n```\r\nfoldr' :: (a -> b -> b) -> b -> Tree a -> b\r\nfoldr’ k z t = go z t\r\n  where\r\n\tgo acc Nil = acc\r\n\tgo acc (Node x t1 t2) = let !acc1 = go acc t2\r\n\t\t\t\t     !acc2 = x `k` acc1\r\n\t\t\t\t in\r\n \t\t\t         go acc2 t1\r\n```\r\nbut the recursive call to `go` in `!acc1 = go acc t2` will consume linear stack if the tree is right-weighted, as it is for lists.\r\n\r\nSo is there any point in having polymorphic (in Foldable) versions of `foldr'` and `foldl'`?"
+  reactions: []
+- issue_index: 20
+  index: 9
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2021-11-26T15:22:04Z'
+  updated: '2021-11-26T15:22:04Z'
+  content: "> So is there any point in having polymorphic (in Foldable) versions of `foldr'` and `foldl'`?\r\n\r\nTo my mind the behaviours of these functions are too different across different instances to make them useful for generic programming. On the other hand the class can be useful for name overloading. (Rather than have to go to the effort of importing and qualifying `List.foldl'`, `Seq.foldl'`, `SnocList.foldl'` and `MyType.foldl'` it's convenient just to import it once.)\r\n\r\nI think this problem is predictable from the names that we choose for these functions, \"fold *left*\" and \"fold *right*\". Their \"leftness\" and \"rightness\" arises from a very superficial detail of the syntax: we write *lists* \"from start to finish\" from \"left to right\". If Hebrew, which is written right-to-left, were the dominant language in mathematics and computer science perhaps the names of these functions would be switched. This is all to say that for arbitrary data types, without preconceived notions of which \"side\" is \"left\" and which is \"right\", the names \"fold left\" and \"fold right\" don't really apply.  As we see from the example of `SnocList`, \"left\" and \"right\" are not connected to \"start\" and \"finish\". We shouldn't be surprised that it is hard to assign semantics to \"left\" and \"right\"!\r\n"
+  reactions: []
+- issue_index: 20
+  index: 10
+  comment_type: comment
+  poster_id: 584827
+  poster_name: simonpj
+  poster_email: ''
+  created: '2021-11-26T16:09:56Z'
+  updated: '2021-11-26T16:09:56Z'
+  content: "> On the other hand the class can be useful for name overloading\r\n\r\nI always think that using type-classes for *non-polymorphic* calls, where in fact you really mean a particular (list-specific, say) functions, is a mis-use of type classes.   We should only use type classes where we really intend to write functions that are polymorphic, e.g.   f :: Foldable t => blah\r\n\r\nBut even if it is \"too late\" to remove these functions from Foldable, at least we could kill off the default methods, so that it becomes crystal clear, for each instance, what happens.   By forcing the programmer to supply code for each instance.\r\n\r\n"
+  reactions: []
+- issue_index: 20
+  index: 11
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2021-11-26T16:16:58Z'
+  updated: '2021-11-26T16:16:58Z'
+  content: "> I always think that using type-classes for non-polymorphic calls, where in fact you really mean a particular (list-specific, say) functions, is a mis-use of type classes.\r\n\r\nI'm sympathetic to this point of view.\r\n\r\nMy prognosis is that `Foldable` is barely usable, but I haven't yet found anyone who agrees with me about that.\r\n"
+  reactions: []
+- issue_index: 20
+  index: 12
+  comment_type: comment
+  poster_id: 1958003
+  poster_name: goldfirere
+  poster_email: ''
+  created: '2021-11-26T16:49:35Z'
+  updated: '2021-11-26T16:49:35Z'
+  content: "I leave it to others to figure out `Foldable`, but I do want to comment on @simonpj's\r\n\r\n> I always think that using type-classes for non-polymorphic calls, where in fact you really mean a particular (list-specific, say) functions, is a mis-use of type classes.\r\n\r\nI respectfully disagree. Name overloading is a feature that has been adopted across many languages because it is useful for us small-brained humans. I concede that name overloading is distinct from type-class overloading: the former is not useful for abstraction while the latter is. Haskell has no direct support for name overloading, instead requiring us to use type-class overloading in order to get name overloading. It might theoretically be nice if we had a separate name-overloading feature, but type-class overloading is so close to name overloading that making a new feature for the latter seems a step too far.\r\n\r\nInstead, perhaps we should just be explicit about what we mean: support, love, and welcome name-overloading type classes, but be explicit in their documentation that they provide name overloading (only), not a proper abstraction. That may be `Foldable`'s fate; if I recall, people have struggled to write laws for it, anyway. Yet `Foldable` is useful. When I have a collection of `Bool`s and I want their conjunction, I can reliably say `and collection`... or I can use any monoid, if I like. I don't have to look up what the particular invocation is for the particular collection. Instead I spend my time thinking grand, creative thoughts about how to structure my algorithm, not chasing down spellings of functions.\r\n\r\nMaybe the tension between name overloading and type-class overloading also informs the debate around `(/=)`: if `Eq` is primarily about name overloading, then removing `(/=)` is pretty clearly a poor choice: it reduces the expressiveness of the construct. On the other hand, if `Eq` is a type-class abstraction -- with laws! -- then there is a much more solid argument in favor of removing `(/=)`. It might be that individuals' differing reactions to this are due to their different understanding of what the goal of `Eq` is."
+  reactions:
+  - user_id: 1568873
+    user_name: tscholak
+    content: '+1'
+- issue_index: 20
+  index: 13
+  comment_type: comment
+  poster_id: 1107986
+  poster_name: vdukhovni
+  poster_email: ''
+  created: '2021-11-26T18:36:43Z'
+  updated: '2021-11-26T18:36:43Z'
+  content: "There's a tension in the documentation of `Foldable` between focusing on the *typical* case (lists and related structures where left-to-right is efficient) and the general case where either both directions are equally efficient (balanced binary trees, ...) or even where only right to left is efficient (snoc lists).\r\n\r\nIf one wants fully general performant reduction and/or performant corecursion over some Foldable structure, and the desired result is not order-agnostic, then presently there is no correct choice of method because fully general structures vary in their performance characteristics for natural vs. reverse order processing of the elements.\r\n\r\nThe default methods in Foldable support generic derivation of `Foldable` or explicit definitions in which only `foldr` and/or `foldMap` are specified, and the result built out of these.  The performance is decent when:\r\n\r\n* The structure is left-to-right (as with lists)\r\n* The methods used are either right-associative corecursion (e.g. foldr), or else\r\n* Strict left-associative reduction (foldl')\r\n\r\nThe mirror-image methods (foldl and foldr') are not efficient unless the structure is either symmetric (and provides a direct definition of both `foldr` and `foldl`) or like snoc lists is only efficient right-to-left.  For example, we see explicit efficient symmetric definitions for the [Seq](https://hackage.haskell.org/package/containers-0.6.5.1/docs/src/Data.Sequence.Internal.html#line-385) structure.\r\n\r\nI attempted to cover this in the [Expectation of efficient left-to-right iteration](https://hackage.haskell.org/package/base-4.16.0.0/docs/Data-Foldable.html#g:8) section of the documentation, so as to not have to sprinkle intrusive caveats throughout...\r\n\r\nBack to `foldr'` I tried to explain that it is presently optimised for use-cases in which in runs in constant space, i.e. with binary trees and snoc lists, etc., assuming the structure implements an efficient corecursive foldl.\r\n\r\nFor lists, the default implementation of foldr' is terrible for the same reason that the default `foldl'` is terrible for snoc lists.\r\n\r\nWe also have a [blemish](https://gitlab.haskell.org/ghc/ghc/-/issues/20421) with `elem`, in that its `Eq` constraint is insufficient to yield good performance with `Set`, thus `Set` has an efficient `member` method that is far better than its `elem` method.\r\n\r\nThe tension between good performance and generality is not resolvable.  Some structures don't support certain types of iteration/reduction as efficiently as others...\r\n\r\nSo code that wants to be fully data structure agnostic will sometimes perform poorly if the programmer then chooses the wrong structure for the task at hand.  Foldable perhaps makes such `wrong` choices easy, but even for just monomorphic lists (before FTP) there was already rope to iterate them in the *wrong* order, or with the *wrong* strictness."
+  reactions:
+  - user_id: 1568873
+    user_name: tscholak
+    content: '+1'
+- issue_index: 20
+  index: 14
+  comment_type: comment
+  poster_id: 1107986
+  poster_name: vdukhovni
+  poster_email: ''
+  created: '2021-11-26T18:47:51Z'
+  updated: '2021-11-26T18:47:51Z'
+  content: "My take is `Foldable` is such a poor choice for snoc lists that they should NOT implement a Foldable instance, and that Foldable should always be **at least** left-to-right efficient, and then perhaps also right-to-left efficient.  And even then, the programmer does need to be aware of whether a given Foldable method is performant for the structure to which it will be applied, and is sometimes best advised to consider a more appropriate structure.\r\n\r\nThere are some limitations, e.g. lack of mirror images for `fold` and `foldMap`, and of course lists aside, some structure may lack fusion RULES (if the library in question has not to the trouble of doing that).  Overall, I still think that `Foldable` is a net positive, but it does have some rough edges.  I hope that the overview documentation I wrote is a step in the right direction, but more eyes/hands to improve it further would be great..."
+  reactions:
+  - user_id: 1568873
+    user_name: tscholak
+    content: '+1'
+- issue_index: 20
+  index: 15
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2021-11-26T19:12:55Z'
+  updated: '2021-11-26T19:12:55Z'
+  content: "> lack of mirror images for ... `foldMap`\r\n\r\nI don't think that specific one is a problem. Doesn't the following obtain the mirror image?\r\n\r\n```haskell\r\n\\f -> getDual . foldMap (Dual . f)\r\n```\r\n"
+  reactions: []
+- issue_index: 20
+  index: 16
+  comment_type: comment
+  poster_id: 1107986
+  poster_name: vdukhovni
+  poster_email: ''
+  created: '2021-11-26T19:28:35Z'
+  updated: '2021-11-26T19:28:35Z'
+  content: "> > lack of mirror images for ... `foldMap`\r\n> \r\n> I don't think that specific one is a problem. Doesn't the following obtain the mirror image?\r\n> \r\n> ```haskell\r\n> \\f -> getDual . foldMap (Dual . f)\r\n> ```\r\n\r\nSuppose the `Monoid` in question is `Bool` with `&&`.  Note that `&&` is symmetric, so `Dual` is just a noop.  And yet `foldMap` for `False : repeat True` returns `False` immediately, but if you take the infinite snoc list `[..., True, ..., False]` you'll find that `foldMap` diverges."
+  reactions: []
+- issue_index: 20
+  index: 17
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2021-11-26T19:52:50Z'
+  updated: '2021-11-26T19:52:50Z'
+  content: "I'm not sure what you mean.  [`(&&)` isn't symmetric](https://www.stackage.org/haddock/lts-18.18/ghc-prim-0.6.1/src/GHC-Classes.html#%26%26) and if it were then the example with list wouldn't terminate! It does, and the flipped example with `SnocList` terminates too:\r\n\r\n```haskell\r\n{-# LANGUAGE DeriveFoldable #-}\r\n\r\nimport Data.Foldable\r\nimport Data.Monoid\r\n\r\ndata SnocList a = Nil | Snoc (SnocList a) a deriving Foldable\r\n\r\nrepeatSnoc :: a -> SnocList a\r\nrepeatSnoc a = Snoc (repeatSnoc a) a\r\n\r\nflippedFoldMap :: (Foldable t, Monoid m) => (a -> m) -> t a -> m\r\nflippedFoldMap f = getDual . foldMap (Dual . f)\r\n\r\nmain = do\r\n  print (getAll (foldMap All (False : repeat True)))\r\n  print (getAll (flippedFoldMap All (repeatSnoc True `Snoc` False)))\r\n```\r\n\r\n```\r\n> main\r\nFalse\r\nFalse\r\n```\r\n"
+  reactions: []
+- issue_index: 20
+  index: 18
+  comment_type: comment
+  poster_id: 1107986
+  poster_name: vdukhovni
+  poster_email: ''
+  created: '2021-11-26T20:09:59Z'
+  updated: '2021-11-26T20:09:59Z'
+  content: The derived instance defines `foldMap` directly, rather than using its default definition via `foldr` (which diverges for infinite snoc lists).  If you defined `foldr` and used the *default* `foldMap`, you'd discover the divergence.
+  reactions: []
+- issue_index: 20
+  index: 19
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2021-11-26T20:22:54Z'
+  updated: '2021-11-26T20:22:54Z'
+  content: 'Ah I see. There can be a lack of symmetry for `foldMap` if you define it implicitly using `foldr`.  In that case that does suggest a potential law: `foldMap` should be as defined as possible! (That would imply that `foldr` can no longer be considered a minimal definition.)'
+  reactions: []
+- issue_index: 20
+  index: 20
+  comment_type: comment
+  poster_id: 1107986
+  poster_name: vdukhovni
+  poster_email: ''
+  created: '2021-11-26T20:27:32Z'
+  updated: '2021-11-26T20:27:32Z'
+  content: "> Ah I see. There can be a lack of symmetry for `foldMap` if you define it implicitly using `foldr`. In that case that does suggest a potential law: `foldMap` should be as defined as possible! (That would imply that `foldr` can no longer be considered a minimal definition.)\r\n\r\nSomething like that.  Many instances prefer to define foldMap, and let `foldr` default. One might argue that `foldMap` is the more essential building block.  It does lend itself more easily to symmetric applications via `Dual`..."
+  reactions:
+  - user_id: 1951567
+    user_name: tomjaguarpaw
+    content: '+1'
+  - user_id: 8667384
+    user_name: googleson78
+    content: '+1'
+- issue_index: 20
+  index: 21
+  comment_type: comment
+  poster_id: 1107986
+  poster_name: vdukhovni
+  poster_email: ''
+  created: '2021-11-26T20:30:36Z'
+  updated: '2021-11-26T20:30:36Z'
+  content: "That said, there are likely a bunch of implementations that define `foldr` and default `foldMap`, and forcing them to make an explicit `foldMap` definition would be one of those breaking changes...\r\n\r\nWe might also observe that `Traversable` provides `foldMapDefault`, not `foldrDefault` as the basis for automatically creating `Foldable` from a `traverse`."
+  reactions: []
+- issue_index: 20
+  index: 22
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2021-11-26T20:33:06Z'
+  updated: '2021-11-26T20:33:06Z'
+  content: Tangentially, while we're on the subject, I wanted to thank you @vdukhovni for the `Foldable` docs. They are so much better and more comprehensive than they were.  I've heard a few times that people find them inscrutable but in my mind that is purely due to the complexity of the subject matter, not your writing. This thread is yet more evidence that it's difficult or impossible to understand what `Foldable` should even met, let alone document it. You have made a brave effort and I for one welcome it.
+  reactions: []
+- issue_index: 20
+  index: 23
+  comment_type: comment
+  poster_id: 1107986
+  poster_name: vdukhovni
+  poster_email: ''
+  created: '2021-11-26T20:44:27Z'
+  updated: '2021-11-26T20:44:27Z'
+  content: "[ Thanks for the encouragement, appreciated ]  Back to `foldMap` for a moment, I think the key observation is that by delegating reduction to a Monoid where operations are associative, we get to let the structure choose the iteration order, and let the choice of `Monoid` (or its `Dual`) determine in what order to then combine them.\r\n\r\nSo `foldMap` exhibits a better separation of concerns than `foldr`, which is more prescriptive.  This is not something I realised when writing the `Foldable` docs, it would be a nice addition perhaps?  Anyone want to contribute something that touches on this topic?  I might perhaps do it some day, but I do feel that it would be best if there were at least one other person revising and expanding the prose beyond code review feedback.\r\n\r\nAnd yet, we still ultimately have `chirality` in `foldMap'` which is defined in terms of `foldl'`.  Once explicit strictness in the accumulator creeps in, I think we're forced to be specific as to whether the accumulator is a fold over the left or right part of the structure, or else we'd need a new method that leaves the choice open, and is strict over whichever direction happens to represent a \"tail\"..."
+  reactions: []
+- issue_index: 20
+  index: 24
+  comment_type: comment
+  poster_id: 1958003
+  poster_name: goldfirere
+  poster_email: ''
+  created: '2021-11-26T21:09:48Z'
+  updated: '2021-11-26T21:09:48Z'
+  content: "I have tried to resist getting sucked into this, but I can resist no longer... so I will share a few thoughts:\r\n\r\n* I believe in the value of designing without feeling constrained by backward compatibility. (Read to the end of this bullet before getting angry at me, please.) If `Foldable` makes no sense, let's get rid of it. If breaking it into pieces makes good sense, let's see what that would look like. At the end of an open-ended exploratory process, we should end up with a new design that we can defend: where operations have predictable semantics and we can write laws (or we acknowledge that a class exists for name overloading, only). Then, once we have figured out the \"right\" design here, we can snap back to reality and figure out how, and whether, to travel to the ideal. The end result of this work might simply be clearer documentation, because we have figured out more precisely what we mean. Or it might be more: a carefully considered path forward.\r\n\r\n* Yes to the idea of `foldMap` being primal. Because the monoidal operation is associative, `foldMap` cares not about left-to-right or right-to-left traversal. (Element are still ordered before or after their siblings; it's just that the traversal order is irrelevant.) All containers should implement `foldMap` in the most efficient way to reach all of their elements.\r\n\r\n* But what if a combining operation is not associative? Then `foldMap` just won't do. At this point, though, we cannot rely on all data structures to have similarly efficient left-biased traversals as right-biased ones.\r\n\r\n* Together with the observation around `foldMap`, this all suggests to me to have:\r\n\r\n```hs\r\nclass Foldable f where\r\n  foldMap :: Monoid m => (a -> m) -> f a -> m\r\nclass Foldable f => EfficientLeftFoldable f where\r\n  foldl, foldl' :: (b -> a -> b) -> b -> f a -> b\r\nclass Foldable f => EfficientRightFoldable f where\r\n  foldr, foldr' :: (a -> b -> b) -> b -> f a -> b\r\n```\r\n\r\nNow, individual containers implement what they want.\r\n\r\nAn alternative would be just to have `Foldable` and then have e.g.\r\n\r\n```hs\r\nfoldl, foldl' :: Foldable f => (b -> a -> b) -> b -> f a -> b\r\nfoldl comb zero = GHC.OldList.foldl comb zero . foldMap (:[])\r\nfoldl' comb zero = GHC.OldList.foldl' comb zero . foldMap (:[])\r\n```\r\n\r\nand then define `foldr` and `foldr'` via indirection through snoc-lists. Or even better:\r\n\r\n```hs\r\nfoldr, foldr' :: Foldable f => (a -> b -> b) -> b -> f a -> b\r\nfoldr comb zero = GHC.OldList.foldl comb zero . getDual . foldMap (Dual . (:[]))\r\nfoldr' comb zero = GHC.OldList.foldl' comb zero . getDual . foldMap (Dual . (:[]))\r\n```\r\n\r\nThen, rely on inlining and RULES to eliminate the intermediate list. (This is the dangerous part.) The downside is that there is no way to know when a certain structure's fold is inescapably inefficient, whereas the heavier class-based approach makes that very clear.\r\n\r\nDo we think this is a useful characterization? If so, we can likely reify it in the documentation, and perhaps explore changing the class hierarchy at a later time."
+  reactions:
+  - user_id: 45254659
+    user_name: ambroslins
+    content: '+1'
+- issue_index: 20
+  index: 25
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2021-11-26T21:17:16Z'
+  updated: '2021-11-26T21:17:16Z'
+  content: "This part below is not right. It's efficient `foldl'` that pairs with `foldr` and efficient `foldr'` that pairs with `foldl`. By way of some evidence for this claim, it's `foldl'` and `foldr` that you should use on lists, not `foldl` or `foldr'`.\r\n\r\n```haskell\r\nclass Foldable f where\r\n  foldMap :: Monoid m => (a -> m) -> f a -> m\r\nclass Foldable f => EfficientLeftFoldable f where\r\n  foldl, foldl' :: (b -> a -> b) -> b -> f a -> b\r\nclass Foldable f => EfficientRightFoldable f where\r\n  foldr, foldr' :: (a -> b -> b) -> b -> f a -> b\r\n```"
+  reactions: []
+- issue_index: 20
+  index: 26
+  comment_type: comment
+  poster_id: 1107986
+  poster_name: vdukhovni
+  poster_email: ''
+  created: '2021-11-26T21:45:50Z'
+  updated: '2021-11-26T21:45:50Z'
+  content: "> * together with the observation around `foldMap`, this all suggests to me to have:\r\n> \r\n> ```haskell\r\n> class Foldable f where\r\n>   foldMap :: Monoid m => (a -> m) -> f a -> m\r\n> class Foldable f => EfficientLeftFoldable f where\r\n>   foldl, foldl' :: (b -> a -> b) -> b -> f a -> b\r\n> class Foldable f => EfficientRightFoldable f where\r\n>   foldr, foldr' :: (a -> b -> b) -> b -> f a -> b\r\n> ```\r\n\r\nFWIW, a quick nitpick, but perversely, it would actually be:\r\n\r\n```haskell\r\nclass Foldable f where\r\n  foldMap :: Monoid m => (a -> m) -> f a -> m\r\nclass Foldable f => EfficientLeftFoldable f where\r\n  foldl, foldr' :: (b -> a -> b) -> b -> f a -> b\r\nclass Foldable f => EfficientRightFoldable f where\r\n  foldr, foldl' :: (a -> b -> b) -> b -> f a -> b\r\nclass Foldable f => EfficientlyReducible f where\r\n  -- The structure picks the most efficient iteration direction.\r\n  any :: (a -> Bool) -> f a -> a\r\n  all :: (a -> Bool) -> f a -> a\r\n  or :: f Bool -> Bool\r\n  and :: f Bool -> Bool\r\n  sum :: Num a => f a -> a\r\n  product :: Num a => f a -> a\r\n  minimum :: Ord a => f a -> a -- partial if empty :-(\r\n  maximum :: Ord a => f a -> a\r\n  null :: f a -> Bool\r\n  length :: f a -> Int\r\n```\r\n\r\nThe structures with efficient access to the left-most element have efficient `foldr` and efficient `foldl'`, while the ones with efficient access to the right-most element have efficient `foldl` and efficient `foldr'`.  And then symmetric structures do both.\r\n\r\nBut we then need much more clever deriving of the methods, so that `sum`, `null`, ... get efficient implementations. This becomes difficult, and `DerivingFoldable` might lose some of its power (for better and worse).\r\n\r\nAnd what do we do with `foldMap'` (no mirror twin).  And `toList` is also one-sided, should there be a `toReverseList`?\r\n\r\nAnd what's the impact on `Traversable`?  It promises left-to-right sequencing of Applicative effects...\r\n\r\nMy take is iteration is fundamentally chiral, and that suitable structures need to be *at least* efficient left to right, which makes the `right-to-left` methods second class citizens that only some structures would implement.  Thus I'd consider (if not outright propose) a less radical split:\r\n\r\n* Move `foldl`, `foldl1` and `foldr'` into a separate class of structures that support these efficiently\r\n* Leave most of the rest (modulo what to do with `elem`) in Foldable.\r\n\r\nAbout the best way forward though might be to issue warnings when the default implementations of some of the methods are used.  Classes that can't do better, would then result in warnings for actual use of these methods."
+  reactions: []
+- issue_index: 20
+  index: 27
+  comment_type: comment
+  poster_id: 1958003
+  poster_name: goldfirere
+  poster_email: ''
+  created: '2021-11-26T21:53:21Z'
+  updated: '2021-11-26T21:53:21Z'
+  content: I don't understand `EfficientlyReducible`. That looks like the same as `Foldable` as the operations associated with all of the operations included are associative. Isn't `foldMap` enough? Or, maybe, `foldMap` might be inefficient, but those other operations are more efficient? I still would put them all in `Foldable` directly, I think.
+  reactions: []
+- issue_index: 20
+  index: 28
+  comment_type: comment
+  poster_id: 1107986
+  poster_name: vdukhovni
+  poster_email: ''
+  created: '2021-11-26T22:09:44Z'
+  updated: '2021-11-26T22:09:44Z'
+  content: "And then we still have \r\n\r\n> I don't understand `EfficientlyReducible`. That looks like the same as `Foldable` as the operations associated with all of the operations included are associative. Isn't `foldMap` enough? Or, maybe, `foldMap` might be inefficient, but those other operations are more efficient? I still would put them all in `Foldable` directly, I think.\r\n\r\nThe reason for `EfficientlyReducible` is that `foldMap` is lazy, to make it strict we need to decide which of the two elements being combined monoidally to `seq`, and that choice depends on the structure chirality if the structure does not definitely have at least efficient left-to-right iteration.\r\n\r\nMore precisely, since the way `foldMap` is used to bootstrap iteration is by composition of Endomorphisms, we have to decide whether the endomorphisms associated with the structure's elements will be composed left-to-right or right to left (Dual Endo).  This determines the order of iteration in strict folds, which are used for `sum`, `product`, ...\r\n\r\nOn the other hand `or`, `and`, `any` and `all` are lazy, and are in fact directly defined via `foldMap`, and yet still need to know whether to apply `&&/||` or their flipped versions."
+  reactions: []
+- issue_index: 20
+  index: 29
+  comment_type: comment
+  poster_id: 1107986
+  poster_name: vdukhovni
+  poster_email: ''
+  created: '2021-11-27T00:01:52Z'
+  updated: '2021-11-27T00:01:52Z'
+  content: "As for the original question about `foldr'` yielding messy code, is it more important to shave off some cycles for structures with a tail on the right, or more important to give performance for symmetric structures that want a strict fold from the right side?\r\n\r\nI was inclined to make the default of `fodlr'` as efficient as possible when used with binary trees, `Seq`, ... but if they typically implement explicit definitions (like e.g. `Seq` and `Set` do), then we can taylor the default for the structures that aren't able to provide efficient implementations..."
+  reactions: []
+- issue_index: 20
+  index: 30
+  comment_type: comment
+  poster_id: 538538
+  poster_name: chreekat
+  poster_email: ''
+  created: '2021-11-27T09:53:27Z'
+  updated: '2021-11-27T09:53:27Z'
+  content: "This trouble with Foldable is really interesting!\r\n\r\nThis might be a dumb question, but it will be instructive for me to learn why: are the names simply bad?\r\n\r\nAs I understand it, the only methods you ever want to use on lists are foldl' and foldr. On the other hand, the only methods you want to use on snoc lists are foldl and foldr'. This has happened because people literally interpret the l and r to be relevant to the written-out form of lists. But what you really want isn't to \"go left\" or \"go right\". What if we just said that \"Foldable is a left-to-right language\", such that straightforward reduction is always called foldl' while element-wise transformation is always called foldr?\r\n\r\nOr what if they were called foldUp and foldDown to avoid it altogether? (Replacing the names with better names would require *better names* than these, of course.)\r\n\r\nfoldUp = List.foldr\r\nfoldUp = Snoc.foldl\r\n\r\nfoldDown = List.foldl'\r\nfoldDown = Snoc.foldr'\r\n\r\nFinally, it seems like foldr/foldDown is a completely different beast than the usual concept of \"reducing to a summary value\". Should there be a separate type class altogether?"
+  reactions: []
+- issue_index: 20
+  index: 31
+  comment_type: comment
+  poster_id: 1107986
+  poster_name: vdukhovni
+  poster_email: ''
+  created: '2021-11-27T16:47:07Z'
+  updated: '2021-11-27T16:47:07Z'
+  content: "Well, the whole point of `SnocList`, is that when you finally ask for its elements *from first to last*, you get the tail element first. In other words `toList` is `reverse`. But `toList` is (default) just `foldr (:) []`.\r\n\r\nMore importantly, the caller may want to fold the `SnocList` into some other structure, still *from first to last*. And we expect consistency between `foldr` and `traverse`, ...\r\n\r\nIf `SnocLists` just do everything from the right, then they're just lists.\r\n\r\nOne viewpoint to which I'm sympathetic is that structures like a hypothetical `SnocList` should not have `Foldable` instances.  That is that the \"expectation of efficient left-to-right iteration\" should apply, and then sometimes we *also* get efficient right-to-left iteration, but never that alone..."
+  reactions: []
+- issue_index: 20
+  index: 32
+  comment_type: comment
+  poster_id: 1107986
+  poster_name: vdukhovni
+  poster_email: ''
+  created: '2021-11-29T16:21:33Z'
+  updated: '2021-11-29T16:21:33Z'
+  content: "The discussion seems to have died down. Any takeaways? Or is there nothing immediately actionable? The original definition of `foldr'` does fewer allocations on lists, and could be made into an explicit list method perhaps?\r\n\r\nNote that the naïve recursive definition is not tail-recursive and would run out of stack on large lists. This is why instead a large `b -> b` thunk is allocated on the heap and then applied to the base value `z :: b`. This is more expensive, but does not crash for lack of stack space on large lists."
+  reactions: []
+- issue_index: 20
+  index: 33
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2021-11-29T16:33:54Z'
+  updated: '2021-11-29T16:33:54Z'
+  content: "> would run out of stack on large lists\r\n\r\nThe stack is unbounded by default these days, isn't it?"
+  reactions: []
+- issue_index: 20
+  index: 34
+  comment_type: comment
+  poster_id: 1107986
+  poster_name: vdukhovni
+  poster_email: ''
+  created: '2021-11-29T16:37:44Z'
+  updated: '2021-11-29T16:37:44Z'
+  content: "When would stack size limits have been removed?  I recall seeing stack exhaustion errors not too long ago?\r\n\r\nIn any case, the thunk turns out to be more compact than all those nested stacks, so the definition of `foldr'` via `foldl` allocates less memory than simple (non-tail) recursion."
+  reactions: []
+- issue_index: 20
+  index: 35
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2021-11-29T16:56:58Z'
+  updated: '2021-11-29T16:56:58Z'
+  content: "[GHC users guide for 9.2](https://ghc.gitlab.haskell.org/ghc/doc/users_guide/runtime_control.html#setting-rts-options-on-the-command-line) says \"Default: 80% of physical memory\" (`-K`). [GHC users guide for 7.4](https://downloads.haskell.org/~ghc/7.4.2/docs/html/users_guide/runtime-control.html#setting-rts-options) says \"Default: 8M\". So unlike the heap which is indeed unbounded by default, stack size is not quite.\r\n\r\n"
+  reactions: []
+- issue_index: 20
+  index: 36
+  comment_type: comment
+  poster_id: 584827
+  poster_name: simonpj
+  poster_email: ''
+  created: '2021-11-29T17:32:28Z'
+  updated: '2021-11-29T17:32:28Z'
+  content: "> The discussion seems to have died down. Any takeaways?\r\n\r\nThe OP still holds\r\n* The Haddock comments say that it `foldr'` is strict, but it is not true, on lists anyway.\r\n* Any use of `foldr'` on lists is likely to be a Very Bad Idea.  Indeed it was used in the GHC patch cited in the OP, and it took me several hours to track down the problem. \r\n* A Haddock comment says \"this is rarely what you want\", but since it gives no clue about what the problem is, or what rare cases might make you want to use it.    From an uninformed user point of view it seems odd to have a function that comes with advice not to use it!\r\n\r\nI am open-minded about whether the fix is \r\n* a no-op, \r\n* a change in documentation, \r\n* the removal of the default method (FWIW: this looks most plausible), \r\n* a re-archiecting of Foldable, or \r\n* something else again.\r\n\r\nI'm just reporting a problem, and I am content to leave it to wiser and better-informed heads to work out a solution, if you think that the problem is important enough.   I'm grateful to have attention paid to the issue -- thank you.\r\n"
+  reactions:
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: '+1'
+- issue_index: 20
+  index: 37
+  comment_type: comment
+  poster_id: 1107986
+  poster_name: vdukhovni
+  poster_email: ''
+  created: '2021-11-29T19:36:24Z'
+  updated: '2021-11-29T19:36:24Z'
+  content: "@simonpj Thanks for following up with the above, they nicely sum up where we are in terms of immediate options.  A couple of thoughts:\r\n\r\n* The basic issue here is that for lists `foldr'` *cannot* be strict in the accumulator.  It can either build up a deep stack, and then unwind it strictly, or else build up a large `b -> b` thunk and then evaluate the elements of the chain of composed `Endo`'s strictly while applying it to `z`.\r\n* It turns out that the large `Endo` chain is somewhat cheaper to build than the deep stack.\r\n* Only for structures with efficient `append/last` does `foldr'` in fact yield strict evaluation, because then `foldr'` is just a mirror image of its space-efficient `foldl'` analogue.\r\n\r\nTherefore, I think we can definitely improve the quality of the *not the droids you're looking for* advice in the documentation, by explaining that `foldr'` is not better than `foldr` for structures that are only efficient on the left.  Only things like `Set`, `Seq`, ... have a `foldr'` worth using.\r\n\r\nI don't know whether in the compiler it would be worthwhile to use `Seq` rather than lists if a strict right fold is desirable on a performance critical path, and `Seq` would not be too costly elsewhere..."
+  reactions: []
+- issue_index: 20
+  index: 38
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2021-11-29T19:38:06Z'
+  updated: '2021-11-29T19:38:06Z'
+  content: "As a point of order: this repo is for CLC proposals. We are happy to host technical discussions, because they often likely lead to a proposal, but otherwise I'll close issues, which came to a complete halt without one, to keep the list of open issues actionable. \r\n\r\nDocumentation issues are normally out of scope for CLC and do not need its approval.\r\n\r\nIt seems that `instance Foldable []` can benefit from an explicit (non-default) implementation of `foldr'`. Is anyone up to raise a specific proposal?"
+  reactions: []
+- issue_index: 20
+  index: 39
+  comment_type: comment
+  poster_id: 1107986
+  poster_name: vdukhovni
+  poster_email: ''
+  created: '2021-11-29T19:44:35Z'
+  updated: '2021-11-29T19:44:35Z'
+  content: "@Bodigrim I'm willing to open an MR that implements an explicit definition of `foldr'` that is the same as the older default definition of `foldr'`.  While it still has the same `O(n)` space cost as the new default, the constant factor looks to be a bit smaller. I don't think this requires as much process as a *proposal*, it is not a user-visible change, just a small optimisation.\r\n\r\nAs for documentation, I can open a separate MR for that, unless someone else wants to contribute (and I really would like to see someone else pitch in, because that's likely to result in closer scrutiny of the text by more than just one pair of eyes)."
+  reactions: []
+- issue_index: 20
+  index: 40
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2021-11-29T19:47:07Z'
+  updated: '2021-11-29T19:47:07Z'
+  content: '@vdukhovni a link to MR would make a sufficient CLC "proposal" in this case, we have a very lightweight process.'
+  reactions: []
+- issue_index: 20
+  index: 41
+  comment_type: comment
+  poster_id: 1107986
+  poster_name: vdukhovni
+  poster_email: ''
+  created: '2021-11-29T21:49:21Z'
+  updated: '2021-11-29T21:49:21Z'
+  content: "Monomorphic list `foldr'` MR: https://gitlab.haskell.org/ghc/ghc/-/merge_requests/7096\r\n`Foldable` documentation MR: https://gitlab.haskell.org/ghc/ghc/-/merge_requests/7098\r\n"
+  reactions: []
+- issue_index: 20
+  index: 42
+  comment_type: comment
+  poster_id: 584827
+  poster_name: simonpj
+  poster_email: ''
+  created: '2021-11-30T09:07:36Z'
+  updated: '2021-11-30T09:07:36Z'
+  content: "> Documentation issues are normally out of scope for CLC and do not need its approval.\r\n\r\nThat comes a surprise.   Do you meant that documentation is out of scope even for `base`, which is *the* library that CLC maintains?  It seems a bit surprising to regard code changes as in-scope but documentation changes as out-of-scope doesn't it?\r\n\r\nWhat about code changes that don't affect the API?  In-scope or not?  \r\n\r\nIt it is out of scope, where is the right place to discuss documentation issues for `base`?   \r\n\r\nIn this particular case, one of the alternatives (the one I favour, although I am not well enough informed to have a high-value opinion) would be to remove the default method for `fodldr'`.  Would that be in-scope?   I guess so -- it affects the API of `base`.   How do we discuss cross-over issues where the question is whether to change the documentation or the code?\r\n\r\nGenerally, who is responsible for the quality of the code and documentation in `base`?  I would love it to be CLC!    Thanks for clarifying."
+  reactions: []
+- issue_index: 20
+  index: 43
+  comment_type: comment
+  poster_id: 1107986
+  poster_name: vdukhovni
+  poster_email: ''
+  created: '2021-11-30T09:40:14Z'
+  updated: '2021-11-30T09:40:14Z'
+  content: "> In this particular case, one of the alternatives (the one I favour, although I am not well enough informed to have a high-value opinion) would be to remove the default method for `fodldr'`.\r\n\r\nPutting questions of change control aside for the moment, the main stumbling block to removing the default `foldr'` method would be that `Foldable` is often derived, or often entirely based on `foldMap` and making `foldr'` mandatory to specify would have quite a large impact.  So I don't see how the removal of the default method would be viable unless there's some way to infer which structures are \"ambidextrous\" (like `Set` and `Seq`), and which are left-handed (like lists).\r\n\r\nI think I have to agree with Richard, that the way to remove unwanted defaults is to break `Foldable` down into multiple classes moving the partial functions requiring at least one element into`Foldable1` (or  pick another name), and the functions requiring efficient access from the right into yet another class. FInally elem into yet another class that would admit an efficient implementation for `Set`. Leaving `Foldable` with just:\r\n```\r\n    fold :: Monoid m => t m -> m\r\n    foldMap :: Monoid m => (a -> m) -> t a -> m\r\n    foldMap' :: Monoid m => (a -> m) -> t a -> m\r\n    foldr :: (a -> b -> b) -> b -> t a -> b\r\n    foldl' :: (b -> a -> b) -> b -> t a -> b\r\n    toList :: t a -> [a]\r\n    null :: t a -> Bool\r\n    length :: t a -> Int\r\n    sum :: Num a => t a -> a\r\n    product :: Num a => t a -> a\r\n```\r\nwhich then also affects availability of some of the non-overloaded functions:\r\n```\r\nfoldrM           -- uses foldl\r\nmaximumBy -- requires non-empty input\r\nminimumBy  -- requires non-empty input\r\nnotElem        -- requires `elem`\r\n```\r\nBut doing that would be substantially disruptive and the pain would be higher than FTP, because functionality would be withdrawn, rather than added. Don't know how this affects lenses, database libraries that iterate over result cursors, and many other packages. I rather suspect this may not be feasible...\r\n\r\nAs for change control, I agree that substantial changes to the documentation can be in scope, and that sometimes (and even ideally) changes to the documentation should be reviewed (if not yet merged) *before* the corresponding changes to the code are reviewed.  That can help shake out neglected design issues that only become clear when one tries to write the API contract down carefully. Of course writing the code might then reveal omissions in the documentation, so this can sometimes take more than one iteration.\r\n\r\nRoutine documentation contributions that just address documentation gaps are perhaps what's less clearly something that needs to go through the CLC process, but perhaps even there we'd get better uniformity of the result and the CLC members may have a clearer picture of the evolution of `base` if documentation were generally in scope except for minor errata."
+  reactions: []
+- issue_index: 20
+  index: 44
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2021-11-30T21:13:11Z'
+  updated: '2021-11-30T21:13:11Z'
+  content: "> That comes a surprise. Do you meant that documentation is out of scope even for `base`, which is _the_ library that CLC maintains?\r\n\r\nCorrect. It would be disheartening for contributors and overwhelming for CLC to gather and vote on every typo fix. If a documentation change fails to self-explain and is so obscure that you need a special committee to opine, then it is probably undesirable, because it does not clarify things. \r\n\r\nA normal GHC review process seems to be productive enough with regards to documentation changes, MRs gather sufficient number of reviewers and a healthy discussion, so I see little reason for CLC to intervene and seek control over it. Indeed there could be boundary situations, when, for example, a proposed change does not just states matters, but rather makes value-laden claims, in which case GHC developers are welcome to seek CLC assistance. \r\n\r\n> What about code changes that don't affect the API? In-scope or not?\r\n\r\nCode changes that do not affect API / semantics / behaviour / performance, such as trivial renaming / reshuffling, are likely to be out of scope. When in doubt, ping CLC in MR, we'll come to clarify.\r\n\r\n> It it is out of scope, where is the right place to discuss documentation issues for `base`?\r\n\r\nI suppose it is GHC issue tracker. \r\n\r\n> In this particular case, one of the alternatives (the one I favour, although I am not well enough informed to have a high-value opinion) would be to remove the default method for `fodldr'`. Would that be in-scope? I guess so -- it affects the API of `base`. How do we discuss cross-over issues where the question is whether to change the documentation or the code?\r\n\r\nSuch change would be in scope for CLC. It is however a highly disruptive one, so I would suggest anyone who decides to champion it to prepare a solid justification and impact assessment.\r\n\r\nAs I said in https://github.com/haskell/core-libraries-committee/issues/20#issuecomment-981953472, it's absolutely fine to have this kind of discussions here, it is just important to turn them eventually into an actionable proposal. "
+  reactions: []
+- issue_index: 20
+  index: 45
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2021-12-01T22:21:12Z'
+  updated: '2021-12-01T22:21:12Z'
+  content: Back to matters in hand, thanks to @vdukhovni we have a proposal to discuss in a form of MR https://gitlab.haskell.org/ghc/ghc/-/merge_requests/7096/diffs
+  reactions: []
+- issue_index: 20
+  index: 46
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2021-12-05T18:44:31Z'
+  updated: '2021-12-05T18:44:31Z'
+  content: "Since there seems to be no further active discussion, I would like to trigger a vote. \r\n\r\nDear CLC members, please vote on the proposal https://gitlab.haskell.org/ghc/ghc/-/merge_requests/7096/diffs. CC @cgibbard @gwils @emilypi @chessai @cigsender \r\n\r\nThe change is not breaking: it adds `foldr'` to the interface of `GHC.List`, but this module is rarely imported unqualified and  one can review https://hackage-search.serokell.io/?q=%5Eimport.*GHC.List to convince themselves that no package is broken. \r\n\r\n----\r\n\r\n+1 from me."
+  reactions: []
+- issue_index: 20
+  index: 47
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2021-12-05T18:45:33Z'
+  updated: '2021-12-05T18:45:33Z'
+  content: '+1'
+  reactions: []
+- issue_index: 20
+  index: 48
+  comment_type: comment
+  poster_id: 7033452
+  poster_name: cgibbard
+  poster_email: ''
+  created: '2021-12-05T19:18:01Z'
+  updated: '2021-12-05T19:18:01Z'
+  content: "Just had a look at the patch. The documentation felt slightly misleading at first with regard to the way it talks about the stack, because the foldl doesn't use any appreciable stack space, but the expression that it computes does, due to the `seq` inside of each `($!)`, so I suppose if one is careful about how to interpret the comment, it's probably fine? It still feels a little bit strange (like someone thinking in terms of a strict evaluator when describing a more straightforwardly written recursive function), but I can't immediately think of a good way to rewrite the comment concisely.\r\n\r\n+1"
+  reactions: []
+- issue_index: 20
+  index: 49
+  comment_type: comment
+  poster_id: 1107986
+  poster_name: vdukhovni
+  poster_email: ''
+  created: '2021-12-05T21:15:03Z'
+  updated: '2021-12-05T21:15:03Z'
+  content: "> The documentation felt slightly misleading at first with regard to the way it talks about the *stack*...\r\n\r\nYes, indeed I was aware that *stack* was a bit of a white-lie, but decided that it was the right compromise in the interests of simplicity of exposition.  If there's a better choice I overlooked, I am not wedded to the precise wording."
+  reactions: []

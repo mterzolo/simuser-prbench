@@ -1,0 +1,25 @@
+- number: 408
+  poster_id: 5949153
+  poster_name: jeltsch
+  poster_email: ''
+  title: Change Safe-Haskell status of `Numeric` to `Trustworthy`
+  content: 'This proposal is largely analogous to #401. The key differences are that it refers to `Numeric` instead of `System.IO` and to GHC merge request [!15693](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/15693) instead of [!15694](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/15694).
+
+
+    `Numeric` has `Safe` as its Safe-Haskell status, which is possible because the implementation of `Numeric` is in `GHC.Internal.Numeric`. However, there is GHC merge request [!15693](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/15693), which includes moving most of the `Numeric` implementation into `Numeric` itself and thus from `ghc-internal` into `base`. This move necessitates changing the Safe-Haskell status of `Numeric` to `Trustworthy`, a change that said merge request already includes.
+
+
+    I propose to go forward with this change of Safe-Haskell status. Note that the above-mentioned merge request does not change the trusted codebase in any way; it just moves part of it into a different place.'
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2026-03-26T18:35:27Z'
+  updated: '2026-04-01T11:36:25Z'
+  closed: null
+  labels: []
+  reactions:
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+  assignees: []

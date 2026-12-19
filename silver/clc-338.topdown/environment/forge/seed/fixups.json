@@ -1,0 +1,296 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "forge.observer",
+ "identities": [
+  "ChickenProp",
+  "Daniel-Diaz",
+  "forge.observer",
+  "mpscholten",
+  "noughtmare",
+  "parsonsmatt",
+  "TeofilC"
+ ],
+ "users": [
+  "AliceRixte",
+  "AnthonySuper",
+  "Bodigrim",
+  "ChickenProp",
+  "Daniel-Diaz",
+  "KZol102",
+  "NoelleBruenker",
+  "NorfairKing",
+  "RyanGlScott",
+  "Swordlash",
+  "TeofilC",
+  "TheKK",
+  "TheOddler",
+  "augustss",
+  "cartazio",
+  "clyring",
+  "effectfully",
+  "emlautarom1",
+  "evincarofautumn",
+  "feature-not-a-bug",
+  "fishtreesugar",
+  "forge.observer",
+  "hasufell",
+  "ivanperez-keera",
+  "konsumlamm",
+  "lenticularis39",
+  "matil019",
+  "mmhat",
+  "mpscholten",
+  "nevrome",
+  "nh2",
+  "noughtmare",
+  "parsonsmatt",
+  "runeksvendsen",
+  "sergv",
+  "tbidne",
+  "theGhostJW",
+  "tobsz"
+ ],
+ "reactions": [
+  {
+   "issue": 338,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "NorfairKing",
+   "content": "+1",
+   "created": "2025-06-07T18:39:34Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "matil019",
+   "content": "+1",
+   "created": "2025-06-08T05:43:18Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "tbidne",
+   "content": "+1",
+   "created": "2025-06-08T10:11:13Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "emlautarom1",
+   "content": "+1",
+   "created": "2025-06-26T00:31:12Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "effectfully",
+   "content": "+1",
+   "created": "2025-06-26T00:42:07Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "fishtreesugar",
+   "content": "+1",
+   "created": "2025-06-26T00:44:53Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "AnthonySuper",
+   "content": "+1",
+   "created": "2025-06-26T04:27:36Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "evincarofautumn",
+   "content": "+1",
+   "created": "2025-06-26T06:02:56Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "lenticularis39",
+   "content": "+1",
+   "created": "2025-06-26T06:11:04Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "nevrome",
+   "content": "+1",
+   "created": "2025-06-26T07:37:24Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "NoelleBruenker",
+   "content": "+1",
+   "created": "2025-06-26T08:45:32Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "AliceRixte",
+   "content": "+1",
+   "created": "2025-06-26T14:06:48Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "tobsz",
+   "content": "+1",
+   "created": "2025-06-26T14:32:44Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "nh2",
+   "content": "+1",
+   "created": "2025-06-26T17:07:42Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "KZol102",
+   "content": "+1",
+   "created": "2025-06-26T20:14:43Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "augustss",
+   "content": "+1",
+   "created": "2025-06-28T07:09:05Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "sergv",
+   "content": "rocket",
+   "created": "2025-06-28T17:56:24Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "feature-not-a-bug",
+   "content": "+1",
+   "created": "2025-06-29T03:44:35Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "mmhat",
+   "content": "+1",
+   "created": "2025-06-29T17:57:56Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "TheKK",
+   "content": "+1",
+   "created": "2025-07-04T02:49:01Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "runeksvendsen",
+   "content": "+1",
+   "created": "2025-07-04T13:09:12Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": "2025-06-07T15:12:34Z",
+   "comment_poster": "Bodigrim",
+   "user": "NorfairKing",
+   "content": "heart",
+   "created": "2025-06-07T18:39:39Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": "2025-06-26T05:10:08Z",
+   "comment_poster": "hasufell",
+   "user": "NorfairKing",
+   "content": "+1",
+   "created": "2025-06-26T05:13:28Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": "2025-06-26T05:13:46Z",
+   "comment_poster": "NorfairKing",
+   "user": "hasufell",
+   "content": "laugh",
+   "created": "2025-06-26T06:29:31Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": "2025-06-26T05:13:46Z",
+   "comment_poster": "NorfairKing",
+   "user": "TheOddler",
+   "content": "laugh",
+   "created": "2025-06-26T07:28:31Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": "2025-06-26T05:13:46Z",
+   "comment_poster": "NorfairKing",
+   "user": "Swordlash",
+   "content": "laugh",
+   "created": "2025-06-26T07:45:39Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": "2025-06-26T05:13:46Z",
+   "comment_poster": "NorfairKing",
+   "user": "konsumlamm",
+   "content": "laugh",
+   "created": "2025-06-30T10:12:02Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": "2025-06-26T17:12:19Z",
+   "comment_poster": "nh2",
+   "user": "NorfairKing",
+   "content": "+1",
+   "created": "2025-06-26T18:45:16Z"
+  },
+  {
+   "issue": 338,
+   "comment_created": "2025-06-26T17:12:19Z",
+   "comment_poster": "nh2",
+   "user": "theGhostJW",
+   "content": "+1",
+   "created": "2025-06-27T22:20:51Z"
+  }
+ ]
+}

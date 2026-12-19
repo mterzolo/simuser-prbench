@@ -1,0 +1,125 @@
+- issue_index: 231
+  index: 1
+  comment_type: comment
+  poster_id: 7310112
+  poster_name: parsonsmatt
+  poster_email: ''
+  created: '2023-12-05T16:31:11Z'
+  updated: '2023-12-05T16:31:11Z'
+  content: While we're at it, we may as well include the rest of the information that the `TypeRep` gives us - the defining package and module are extremely nice to have for figuring out how to handle/catch it.
+  reactions:
+  - user_id: 20878
+    user_name: ocharles
+    content: '+1'
+  - user_id: 1951567
+    user_name: tomjaguarpaw
+    content: '+1'
+  - user_id: 3134804
+    user_name: velveteer
+    content: '+1'
+- issue_index: 231
+  index: 2
+  comment_type: comment
+  poster_id: 2856188
+  poster_name: tbidne
+  poster_email: ''
+  created: '2023-12-06T21:13:18Z'
+  updated: '2023-12-06T21:13:18Z'
+  content: "I like this idea.\r\n\r\n> @tomjaguarpaw  Yes, done at https://github.com/haskell/core-libraries-committee/issues/231, though if this passes I would prefer not to be involved in implementation since I am rather short of spare cycles right now.\r\n\r\nI can help with implementation if that is agreeable."
+  reactions:
+  - user_id: 1951567
+    user_name: tomjaguarpaw
+    content: '+1'
+- issue_index: 231
+  index: 3
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2023-12-06T21:48:22Z'
+  updated: '2023-12-06T21:48:22Z'
+  content: "> I can help with implementation if that is agreeable.\r\n\r\nThanks!"
+  reactions: []
+- issue_index: 231
+  index: 4
+  comment_type: comment
+  poster_id: 2856188
+  poster_name: tbidne
+  poster_email: ''
+  created: '2023-12-08T01:46:40Z'
+  updated: '2023-12-08T01:46:40Z'
+  content: "I created a draft PR to furnish discussion: https://gitlab.haskell.org/ghc/ghc/-/merge_requests/11737. Here's an example of what this could look like:\r\n\r\n```\r\nMain: thread blocked indefinitely in an MVar operation\r\nHasCallStack backtrace:\r\nCallStack (from HasCallStack):\r\n  collectBacktraces, called at libraries/base/GHC/Exception.hs:67:13 in base:GHC.Exception\r\n  toExceptionWithBacktrace, called at libraries/base/GHC/IO.hs:278:11 in base:GHC.IO\r\n  throwIO, called at Main.hs:15:16 in main:Main\r\n\r\nPackage: base\r\nModule: GHC.IO.Exception\r\nName: BlockedIndefinitelyOnMVar\r\n```\r\n\r\nNote that the implementation is not quite as straightforward as merely calling `typeOf`, as that is defeated by the dynamic casting. See the issue for details."
+  reactions:
+  - user_id: 1951567
+    user_name: tomjaguarpaw
+    content: heart
+- issue_index: 231
+  index: 5
+  comment_type: comment
+  poster_id: 7310112
+  poster_name: parsonsmatt
+  poster_email: ''
+  created: '2023-12-08T22:22:16Z'
+  updated: '2023-12-08T22:22:16Z'
+  content: "Ah, this is something I run into frequently. There are a bunch of wrapper types. Ultimately, to *catch* an exception at a given type, the `fromException` implementation has to work out. So ideally you're printing out the *type* at which you can call `try` or `catch` and catch the underlying exception. So doing `typeOfException (SomeException e) = typeOf e` is probably the right choice. Getting any more involved feels like a bigger and more invasive change, which distracts from the real benefit: knowing wtf was thrown\r\n\r\nOtherwise, how do you want to represent the wrappers? "
+  reactions: []
+- issue_index: 231
+  index: 6
+  comment_type: comment
+  poster_id: 2856188
+  poster_name: tbidne
+  poster_email: ''
+  created: '2023-12-09T22:47:52Z'
+  updated: '2023-12-09T22:47:52Z'
+  content: "Okay, I am convinced to go with the simpler implementation, calling `typeOf` on `SomeException`'s param, but going no further. Your `fromException` insight (thanks!) illustrates a way to obtain more precise type information, at the cost of manual intervention.\r\n\r\nSay your program dies with some unknown wrapper exception:\r\n\r\n```haskell\r\nmain :: IO ()\r\nmain = throwWrapper\r\n```\r\n\r\n```\r\nλ. ./Main\r\nMain: MkEx1 \"some error\"\r\nHasCallStack backtrace:\r\nCallStack (from HasCallStack):\r\n  collectBacktraces, called at libraries/base/GHC/Exception.hs:67:13 in base:GHC.Exception\r\n  toExceptionWithBacktrace, called at libraries/base/GHC/IO.hs:278:11 in base:GHC.IO\r\n  throwIO, called at Main.hs:88:3 in main:Main\r\n  throwWrapper, called at Main.hs:32:8 in main:Main\r\n\r\nPackage: main\r\nModule: Main\r\nName: Wrapper\r\n```\r\n\r\nUpon seeing `Wrapper`, we can modify `main` to catch this and inspect its arguments, obtaining more precise info:\r\n\r\n```haskell\r\nmain :: IO ()\r\nmain = throwWrapper `catch` (\\(MkWrapper e) -> throwIO e)\r\n```\r\n\r\n```\r\nλ. ./Main\r\nMain: Ex 1: some error\r\nWhile handling: MkEx1 \"some error\"\r\nHasCallStack backtrace:\r\nCallStack (from HasCallStack):\r\n  collectBacktraces, called at libraries/base/GHC/Exception.hs:67:13 in base:GHC.Exception\r\n  toExceptionWithBacktrace, called at libraries/base/GHC/IO.hs:278:11 in base:GHC.IO\r\n  throwIO, called at Main.hs:88:3 in main:Main\r\n  throwWrapper, called at Main.hs:32:8 in main:Main\r\n\r\n\r\nHasCallStack backtrace:\r\nCallStack (from HasCallStack):\r\n  collectBacktraces, called at libraries/base/GHC/Exception.hs:67:13 in base:GHC.Exception\r\n  toExceptionWithBacktrace, called at libraries/base/GHC/IO.hs:278:11 in base:GHC.IO\r\n  throwIO, called at Main.hs:32:48 in main:Main\r\n\r\nPackage: main\r\nModule: Main\r\nName: Ex1\r\n```\r\n\r\nAlso, it's nice to see the new callstack functionality working out."
+  reactions: []
+- issue_index: 231
+  index: 7
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-01-13T13:51:52Z'
+  updated: '2024-01-13T13:51:52Z'
+  content: '@tomjaguarpaw @tbidne did you converge to a final proposal? Could you possibly update the top post?'
+  reactions: []
+- issue_index: 231
+  index: 8
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2024-01-13T14:26:24Z'
+  updated: '2024-01-13T14:26:24Z'
+  content: 'I''m happy with @tbidne''s current draft implementation. @tbidne: are you content if I add it to the top post as the officially proposed version?'
+  reactions: []
+- issue_index: 231
+  index: 9
+  comment_type: comment
+  poster_id: 2856188
+  poster_name: tbidne
+  poster_email: ''
+  created: '2024-01-14T02:23:42Z'
+  updated: '2024-01-14T02:23:42Z'
+  content: '@tomjaguarpaw @Bodigrim I am happy with the current implementation.'
+  reactions: []
+- issue_index: 231
+  index: 10
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2024-01-14T08:26:48Z'
+  updated: '2024-01-14T08:26:48Z'
+  content: I have updated the top post. Could I call a vote please @Bodigrim?
+  reactions: []
+- issue_index: 231
+  index: 11
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-01-19T23:04:43Z'
+  updated: '2024-01-19T23:04:43Z'
+  content: "Dear CLC members, let's vote on the proposal to enhance the default top-level exception handler to display not only an exception message (which does not suggest which exception type was uncaught), but also the type and the provenance of the exception. The MR is at https://gitlab.haskell.org/ghc/ghc/-/merge_requests/11737/diffs. \r\n\r\nBefore:\r\n```\r\nmyprog: thread blocked indefinitely in an MVar operation\r\n```\r\n\r\nIt's indeed hard to figure out not only which exception it is, but also that it is an exception at all (and not an irrecoverable RTS failure like a segfault).\r\n\r\nAfter:\r\n```\r\nmyprog: thread blocked indefinitely in an MVar operation\r\nPackage: base\r\nModule: GHC.IO.Exception\r\nName: BlockedIndefinitelyOnMVar\r\n```\r\n\r\n(The message gets even better with exception backtraces, which we discuss in #201 and #202).\r\n\r\n@tomjaguarpaw @mixphix @parsonsmatt @angerman @velveteer @hasufell \r\n\r\n----\r\n\r\n+1 from me, a clear improvement."
+  reactions: []

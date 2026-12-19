@@ -1,0 +1,68 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "mixphix",
+ "identities": [
+  "mixphix"
+ ],
+ "users": [
+  "Bodigrim",
+  "Kleidukos",
+  "cgibbard",
+  "chessai",
+  "mixphix",
+  "recursion-ninja",
+  "sjakobi",
+  "stephen-smith"
+ ],
+ "reactions": [
+  {
+   "issue": 30,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "stephen-smith",
+   "content": "+1",
+   "created": "2022-01-26T05:47:38Z"
+  },
+  {
+   "issue": 30,
+   "comment_created": "2022-01-18T17:56:08Z",
+   "comment_poster": "Kleidukos",
+   "user": "sjakobi",
+   "content": "+1",
+   "created": "2022-01-18T17:58:58Z"
+  },
+  {
+   "issue": 30,
+   "comment_created": "2022-01-18T17:56:08Z",
+   "comment_poster": "Kleidukos",
+   "user": "stephen-smith",
+   "content": "+1",
+   "created": "2022-01-26T05:47:44Z"
+  },
+  {
+   "issue": 30,
+   "comment_created": "2022-01-20T20:24:11Z",
+   "comment_poster": "Bodigrim",
+   "user": "Kleidukos",
+   "content": "+1",
+   "created": "2022-01-20T20:38:57Z"
+  },
+  {
+   "issue": 30,
+   "comment_created": "2022-01-25T01:51:50Z",
+   "comment_poster": "recursion-ninja",
+   "user": "Kleidukos",
+   "content": "+1",
+   "created": "2022-01-25T08:49:20Z"
+  }
+ ]
+}

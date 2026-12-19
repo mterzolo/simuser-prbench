@@ -1,0 +1,16 @@
+- number: 249
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  title: '`Foreign.C.Error.errnoToIOError` should use `strerror_r`, not `strerror`'
+  content: "`strerror` is not in general thread-safe and therefore cannot be reliably used in Haskell programs. POSIX.1-2001 provides `strerror_r`, which is reentrant while providing similar semantics. On Windows we must rather use `stderror_s`. `Foreign.C.Error.errnoToIOError`  should use these not `strerror`.\r\n\r\nSee [GHC #24344](https://gitlab.haskell.org/ghc/ghc/-/issues/24344)."
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2024-01-26T16:07:43Z'
+  updated: '2024-02-03T09:23:31Z'
+  closed: null
+  labels: []
+  reactions: []
+  assignees: []

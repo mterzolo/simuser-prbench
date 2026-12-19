@@ -1,0 +1,366 @@
+- issue_index: 166
+  index: 1
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2023-05-11T14:18:27Z'
+  updated: '2023-05-11T14:18:27Z'
+  content: The actual merge request is located [here](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/7986). It's a one-line change that adds a check to see if the file is a `RegularFile`. This seems like a strict improvement to me, but I'd like to hear other members' thoughts!
+  reactions: []
+- issue_index: 166
+  index: 2
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2023-05-11T14:19:47Z'
+  updated: '2023-05-11T14:19:47Z'
+  content: I am a little concerned about the interplay with the rewrite of the I/O manager. @bgamari could you explain what the intent and effect that will have on the `base` library, if any?
+  reactions:
+  - user_id: 1055245
+    user_name: Ericson2314
+    content: '+1'
+- issue_index: 166
+  index: 3
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-05-11T14:57:50Z'
+  updated: '2023-05-11T14:57:50Z'
+  content: '@mixphix, I suspect that  you mean the `io-uring` backend in particular. Using `O_NONBLOCK` in the existing I/O paths should not jeopardize the ability to introduce an `io-uring` backend. Moreover, such a backend would have the advantage of not suffering from the overhead introduced by `O_NONBLOCK`.'
+  reactions: []
+- issue_index: 166
+  index: 4
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2023-05-11T15:15:45Z'
+  updated: '2023-05-11T15:15:45Z'
+  content: Yes, thanks. That's reass"uring". :)
+  reactions:
+  - user_id: 399535
+    user_name: nh2
+    content: laugh
+  - user_id: 1010174
+    user_name: bgamari
+    content: laugh
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: laugh
+  - user_id: 1689392
+    user_name: Anrock
+    content: laugh
+- issue_index: 166
+  index: 5
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-05-13T10:08:52Z'
+  updated: '2023-05-13T10:08:52Z'
+  content: 'As someone who uses Haskell to access slow network drives, I''m utterly in favor. '
+  reactions:
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: heart
+- issue_index: 166
+  index: 6
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2023-05-13T10:41:23Z'
+  updated: '2023-05-13T10:41:23Z'
+  content: "I'd like to get input from @Rufflewind and @Mistuke \n\nNote that other packages such as file-io/unix etc may need patching. Otherwise we create subtle differences across the ecosystem. \n\nE.g.: https://github.com/hasufell/file-io/blob/master/System/File/Posix.hs"
+  reactions: []
+- issue_index: 166
+  index: 7
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2023-05-13T15:18:56Z'
+  updated: '2023-05-13T15:18:56Z'
+  content: Could someone explain the problem with `O_NONBLOCK` and slow network drives?
+  reactions: []
+- issue_index: 166
+  index: 8
+  comment_type: comment
+  poster_id: 29253044
+  poster_name: Kleidukos
+  poster_email: ''
+  created: '2023-05-13T15:27:28Z'
+  updated: '2023-05-13T15:27:28Z'
+  content: '@treeowl it is extensively explained in the ticket''s thread on Gitlab.'
+  reactions: []
+- issue_index: 166
+  index: 9
+  comment_type: comment
+  poster_id: 6571068
+  poster_name: Rufflewind
+  poster_email: ''
+  created: '2023-05-15T21:32:54Z'
+  updated: '2023-05-15T21:32:54Z'
+  content: "I don't think [turning off O_NONBLOCK](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/7986) is the proper solution.\n\nI think the real bug is on [this line](https://hackage.haskell.org/package/base-4.11.1.0/docs/src/GHC.IO.FD.html#readRawBufferPtr):\n\n```hs\n  | isNonBlocking fd = unsafe_read\n```\n\nIt's probably a bad idea to assume that `O_NONBLOCK` is meaningful. The [POSIX spec](https://pubs.opengroup.org/onlinepubs/9699919799/functions/open.html#:~:text=errno%20to%20%5BELOOP%5D.-,O_NONBLOCK,-When%20opening%20a) only defines the semantics of `O_NONBLOCK` on certain kinds of files. Implementations like Linux seem to treat it as a hint, honored where possible and ignored if not.\n\nI think the proper fix should be to remove this hack from `readRawBufferPtr` and introduce an alternate (opt-in) API for the rare case where the user wants to avoid the `unsafe` `foreign` overhead.\n\n---\n\nOn a separate matter, it might be worth also diving into the `unix` library and make sure that blockable `foreign` calls are marked as `safe`. For example, I noticed [`openAt`](https://github.com/ghc/packages-unix/blob/31eb772051a2ef4057652a169c2688deed735d9b/System/Posix/IO/Common.hsc#L246) is unsafe, but I believe it's possible for `openAt` to block."
+  reactions: []
+- issue_index: 166
+  index: 10
+  comment_type: comment
+  poster_id: 1055245
+  poster_name: Ericson2314
+  poster_email: ''
+  created: '2023-05-16T04:40:56Z'
+  updated: '2023-05-16T04:40:56Z'
+  content: '> I am a little concerned about the interplay with the rewrite of the I/O manager.
+
+
+    Yeah architecturally, I few this as an implementation detail of the I/O manager, which may be in `base` not `rts` but is (to me) still morally part of the runtime.
+
+
+    This makes it a funny thing to consider here, procedurally.
+
+
+    ------
+
+
+    It is possible there could be some "pre IO manager" IO primitives that are more directly exposing what the OS provides, unvarnished. These would be very dangerous to use in most code, but also great building blocks for writing the IO manager in the first place.
+
+
+    That strikes me as a good architecture, and then those "pre IO manager" IO primitives would be squarely in CLC remit since they are regular public library functions, with little implementation wiggle room left by their "public" behavior.'
+  reactions: []
+- issue_index: 166
+  index: 11
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-05-26T18:17:19Z'
+  updated: '2023-05-26T18:17:19Z'
+  content: '> @treeowl it is extensively explained in the ticket''s thread on Gitlab.
+
+
+    @Kleidukos @arybczak @nh2 could you please provide a self-contained summary, which can serve as a proposal? Precisely because GitLab tickets are extremely extensive. It''s not like an average Haskell developer has any idea about `O_NONBLOCK` at all. Please include reflection on suggestions from https://github.com/haskell/core-libraries-committee/issues/166#issuecomment-1548618063 and https://gitlab.haskell.org/ghc/ghc/-/merge_requests/7986#note_498171.'
+  reactions: []
+- issue_index: 166
+  index: 12
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-06-19T20:57:32Z'
+  updated: '2023-06-19T20:57:32Z'
+  content: "Since no one got time to prepare a summary of the issue, here is mine.\n\n----\n\nHaskell FFI allows to specify the safety level. According to the [Haskell Report 2010](https://www.haskell.org/onlinereport/haskell2010/haskellch8.html#x15-1590008.4.3), in a single-threaded environment:\n\n> A `safe` call is less efficient, but guarantees to leave the Haskell system in a state that allows callbacks from the external code. In contrast, an `unsafe` call, while carrying less overhead, must not trigger a callback into the Haskell system.\n\nThis is however quite benign: in the most common case, when FFI connects Haskell to an independent low-level C library, there are no callbacks. The situation gets worse in a multi-threaded environment: if one thread executes an `unsafe` call and a global GC is trigerred by another thread, then all threads get blocked until the call returns. Quoting [GHC User Guide](https://downloads.haskell.org/ghc/latest/docs/users_guide/exts/ffi.html#foreign-imports-and-multi-threading):\n\n> In this situation, the garbage collector cannot proceed, and this can lead to performance issues that often appear under high load, as other threads are more active and thus more prone to trigger global garbage collection.\n>\n> This means that if you need to make a foreign call to a function that takes a long time or potentially blocks, then you should mark it safe and use -threaded. Some library functions make such calls internally; their documentation should indicate when this is the case.\n>\n> On the other hand, a foreign call to a function that is guaranteed to take a short time, and does not call back into Haskell can be marked unsafe. This works both for the single-threaded and the multi-threaded runtime. When considering what “a short time” is, a foreign function that does comparable work to what Haskell code does between each heap allocation (not very much), is a good candidate.\n\nA common pattern is to define both `safe` and `unsafe` FFI bindings and switch between them depending on the size of payload or RTS configuration. Here is an example from [`bytestring`](https://hackage.haskell.org/package/bytestring-0.11.4.0/docs/src/Data.ByteString.Short.Internal.html#isValidUtf8):\n\n```haskell\nisValidUtf8 :: ShortByteString -> Bool\nisValidUtf8 sbs@(unSBS -> ba#) = accursedUnutterablePerformIO $ do\n  let n = length sbs\n  -- Use a safe FFI call for large inputs to avoid GC synchronization pauses\n  -- in multithreaded contexts.\n  -- This specific limit was chosen based on results of a simple benchmark, see:\n  -- https://github.com/haskell/bytestring/issues/451#issuecomment-991879338\n  -- When changing this function, also consider changing the related function:\n  -- Data.ByteString.isValidUtf8\n  i <- if n < 1000000 || not (isPinned ba#)\n     then cIsValidUtf8 ba# (fromIntegral n)\n     else cIsValidUtf8Safe ba# (fromIntegral n)\n  IO (\\s -> (# touch# ba# s, () #))\n  return $ i /= 0\n\n-- We import bytestring_is_valid_utf8 both unsafe and safe. For small inputs\n-- we can use the unsafe version to get a bit more performance, but for large\n-- inputs the safe version should be used to avoid GC synchronization pauses\n-- in multithreaded contexts.\n\nforeign import ccall unsafe \"bytestring_is_valid_utf8\" cIsValidUtf8\n  :: ByteArray# -> CSize -> IO CInt\n\nforeign import ccall safe \"bytestring_is_valid_utf8\" cIsValidUtf8Safe\n  :: ByteArray# -> CSize -> IO CInt\n```\n\n----\n\nGetting closer to the topic, `base` uses the same approach when it comes to reading files. Namely, on Unix [`System.Posix.Internals`](https://gitlab.haskell.org/ghc/ghc/-/blob/100650e35d6d17965e293160785360933c9e0a25/libraries/base/System/Posix/Internals.hs#L710-715) defines two versions of the same system call [`read(2)`](https://man7.org/linux/man-pages/man2/read.2.html):\n\n```haskell\nforeign import capi unsafe \"HsBase.h read\"\n   c_read :: CInt -> Ptr Word8 -> CSize -> IO CSsize\n\nforeign import capi safe \"HsBase.h read\"\n   c_safe_read :: CInt -> Ptr Word8 -> CSize -> IO CSsize\n```\n\nThey are used further in [`GHC.IO.FD`](https://gitlab.haskell.org/ghc/ghc/-/blob/100650e35d6d17965e293160785360933c9e0a25/libraries/base/GHC/IO/FD.hs#L571-590):\n\n```haskell\nreadRawBufferPtr :: String -> FD -> Ptr Word8 -> Int -> CSize -> IO Int\nreadRawBufferPtr loc !fd !buf !off !len\n#if defined(javascript_HOST_ARCH)\n  = fmap fromIntegral . uninterruptibleMask_ $\n    throwErrnoIfMinus1 loc (c_read (fdFD fd) (buf `plusPtr` off) len)\n#else\n  | isNonBlocking fd = unsafe_read -- unsafe is ok, it can't block\n  | otherwise    = do r <- throwErrnoIfMinus1 loc\n                                (unsafe_fdReady (fdFD fd) 0 0 0)\n                      if r /= 0\n                        then read\n                        else do threadWaitRead (fromIntegral (fdFD fd)); read\n  where\n    do_read call = fromIntegral `fmap`\n                      throwErrnoIfMinus1RetryMayBlock loc call\n                            (threadWaitRead (fromIntegral (fdFD fd)))\n    read        = if threaded then safe_read else unsafe_read\n    unsafe_read = do_read (c_read (fdFD fd) (buf `plusPtr` off) len)\n    safe_read   = do_read (c_safe_read (fdFD fd) (buf `plusPtr` off) len)\n#endif\n```\n\nThe idea is that we use `unsafe_read` defined via `c_read` when RTS is single-threaded, because no harm can be caused: there are no other threads to block. Otherwise we use `safe_read` defined via `c_safe_read` when RTS is multi-threaded, because reading a file can take a long time and we do not want every other thread to be blocked on this.\n\nBut if `isNonBlocking fd` holds then we force `unsafe_read` independently of RTS configuration . The field `isNonBlocking` of `FD` record is set by [`GHC.IO.FD.mkFD`](https://gitlab.haskell.org/ghc/ghc/-/blob/100650e35d6d17965e293160785360933c9e0a25/libraries/base/GHC/IO/FD.hs#L335). And high-level API such as [`System.IO.openFile`](https://hackage.haskell.org/package/base-4.18.0.0/docs/System-IO.html#v:openFile) always strives to open files in non-blocking mode.\n\nOn the lowest level non-blocking mode is implemented by passing `O_NONBLOCK` flag to [`open(2)`](https://man7.org/linux/man-pages/man2/open.2.html):\n\n```\nO_NONBLOCK or O_NDELAY\n              When possible, the file is opened in nonblocking mode.\n              Neither the open() nor any subsequent I/O operations on\n              the file descriptor which is returned will cause the\n              calling process to wait.\n              ...\n              Note that this flag has no effect for regular files and\n              block devices; that is, I/O operations will (briefly)\n              block when device activity is required, regardless of\n              whether O_NONBLOCK is set.\n              ...\n```\n\nWhile regular files cannot block indefinitely as other types of file descriptors such as sockets and pipes can, they always block the caller for a brief amount of time: you cannot read a file from a floppy drive or network share without delay, and no amount of `O_NONBLOCK` or other flags can change this physical limitation.\n\n----\n\n[The proposed patch](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/7986/diffs) attempts to fix the issue at the level of `GHC.IO.FD.mkFD`:\n\n```diff\n-                fdIsNonBlocking = fromEnum is_nonblock\n+                fdIsNonBlocking = fromEnum (is_nonblock && fd_type /= RegularFile)\n```\n\nThat's not totally bulletproof: after all users can create `FD`s on their own or change `fdIsNonBlocking` as they wish, because fields of `FD` are publicly exposed. But, well, if clients desperately want to override the default behaviour, we should not stand in their way.\n\nAn alternative approach would be to perform the check in `readRawBufferPtr` (and same in `readRawBufferPtrNoBlock` and `writeRawBufferPtr`), but at that point `fd_type :: IODeviceType` is no longer accessible and we do not want to call `System.Posix.Internals.fdStat` on each read. It's equally cumbersome to perform the check in higher-level API, again because of `IODeviceType` not being at hand.\n\nThus I think that the proposers made a reasonable choice, best possible without major refactoring. One nitpick is that block devices should also be excluded (see `man` excerpt above):\n\n```diff\n-                fdIsNonBlocking = fromEnum is_nonblock\n+                fdIsNonBlocking = fromEnum (is_nonblock && fd_type /= RegularFile && fd_type /= RawDevice)\n```\n\nI would also appreciate improved documentation for `fdIsNonBlocking`, educating users about its meaning and effect. `openFileBlocking` / `withFileBlocking` / `hGetBufNonBlocking` / `hPutBufNonBlocking` also would need a documentation update, describing their precise meaning.\n\n----\n\n@Kleidukos @arybczak @nh2 could you please indicate that you are still interested in the proposal? I'm somewhat worried that I had to prepare the long text above myself, I'm not a proposer after all. If there is no active champion to respond to the feedback within two weeks, we'll have little choice other than close as abandoned."
+  reactions:
+  - user_id: 1241845
+    user_name: hasufell
+    content: '+1'
+  - user_id: 18196871
+    user_name: mixphix
+    content: rocket
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: '+1'
+  - user_id: 399535
+    user_name: nh2
+    content: '+1'
+  - user_id: 1010174
+    user_name: bgamari
+    content: '+1'
+  - user_id: 387658
+    user_name: arybczak
+    content: '+1'
+  - user_id: 3134804
+    user_name: velveteer
+    content: '+1'
+- issue_index: 166
+  index: 13
+  comment_type: comment
+  poster_id: 399535
+  poster_name: nh2
+  poster_email: ''
+  created: '2023-06-22T00:35:47Z'
+  updated: '2023-06-22T00:35:47Z'
+  content: '@Bodigrim Yes, excellent summary!
+
+
+    Some detail remarks:
+
+
+    > While regular files cannot block indefinitely as other types of file descriptors such as sockets and pipes can, they always block the caller for a brief amount of time: you cannot read a file from a floppy drive or network share without delay
+
+
+    Where "brief" can in practice, and today''s real-world industry settings be
+
+
+    * 10 milliseconds for a spinning hard drive seek, or
+
+    * 2 seconds for a spinning hard drive that''s under load from other requests, or
+
+    * 2 seconds for a network share far away, or
+
+    * 20 hours for a network share currently undergoing maintenance or having a network disconnect (file systems such as Ceph, sshfs, or other FUSE based network file systems block opening files when the connection is down),
+
+
+    Hit any of those for multiple files concurrently, and the Haskell program freezes for a while. Thus motivating concretely why this proposal exists.'
+  reactions:
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: '+1'
+  - user_id: 1010174
+    user_name: bgamari
+    content: '+1'
+  - user_id: 2119212
+    user_name: jsoref
+    content: '+1'
+- issue_index: 166
+  index: 14
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-06-24T15:30:56Z'
+  updated: '2023-06-24T15:30:56Z'
+  content: '@nh2 if you update the MR adding `fd_type /= RawDevice` and improving documentation around `*NonBlocking` functions, we''ll be able to proceed with a vote. '
+  reactions: []
+- issue_index: 166
+  index: 15
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-09-26T21:52:01Z'
+  updated: '2023-09-26T21:52:01Z'
+  content: 'I put up a new, slightly extended MR https://gitlab.haskell.org/ghc/ghc/-/merge_requests/11338. Besides some pieces of documentation, the only material change is one line:
+
+    ```diff
+
+    -                fdIsNonBlocking = fromEnum is_nonblock
+
+    +                fdIsNonBlocking = fromEnum (is_nonblock && fd_type /= RegularFile && fd_type /= RawDevice)
+
+    ```
+
+    For anyone new to this discussion, the summary of the issue is available above, at https://github.com/haskell/core-libraries-committee/issues/166#issuecomment-1597746025.
+
+
+    I''ll change hats and trigger a vote shortly.'
+  reactions: []
+- issue_index: 166
+  index: 16
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-09-26T21:59:46Z'
+  updated: '2023-09-26T21:59:46Z'
+  content: "Actually, given that this is a non-trivial piece of code and it would be unfortunate to spoil multiyear efforts by calling a vote too early, let me ask for non-binding opinions first.\n\nDear CLC members, could you please read https://github.com/haskell/core-libraries-committee/issues/166#issuecomment-1597746025 and opine on https://gitlab.haskell.org/ghc/ghc/-/merge_requests/11338? \n@tomjaguarpaw @parsonsmatt @angerman @velveteer @hasufell @mixphix "
+  reactions: []
+- issue_index: 166
+  index: 17
+  comment_type: comment
+  poster_id: 3134804
+  poster_name: velveteer
+  poster_email: ''
+  created: '2023-09-27T16:02:29Z'
+  updated: '2023-09-27T16:02:29Z'
+  content: "The performance regression is somewhat concerning, no? Is Marlow's comment (https://gitlab.haskell.org/ghc/ghc/-/merge_requests/7986#note_502536) being considered in this proposal as well?\n\nOtherwise, I am in favor of this. \n"
+  reactions: []
+- issue_index: 166
+  index: 18
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-09-27T23:12:59Z'
+  updated: '2023-09-27T23:12:59Z'
+  content: '> The performance regression is somewhat concerning, no?
+
+
+    We are essentially fixing a DDoS vulnerability (= a single slow file I/O can render a multithreaded program unresponsible), so a modest performance regression is acceptable. We''d better get it correct first, optimize constant factor later.
+
+
+    > Is Marlow''s comment (https://gitlab.haskell.org/ghc/ghc/-/merge_requests/7986#note_502536) being considered in this proposal as well?
+
+
+    My view is that such optimization could be a subject of a future proposal. It''s not straightforward to implement: at least one has to extend `data FD` with a new field keeping type of a descriptor (pipe / socket or regular file). This itself may trigger non-trivial performance consequences and further investigation. I don''t really have an expertise in this area; I just stepped up to refresh the MR because original proposers were seemingly inactive.'
+  reactions:
+  - user_id: 3134804
+    user_name: velveteer
+    content: '+1'
+- issue_index: 166
+  index: 19
+  comment_type: comment
+  poster_id: 6571068
+  poster_name: Rufflewind
+  poster_email: ''
+  created: '2023-09-27T23:38:33Z'
+  updated: '2023-09-27T23:38:33Z'
+  content: '> at least one has to extend `data FD` with a new field keeping type of a descriptor (pipe / socket or regular file).
+
+
+    If we ever go with that approach, I would recommend adding a `SafeOrUnsafe` field rather than a `FileType` field. I do not think it was ever a good idea to try and guess `SafeOrUnsafe` from `FileType` to begin with. I think the users should make that choice explicitly based on their use case, with `Safe` always a safe albeit slow default.'
+  reactions:
+  - user_id: 3134804
+    user_name: velveteer
+    content: '+1'
+- issue_index: 166
+  index: 20
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-09-29T21:21:03Z'
+  updated: '2023-09-29T21:21:03Z'
+  content: 'Any more non-binding opinions? @tomjaguarpaw @mixphix @parsonsmatt @hasufell '
+  reactions: []
+- issue_index: 166
+  index: 21
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2023-09-30T06:20:04Z'
+  updated: '2023-09-30T06:20:04Z'
+  content: 'I''m +1
+
+
+    The performance regression can be fixed later. I''m kind of baffled by the current behavior and wasn''t aware of it.
+
+
+    ----
+
+
+    As a note: the title is confusing. This has technically nothing to do with passing O_NONBLOCK to `open`, but whether we use `safe` or `unsafe` call to `read`, which is about how Haskell deals with FFI. And  the patch does not remove the O_NONBLOCK flags from `open`. They''re still passed to the FFI functions.
+
+
+    Edit: as indicated in my [MR comment](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/11338#note_529084) I''d change the title to: **Always use `safe` call to `read` for regular files and block devices on unix if the RTS is multi-threaded, regardless of `O_NONBLOCK`**'
+  reactions: []
+- issue_index: 166
+  index: 22
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2023-09-30T07:00:49Z'
+  updated: '2023-09-30T07:00:49Z'
+  content: '> A common pattern is to define both safe and unsafe FFI bindings and switch between them depending on the size of payload or RTS configuration. Here is an example from [bytestring](https://hackage.haskell.org/package/bytestring-0.11.4.0/docs/src/Data.ByteString.Short.Internal.html#isValidUtf8)
+
+
+    RTS configuration for this sounds like a good way to allow people to opt out of the changed behavior or tweak it?'
+  reactions: []
+- issue_index: 166
+  index: 23
+  comment_type: comment
+  poster_id: 399535
+  poster_name: nh2
+  poster_email: ''
+  created: '2023-09-30T17:21:06Z'
+  updated: '2023-09-30T17:21:06Z'
+  content: '> the title is confusing. This has technically nothing to do with passing O_NONBLOCK to `open`, but whether we use `safe` or `unsafe` call to `read`
+
+
+    @hasufell You are right. That''s my fault: I orignally wrote the commit message `Do not use O_NONBLOCK on regular files`, when in fact the giving of `O_NONBLOCK` is unchanged. The message should be fixed as you suggest.'
+  reactions: []

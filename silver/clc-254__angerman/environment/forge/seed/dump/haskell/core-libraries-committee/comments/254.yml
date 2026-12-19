@@ -1,0 +1,20 @@
+- issue_index: 254
+  index: 1
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2024-02-12T11:43:26Z'
+  updated: '2024-02-12T11:43:26Z'
+  content: 'For reference, this is similar to: https://github.com/haskell/core-libraries-committee/issues/243'
+  reactions: []
+- issue_index: 254
+  index: 2
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-02-12T20:12:21Z'
+  updated: '2024-02-12T20:12:21Z'
+  content: "Since this is very similar to #243 which we've just approved, I don't see much point to wait with a vote. If anything, we definitely want #243 and this land in the same release to bundle changes. \r\n\r\nDear CLC members, let's vote on the proposal to extend `GHC.RTS.Flags` to reflect [recently added RTS flags for era profiling](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/11903). The MR is available at https://gitlab.haskell.org/ghc/ghc/-/merge_requests/11917 and boils down to extending `data DoHeapProfile` with a new constructor `HeapByEra`  and extending `data ProfFlags` with two more fields: `automaticEraIncrement :: Bool` and `eraSelector :: Word`.\r\n\r\n@tomjaguarpaw @mixphix @hasufell @velveteer @angerman @parsonsmatt\r\n\r\n----\r\n\r\n+1 from me."
+  reactions: []

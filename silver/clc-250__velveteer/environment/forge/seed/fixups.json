@@ -1,0 +1,26 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "velveteer",
+ "identities": [
+  "velveteer"
+ ],
+ "users": [
+  "Bodigrim",
+  "angerman",
+  "bgamari",
+  "mixphix",
+  "parsonsmatt",
+  "tomjaguarpaw",
+  "velveteer"
+ ],
+ "reactions": []
+}

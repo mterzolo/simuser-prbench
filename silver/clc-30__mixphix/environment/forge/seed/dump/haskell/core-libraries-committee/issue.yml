@@ -1,0 +1,19 @@
+- number: 30
+  poster_id: 29253044
+  poster_name: Kleidukos
+  poster_email: ''
+  title: '`Data.Ix.Ix` instances for the `Foreign.C.Type` newtypes'
+  content: "I would like to add a `Data.Ix.Ix` instance to the following newtypes (whose underlying representation are `Word<n>` or `Int<n>` already have an `Ix` instance):\r\n\r\n* CChar\r\n* CSChar\r\n* CUChar\r\n* CShort\r\n* CUShort\r\n* CSize\r\n\r\netc.\r\n\r\nI can contribute the patch myself.\r\n\r\nThe usecase is a `Storable` instance for FFI:\r\n\r\n```haskell\r\nnewtype Blake2bState = Blake2bState (StorableArray CSize CUChar)\r\n\r\n-- @since 0.0.1.0\r\ninstance Storable Blake2bState where\r\n  sizeOf _ = 384\r\n\r\n  alignment _ = 64\r\n\r\n  peek :: Ptr Blake2bState -> IO Blake2bState\r\n  peek ptr = do\r\n    let bytePtr :: Ptr Word8 = castPtr ptr\r\n    xs <- traverse (\\i -> peek (plusPtr bytePtr i)) [0..383]\r\n    Blake2bState <$> newListArray (0, 383) xs -- <<-- This is where it's needed\r\n```\r\n\r\ncc @kozross  "
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2022-01-13T10:26:29Z'
+  updated: '2022-02-01T05:26:26Z'
+  closed: null
+  labels: []
+  reactions:
+  - user_id: 283443
+    user_name: stephen-smith
+    content: '+1'
+  assignees: []

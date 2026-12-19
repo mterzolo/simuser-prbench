@@ -1,0 +1,40 @@
+- number: 306
+  poster_id: 2072185
+  poster_name: mpscholten
+  poster_email: ''
+  title: enumerate Function
+  content: "It would be nice to have a function to retrieve all values from an enum:\r\n\r\n```haskell\r\ndata Color = Yellow | Red | Blue deriving (Enum)\r\n\r\nlet allColors = allEnumValues @Color\r\n-- allColors is [Yellow, Red, Blue]\r\n```\r\n\r\nIn IHP we have a helper function for this called [`allEnumValues`](https://github.com/digitallyinduced/ihp/blob/master/IHP/HaskellSupport.hs#L428C1-L447C36):\r\n\r\n```haskell\r\nallEnumValues :: forall enumType. Enum enumType => [enumType]\r\nallEnumValues = enumFrom (toEnum 0)\r\n```\r\n\r\nE.g. here is an example I just randomly picked from one of our apps: Rendering all timezones:\r\n\r\n```haskell\r\n    action TimeZonesAction = do\r\n        let timezones = allEnumValues @TZ.TZLabel\r\n        let\r\n            renderTimeZone :: TZ.TZLabel -> Text\r\n            renderTimeZone = cs . TZ.toTZName\r\n        renderJson (renderTimeZone <$> timezones)\r\n```\r\n\r\nHere is a GitHub Search showing tons of adhoc implementations of this function across many haskell projects: https://github.com/search?q=allEnumValues+language%3AHaskell+&type=code\r\n\r\nThere is already a PR for this proposal via https://gitlab.haskell.org/ghc/ghc/-/merge_requests/11321 (there it's called `enumerate` instead of `allEnumValues`)\r\n\r\n\r\n"
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2024-11-16T22:12:56Z'
+  updated: '2025-01-22T16:24:50Z'
+  closed: null
+  labels:
+  - name: vote-in-progress
+    color: 9A9842
+    description: ''
+  reactions:
+  - user_id: 1241845
+    user_name: hasufell
+    content: '+1'
+  - user_id: 1010174
+    user_name: bgamari
+    content: '+1'
+  - user_id: 5345745
+    user_name: Qqwy
+    content: '+1'
+  - user_id: 56868
+    user_name: unhammer
+    content: '+1'
+  - user_id: 459923
+    user_name: bcardiff
+    content: '+1'
+  - user_id: 10537221
+    user_name: mchav
+    content: '+1'
+  - user_id: 97606
+    user_name: yairchu
+    content: '+1'
+  assignees: []

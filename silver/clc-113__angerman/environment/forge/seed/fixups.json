@@ -1,0 +1,36 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "angerman",
+ "identities": [
+  "angerman"
+ ],
+ "users": [
+  "Bodigrim",
+  "angerman",
+  "hasufell",
+  "konsumlamm",
+  "mixphix",
+  "parsonsmatt",
+  "tomjaguarpaw",
+  "treeowl"
+ ],
+ "reactions": [
+  {
+   "issue": 113,
+   "comment_created": "2023-03-01T22:35:53Z",
+   "comment_poster": "treeowl",
+   "user": "parsonsmatt",
+   "content": "heart",
+   "created": "2023-03-01T22:58:01Z"
+  }
+ ]
+}

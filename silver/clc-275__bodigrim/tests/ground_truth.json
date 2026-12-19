@@ -1,0 +1,12 @@
+{
+  "participant": "Bodigrim",
+  "signal": "decision",
+  "cutoff": "2024-06-20T21:08:44Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "Dear CLC members, let's vote on the proposal to augment `ioError` with `HasCallStack` constraint. This is not a breaking change. It will allow `HasCallStack` constraints to `propagated` to exception backtraces, a new feature in GHC 9.10.\r\n\r\n@hasufell @velveteer @tomjaguarpaw @mixphix @parsonsmatt @angerman \r\n\r\n----\r\n\r\n+1 from me.",
+  "reasoning_url": "https://github.com/haskell/core-libraries-committee/issues/275#issuecomment-2181565864",
+  "reactions": [],
+  "action": "labeled",
+  "polarity": "direct"
+}

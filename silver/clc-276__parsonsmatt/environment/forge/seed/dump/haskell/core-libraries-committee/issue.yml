@@ -1,0 +1,25 @@
+- number: 276
+  poster_id: 18737248
+  poster_name: BinderDavid
+  poster_email: ''
+  title: Add `readTixFile` flag to `HpcFlags` record in `GHC.RTS.Flags`
+  content: "The MR https://gitlab.haskell.org/ghc/ghc/-/merge_requests/11401 adds a new RTS flag to GHC's runtime system. Correspondingly, this flag would be exposed in `GHC.RTS.Flags` as an additional field in the `HpcFlags` record, which changes the definition of a type exposed in base.\r\n\r\nThe module description explicitly states that \"The API of this module is unstable and is tightly coupled to GHC's internals. If depend on it, make sure to use a tight upper bound, e.g., base < 4.X rather than base < 5, because the interface can change rapidly without much warning.\""
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2024-06-11T21:27:23Z'
+  updated: '2024-06-14T22:29:42Z'
+  closed: null
+  labels:
+  - name: vote-in-progress
+    color: 9A9842
+    description: ''
+  reactions:
+  - user_id: 1241845
+    user_name: hasufell
+    content: '+1'
+  - user_id: 96633
+    user_name: hsyl20
+    content: '+1'
+  assignees: []

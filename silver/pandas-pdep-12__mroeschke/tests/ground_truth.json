@@ -1,0 +1,12 @@
+{
+  "participant": "mroeschke",
+  "signal": "decision",
+  "cutoff": "2023-09-12T15:49:32Z",
+  "vote": "no",
+  "vote_source": "human",
+  "reasoning": "-1: Given the newness of the proposed JSON NTV format, I would support (as described in the PDEP)\r\n\r\n> if not, a third-party package listed in the [ecosystem](https://pandas.pydata.org/community/ecosystem.html) that reads/writes this format to/from pandas DataFrames should be considered",
+  "reasoning_url": "https://github.com/pandas-dev/pandas/issues/55095#issuecomment-1715988315",
+  "reactions": [],
+  "action": "labeled",
+  "polarity": "direct"
+}

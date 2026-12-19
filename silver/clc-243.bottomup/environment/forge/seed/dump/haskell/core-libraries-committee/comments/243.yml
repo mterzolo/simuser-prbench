@@ -1,0 +1,20 @@
+- issue_index: 243
+  index: 1
+  comment_type: comment
+  poster_id: 1216657
+  poster_name: mpickering
+  poster_email: ''
+  created: '2024-01-30T12:32:33Z'
+  updated: '2024-01-30T12:32:33Z'
+  content: Is there anything which can be done to move this issue forwards? It seems that we should keep `GHC.RTS.Flags` up to date with the flags implemented by the RTS.
+  reactions: []
+- issue_index: 243
+  index: 2
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-02-01T00:56:27Z'
+  updated: '2024-02-01T00:56:27Z'
+  content: "Technically adding a record field is a breaking change, but given how obscure `GHC.RTS.Flags` is... \n\n`ProfFlags` are used only in handful of places throughout entire Hackage: https://hackage-search.serokell.io/?q=%5CbProfFlags. None of them will be broken by the change.\n\nThus I'm content to vote in favor. Dear CLC members, any more opinions before we vote?"
+  reactions: []

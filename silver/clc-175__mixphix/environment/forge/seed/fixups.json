@@ -1,0 +1,106 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "mixphix",
+ "identities": [
+  "mixphix"
+ ],
+ "users": [
+  "Bodigrim",
+  "Kleidukos",
+  "MorrowM",
+  "bradrn",
+  "chshersh",
+  "hasufell",
+  "meooow25",
+  "mixphix",
+  "nomeata",
+  "phadej",
+  "sgraf812",
+  "simonpj",
+  "tomjaguarpaw",
+  "treeowl"
+ ],
+ "reactions": [
+  {
+   "issue": 175,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "nomeata",
+   "content": "+1",
+   "created": "2023-06-11T12:39:05Z"
+  },
+  {
+   "issue": 175,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "bradrn",
+   "content": "+1",
+   "created": "2023-06-11T13:17:22Z"
+  },
+  {
+   "issue": 175,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "meooow25",
+   "content": "+1",
+   "created": "2023-06-11T17:23:52Z"
+  },
+  {
+   "issue": 175,
+   "comment_created": "2023-06-11T17:10:21Z",
+   "comment_poster": "treeowl",
+   "user": "MorrowM",
+   "content": "+1",
+   "created": "2023-06-11T17:44:38Z"
+  },
+  {
+   "issue": 175,
+   "comment_created": "2023-06-11T17:10:21Z",
+   "comment_poster": "treeowl",
+   "user": "Kleidukos",
+   "content": "+1",
+   "created": "2023-06-14T06:58:30Z"
+  },
+  {
+   "issue": 175,
+   "comment_created": "2023-06-24T15:32:20Z",
+   "comment_poster": "Bodigrim",
+   "user": "tomjaguarpaw",
+   "content": "+1",
+   "created": "2023-06-24T16:31:45Z"
+  },
+  {
+   "issue": 175,
+   "comment_created": "2023-06-24T15:32:20Z",
+   "comment_poster": "Bodigrim",
+   "user": "MorrowM",
+   "content": "+1",
+   "created": "2023-06-24T18:30:46Z"
+  },
+  {
+   "issue": 175,
+   "comment_created": "2023-06-24T15:32:20Z",
+   "comment_poster": "Bodigrim",
+   "user": "Kleidukos",
+   "content": "+1",
+   "created": "2023-06-24T20:09:17Z"
+  },
+  {
+   "issue": 175,
+   "comment_created": "2023-06-24T15:32:20Z",
+   "comment_poster": "Bodigrim",
+   "user": "chshersh",
+   "content": "+1",
+   "created": "2023-06-25T07:46:50Z"
+  }
+ ]
+}

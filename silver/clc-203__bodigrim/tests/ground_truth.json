@@ -1,0 +1,12 @@
+{
+  "participant": "Bodigrim",
+  "signal": "comment",
+  "cutoff": "2023-09-12T18:44:18Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "Dear CLC members, let's vote on the proposal to add missing RULES to fix the regression caused by changing `data Word64 = Word64 Word#` to `data Word64 = Word64 Word64#`.\r\n\r\n@chshersh @mixphix @angerman @parsonsmatt @hasufell \r\n\r\n----\r\n\r\n+1 from me.",
+  "reasoning_url": "https://github.com/haskell/core-libraries-committee/issues/203#issuecomment-1716242325",
+  "reactions": [],
+  "action": null,
+  "polarity": "direct"
+}

@@ -1,0 +1,19 @@
+{
+  "arm": "bottomup",
+  "ballot_dir": "/var/lib/simuser/ballot",
+  "cutoff": "2022-06-25T15:40:41Z",
+  "participants": [
+    {
+      "step": "chessai",
+      "participant": "chessai",
+      "vote": "yes",
+      "cutoff": "2022-06-25T15:40:41Z"
+    },
+    {
+      "step": "mixphix",
+      "participant": "mixphix",
+      "vote": "yes",
+      "cutoff": "2022-06-25T16:27:38Z"
+    }
+  ]
+}

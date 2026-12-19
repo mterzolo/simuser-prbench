@@ -1,0 +1,216 @@
+- issue_index: 85
+  index: 1
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2022-08-28T23:49:45Z'
+  updated: '2022-08-28T23:49:45Z'
+  content: "Thanks for this detailed proposal, @RyanGlScott! The `withDict` function and its compiler-related magics are obscure to many of us who are not regular GHC contributors or heavy users of type-level machinery. I appreciate the many references you gave to help bring us up to speed on the minutiae.\r\n\r\nDuring my reading I noticed issue [#21575](https://gitlab.haskell.org/ghc/ghc/-/issues/21575), which you reference in [the ticket you linked](https://gitlab.haskell.org/ghc/ghc/-/issues/21568) at the end of the section about `unsafeCoerce`. You reference it as part 5 of the plan for `withDict`, and to my eye it seems unresolved: it interacts poorly with GHC's specialiser and allows the inappropriate swapping of class dictionaries. How certain are you that using it in this case will avoid compilation errors?\r\n\r\nDue to the existing symmetries you mention with `Data.Typeable`, I see no other reason to oppose this proposal. Besides, I'm in favour of facilitating dependently-typed programming."
+  reactions: []
+- issue_index: 85
+  index: 2
+  comment_type: comment
+  poster_id: 2364661
+  poster_name: RyanGlScott
+  poster_email: ''
+  created: '2022-08-29T00:35:26Z'
+  updated: '2022-08-29T00:35:26Z'
+  content: "> During my reading I noticed issue [#21575](https://gitlab.haskell.org/ghc/ghc/-/issues/21575), which you reference in [the ticket you linked](https://gitlab.haskell.org/ghc/ghc/-/issues/21568) at the end of the section about `unsafeCoerce`. You reference it as part 5 of the plan for `withDict`, and to my eye it seems unresolved: it interacts poorly with GHC's specialiser and allows the inappropriate swapping of class dictionaries. How certain are you that using it in this case will avoid compilation errors?\r\n\r\nA very good question. [The issue that you mention](https://gitlab.haskell.org/ghc/ghc/-/issues/21568) only arises under very particular circumstances:\r\n\r\n1. There is a dictionary `c1 :: C`,\r\n2. There is another dictionary `c2 :: C` such that the value of `c2` is different from the value of `c1`, and\r\n3. GHC's specialiser swaps out `c2` for `c1`, resulting in a change of program behavior.\r\n\r\nDepending on the choice of class `C`, however, it is possible that (2) can never arise. For instance, we already use `withDict` in the `base` library to implement [`withTypeable`](https://hackage.haskell.org/package/base-4.17.0.0/docs/Type-Reflection.html#v:withTypeable). In the case of `withTypeable`, `C` is `Typeable`, where `Typeable` is defined as:\r\n\r\n```hs\r\nclass Typeable a where\r\n  typeRep# :: TypeRep a\r\n```\r\n\r\nWhy doesn't (2) ever arise here? It's because `TypeRep` is a _singleton_ type. That is, given a fixed type `a`, there is only ever a single unique value¹ that can inhabit type `TypeRep a`. To put it another way, if we have `c1, c2 :: TypeRep a`, then it is always safe for GHC's specialiser to swap out `c2` for `c1`, as `c1` and `c2` are guaranteed to have the same value.\r\n\r\nI claim that `SSymbol` can be made into a singleton type in the same vein as `TypeRep`, making `SSymbol` safe for use with `withDict`. Certainly, `SSymbol` is not a singleton type in general: if one had unrestricted access to the `UnsafeSSymbol` data constructor, then one could have `UnsafeSSymbol \"a\"` and `UnsafeSSymbol \"b\"` both be of type `SSymbol \"a\"`, which would break the singleton type invariant. Therefore, it is important that programmers are restricted in the ways that they can create `SSymbol` values such that `SSymbol` is guaranteed to uphold the invariant.\r\n\r\nThe API that I propose is designed to uphold this invariant. The `UnsafeSSymbol` data constructor is not exported, and the only way to manufacture a fresh `SSymbol s` value is by way of the `withSomeSSymbol` function. The type of `withSomeSSymbol` quantifies the `s` in a higher-rank type, so each `SSymbol` value that `withSomeSSymbol` creates will have a distinct type is not equal to any other `SSymbol` type. As a result, if we have `withSomeSSymbol s (\\sym -> ...)`, then GHC's specialiser cannot swap out `sym` for a different `SSymbol` value, as the types will not be the same.²\r\n\r\nIn summary, I'm quite certain that `withDict` won't pose any issues when it comes to `SSymbol` and friends. Let me know if you think the any parts of the proposal should be updated to clarify things.\r\n\r\n¹ Besides `⊥`, but [it is fine to reason modulo `⊥`](https://www.cs.ox.ac.uk/jeremy.gibbons/publications/fast+loose.pdf).\r\n² More precisely, this works provided that `withSSomeSymbol` is marked as `NOINLINE`. See [this Note](https://gitlab.haskell.org/ghc/ghc/-/blob/161a6f1fd62e797e978e7808a5f567fefa123f16/libraries/base/GHC/TypeNats.hs#L95-150) for the technical reasons behind this."
+  reactions:
+  - user_id: 18196871
+    user_name: mixphix
+    content: heart
+- issue_index: 85
+  index: 3
+  comment_type: comment
+  poster_id: 2364661
+  poster_name: RyanGlScott
+  poster_email: ''
+  created: '2022-08-29T13:55:26Z'
+  updated: '2022-08-29T13:55:26Z'
+  content: "While writing a proof-of-concept implementation of this patch, I discovered one minor thing that the proposal above does not address: there are actually _two_ different module APIs for `KnownNat`. There is `GHC.TypeLits`, an older module where `KnownNat` operations involve `Integer`s, e.g.,\r\n\r\n```hs\r\nnatVal :: KnownNat n => proxy n -> Integer\r\nsomeNatVal :: Integer -> Maybe SomeNat\r\n```\r\n\r\nThere is also `GHC.TypeNats`, a newer module where `KnownNat` operations involve `Natural` numbers rather than `Integer`s, e.g.,\r\n\r\n```hs\r\nnatVal :: KnownNat n => proxy n -> Natural\r\nsomeNatVal :: Natural -> SomeNat\r\n```\r\n\r\nThe API in `GHC.TypeNats` is what most new code uses because type-level numbers are always non-negative, and thus negative `Integer` values do not have type-level counterparts. This is why `GHC.TypeLits.someNatVal` has a `Maybe` in its return type, as it returns `Nothing` if its argument is negative.\r\n\r\nWhen writing this proposal, I had `GHC.TypeNats` in mind. There are two functions from this proposal that would need to mention `Natural`s when added to `GHC.TypeNats`:\r\n\r\n```hs\r\nfromSNat :: SNat n -> Natural\r\nwithSomeSNat :: Natural -> (forall n. SNat n -> r) -> r\r\n```\r\n\r\nHowever, to keep the symmetry between the APIs in `GHC.TypeLits` and `GHC.TypeNats`, we should also add functions to `GHC.TypeLits` as well. While most of the new `GHC.TypeNats` functions can simply be re-exported from `GHC.TypeLits`, the `fromSNat` and `withSomeSNat` functions would need to be altered to mention `Integer` instead of `Natural`. I propose these type signatures:\r\n\r\n```hs\r\n-- Invariant: the returned Integer is always non-negative.\r\nfromSNat :: SNat n -> Integer\r\n\r\n-- If the Integer argument is negative, invoke the continuation on Nothing.\r\n-- Otherwise, invoke the continuation on `Just sn`, where\r\n-- `sn` is the `SNat` value.\r\nwithSomeSNat :: Integer -> (forall n. Maybe (SNat n) -> r) -> r\r\n```\r\n\r\nThere is a separate question of whether we should continue to maintain these parallel APIs in `GHC.TypeLits` and `GHC.TypeNats`, but attempting to unify the two would require a breaking API change. As such, I will defer this question to a separate proposal."
+  reactions: []
+- issue_index: 85
+  index: 4
+  comment_type: comment
+  poster_id: 1958003
+  poster_name: goldfirere
+  poster_email: ''
+  created: '2022-09-02T14:18:01Z'
+  updated: '2022-09-02T14:18:01Z'
+  content: 'Just to provide some context: The current design arose as a compromise. In the early days of singletons, Iavor and I couldn''t quite settle on the right design. He was working on the type-lits stuff, while I was working on the singletons library. In order to make progress, it was decided that the built-in type-lits interface would be as small as possible to give access to GHC-internal primitives, while the singletons library would have enough facility to make the type-lits stuff more ergonomic. In some sense, we didn''t want to commit to any particular design before gaining experience with real users. I think plenty of time has passed now, and I''m happy to let Ryan''s expertise and experience guide us here.'
+  reactions: []
+- issue_index: 85
+  index: 5
+  comment_type: comment
+  poster_id: 2364661
+  poster_name: RyanGlScott
+  poster_email: ''
+  created: '2022-09-09T13:38:46Z'
+  updated: '2022-09-09T13:38:46Z'
+  content: "An administrative question: is there a formal process by which I should submit this proposal for consideration by the CLC? I ask since there have been no new comments on the proposal for a week, so I think this has reached a state of quiescence.\r\n\r\nI also have a GHC branch [here](https://gitlab.haskell.org/RyanGlScott/ghc/-/commit/490d04f495b95205f3574c8323db34bfe1d3542f) if you'd like to see what the full implementation of this proposal would look like."
+  reactions: []
+- issue_index: 85
+  index: 6
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2022-09-09T14:50:05Z'
+  updated: '2022-09-09T14:50:05Z'
+  content: No, this comment is enough indication that you'd like us to cast a vote. Typically we ask that breaking changes submit an impact assessment; this usually involves building stackage with the changes applied to `base` and seeing how many packages break. In your case I don't imagine the number will be very high.
+  reactions: []
+- issue_index: 85
+  index: 7
+  comment_type: comment
+  poster_id: 2364661
+  poster_name: RyanGlScott
+  poster_email: ''
+  created: '2022-09-09T15:00:27Z'
+  updated: '2022-09-09T15:00:27Z'
+  content: "OK. While this proposal doesn't have any breaking changes per se (it only exposes new functionality), it is possible that some of the names that I have chosen would clash would existing library code. I could imagine `singletons`-related libraries being affected, for instance, as they define their own `SNat` type. I agree that an impact analysis would be wise.\r\n\r\nDo you (for any definition of \"you\") have any tooling for performing these sorts of impact analyses? I was imagining that I would apply the patch [here](https://gitlab.haskell.org/RyanGlScott/ghc/-/commit/490d04f495b95205f3574c8323db34bfe1d3542f) to a stable GHC version's source code, build it, and then construct a `.cabal` file containing everything in a recent Stackage LTS. This process might be a bit fiddly, so I'm wondering if others have tried to script it to any degree."
+  reactions: []
+- issue_index: 85
+  index: 8
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-09-09T20:16:44Z'
+  updated: '2022-09-09T20:16:44Z'
+  content: '@RyanGlScott please check https://github.com/Bodigrim/clc-stackage'
+  reactions: []
+- issue_index: 85
+  index: 9
+  comment_type: comment
+  poster_id: 2364661
+  poster_name: RyanGlScott
+  poster_email: ''
+  created: '2022-09-09T22:49:14Z'
+  updated: '2022-09-09T22:49:14Z'
+  content: "Thanks, @Bodigrim. I have some questions about how to use it:\r\n\r\n1. This appears to be driven by a Nix configuration. Where in the configuration do I specify the patched version of GHC that I want to use for testing?\r\n2. After that, what command(s) do I run to make it build everything in Stackage?"
+  reactions: []
+- issue_index: 85
+  index: 10
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-09-09T22:51:06Z'
+  updated: '2022-09-09T22:51:06Z'
+  content: 'You can ignore all Nix parts, just `cabal build -w ghc-HEAD` it. '
+  reactions:
+  - user_id: 2364661
+    user_name: RyanGlScott
+    content: '+1'
+- issue_index: 85
+  index: 11
+  comment_type: comment
+  poster_id: 304657
+  poster_name: ekmett
+  poster_email: ''
+  created: '2022-09-10T10:42:24Z'
+  updated: '2022-09-10T10:42:24Z'
+  content: 'I only regret that I have but one :+1: to give. The current state leads to so many oh-so-many `unsafeCoerce`s in my code.'
+  reactions: []
+- issue_index: 85
+  index: 12
+  comment_type: comment
+  poster_id: 2364661
+  poster_name: RyanGlScott
+  poster_email: ''
+  created: '2022-09-10T15:08:04Z'
+  updated: '2022-09-10T15:08:04Z'
+  content: "Upon further thought, I've realized that testing against Stackage is somewhat tricky. This is because the changes in this proposal require `withDict`, which needs GHC 9.4 or later. On the other hand, Stackage Nightly only supports GHC 9.2 at present. One could imagine manually pruning the subset of Stackage Nightly that currently supports GHC 9.4, but that sounds like a pretty tedious experience.\r\n\r\nInstead of Stackage Nightly, would it be acceptable to target [`head.hackage`](https://gitlab.haskell.org/ghc/head.hackage) for an impact assessment? `head.hackage` curates a list of package constraints [here](https://ghc.gitlab.haskell.org/head.hackage/cabal.constraints), along with some additional packages [here](https://gitlab.haskell.org/ghc/head.hackage/-/blob/b078702bdbb8f54ff96937b4ce165860c2e1368e/ci/config.sh#L95-116), and they are all known to build against GHC 9.4. It certainly doesn't provide as many packages as Stackage does, but it's a pretty large number of packages nonetheless. It also includes `singletons`, which is something that I definitely want to test."
+  reactions: []
+- issue_index: 85
+  index: 13
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-09-10T15:16:54Z'
+  updated: '2022-09-10T15:16:54Z'
+  content: '@RyanGlScott I think you can find all potentially affected packages via https://hackage-search.serokell.io/?q=%5CbsymbolSing%5Cb and https://hackage-search.serokell.io/?q=%5CbSSymbol%5Cb'
+  reactions: []
+- issue_index: 85
+  index: 14
+  comment_type: comment
+  poster_id: 2364661
+  poster_name: RyanGlScott
+  poster_email: ''
+  created: '2022-09-10T15:26:21Z'
+  updated: '2022-09-10T15:26:21Z'
+  content: Ah, if you're OK with me only building the packages that mention the new API additions by name, then I'll just do that. That makes my job a lot easier.
+  reactions: []
+- issue_index: 85
+  index: 15
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-09-10T15:31:49Z'
+  updated: '2022-09-10T15:31:49Z'
+  content: This is not a breaking change in PVP terms, am I correct? We just export couple of new entities from `GHC.*` module. The process does not insist on impact assessment in such cases at all, so a cursory glance would be enough.
+  reactions: []
+- issue_index: 85
+  index: 16
+  comment_type: comment
+  poster_id: 2364661
+  poster_name: RyanGlScott
+  poster_email: ''
+  created: '2022-09-10T15:34:47Z'
+  updated: '2022-09-10T15:34:47Z'
+  content: "> This is not a breaking change in PVP terms, am I correct? We just export couple of new entities from GHC.* module.\r\n\r\nCorrect.\r\n\r\n> The process does not insist on impact assessment in such cases at all, so a cursory glance would be enough.\r\n\r\nEven better! I'll do just that."
+  reactions: []
+- issue_index: 85
+  index: 17
+  comment_type: comment
+  poster_id: 2364661
+  poster_name: RyanGlScott
+  poster_email: ''
+  created: '2022-09-11T01:22:11Z'
+  updated: '2022-09-11T01:22:11Z'
+  content: "Of the 117 potentially affected packages that https://hackage-search.serokell.io turned up, I found five packages that (1) build successfully with GHC 9.4 and (2) do not build a patched version of GHC 9.4 (using the patch from [here](https://gitlab.haskell.org/RyanGlScott/ghc/-/commit/490d04f495b95205f3574c8323db34bfe1d3542f)). As one might expect, all of the build failures are due to these libraries defining their own functions with the same names as the API additions proposed above.\r\n\r\n## `parameterized-utils`\r\n\r\nThis package defines its own [`withKnownNat`](https://hackage.haskell.org/package/parameterized-utils-2.1.5.0/docs/Data-Parameterized-NatRepr.html#v:withKnownNat) function. Here is a patch to avoid the issue:\r\n\r\n<details>\r\n\r\n```diff\r\ndiff --git a/src/Data/Parameterized/NatRepr.hs b/src/Data/Parameterized/NatRepr.hs\r\nindex 64465f9..e71d0a2 100644\r\n--- a/src/Data/Parameterized/NatRepr.hs\r\n+++ b/src/Data/Parameterized/NatRepr.hs\r\n@@ -134,7 +134,9 @@ import Data.Data\r\n import Data.Type.Equality as Equality\r\n import Data.Void as Void\r\n import Numeric.Natural\r\n-import GHC.TypeNats as TypeNats\r\n+import GHC.TypeNats ( KnownNat, Nat, SomeNat(..)\r\n+                    , type (+), type (-), type (*), type (<=)\r\n+                    , someNatVal )\r\n import Unsafe.Coerce\r\n\r\n import Data.Parameterized.Axiom\r\n```\r\n</details>\r\n\r\n## `sbv`\r\n\r\nThis package defines its own [`SChar`](https://hackage.haskell.org/package/sbv-9.0/docs/Data-SBV.html#t:SChar) type. Here is a patch to avoid the issue:\r\n\r\n<details>\r\n\r\n```diff\r\ndiff --git a/Data/SBV.hs b/Data/SBV.hs\r\nindex 907913d..69cdae9 100644\r\n--- a/Data/SBV.hs\r\n+++ b/Data/SBV.hs\r\n@@ -464,7 +464,7 @@ import Data.SBV.Control.Types (SMTReasonUnknown(..), Logic(..))\r\n import qualified Data.SBV.Utils.CrackNum as CN\r\n\r\n import Data.Proxy (Proxy(..))\r\n-import GHC.TypeLits\r\n+import GHC.TypeLits (KnownNat, type (+), type (-), type (<=))\r\n\r\n import Prelude hiding((+), (-), (*)) -- to avoid the haddock ambiguity\r\n\r\n@@ -939,7 +939,7 @@ the 'Data.SBV.Core.Model.Uninterpreted' class.\r\n -}\r\n\r\n {- $enumerations\r\n-If the uninterpreted sort definition takes the form of an enumeration (i.e., a simple data type with all nullary constructors), then\r\n+If the uninterpreted sort definition takes the form of an enumeration (i.e., a simple data type with all nullary constructors), then\r\n tou can use the 'mkSymbolicEnumeration' functio to turn it into an enumeration in SMTLib.\r\n A simple example is:\r\n\r\ndiff --git a/Data/SBV/Client/BaseIO.hs b/Data/SBV/Client/BaseIO.hs\r\nindex 512cee7..6a21f2a 100644\r\n--- a/Data/SBV/Client/BaseIO.hs\r\n+++ b/Data/SBV/Client/BaseIO.hs\r\n@@ -39,7 +39,7 @@ import Data.SBV.Provers.Prover (Provable, SExecutable, ThmResult)\r\n import Data.SBV.SMT.SMT        (AllSatResult, SafeResult, SatResult,\r\n                                 OptimizeResult)\r\n\r\n-import GHC.TypeLits\r\n+import GHC.TypeLits            (ErrorMessage(..), KnownNat, TypeError)\r\n import Data.Kind\r\n\r\n import Data.Int\r\ndiff --git a/Data/SBV/Core/Data.hs b/Data/SBV/Core/Data.hs\r\nindex c600e6a..cd5a64a 100644\r\n--- a/Data/SBV/Core/Data.hs\r\n+++ b/Data/SBV/Core/Data.hs\r\n@@ -62,7 +62,7 @@ module Data.SBV.Core.Data\r\n  , QueryState(..), QueryT(..), SMTProblem(..)\r\n  ) where\r\n\r\n-import GHC.TypeLits\r\n+import GHC.TypeLits (Nat)\r\n\r\n import GHC.Generics (Generic)\r\n import GHC.Exts     (IsList(..))\r\n```\r\n</details>\r\n\r\n## `singletons-base`\r\n\r\nThis package defines much of the same API as what is proposed above, including [`SChar`](https://hackage.haskell.org/package/singletons-base-3.1.1/docs/GHC-TypeLits-Singletons.html#t:SChar), [`SNat`](https://hackage.haskell.org/package/singletons-base-3.1.1/docs/GHC-TypeLits-Singletons.html#t:SNat), and [`SSymbol`](https://hackage.haskell.org/package/singletons-base-3.1.1/docs/GHC-TypeLits-Singletons.html#t:SSymbol). Here is a patch to avoid the issue:\r\n\r\n<details>\r\n\r\n```diff\r\ndiff --git a/src/GHC/TypeLits/Singletons/Internal.hs b/src/GHC/TypeLits/Singletons/Internal.hs\r\nindex 089ca1b..aa8ef29 100644\r\n--- a/src/GHC/TypeLits/Singletons/Internal.hs\r\n+++ b/src/GHC/TypeLits/Singletons/Internal.hs\r\n@@ -49,7 +49,11 @@ import Data.Singletons.Decide\r\n import Data.Singletons.TH\r\n import GHC.Show (appPrec, appPrec1)\r\n import GHC.Stack (HasCallStack)\r\n-import GHC.TypeLits as TL\r\n+import qualified GHC.TypeLits as TL\r\n+import GHC.TypeLits ( KnownChar, KnownNat, KnownSymbol, Natural\r\n+                    , SomeChar(..), SomeNat(..), SomeSymbol(..), Symbol\r\n+                    , type (^), type (<=?), charVal, sameChar, sameNat\r\n+                    , sameSymbol, someCharVal, someSymbolVal, symbolVal )\r\n import qualified GHC.TypeNats as TN\r\n import Unsafe.Coerce\r\n\r\n```\r\n</details>\r\n\r\nA future version of `singletons-base` will likely want to build on top of the `SSymbol` and friends rather than redefining them, however.\r\n\r\n## `typelits-printf`\r\n\r\nThis package defines its own [`SChar`](https://hackage.haskell.org/package/typelits-printf-0.2.0.0/docs/GHC-TypeLits-Printf.html#t:SChar) type. Here is a patch to avoid the issue:\r\n\r\n<details>\r\n\r\n```diff\r\ndiff --git a/src/GHC/TypeLits/Printf/Internal.hs b/src/GHC/TypeLits/Printf/Internal.hs\r\nindex 6cd55f9..88449c2 100644\r\n--- a/src/GHC/TypeLits/Printf/Internal.hs\r\n+++ b/src/GHC/TypeLits/Printf/Internal.hs\r\n@@ -62,7 +62,8 @@ import           Data.Proxy\r\n import           Data.Symbol.Utils\r\n import           Data.Word\r\n import           GHC.OverloadedLabels\r\n-import           GHC.TypeLits\r\n+import           GHC.TypeLits ( ErrorMessage(..), KnownSymbol, Symbol\r\n+                              , TypeError, symbolVal )\r\n import           GHC.TypeLits.Printf.Parse\r\n import           Numeric.Natural\r\n import qualified Data.Text                 as T\r\ndiff --git a/src/GHC/TypeLits/Printf/Internal/Parser.hs b/src/GHC/TypeLits/Printf/Internal/Parser.hs\r\nindex cf8c6df..fe51a1f 100644\r\n--- a/src/GHC/TypeLits/Printf/Internal/Parser.hs\r\n+++ b/src/GHC/TypeLits/Printf/Internal/Parser.hs\r\n@@ -11,7 +11,8 @@ module GHC.TypeLits.Printf.Internal.Parser where\r\n import           Data.Kind\r\n import           Data.Type.Bool\r\n import           Data.Type.Equality\r\n-import           GHC.TypeLits\r\n+import           GHC.TypeLits ( AppendSymbol, ErrorMessage(..), Nat, Symbol\r\n+                              , TypeError, type (+), type (*) )\r\n\r\n -- | A type synonym for a single-character symbol.  Ideally this would just\r\n -- be 'Char', but we don't have chars at the type level.  So, if you see\r\ndiff --git a/src/GHC/TypeLits/Printf/Parse.hs b/src/GHC/TypeLits/Printf/Parse.hs\r\nindex 263ffcb..513e523 100644\r\n--- a/src/GHC/TypeLits/Printf/Parse.hs\r\n+++ b/src/GHC/TypeLits/Printf/Parse.hs\r\n@@ -30,7 +30,7 @@ module GHC.TypeLits.Printf.Parse (\r\n\r\n import           Data.Proxy\r\n import           Data.Text                           (Text)\r\n-import           GHC.TypeLits hiding                 (natVal)\r\n+import           GHC.TypeLits                        (AppendSymbol, KnownSymbol, Symbol, symbolVal)\r\n import           GHC.TypeLits.Printf.Internal.Parser\r\n import           GHC.TypeNats\r\n import           Numeric.Natural\r\n```\r\n</details>\r\n\r\n## `winery`\r\n\r\nThis package defines an [`SChar`](https://github.com/fumieval/winery/blob/5f073161937e3e58e26558222d367ec185659c22/src/Codec/Winery/Base.hs#L97) data constructor that clashes with the proposed `SChar` pattern synonym. Here is a patch to avoid the issue:\r\n\r\n<details>\r\n\r\n```diff\r\ndiff --git a/src/Codec/Winery/Class.hs b/src/Codec/Winery/Class.hs\r\nindex d9a5f65..da96f1b 100644\r\n--- a/src/Codec/Winery/Class.hs\r\n+++ b/src/Codec/Winery/Class.hs\r\n@@ -116,7 +116,7 @@ import Unsafe.Coerce\r\n import GHC.Float (castWord32ToFloat, castWord64ToDouble)\r\n import GHC.Natural\r\n import GHC.Generics\r\n-import GHC.TypeLits\r\n+import GHC.TypeLits (KnownSymbol, symbolVal)\r\n\r\n -- | Serialisable datatype\r\n --\r\n@@ -1104,4 +1104,4 @@ buildRecordExtractor = buildExtractor . btraverse (fmap Identity)\r\n -- | Collect extractors for record fields\r\n bextractors :: forall b. (ConstraintsB b, AllB Serialise b, FieldNamesB b) => b Subextractor\r\n bextractors = bmapC @Serialise (extractField . getConst) bfieldNames\r\n-{-# INLINABLE bextractors #-}\r\n\\ No newline at end of file\r\n+{-# INLINABLE bextractors #-}\r\n```\r\n</details>"
+  reactions: []
+- issue_index: 85
+  index: 18
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-09-11T21:22:37Z'
+  updated: '2022-09-11T21:22:37Z'
+  content: "Thanks, @RyanGlScott, looks good. Basically all build failures are name clashes. \r\n\r\nSince the proposal and the [patch](https://gitlab.haskell.org/RyanGlScott/ghc/-/commit/490d04f495b95205f3574c8323db34bfe1d3542f) are quite extensive, I'll keep the floor open for another week, so that everyone has a chance to read and ask questions. If there are no unresolved questions by the end of the next weekend, I'll trigger a vote."
+  reactions: []
+- issue_index: 85
+  index: 19
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-09-24T16:46:58Z'
+  updated: '2022-09-24T16:46:58Z'
+  content: "Dear CLC members, let's vote on the proposal as detailed above. @mixphix @tomjaguarpaw @cgibbard @chessai @emilypi \r\n\r\n----\r\n\r\n+1 from me."
+  reactions: []
+- issue_index: 85
+  index: 20
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2022-09-24T17:00:27Z'
+  updated: '2022-09-24T17:00:27Z'
+  content: '+1'
+  reactions: []
+- issue_index: 85
+  index: 21
+  comment_type: comment
+  poster_id: 18648043
+  poster_name: chessai
+  poster_email: ''
+  created: '2022-09-24T18:03:41Z'
+  updated: '2022-09-24T18:03:41Z'
+  content: '+1'
+  reactions: []

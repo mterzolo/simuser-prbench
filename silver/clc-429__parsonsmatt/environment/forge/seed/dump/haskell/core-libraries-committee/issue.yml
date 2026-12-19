@@ -1,0 +1,31 @@
+- number: 429
+  poster_id: 237822454
+  poster_name: bgamari-positron
+  poster_email: ''
+  title: Remove Control.Exception.nonTermination et al.
+  content: "For historical reasons various modules expose a number of bindings used by the runtime system and compiler to raise various exceptions:\n```haskell\nmodule Control.Exception.Base where\n\nrecSelError,\n    recConError,\n    impossibleError,\n    impossibleConstraintError,\n    nonExhaustiveGuardsError,\n    patError,\n    noMethodBindingError,\n    typeError,\n    nonTermination,\n    nestedAtomically,\n    noMatchingContinuationPrompt :: SomeException\n\n\nmodule GHC.IO.Exception where\n\nblockedIndefinitelyOnMVar,\n    blockedIndefinitelyOnSTM,\n    allocationLimitExceeded :: SomeException\n\ncannotCompactFunction,\n    cannotCompactPinned,\n    cannotCompactMutable :: SomeException\n\nheapOverflow, stackOverflow :: SomeException\n```\nUsers have no business using these; they previously only existed as a way to define these exceptions for use by the runtime. Happily, they now needn't be exposed from `base` now since `ghc-internal` exists. They should be removed.\n\nMR is https://gitlab.haskell.org/ghc/ghc/-/merge_requests/16230"
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2026-06-21T23:15:35Z'
+  updated: '2026-07-22T15:45:13Z'
+  closed: null
+  labels: []
+  reactions:
+  - user_id: 57271
+    user_name: ChickenProp
+    content: '+1'
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+  - user_id: 3134804
+    user_name: velveteer
+    content: '+1'
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: '+1'
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: '+1'
+  assignees: []

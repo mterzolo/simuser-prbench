@@ -1,0 +1,160 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "tomjaguarpaw",
+ "identities": [
+  "tomjaguarpaw"
+ ],
+ "users": [
+  "Bodigrim",
+  "Lysxia",
+  "ParetoOptimalDev",
+  "andreasabel",
+  "atarv",
+  "blackheaven",
+  "blmage",
+  "chessai",
+  "dcastro",
+  "emilypi",
+  "hanshoglund",
+  "hdgarrood",
+  "jamesdbrock",
+  "kritzcreek",
+  "lehmacdj",
+  "rhendric",
+  "solomon-b",
+  "stephen-smith",
+  "sullyj3",
+  "tomjaguarpaw"
+ ],
+ "reactions": [
+  {
+   "issue": 67,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "jamesdbrock",
+   "content": "+1",
+   "created": "2022-05-22T13:15:37Z"
+  },
+  {
+   "issue": 67,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "rhendric",
+   "content": "+1",
+   "created": "2022-05-22T20:44:00Z"
+  },
+  {
+   "issue": 67,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "kritzcreek",
+   "content": "+1",
+   "created": "2022-05-23T07:54:08Z"
+  },
+  {
+   "issue": 67,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "stephen-smith",
+   "content": "+1",
+   "created": "2022-05-30T21:15:24Z"
+  },
+  {
+   "issue": 67,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "dcastro",
+   "content": "+1",
+   "created": "2022-05-30T21:26:33Z"
+  },
+  {
+   "issue": 67,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "Lysxia",
+   "content": "+1",
+   "created": "2022-05-30T22:56:09Z"
+  },
+  {
+   "issue": 67,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "atarv",
+   "content": "+1",
+   "created": "2022-05-31T04:20:47Z"
+  },
+  {
+   "issue": 67,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "solomon-b",
+   "content": "+1",
+   "created": "2022-05-31T06:18:33Z"
+  },
+  {
+   "issue": 67,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "blmage",
+   "content": "+1",
+   "created": "2022-05-31T07:00:45Z"
+  },
+  {
+   "issue": 67,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "blackheaven",
+   "content": "+1",
+   "created": "2022-05-31T17:39:20Z"
+  },
+  {
+   "issue": 67,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "lehmacdj",
+   "content": "+1",
+   "created": "2022-05-31T18:20:19Z"
+  },
+  {
+   "issue": 67,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "ParetoOptimalDev",
+   "content": "+1",
+   "created": "2022-06-01T12:59:10Z"
+  },
+  {
+   "issue": 67,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "hanshoglund",
+   "content": "+1",
+   "created": "2022-06-04T14:47:02Z"
+  },
+  {
+   "issue": 67,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "emilypi",
+   "content": "+1",
+   "created": "2022-06-18T00:40:07Z"
+  },
+  {
+   "issue": 67,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "sullyj3",
+   "content": "+1",
+   "created": "2022-07-18T01:36:17Z"
+  }
+ ]
+}

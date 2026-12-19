@@ -1,0 +1,72 @@
+- issue_index: 216
+  index: 1
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2023-10-05T14:01:35Z'
+  updated: '2023-10-05T14:01:35Z'
+  content: I am in principle not opposed to a deprecation period. However, I'd prefer it to be relatively short (e.g. one release). Does this sound reasonable?
+  reactions: []
+- issue_index: 216
+  index: 2
+  comment_type: comment
+  poster_id: 7310112
+  poster_name: parsonsmatt
+  poster_email: ''
+  created: '2023-10-17T13:52:15Z'
+  updated: '2023-10-17T13:52:15Z'
+  content: 'Can we backport the deprecation notice?
+
+
+    A one release deprecation policy, if put in place today, would take effect with GHC 9.10 with a warning (estimated ~April 2024) and fully removed in GHC 9.12 (estimated ~October 2024). I don''t think this gives sufficient time for industry users to adapt. If I recall right, Angerman''s codebase is still on GHC 8, and they''re running into bugs and issues trying to get on GHC 9.4.7. GHC 9.4.1 was released August 2022 and evidently still is not suitable for their project. GHC 8.10 was released in March 2020, so their company project is 3.5 years old.
+
+
+    A three release deprecation policy gives us a warning in April ''24, and then an estimated removal in October ''25. That *feels* like enough notice, especially if upgrading GHC major versions is substantially easier that a larger codebase keep up more easily. But it also delays the hiding for two years from this date.
+
+
+    For this case, since there do appear to be *very* few users, I think it''d be sufficient to put a `DEPRECATION` notice on the module, and backport a release to `base` (and maybe GHC? GHC 8.10.8? not sure the best way to get this out to folks) that warns folks that it will be removed/moved and give them a link to an issue to track the removal if they need to discuss a use-case. This allows us to warn folks who are on early compiler versions + gather feedback + execute the removal more quickly, which to me feels like the best of both worlds.'
+  reactions: []
+- issue_index: 216
+  index: 3
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2024-02-02T16:33:14Z'
+  updated: '2024-02-02T16:33:14Z'
+  content: While we have not routinely backported deprecations in the past, this is in principle something we could do.
+  reactions: []
+- issue_index: 216
+  index: 4
+  comment_type: comment
+  poster_id: 7310112
+  poster_name: parsonsmatt
+  poster_email: ''
+  created: '2024-02-14T17:23:51Z'
+  updated: '2024-02-14T17:23:51Z'
+  content: 'Looking at the module in question: yeah I think deprecation in 9.10 and removal in 9.12 is fine. '
+  reactions: []
+- issue_index: 216
+  index: 5
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2024-02-15T02:13:24Z'
+  updated: '2024-02-15T02:13:24Z'
+  content: '> [quoted text removed]
+
+
+    This sounds fine to me. I can execute.'
+  reactions: []
+- issue_index: 216
+  index: 6
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2024-02-15T02:35:01Z'
+  updated: '2024-02-15T02:35:01Z'
+  content: See [!12074](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/12074) for implementation
+  reactions: []

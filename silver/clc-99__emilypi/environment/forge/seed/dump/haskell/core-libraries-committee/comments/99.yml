@@ -1,0 +1,262 @@
+- issue_index: 99
+  index: 1
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2022-10-17T14:41:43Z'
+  updated: '2022-10-17T14:41:43Z'
+  content: Sorry for my last comment. Read you wrong.
+  reactions: []
+- issue_index: 99
+  index: 2
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-10-26T21:58:35Z'
+  updated: '2022-10-26T21:58:35Z'
+  content: I never touched [`eqT`](https://hackage.haskell.org/package/base-4.17.0.0/docs/Data-Typeable.html#v:eqT) and don't really know how useful is the proposed generalization. Could someone more experienced in this area please chime in?
+  reactions: []
+- issue_index: 99
+  index: 3
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2022-10-26T22:05:54Z'
+  updated: '2022-10-26T22:05:54Z'
+  content: I have no idea how useful it would be, but I think `heqT` wouldn't be a bad name.
+  reactions:
+  - user_id: 10101851
+    user_name: NoelleBruenker
+    content: '+1'
+- issue_index: 99
+  index: 4
+  comment_type: comment
+  poster_id: 3903788
+  poster_name: ramirez7
+  poster_email: ''
+  created: '2022-10-27T01:20:22Z'
+  updated: '2022-10-27T01:20:22Z'
+  content: '`eqTK`?'
+  reactions: []
+- issue_index: 99
+  index: 5
+  comment_type: comment
+  poster_id: 2515201
+  poster_name: Lysxia
+  poster_email: ''
+  created: '2022-10-27T10:55:25Z'
+  updated: '2022-10-27T10:55:25Z'
+  content: +1 for `heqT`. I don't know of a real use case off hand but it seems quite plausibly useful.
+  reactions:
+  - user_id: 10101851
+    user_name: NoelleBruenker
+    content: '+1'
+- issue_index: 99
+  index: 6
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2022-10-27T12:06:07Z'
+  updated: '2022-10-27T12:06:07Z'
+  content: "> I don't know of a real use case off hand\r\n\r\nCan we please see a real use case before we vote on this?"
+  reactions: []
+- issue_index: 99
+  index: 7
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2022-10-27T12:29:58Z'
+  updated: '2022-10-27T12:29:58Z'
+  content: 'I don''t know any "real" use case. I just noticed that the API is not complete. '
+  reactions: []
+- issue_index: 99
+  index: 8
+  comment_type: comment
+  poster_id: 304657
+  poster_name: ekmett
+  poster_email: ''
+  created: '2022-10-27T14:56:54Z'
+  updated: '2022-10-27T14:56:54Z'
+  content: "@tomjaguarpaw: Usecases mostly revolve around EDSLs for generics / scrap-your-boilerplate that don't get stuck only dealing with `Type` or `k -> Type`.\r\n\r\nWe're paying the price for Axiom K, we might as well make it more usable.\r\n\r\n+1 for heqT."
+  reactions:
+  - user_id: 10101851
+    user_name: NoelleBruenker
+    content: '+1'
+- issue_index: 99
+  index: 9
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2022-10-27T15:41:32Z'
+  updated: '2022-10-27T15:41:32Z'
+  content: Sure, I understand the use case of the general functionality, but we already have [`eqTypeRep`](https://hackage.haskell.org/package/base-4.17.0.0/docs/Type-Reflection.html#v:eqTypeRep). The difference is just about whether we provide the `TypeRep` arguments explicitly or whether we conjure them up using a `Typeable` constraint. I'm not sure why one would prefer one rather than the other.
+  reactions: []
+- issue_index: 99
+  index: 10
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-10-27T21:00:37Z'
+  updated: '2022-10-27T21:00:37Z'
+  content: I must admit that I never used `eqTypeRep` as well, so don't really have an informed opinion to vote for or against. I'm happy to be persuaded (either way) by users of `Type.Reflection`.
+  reactions: []
+- issue_index: 99
+  index: 11
+  comment_type: comment
+  poster_id: 2364661
+  poster_name: RyanGlScott
+  poster_email: ''
+  created: '2022-10-27T21:28:35Z'
+  updated: '2022-10-27T21:28:35Z'
+  content: As an occasional `Type.Reflection` user, the biggest draw of `heqT` for me (aside from API consistency) is the chance to cut out a fair bit of boilerplate code. Currently, you have to write something like `eqTypeRep (typeRep @a) (typeRep @b)` if you want to compare two types `a` and `b` for equality heterogeneously. This is doable, but rather verbose. With `heqT`, this would simply become `heqT @a @b`.
+  reactions: []
+- issue_index: 99
+  index: 12
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2022-10-27T21:48:51Z'
+  updated: '2022-10-27T21:48:51Z'
+  content: "FWIW. I'd amend the proposal with (hopefully trivial) addition to export `eqT` and `heqT` from `Type.Reflection` as well.\r\n\r\nAs a potential `Type.Reflection` user I'd find it strange to import `Data.Typeable` (`Type.Reflection` exports `Typeable` class already for example)."
+  reactions: []
+- issue_index: 99
+  index: 13
+  comment_type: comment
+  poster_id: 304657
+  poster_name: ekmett
+  poster_email: ''
+  created: '2022-10-28T04:33:40Z'
+  updated: '2022-10-28T04:33:40Z'
+  content: "@tomjaguarpaw \r\n\r\nYes, you can assemble it. One might even argue that this simple combinator falls below the Fairbairn threshold, \r\n\r\n```haskell\r\nheqT = eqTypeRep typeRep typeRep\r\n```\r\n\r\nis a trivial application of things that already exist. All of that is true.\r\n\r\nBut we're already well off to the side in `Type.Reflection`, or well, somewhat less so in `Data.Typeable`. I'm not too worried about taking up a rarified name like this, and it seems best to provide the hook for someone who does come looking for the thing, especially given that I think it is desirable to make `(:~~:)` feel consistent with `(:~:)` and `eqT` already exists, lest users have to memorize trivial inessential distinctions between `(:~:)` and `(:~~:)`, like the conspicuous lack of such a function that exists in its peer.\r\n\r\nI'd argue most users of `Typeable` don't think about `TypeRep`s."
+  reactions: []
+- issue_index: 99
+  index: 14
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2022-10-28T04:37:53Z'
+  updated: '2022-10-28T04:37:53Z'
+  content: "> I'd argue most users of `Typeable` don't think about `TypeRep`s.\r\n\r\n@ekmett, I haven't used `Typeable` *all* that much, but when I have, I've almost always thought about `TypeRep`s. I expect that will be more common for people coming to it after `Type.Reflection`."
+  reactions: []
+- issue_index: 99
+  index: 15
+  comment_type: comment
+  poster_id: 304657
+  poster_name: ekmett
+  poster_email: ''
+  created: '2022-10-28T04:58:40Z'
+  updated: '2022-10-28T04:58:40Z'
+  content: "> @ekmett, I haven't used Typeable all that much, but when I have, I've almost always thought about TypeReps. I expect that will be more common for people coming to it after Type.Reflection.\r\n\r\nMy guiding star is that `Typeable` mostly (originally) existed to support `Data`, and `Data`, despite offering a combinator irrelevantly named `dataTypeRep`, literally never mentions a word about `TypeRep`, an implementation detail of `Typeable`, and one we fundamentally changed by creating `Type.Reflection` and making now two incompatible notions of `TypeRep` that you have to messily work with qualified, etc.\r\n\r\n`Data.Data` is littered with dozens of combinators like\r\n\r\ndataCast1 :: ([Data](https://hackage.haskell.org/package/base-4.17.0.0/docs/Data-Data.html#t:Data) a, [Typeable](https://hackage.haskell.org/package/base-4.17.0.0/docs/Type-Reflection.html#t:Typeable) t) => (forall d. [Data](https://hackage.haskell.org/package/base-4.17.0.0/docs/Data-Data.html#t:Data) d => c (t d)) -> [Maybe](https://hackage.haskell.org/package/base-4.17.0.0/docs/Data-Maybe.html#t:Maybe) (c a)\r\n\r\nwith no `TypeRep`s ever used or offered. Why? Admittedly, the origin of this is that `Typeable a` contained more information than the unparameterized `TypeRep` constraints in the world before `:~~:` came along and made it possible for us to express `TypeRep a` in `Type.Reflection`! and so there was no way to write equivalent combinators that took `TypeRep`s in the before times. Heck, if you go far enough back you used to have `Typeable1`, `Typeable2`, etc. to deal with. the old solutions were bad bad bad.\r\n\r\nSo, yes, I agree, with `Type.Reflection` in hand, thinking in terms of `TypeRep`s is at least no longer actively harmful."
+  reactions: []
+- issue_index: 99
+  index: 16
+  comment_type: comment
+  poster_id: 2515201
+  poster_name: Lysxia
+  poster_email: ''
+  created: '2022-10-28T21:35:01Z'
+  updated: '2022-10-28T21:35:01Z'
+  content: "**We could have an API for `Typeable` without any explicit `TypeRep`,** at no loss of expressiveness for users. `TypeRep` would remain as an implementation detail, and as an escape hatch for temporarily missing features from the `Typeable` API. At the moment, such an API is missing `heqT`.\r\n\r\nThe state of mind for one using `heqT` is \"I want to compare two types.\" And arguably the two types are all the information needed from one writing the code and for one reading it. Having to pass the `Typeable` constraint through an explicit `typeRep` call is an extraneous step which also breaks an abstraction barrier as explained above.\r\n\r\n**A plausible use case for heterogeneous equality tests:** `heqT`/`eqTypeRep` is necessary to write a function like \"check whether a type `a` is of the form `Maybe t` for any `t`\". Indeed, the obvious way to do this is to use the `App` pattern to split `a` into `m t`, and then call `heqT @m @Maybe`. This is a heterogeneous comparison because at this point, we only know that `m` has kind `k -> *`, for some existential `k` also introduced by `App`. This technique could be used for SYB metaprogramming on type-indexed ASTs (e.g., if you have `Term t` for \"terms of type `t`\", this lets you apply an optimization to all subterms, which are `Term` but not necessarily of the same type `t`).\r\n\r\n```haskell\r\n{-# LANGUAGE ScopedTypeVariables, AllowAmbiguousTypes, TypeApplications, GADTs, PolyKinds #-}\r\nmodule A where\r\n\r\nimport Type.Reflection\r\nimport Data.Typeable (eqT)\r\n\r\nisMaybe :: forall a. Typeable a => a -> Bool\r\nisMaybe _ = case typeRep @a of\r\n  App (f :: TypeRep f) _ -> withTypeable f (    -- I blame the lack of first-class existential quantification for this line\r\n    -- case eqT @f @Maybe typeRep typeRep) of   -- eqT doesn't work here,\r\n    case heqT @f @Maybe of                      -- heqT does\r\n      Just _ -> True\r\n      Nothing -> False)\r\n\r\nheqT :: forall a b. Typeable a => Typeable b => Maybe (a :~~: b)\r\nheqT = eqTypeRep typeRep typeRep\r\n```\r\n\r\nAdmittedly, the usefulness of  `App` here takes away from the point I made just before about `TypeRep` being useless in a user-level API, but I would counter that it's still not strictly necessary---it could be replaced with a function with `Typeable` constraints in weird places---and it being so useful is more a symptom of poor support for existential quantification, which would otherwise be expected from a self-respecting dependently typed language."
+  reactions: []
+- issue_index: 99
+  index: 17
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2022-10-29T12:34:59Z'
+  updated: '2022-10-29T12:34:59Z'
+  content: "Very nice! So the moral of the story is that we prefer to pass types-with-constraints around, not singletons. I don't understand your point about `App` and existentials though. If `App` also obeyed the moral of the story, and bound types not singletons, then your example would look much nicer. Does it still need existentials? If so, could you explain? I don't get it.\r\n\r\n```haskell\r\n{-# LANGUAGE AllowAmbiguousTypes #-}\r\n{-# LANGUAGE GADTs #-}\r\n\r\n-- | Requires GHC 9.4\r\nmodule A where\r\n\r\nimport Data.Kind (Type)\r\nimport Data.Typeable (eqT, Proxy(Proxy))\r\nimport Type.Reflection (Typeable, (:~~:), withTypeable, eqTypeRep)\r\nimport qualified Type.Reflection as R\r\n\r\nisMaybe :: forall (a :: Type). Typeable a => Bool\r\nisMaybe = case typeRep @a of\r\n  App @f @_  ->\r\n    case heqT @f @Maybe of\r\n      Just _ -> True\r\n      Nothing -> False\r\n  _ -> False\r\n\r\n-- Proposed combinator\r\nheqT :: forall a b. Typeable a => Typeable b => Maybe (a :~~: b)\r\nheqT = eqTypeRep R.typeRep R.typeRep\r\n\r\n-- (Part of) what TypeRep could have been\r\ndata TypeRep a where\r\n  App :: forall {k2} {k1} (f :: k1 -> k2) (b :: k1). (Typeable f, Typeable b) =>\r\n    TypeRep (f b)\r\n  Other :: TypeRep a\r\n\r\n-- typeRep for what TypeRep could have been\r\ntypeRep :: forall a. Typeable a => TypeRep a\r\ntypeRep = case R.typeRep @a of\r\n  R.App (f :: R.TypeRep f) (x :: R.TypeRep x) ->\r\n    withTypeable f $\r\n      withTypeable x $\r\n        App\r\n  _ -> Other\r\n```\r\n\r\nOn the other hand I discovered [some very surprising behaviour](https://mail.haskell.org/pipermail/haskell-cafe/2022-October/135643.html) around trying to bind types.\r\n\r\nTangentially, `App` seems sadly weaker than it could be. For `Typeable (f a)` where `f :: k1 -> k2` and `a :: k1` it doesn't give us `TypeRep k2` even though it's there in the [`TrApp`](https://www.stackage.org/haddock/lts-19.30/base-4.15.1.0/src/Data.Typeable.Internal.html#TrApp) constructor :(\r\n"
+  reactions: []
+- issue_index: 99
+  index: 18
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2022-10-29T19:06:51Z'
+  updated: '2022-10-29T19:06:51Z'
+  content: "> it doesn't give us `TypeRep k2`\r\n\r\nThough I suppose we can obtain that from [`typeRepKind`](https://www.stackage.org/haddock/lts-19.30/base-4.15.1.0/Type-Reflection.html#v:typeRepKind)."
+  reactions: []
+- issue_index: 99
+  index: 19
+  comment_type: comment
+  poster_id: 2515201
+  poster_name: Lysxia
+  poster_email: ''
+  created: '2022-10-30T10:12:08Z'
+  updated: '2022-10-30T10:12:08Z'
+  content: You did answer the issue I was thinking of. I didn't realize we could already bind variables like this, `App @f @_`.
+  reactions: []
+- issue_index: 99
+  index: 20
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2022-10-30T10:13:10Z'
+  updated: '2022-10-30T10:13:10Z'
+  content: Yes, it's amazingly cool, and only available from 9.4 I believe.
+  reactions:
+  - user_id: 2515201
+    user_name: Lysxia
+    content: '+1'
+- issue_index: 99
+  index: 21
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-11-08T23:44:15Z'
+  updated: '2022-11-08T23:44:15Z'
+  content: '@phadej could you please raise a draft MR?'
+  reactions: []
+- issue_index: 99
+  index: 22
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2022-11-29T17:35:19Z'
+  updated: '2022-11-29T17:35:19Z'
+  content: 'MR: https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9441'
+  reactions: []
+- issue_index: 99
+  index: 23
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-12-06T19:22:24Z'
+  updated: '2022-12-06T19:22:24Z'
+  content: "Dear CLC members, let's vote on the proposal to add `Data.Typeable.heqT :: (Typeable a, Typeable b) => Maybe (a :~~: b)` as detailed in https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9441/diffs.\r\n\r\n----\r\n\r\n+1 from me."
+  reactions: []
+- issue_index: 99
+  index: 24
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-12-06T19:22:37Z'
+  updated: '2022-12-06T19:22:37Z'
+  content: 'CC @tomjaguarpaw @chessai @cgibbard @emilypi @mixphix '
+  reactions: []
+- issue_index: 99
+  index: 25
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2022-12-06T19:33:56Z'
+  updated: '2022-12-06T19:33:56Z'
+  content: '+1'
+  reactions: []

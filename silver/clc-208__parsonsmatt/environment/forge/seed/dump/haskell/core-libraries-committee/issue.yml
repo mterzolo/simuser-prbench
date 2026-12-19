@@ -1,0 +1,19 @@
+- number: 208
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  title: Introduce Data.Enum and Data.Bounded
+  content: "In #146 I noticed that the `Enum` and `Bounded` typeclasses currently have no proper home (currently exposed only via `Prelude` and `GHC.Enum`). I propose that we remedy this by introducing a pair of new modules, `Data.Bounded` and `Data.Enum`, to `base`:\r\n\r\n```haskell\r\nmodule Data.Bounded where\r\n\r\nclass Bounded a where\r\n  minBound :: a\r\n  maxBound :: a\r\n\r\nmodule Data.Enum where\r\n\r\nclass Enum a where\r\n  succ :: a -> a\r\n  pred :: a -> a\r\n  toEnum :: GHC.Types.Int -> a\r\n  fromEnum :: a -> GHC.Types.Int\r\n  enumFrom :: a -> [a]\r\n  enumFromThen :: a -> a -> [a]\r\n  enumFromTo :: a -> a -> [a]\r\n  enumFromThenTo :: a -> a -> a -> [a]\r\n```\r\n\r\nThis has been implemented in [!10422](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/10422) and [!11347](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/11347)."
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2023-09-20T22:03:37Z'
+  updated: '2024-01-09T08:35:31Z'
+  closed: null
+  labels: []
+  reactions:
+  - user_id: 1699466
+    user_name: michaelpj
+    content: '+1'
+  assignees: []

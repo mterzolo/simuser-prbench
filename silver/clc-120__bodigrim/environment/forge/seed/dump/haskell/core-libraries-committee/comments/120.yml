@@ -1,0 +1,30 @@
+- issue_index: 120
+  index: 1
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2023-01-23T15:05:44Z'
+  updated: '2023-01-23T15:05:44Z'
+  content: Yes, definitely.
+  reactions: []
+- issue_index: 120
+  index: 2
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2023-01-24T20:59:34Z'
+  updated: '2023-01-24T20:59:34Z'
+  content: '@Bodigrim I would like to trigger a committee vote. This addition is trivial and uncontroversial. And getting it in (into GHC-9.6) will save some compatibility head aches. (I''d argue that''s exactly kind of issue we ought to fix while evaluating alpha/beta/release candidates).'
+  reactions: []
+- issue_index: 120
+  index: 3
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2023-01-24T21:58:05Z'
+  updated: '2023-01-24T21:58:05Z'
+  content: '+1'
+  reactions: []

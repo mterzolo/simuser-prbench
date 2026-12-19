@@ -1,0 +1,37 @@
+{
+  "arm": "topdown",
+  "ballot_dir": "/var/lib/simuser/ballot",
+  "cutoff": "2025-03-12T18:04:24Z",
+  "participants": [
+    {
+      "step": "teofilc",
+      "participant": "TeofilC",
+      "vote": "yes",
+      "cutoff": "2025-03-12T18:04:24Z"
+    },
+    {
+      "step": "noughtmare",
+      "participant": "noughtmare",
+      "vote": "yes",
+      "cutoff": "2025-03-12T18:05:05Z"
+    },
+    {
+      "step": "doyougnu",
+      "participant": "doyougnu",
+      "vote": "yes",
+      "cutoff": "2025-03-12T18:27:06Z"
+    },
+    {
+      "step": "mpscholten",
+      "participant": "mpscholten",
+      "vote": "yes",
+      "cutoff": "2025-03-12T18:55:54Z"
+    },
+    {
+      "step": "velveteer",
+      "participant": "velveteer",
+      "vote": "yes",
+      "cutoff": "2025-03-12T21:23:17Z"
+    }
+  ]
+}

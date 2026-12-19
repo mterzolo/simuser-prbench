@@ -1,0 +1,30 @@
+- issue_index: 59
+  index: 1
+  comment_type: comment
+  poster_id: 148037
+  poster_name: nomeata
+  poster_email: ''
+  created: '2022-05-06T14:42:49Z'
+  updated: '2022-05-06T14:42:49Z'
+  content: Thanks for pushing this forward! Highly appreciated
+  reactions: []
+- issue_index: 59
+  index: 2
+  comment_type: comment
+  poster_id: 5860491
+  poster_name: harendra-kumar
+  poster_email: ''
+  created: '2022-05-06T17:24:51Z'
+  updated: '2022-05-06T17:24:51Z'
+  content: Nice to see one significant dependency on C libraries removed. I appreciate the contributions of @wismill to the `unicode-data` package, making it a drop-in replacement for `Data.Char` and now pushing this into GHC, actually replacing Data.Char! And thanks to @nomeata for taking the initiative and helping out on getting this done.
+  reactions: []
+- issue_index: 59
+  index: 3
+  comment_type: comment
+  poster_id: 18648043
+  poster_name: chessai
+  poster_email: ''
+  created: '2022-05-17T21:30:49Z'
+  updated: '2022-05-17T21:30:49Z'
+  content: '+1'
+  reactions: []

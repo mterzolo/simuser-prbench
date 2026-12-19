@@ -1,0 +1,31 @@
+- number: 376
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  title: Export labelThread from Control.Concurrent
+  content: "Currently, `labelThread` is exported only from `GHC.Conc` module, which is documented as\n\n> The API of this module is unstable and not meant to be consumed by the general public. \n\nHowever, `labelThread` is used more and more, e.g. https://github.com/simonmar/async/pull/162/files tying libraries even more to GHC internals. "
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2025-12-04T14:22:37Z'
+  updated: '2026-01-16T10:42:11Z'
+  closed: null
+  labels: []
+  reactions:
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+  - user_id: 1216657
+    user_name: mpickering
+    content: '+1'
+  - user_id: 57271
+    user_name: ChickenProp
+    content: '+1'
+  - user_id: 1153317
+    user_name: adamgundry
+    content: '+1'
+  - user_id: 5009522
+    user_name: mmhat
+    content: '+1'
+  assignees: []

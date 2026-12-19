@@ -1,0 +1,79 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "mpscholten",
+ "identities": [
+  "mpscholten"
+ ],
+ "users": [
+  "ChickenProp",
+  "Daniel-Diaz",
+  "L0neGamer",
+  "MangoIV",
+  "TeofilC",
+  "jappeace",
+  "jeltsch",
+  "mpscholten",
+  "noughtmare",
+  "rickowens",
+  "velveteer"
+ ],
+ "reactions": [
+  {
+   "issue": 436,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "ChickenProp",
+   "content": "+1",
+   "created": "2026-08-11T21:36:55Z"
+  },
+  {
+   "issue": 436,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "MangoIV",
+   "content": "+1",
+   "created": "2026-08-12T11:30:18Z"
+  },
+  {
+   "issue": 436,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "TeofilC",
+   "content": "+1",
+   "created": "2026-08-13T13:42:09Z"
+  },
+  {
+   "issue": 436,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "jappeace",
+   "content": "+1",
+   "created": "2026-08-13T14:15:45Z"
+  },
+  {
+   "issue": 436,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "L0neGamer",
+   "content": "+1",
+   "created": "2026-08-13T14:43:14Z"
+  },
+  {
+   "issue": 436,
+   "comment_created": "2026-08-13T13:42:35Z",
+   "comment_poster": "TeofilC",
+   "user": "rickowens",
+   "content": "+1",
+   "created": "2026-08-16T02:38:49Z"
+  }
+ ]
+}

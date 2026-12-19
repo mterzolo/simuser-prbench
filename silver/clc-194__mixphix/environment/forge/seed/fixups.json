@@ -1,0 +1,54 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "mixphix",
+ "identities": [
+  "mixphix"
+ ],
+ "users": [
+  "Bodigrim",
+  "Ericson2314",
+  "adamgundry",
+  "angerman",
+  "hasufell",
+  "mixphix",
+  "parsonsmatt",
+  "simonpj",
+  "tomjaguarpaw",
+  "velveteer"
+ ],
+ "reactions": [
+  {
+   "issue": 194,
+   "comment_created": "2023-08-10T22:30:39Z",
+   "comment_poster": "Bodigrim",
+   "user": "parsonsmatt",
+   "content": "+1",
+   "created": "2023-08-11T02:49:34Z"
+  },
+  {
+   "issue": 194,
+   "comment_created": "2023-08-10T22:30:39Z",
+   "comment_poster": "Bodigrim",
+   "user": "tomjaguarpaw",
+   "content": "+1",
+   "created": "2023-08-11T07:30:08Z"
+  },
+  {
+   "issue": 194,
+   "comment_created": "2023-08-10T22:30:39Z",
+   "comment_poster": "Bodigrim",
+   "user": "Ericson2314",
+   "content": "+1",
+   "created": "2023-09-15T00:00:59Z"
+  }
+ ]
+}

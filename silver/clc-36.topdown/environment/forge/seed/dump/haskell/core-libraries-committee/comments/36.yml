@@ -1,0 +1,533 @@
+- issue_index: 36
+  index: 1
+  comment_type: comment
+  poster_id: 10101851
+  poster_name: NoelleBruenker
+  poster_email: ''
+  created: '2022-01-30T14:30:33Z'
+  updated: '2022-01-30T14:30:33Z'
+  content: "> There's potential breakage because it adds exports\r\n\r\nFor what it's worth, https://hackage-search.serokell.io/ shows that neither name is defined anywhere in hackage."
+  reactions: []
+- issue_index: 36
+  index: 2
+  comment_type: comment
+  poster_id: 1155218
+  poster_name: andreasabel
+  poster_email: ''
+  created: '2022-01-30T17:34:22Z'
+  updated: '2022-01-30T17:34:22Z'
+  content: "With `traceOn` I associate code that traces if a specific condition is fulfilled.  I'd like `traceWith` better.\r\nBtw. something like (1)\r\n```\r\ntraceWith :: (a -> String) -> a -> a\r\ntraceWith f a = trace (f a) a\r\n```\r\nwould trivialize `traceShow` to `traceWith show`.\r\n\r\nhttps://hackage-search.serokell.io/?q=traceWith lists exactly (1) as part of `DebugTraceHelpers-0.12`.\r\nhttps://hackage-search.serokell.io/?q=traceShowWith has `traceShowWith` with the suggested implementation.\r\n( Code here: https://hackage-search.serokell.io/viewfile/clash-lib-1.4.6/src/Clash/Debug.hs )\r\n\r\nSo, crowd intelligence supports my choice of names."
+  reactions:
+  - user_id: 8667384
+    user_name: googleson78
+    content: '+1'
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: '+1'
+  - user_id: 5658854
+    user_name: martijnbastiaan
+    content: '+1'
+  - user_id: 2591792
+    user_name: WJWH
+    content: '+1'
+  - user_id: 10200200
+    user_name: SamuelSchlesinger
+    content: '+1'
+  - user_id: 307223
+    user_name: isovector
+    content: '+1'
+  - user_id: 6840701
+    user_name: Vlix
+    content: '+1'
+  - user_id: 10480926
+    user_name: effectfully
+    content: '+1'
+  - user_id: 29600376
+    user_name: Boarders
+    content: '+1'
+  - user_id: 32595622
+    user_name: atarv
+    content: '+1'
+  - user_id: 1362807
+    user_name: blackheaven
+    content: '+1'
+  - user_id: 148037
+    user_name: nomeata
+    content: '+1'
+- issue_index: 36
+  index: 3
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2022-01-30T19:21:48Z'
+  updated: '2022-01-30T19:21:48Z'
+  content: "If I was looking for these functions, I'd expect them to be named `On` by analogy with `sortOn`, `groupOn` and `nubOn`; but then, there's no `traceBy` and they can't be implemented using the `on` function, so maybe it's a weak analogy. `With` would certainly be the next choice - Data.List.NoneEmpty uses `sortWith` and `group[All]With[1]` (plus GHC.Exts defines `sortWith` and a different `groupWith`), but I've [previously grumped about](https://mail.haskell.org/pipermail/libraries/2020-February/030256.html) that state of affairs and I'd feel like using `With` here is getting more confusing, not less.\r\n\r\nThat said, I'm not inclined to fight about the names, if people prefer `With` then so be it."
+  reactions:
+  - user_id: 8667384
+    user_name: googleson78
+    content: '+1'
+  - user_id: 1699466
+    user_name: michaelpj
+    content: '+1'
+- issue_index: 36
+  index: 4
+  comment_type: comment
+  poster_id: 1155218
+  poster_name: andreasabel
+  poster_email: ''
+  created: '2022-01-31T08:14:23Z'
+  updated: '2022-01-31T08:14:23Z'
+  content: "_Language is what people speak._\r\n(Esperanto is the exception here, but it did not really catch on, did it?, despite best efforts.)\r\n\r\nSo, in picking a name for a function the first thing I ask myself is what name people have used before...  (I.e., going on a field study...)"
+  reactions: []
+- issue_index: 36
+  index: 5
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2022-01-31T08:17:22Z'
+  updated: '2022-01-31T08:17:22Z'
+  content: '@andreasabel, Esperanto has done quite well as conlangs go. I have a friend who speaks it with her children, as well as Esperanto-speaking friends.'
+  reactions: []
+- issue_index: 36
+  index: 6
+  comment_type: comment
+  poster_id: 1155218
+  poster_name: andreasabel
+  poster_email: ''
+  created: '2022-01-31T08:49:20Z'
+  updated: '2022-01-31T08:49:20Z'
+  content: "> @andreasabel, Esperanto has done quite well as conlangs go. I have a friend who speaks it with her children, as well as Esperanto-speaking friends.\r\n\r\nHaha, should have abstained from that comment..."
+  reactions: []
+- issue_index: 36
+  index: 7
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2022-01-31T11:23:52Z'
+  updated: '2022-01-31T11:23:52Z'
+  content: "> Language is what people speak.\r\n\r\nI will note that I am also a person. I haven't published anything using `On`, but I still \"speak the language\" where this is called `On`.\r\n\r\nLike, it seems reasonable to say \"it looks like more people would expect `With` than `On` here\", those search results are definitely evidence for that. But I don't think we're at the point of \"it's clear that a clear majority of people will expect these to be `With`\". Not that you said we were, but it seemed worth making that distinction explicitly.\r\n\r\n(And to repeat, I'm not really invested in this. I think the question of which to use and why is interesting but not very important; I kind of enjoy talking about it, but if there's a risk that talking about it will derail things I'd rather stop.)"
+  reactions:
+  - user_id: 8667384
+    user_name: googleson78
+    content: '+1'
+  - user_id: 5730296
+    user_name: Abastro
+    content: '+1'
+  - user_id: 46135727
+    user_name: zmrocze
+    content: heart
+- issue_index: 36
+  index: 8
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2022-02-19T17:47:53Z'
+  updated: '2022-02-19T17:47:53Z'
+  content: CLC, can you vote on this please?
+  reactions: []
+- issue_index: 36
+  index: 9
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2022-02-19T18:08:45Z'
+  updated: '2022-02-19T18:08:45Z'
+  content: "I like the idea of doing something along these lines. Taking the name `traceWith` by way of example, I think we have\r\n\r\n```haskell\r\ntrace s = traceWith (const s)\r\ntraceId = traceWith id\r\ntraceShow s = traceWith (const (show s))\r\ntraceShowId = traceWith show\r\n\r\n-- Additionally\r\ntraceShowWith f = traceWith (show . f)\r\n```\r\n\r\nTo me those read more nicely than the `On` versions:\r\n\r\n```haskell\r\ntrace s = traceOn (const s)\r\ntraceId = traceOn id\r\ntraceShow s = traceOn (const (show s))\r\ntraceShowId = traceOn show\r\n\r\n-- Additionally\r\ntraceShowOn f = traceOn (show . f)\r\n```\r\n\r\nI can imagine replacing _all_ my uses of the existing `Debug.Trace` above with simple applications of `traceWith`! That makes me think it is worthwhile adding.\r\n\r\nThe last equation makes me think we shouldn't add `traceShowOn/With` because the delta from `traceOn/With (show . f)` is very small and I don't see a strong  reason to privilege `Show` here.\r\n"
+  reactions:
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: '+1'
+  - user_id: 23003
+    user_name: rampion
+    content: '+1'
+  - user_id: 33851577
+    user_name: rami3l
+    content: '+1'
+- issue_index: 36
+  index: 10
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-02-19T18:25:06Z'
+  updated: '2022-02-19T18:25:06Z'
+  content: '@ChickenProp sorry for dropping the ball. I''ve just posted this link [on Reddit](https://www.reddit.com/r/haskell/comments/swgeis/proposal_add_functions_traceon_traceshowon_to/), hoping for a wider community discussion of the proposal. '
+  reactions: []
+- issue_index: 36
+  index: 11
+  comment_type: comment
+  poster_id: 2665074
+  poster_name: noughtmare
+  poster_email: ''
+  created: '2022-02-19T18:28:08Z'
+  updated: '2022-02-19T18:28:08Z'
+  content: If this goes through, I would also expect a `traceEventOn`/`traceEventWith`.
+  reactions:
+  - user_id: 1951567
+    user_name: tomjaguarpaw
+    content: '+1'
+  - user_id: 9705357
+    user_name: guibou
+    content: '+1'
+  - user_id: 57271
+    user_name: ChickenProp
+    content: '+1'
+  - user_id: 486682
+    user_name: dpwiz
+    content: '+1'
+- issue_index: 36
+  index: 12
+  comment_type: comment
+  poster_id: 2315313
+  poster_name: vlatkoB
+  poster_email: ''
+  created: '2022-02-20T07:03:59Z'
+  updated: '2022-02-20T07:03:59Z'
+  content: "Maybe `traceAs` would be clear that we want to show it As something else, `traceAs :: (a -> String) -> a -> a`? \r\nAnd `traceOn` would be `traceOn :: (a -> Bool) -> a -> a`, a conditional `trace`?"
+  reactions:
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: '-1'
+- issue_index: 36
+  index: 13
+  comment_type: comment
+  poster_id: 4276606
+  poster_name: chshersh
+  poster_email: ''
+  created: '2022-02-20T09:15:48Z'
+  updated: '2022-02-20T09:15:48Z'
+  content: "[relude](https://github.com/kowainik/relude) has the [`traceShowWith`](https://hackage.haskell.org/package/relude-1.0.0.1/docs/Relude-Debug.html#v:traceShowWith) function in the same spirit as proposed here.\r\n\r\nIf you're interested in more context behind introducing this function, you can check the original discussion:\r\n\r\n* https://github.com/kowainik/relude/issues/301"
+  reactions: []
+- issue_index: 36
+  index: 14
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2022-02-20T09:37:03Z'
+  updated: '2022-02-20T09:37:03Z'
+  content: "Thanks @chshersh. Did you consider a function of type `(a -> String) -> a -> a`? To me that seems like the more important one to add. Repeating what I said above, `traceShowWith f = traceWith (show . f)` but to get `traceWith` in terms of `traceShowWith` you have to do something like\r\n\r\n```haskell\r\nnewtype ShowStringDirect = ShowStringDirect String\r\n\r\ninstance Show ShowStringDirect where\r\n    show (ShowStringDirect s) = s\r\n\r\ntraceWith f = traceWithShow (ShowStringDirect . f)\r\n```\r\n\r\nUnless I've missed something, the relative simplicity of one direction and the relative complexity of the other suggests we should just add a function of type `(a -> String) -> a -> a`."
+  reactions: []
+- issue_index: 36
+  index: 15
+  comment_type: comment
+  poster_id: 4276606
+  poster_name: chshersh
+  poster_email: ''
+  created: '2022-02-20T09:48:24Z'
+  updated: '2022-02-20T09:48:24Z'
+  content: '@tomjaguarpaw The person who implemented the PR only wanted the `Show` version. I don''t mind having `traceWith` in relude with the proposed type signature 👍🏻  So anyone who cares enough can open a PR 🙂 '
+  reactions: []
+- issue_index: 36
+  index: 16
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2022-02-20T09:49:52Z'
+  updated: '2022-02-20T09:49:52Z'
+  content: OK, thanks.
+  reactions: []
+- issue_index: 36
+  index: 17
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2022-02-20T11:50:39Z'
+  updated: '2022-02-20T11:50:39Z'
+  content: "> The last equation makes me think we shouldn't add traceShowOn/With because the delta from traceOn/With (show . f) is very small and I don't see a strong reason to privilege Show here.\r\n\r\nThis is another thing I'm not inclined to fight about, but I'd expect the vast majority of my uses to use `show`. Having the extra function feels worth it to me, but I don't really know how to evaluate such questions in general. E.g. I might almost never use it if I typicaly had a prettyprinter imported."
+  reactions: []
+- issue_index: 36
+  index: 18
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2022-02-20T11:53:16Z'
+  updated: '2022-02-20T11:53:16Z'
+  content: "> If this goes through, I would also expect a traceEventOn/traceEventWith.\r\n\r\nAgree, thanks. I've added this to the top so it doesn't get lost."
+  reactions: []
+- issue_index: 36
+  index: 19
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2022-02-20T11:54:18Z'
+  updated: '2022-02-20T11:54:18Z'
+  content: "> I'd expect the vast majority of my uses to use show\r\n\r\nSure, probably mine too! I'm just saying that typing `traceWith (show . f)` seems so little different from typing `traceShowWith f` that it doesn't seem worth adding the latter (and frankly I'd have said the same about `traceShow` if I'd been asked at the time!)."
+  reactions: []
+- issue_index: 36
+  index: 20
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2022-02-20T12:08:46Z'
+  updated: '2022-02-20T12:08:46Z'
+  content: "> If you're interested in more context behind introducing this function, you can check the original discussion:\r\n\r\nI'm kinda surprised the name was chosen to be consistent with `sortWith` and not `sortOn` - it looks like even from the first version, relude [offered](https://hackage.haskell.org/package/relude-0.1.0/docs/Relude-List-Reexport.html) both of those names, but `sortOn` was reexported from Data.List and `sortWith` from GHC.Exts. So I'd have expected `On` to be the version most people turn to by default. I wonder if I'm wrong about that, and that's part of why `With` feels better to a lot of people?\r\n\r\n(But it certainly looks like more people are inclined to go for `With`, so fair enough - I've edited the original to reflect that.)"
+  reactions: []
+- issue_index: 36
+  index: 21
+  comment_type: comment
+  poster_id: 4276606
+  poster_name: chshersh
+  poster_email: ''
+  created: '2022-02-20T12:18:06Z'
+  updated: '2022-02-20T12:18:06Z'
+  content: '@ChickenProp `sortOn` and `sortWith` have different performance characteristics and their implementations are actually different.'
+  reactions: []
+- issue_index: 36
+  index: 22
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2022-02-20T12:23:10Z'
+  updated: '2022-02-20T12:23:10Z'
+  content: "Yes, it seems that [`sortWith`](https://www.stackage.org/haddock/lts-18.25/base-4.14.3.0/src/GHC-Exts.html#sortWith) is needlessly inefficient. Perhaps they have a reason to not want to memoize the sort key, but if they do they don't say so in the docs!\r\n\r\n([`sortOn`](https://www.stackage.org/haddock/lts-18.25/base-4.14.3.0/src/Data-OldList.html#sortOn), for comparison)"
+  reactions: []
+- issue_index: 36
+  index: 23
+  comment_type: comment
+  poster_id: 4276606
+  poster_name: chshersh
+  poster_email: ''
+  created: '2022-02-20T12:28:00Z'
+  updated: '2022-02-20T12:28:00Z'
+  content: "@tomjaguarpaw `sortWith` is not needlessly inefficient. `sortOn` caches the result of a function and sorts a list of pairs. But if you want to sort e.g. list of records by a single field, you don't need to memorize the result of a field in a separate element of a tuple. In that case, `sortWith` will be actually faster and it will allocate less memory.\r\n\r\nImproving the docs is always great \U0001F642  We wrote a big section about all sorting functions in Bind The Gap previously where we described all the differences and explained all the use cases \U0001F609 "
+  reactions: []
+- issue_index: 36
+  index: 24
+  comment_type: comment
+  poster_id: 898989
+  poster_name: thielema
+  poster_email: ''
+  created: '2022-02-20T12:28:22Z'
+  updated: '2022-02-20T12:28:22Z'
+  content: "\nOn Sun, 20 Feb 2022, tomjaguarpaw wrote:\n\n> Yes, it seems that sortWith is needlessly inefficient. Perhaps they have \n> a reason to not want to memoize the sort key, but if they do they don't \n> say so in the docs!\n> \n> (sortOn, for comparison)\n\nOT: There is a memoizing sort on keys in:\n    https://hackage.haskell.org/package/utility-ht-0.0.16/docs/Data-List-Key.html#v:sort\n"
+  reactions: []
+- issue_index: 36
+  index: 25
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2022-02-20T12:35:24Z'
+  updated: '2022-02-20T12:35:24Z'
+  content: "The reason that I prefer to avoid `On` for this is that there seems to be a pattern of calling something `funcOn` when there is `funcBy` and `funcOn f = funcBy (relevantComparison `on` f)`, e.g.\r\n\r\n```\r\nnubOn f = nubBy ((==) `on` f)\r\ngroupOn f = groupBy ((==) `on` f)\r\nsortOn f = sortBy (compare `on` f) (modulo efficiency, also = sortBy (comparing f))\r\n```\r\n\r\nI think we *should* try very hard to get this name right. We're going to be stuck with it for the entire future of Haskell.\r\n\r\n[This is an elaboration of what @ChickenProp [observed above](https://github.com/haskell/core-libraries-committee/issues/36#issuecomment-1025211739)]\r\n"
+  reactions:
+  - user_id: 12991097
+    user_name: georgefst
+    content: '+1'
+- issue_index: 36
+  index: 26
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2022-02-20T12:36:09Z'
+  updated: '2022-02-20T12:36:09Z'
+  content: "> `sortWith` is not needlessly inefficient\r\n\r\nAha, I see, thanks. Anyone who submits a documentation PR to explain that will have my gratitude."
+  reactions: []
+- issue_index: 36
+  index: 27
+  comment_type: comment
+  poster_id: 12991097
+  poster_name: georgefst
+  poster_email: ''
+  created: '2022-02-21T17:58:30Z'
+  updated: '2022-02-21T17:58:30Z'
+  content: "> The last equation makes me think we shouldn't add `traceShowOn/With` because the delta from `traceOn/With (show . f)` is very small and I don't see a strong reason to privilege `Show` here.\r\n\r\nSpeaking from my own experience of a few years of having both of these functions defined in the preludes of some of my projects, `traceShowOn` is the one I reach for >95% of the time. In practice, when you want to quickly reach for an `a -> String` function for debugging, `show` is almost always what you want if it's available.\r\n\r\nIn an environment with autocompletion (e.g. HLS), entering `traceShowWith f`  can be significantly quicker than `traceWith (show . f)`."
+  reactions: []
+- issue_index: 36
+  index: 28
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2022-02-22T17:25:33Z'
+  updated: '2022-02-22T17:25:33Z'
+  content: "> The reason that I prefer to avoid `On` for this is that there seems to be a pattern of calling something `funcOn` when there is `funcBy` and ``funcOn f = funcBy (relevantComparison `on` f)``\r\n\r\nYeah, and I like this pattern. I guess where we differ is it feels to me like `traceOn` here would fit with it, like an extension rather than a violation? Like, \"we haven't yet seen what this pattern does in this situation, it might do this thing or it might do this other thing\". Where the way it fits is \"`funcOn` is `func`, but taking an additional function to use as a projection\".\r\n\r\nBut it's a bit of a stretch, especially since it's \"replace completely unrelated value with projection function\" rather than simply adding a projection. (It fits better as `traceIdOn` and `traceShowIdOn`. Especially `traceShowIdOn`, where it's projecting to a datatype that satisfies a required constraint. But those are awful names.)\r\n\r\nSo I think I'd still lean for `On`, but writing this has made me care even less.\r\n\r\n> I think we *should* try very hard to get this name right. We're going to be stuck with it for the entire future of Haskell.\r\n\r\nI agree it's worth some effort. Part of why I'm emphasizing so hard that I'm fine either way, is that I think I personally am at risk of bikeshedding. I'm less likely to do that if I've publicly announced that, for all that I can talk for hours about the color of the bikeshed, I don't think the color of the bikeshed is very important. I might still talk about it, but I'm less likely to hold things up.\r\n\r\nBut I also have a heuristic of \"hard decisions don't matter\" - obviously not always true, but sometimes, when it's not clear which of two things is better, that's because they're about equally good. My sense is that's the case here. (There are also lots of bad names, I'd look very askance at someone suggesting `traceButCallThisFunctionFirst`, but I mostly don't expect those to be considered.)"
+  reactions: []
+- issue_index: 36
+  index: 29
+  comment_type: comment
+  poster_id: 624310
+  poster_name: TikhonJelvis
+  poster_email: ''
+  created: '2022-02-22T18:11:36Z'
+  updated: '2022-02-22T18:11:36Z'
+  content: "Since we already have `trace` *and* `traceShow`, I would expect both `traceWith` *and* `traceShowWith` as a user. `traceShowWith` is pretty close to `traceWith (show . f)` and `traceShow` is pretty close to `trace . show`, so there's a reasonable case that neither is worth defining—but I don't think there's a reasonable case to define one but not the other.\r\n\r\nIn practice, I've found `traceShow` to be pretty useful. I often need to add/remove traces to already busy expressions, and not needing to fiddle around with extra parentheses makes `traceShow` surprisingly more convenient than `trace` + `show` separately. I expect that `traceShowWith` would be similar."
+  reactions:
+  - user_id: 12991097
+    user_name: georgefst
+    content: '+1'
+  - user_id: 148037
+    user_name: nomeata
+    content: '+1'
+  - user_id: 57271
+    user_name: ChickenProp
+    content: '+1'
+- issue_index: 36
+  index: 30
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-03-01T23:38:15Z'
+  updated: '2022-03-01T23:38:15Z'
+  content: '@ChickenProp could you please prepare a specific proposal for CLC to vote? Would you like to pursue adding `traceEventWith`?'
+  reactions: []
+- issue_index: 36
+  index: 31
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2022-03-01T23:58:01Z'
+  updated: '2022-03-01T23:58:01Z'
+  content: "Yes to `With`, but I guess I'm not 100% on what you're looking for that's different from what I've currently written. Just an unambiguous \"this is the final complete proposal\" with all relevant detail?\r\n\r\n(If so, to check: is that better to edit into the top post or to put in thread? Better to have `traceWith` and `traceShowWith` as separate proposals, or as one monolithic one?)"
+  reactions: []
+- issue_index: 36
+  index: 32
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2022-03-06T13:58:00Z'
+  updated: '2022-03-06T13:58:00Z'
+  content: "@ChickenProp I think @Bodigrim might mean \"please submit a PR on GitLab\". That seems to have been required for other proposals to receive a vote.\r\n"
+  reactions: []
+- issue_index: 36
+  index: 33
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2022-03-07T01:00:33Z'
+  updated: '2022-03-07T01:00:33Z'
+  content: "Ah, thanks, that makes sense. I confess I was hoping someone else would take it upon themselves to do the busywork :p But I certainly can do so, and probably in the next few days.\r\n\r\n(Also, whoops, I misread \"Would you like to pursue adding `traceEventWith`?\" as \"do you want to go ahead with the `With` versions of the names?\" To the actual question: yes, I think `traceEventWith` would be good too.)"
+  reactions: []
+- issue_index: 36
+  index: 34
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2022-03-07T23:28:03Z'
+  updated: '2022-03-07T23:28:03Z'
+  content: Created a merge request at https://gitlab.haskell.org/ghc/ghc/-/merge_requests/7729.
+  reactions: []
+- issue_index: 36
+  index: 35
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-03-08T22:02:00Z'
+  updated: '2022-03-08T22:02:00Z'
+  content: Shall we add `traceEventShowWith`? Or is it too much?
+  reactions: []
+- issue_index: 36
+  index: 36
+  comment_type: comment
+  poster_id: 624310
+  poster_name: TikhonJelvis
+  poster_email: ''
+  created: '2022-03-08T22:21:02Z'
+  updated: '2022-03-08T22:21:02Z'
+  content: 'What problems could including that function cause?
+
+
+    My rule of thumb is that when we have a pattern, we should keep the pattern complete unless we have a specific reason not to. Consistency helps me because I don''t have to remember which functions are defined and which ones aren''t, I can just learn the pattern and rely on it when I''m iterating on code (or, in this case, when I''m systematically debugging).'
+  reactions:
+  - user_id: 12991097
+    user_name: georgefst
+    content: '+1'
+- issue_index: 36
+  index: 37
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2022-03-08T22:31:59Z'
+  updated: '2022-03-08T22:31:59Z'
+  content: I would have added it if there was `traceEventShow`, and I'd be happy to add them both. But I dunno if they'd be valuable. I don't use the event log much myself so I don't know its usage patterns.
+  reactions: []
+- issue_index: 36
+  index: 38
+  comment_type: comment
+  poster_id: 1216657
+  poster_name: mpickering
+  poster_email: ''
+  created: '2022-03-20T16:56:50Z'
+  updated: '2022-03-20T16:56:50Z'
+  content: Any updates from the CLC?
+  reactions: []
+- issue_index: 36
+  index: 39
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-03-21T00:49:02Z'
+  updated: '2022-03-21T00:49:02Z'
+  content: We might add both `traceEventShow` and `traceEventShowWith`. Dunno, I never used `traceEvent`, so do not really know much about its usability. @mpickering you might actually be a person with a right experience. Do you find these helpers useful?
+  reactions: []
+- issue_index: 36
+  index: 40
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-03-22T01:19:08Z'
+  updated: '2022-03-22T01:19:08Z'
+  content: '@noughtmare maybe you can chime in on behalf of `traceEvent` users?'
+  reactions: []
+- issue_index: 36
+  index: 41
+  comment_type: comment
+  poster_id: 2665074
+  poster_name: noughtmare
+  poster_email: ''
+  created: '2022-03-22T12:08:40Z'
+  updated: '2022-03-22T12:08:40Z'
+  content: "I think `traceEvent` can be used in much the same way as `trace` it might even be superior, because you can turn it off without recompiling and you get timestamps. So I see no reason not to have consistency between `trace` and `traceEvent`.\r\n\r\nHowever, I think it is fine to drop the `traceEvent` variants, because they are not used as much and `traceEvent` already doesn't have all the variants that the normal `trace` has. Also, I think that `traceEvent` is usually used in more specific ways, like `traceEventIO \"START <eventName>\"` and `traceEventIO \"STOP <eventName>\"` see [the instrumentation section of this blog post](https://www.well-typed.com/blog/2014/02/ghc-events-analyze).\r\n\r\nAt least don't let that block this proposal. If people want consistency between `trace` and `traceEvent` then that can still be requested via another CLC proposal later. "
+  reactions: []
+- issue_index: 36
+  index: 42
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-03-22T21:04:07Z'
+  updated: '2022-03-22T21:04:07Z'
+  content: "All right, let's have a vote as is. Dear CLC members, please vote on https://gitlab.haskell.org/ghc/ghc/-/merge_requests/7729/diffs, which adds `traceWith`, `traceShowWith` and `traceEventWith`. CC @cigsender @tomjaguarpaw @emilypi @cgibbard @chessai \r\n\r\n----\r\n\r\n+1 from me."
+  reactions: []
+- issue_index: 36
+  index: 43
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2022-03-22T21:16:13Z'
+  updated: '2022-03-22T21:16:13Z'
+  content: "+1\r\n\r\n---\r\n\r\n> `traceWithShow` and `traceEvent`\r\n\r\nI think you mean `traceShowWith` and `traceEventWith`"
+  reactions: []
+- issue_index: 36
+  index: 44
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-03-22T22:02:49Z'
+  updated: '2022-03-22T22:02:49Z'
+  content: Thanks @tomjaguarpaw, updated.
+  reactions: []

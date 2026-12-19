@@ -1,0 +1,310 @@
+- issue_index: 336
+  index: 1
+  comment_type: comment
+  poster_id: 387658
+  poster_name: arybczak
+  poster_email: ''
+  created: '2025-06-12T20:47:54Z'
+  updated: '2025-06-12T20:47:54Z'
+  content: 'Inclusion of these functions in `base` would be nice, but be aware that `nubOrd` from `Data.List.Extra` seems to be at least twice as slow (sometimes more, depends on the input data) than `Data.Set.toList . Data.Set.fromList` for some reason (I benchmarked it recently since I was wondering what the difference is).
+
+
+    Considering that `containers` is a boot library and comes with GHC anyway, I''d rather have just one version there that doesn''t compromise on performance.'
+  reactions: []
+- issue_index: 336
+  index: 2
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2025-06-12T21:18:51Z'
+  updated: '2025-06-12T21:18:51Z'
+  content: Is there anything we can do to make the current place less obscure? We could certainly add `NonEmpty` variants. @arybczak , the implementation in `Data.List.Extra` is fairly similar to the one in `Data.Containers.ListUtils`, though I haven't compared their code or performance in detail. Both of them are lazy, however, unlike your one-liner double conversion, so they're not really comparable to it.
+  reactions: []
+- issue_index: 336
+  index: 3
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2025-06-12T21:38:02Z'
+  updated: '2025-06-12T21:38:02Z'
+  content: '> Both of them are lazy, however, unlike your one-liner double conversion, so they''re not really comparable to it.
+
+
+    Also `Data.Set.toList . Data.Set.fromList` retains less information, losing the order of elements: `nub [3,2,1,1] = [3,2,1]`, not `[1, 2, 3]`.'
+  reactions: []
+- issue_index: 336
+  index: 4
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2025-06-12T21:55:44Z'
+  updated: '2025-06-12T21:55:44Z'
+  content: "> be aware that `nubOrd` from `Data.List.Extra` seems to be at least twice as slow (sometimes more, depends on the input data) than `Data.Set.toList . Data.Set.fromList` for some reason (I benchmarked it recently since I was wondering what the difference is).\n\nThe difference is likely caused by `extra` not forcing the argument in [`memberRB`](https://hackage.haskell.org/package/extra-1.8/docs/src/Data.List.Extra.html#memberRB). I whipped up a quick benchmark in which a home-grown `nubOrd` is roughly on par with `containers`, while `extra` is indeed thrice slower:\n\n```\n$ ./NubOrd.hs\nAll\n  containers: OK\n    13.5 μs ± 859 ns\n  myNubOrd:   OK\n    15.4 μs ± 1.1 μs\n  extra:      OK\n    42.5 μs ± 3.6 μs\n```\n\n<details>\n<summary>Benchmark code</summary>\n\n```haskell\n\n#!/usr/bin/env cabal\n{- cabal:\nbuild-depends: base, containers, extra, random, tasty-bench\n-}\n{-# LANGUAGE BangPatterns #-}\n{-# LANGUAGE LambdaCase #-}\n\nimport qualified Data.Containers.ListUtils as Containers\nimport qualified Data.List.Extra as Extra\nimport System.Random\nimport Test.Tasty.Bench\n\nmain :: IO ()\nmain = defaultMain\n  [ benchIt \"containers\" Containers.nubOrd\n  , benchIt \"myNubOrd\" myNubOrd\n  , benchIt \"extra\" Extra.nubOrd\n  ]\n\nrandomList :: [Int]\nrandomList = fst $ uniformListR 500 (1, 100) (mkStdGen 42)\n\nbenchIt :: String -> ([Int] -> [Int]) -> Benchmark\nbenchIt name func = bench name $ nf func randomList\n\nmyNubOrd :: Ord a => [a] -> [a]\nmyNubOrd xs = foldr\n  (\\x acc seen -> if setMember x seen then acc seen else x : acc (setInsert x seen))\n  (const [])\n  xs\n  setEmpty\n\n-------------------------------------------------------------------------------\n\ndata Color = Red | Black\n\ndata Set a = Node !Color !(Set a) !a !(Set a) | Empty\n\nsetEmpty :: Set a\nsetEmpty = Empty\n\nsetMember :: Ord a => a -> Set a -> Bool\nsetMember = member'\n  where\n    member' !x = go\n      where\n        go = \\case\n          Empty -> False\n          Node _ left center right -> case compare x center of\n            LT -> go left\n            EQ -> True\n            GT -> go right\n\nsetInsert :: Ord a => a -> Set a -> Set a\nsetInsert = insert'\n  where\n    insert' !x = blacken . go\n      where\n        go = \\case\n          Empty -> Node Red Empty x Empty\n          Node color left center right -> case compare x center of\n            LT -> balance color (go left) center right\n            EQ -> Node color left center right\n            GT -> balance color left center (go right)\n\n    blacken = \\case\n      Empty -> Empty\n      Node _ left center right -> Node Black left center right\n\nbalance :: Color -> Set a -> a -> Set a -> Set a\nbalance Black (Node Red (Node Red a b c) d e) f g =\n  Node Red (Node Black a b c) d (Node Black e f g)\nbalance Black (Node Red a b (Node Red c d e)) f g =\n  Node Red (Node Black a b c) d (Node Black e f g)\nbalance Black a b (Node Red (Node Red c d e) f g) =\n  Node Red (Node Black a b c) d (Node Black e f g)\nbalance Black a b (Node Red c d (Node Red e f g)) =\n  Node Red (Node Black a b c) d (Node Black e f g)\nbalance color left center right =\n  Node color left center right\n```\n</details>\n\nAnother issue with `containers` is that it provides for [`nubOrdOn :: Ord b => (a -> b) -> [a] -> [a] `](https://hackage-content.haskell.org/package/containers-0.8/docs/Data-Containers-ListUtils.html#v:nubOrdOn), but cannot be used to build `nubOrdBy :: (a -> a -> Ordering) -> [a] -> [a]`, which would be a natural counterpart to existing [`nubBy :: (a -> a -> Bool) -> [a] -> [a]`](https://hackage.haskell.org/package/base-4.21.0.0/docs/Data-List.html#v:nubBy)."
+  reactions: []
+- issue_index: 336
+  index: 5
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2025-06-12T22:10:36Z'
+  updated: '2025-06-12T22:10:36Z'
+  content: 'To clarify, `nubOrdBy :: (a -> a -> Ordering) -> [a] -> [a]` cannot be built using anything using `Ord` instance, as there is no (safe) way to lift `a -> a -> Ordering` to act as an `Ord` instance. And unsafe ways will most likely be slower, as specialization could not kick. Usual inlining could be blocked by the unsafe trickery. So TL;DR, a special-purpose `Set` is required.
+
+
+    EDIT: OTOH, I don''t remember ever really wanting that. `nubOrdOn` by a field of a record is handy, but `nubOrdBy` doesn''t feel to be as useful.'
+  reactions: []
+- issue_index: 336
+  index: 6
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2025-06-12T22:23:55Z'
+  updated: '2025-06-12T22:23:55Z'
+  content: "FYI: `containers` provides `nubOrdOn` but not `nubOrdBy` for several (related) reasons. \n\nEdit: @phadej jumped in and said some of these same things while I drafted this comment.\n\n1. If `nubOrdBy` is passed a function that doesn't correspond to a total order on some partition of elements of the type, then the results will generally be unpredictable nonsense. This is just as true for red-black trees as for weight-balanced trees. There's some history of people \"abusing\" `By` variants in `Data.List` to get particular effects, but that sort of stuff will go very wrong in any balanced tree context. Restricting the `containers` API to `On` variants forces users to declare their orderings reasonable through the class system.\n2. `Ord`-based `insert` and `member` specialize nicely in GHC. Things can get messier with user-passed functions. We certainly don't want to have to write both.\n3. `By` variants of `nub` can't be implemented using `On` variants (without `reflection`), but `On` variants *shouldn't* be implemented using `By` variants! If the passed function is expensive, then it's generally best to avoid recalculating it. Also, if the passed function is something like a projection from a product, storing the results holds less garbage than storing the arguments. \n4. I haven't *yet* had anyone complain about trouble using the existing functions in a real application. My conjecture is that most real uses of `By` can be written just as easily with `On`, and that most of the rest are in complex enough code to justify a custom `Ord` instance to allow the use of `On`."
+  reactions: []
+- issue_index: 336
+  index: 7
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-07-02T12:59:14Z'
+  updated: '2025-07-02T12:59:14Z'
+  content: '@Bodigrim just to double check: do you want to move forward with the proposal as-is?'
+  reactions: []
+- issue_index: 336
+  index: 8
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2025-07-03T23:35:28Z'
+  updated: '2025-07-03T23:35:28Z'
+  content: "I am personally happy with the proposal as it stands, but I'm prepared to make some amends if CLC members appear to feel strongly about them. \n\n----\n\nThe *nub* of the proposal is to get `nubOrd` into `Data.List` / `Data.List.NonEmpty`, providing an alternative to its evil twin [`nub`](https://hackage.haskell.org/package/base-4.21.0.0/docs/Data-List.html#v:nub). As presented above, a reasonable argument can be made against such addition to avoid code duplication and in support of pointing people to `containers:Data.Containers.ListUtils.nubOrd` forever.\n \nI personally strongly believe that nothing short of adding `nubOrd` to `base` will be good enough, because it should not be harder to do a right thing than to do a wrong thing. Even if it's just a tad bit harder (as in adding a dependency, importing a module - but most importantly knowing and remembering about it!), we are doing ourselves a disservice. \n\nIt would help me to know whether CLC members are supportive of the plan in general. If yes, I'll prepare an MR to facilitate discussion of finer points."
+  reactions: []
+- issue_index: 336
+  index: 9
+  comment_type: comment
+  poster_id: 2632
+  poster_name: tek
+  poster_email: ''
+  created: '2025-07-04T08:41:27Z'
+  updated: '2025-07-04T08:41:27Z'
+  content: This would also present an opportunity to improve accessibility by giving the new function its obvious name, `unique`.
+  reactions:
+  - user_id: 8667384
+    user_name: googleson78
+    content: '+1'
+- issue_index: 336
+  index: 10
+  comment_type: comment
+  poster_id: 2665074
+  poster_name: noughtmare
+  poster_email: ''
+  created: '2025-07-04T09:13:06Z'
+  updated: '2025-07-04T09:13:06Z'
+  content: "By providing `nubOrd` in base we would indeed encourage more efficient code, but I think many uses of `nub` also suffer from too coarse grained typing. Using lists implies that the ordering of the elements matters, but I think this is often not the case and users would be better served by using a proper `Set` type. \n\nIf we are going to implement a basic `Set` anyway, why not expose it?\n\nOf course we don't want to create two competing `Set` implementations (base and containers), but couldn't we move some minimal subset of the `Set` in containers to base and have containers use the same data type (which we then expose through a stable unsafe interface from base)? \n\nWe could start simple with a module like `Data.Set.Core` exposing only `Set, member, insert` (which are required for `nubOrd`) and `Data.Set.Core.Unsafe` exposing the constructors of the `Set` data type for use in the containers package.\n\nThe only disadvantage I see is that this will require a bit more than 50 lines of code, but the advantage of users being able to write more precise types seems worth it to me.\n\nEdit: I forgot about typeclass instances, which would need to be orphans in the containers package. That's not ideal, but also probably not a dealbreaker for me."
+  reactions:
+  - user_id: 8667384
+    user_name: googleson78
+    content: '+1'
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+- issue_index: 336
+  index: 11
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2025-07-04T11:07:37Z'
+  updated: '2025-07-04T11:07:37Z'
+  content: 'I think this would lead to quite a bit of breakage, and I don''t like the idea of adding stuff that should belong in `containers` into `base`. I think its not good to have the scope of `base` grow, since the bigger the interface of `base`, the more users will suffer from breaking changes.
+
+
+    On the other hand, this is such a prominent performance pitfall that it would be good to have an easily accessible better alternative (even if it isn''t as performant as `containers`).
+
+
+    So, I''m weakly positive on this change at the moment.'
+  reactions: []
+- issue_index: 336
+  index: 12
+  comment_type: comment
+  poster_id: 13716304
+  poster_name: meooow25
+  poster_email: ''
+  created: '2025-07-04T19:42:12Z'
+  updated: '2025-07-04T19:42:12Z'
+  content: '> Of course we don''t want to create two competing `Set` implementations (base and containers), but couldn''t we move some minimal subset of the `Set` in containers to base and have containers use the same data type (which we then expose through a stable unsafe interface from base)?
+
+    >
+
+    > We could start simple with a module like `Data.Set.Core` exposing only `Set, member, insert` (which are required for `nubOrd`) and `Data.Set.Core.Unsafe` exposing the constructors of the `Set` data type for use in the containers package.
+
+
+    As a `containers` maintainer I don''t like the idea, because it would make it so much more difficult to change the internal representation, e.g. https://github.com/haskell/containers/issues/1073.
+
+
+    There is no single best way to implement a `Set`, and `nubOrd` can use its own red-black tree as an implementation detail if that''s what''s suitable there.
+
+
+    > By providing `nubOrd` in base we would indeed encourage more efficient code, but I think many uses of `nub` also suffer from too coarse grained typing. Using lists implies that the ordering of the elements matters, but I think this is often not the case and users would be better served by using a proper `Set` type.
+
+
+    This is a good point, we wouldn''t want users to use `nubOrd` on a list when they should really use a `Set`. I expect documentation on `nubOrd` (if it''s added) can help by pointing to `Set` to let the user know their options.'
+  reactions:
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+  - user_id: 1893117
+    user_name: treeowl
+    content: '+1'
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: '+1'
+  - user_id: 7310112
+    user_name: parsonsmatt
+    content: '+1'
+- issue_index: 336
+  index: 13
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2025-07-04T19:51:21Z'
+  updated: '2025-07-04T19:51:21Z'
+  content: As a containers maintainer, I would like to understand what makes depending on containers inaccessible. It's a GHC boot package, so the only packages that can't use it are certain other GHC boot packages. Normal users won't even have to download and install an extra package, because it comes with their GHC distribution.
+  reactions:
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: '+1'
+- issue_index: 336
+  index: 14
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-07-21T10:25:27Z'
+  updated: '2025-07-21T10:25:27Z'
+  content: 'I''m having a hard time deciphering where we stand.
+
+
+    * containers only has [nubOrd](https://hackage-content.haskell.org/package/containers-0.8/docs/Data-Containers-ListUtils.html#v:nubOrd) and [nubOrdOn](https://hackage-content.haskell.org/package/containers-0.8/docs/Data-Containers-ListUtils.html#v:nubOrdOn) for Lists
+
+    * the proposer wants `nubOrd` and `nubOrdBy` for Lists and NonEmpty
+
+    * container maintainers [indicated](https://github.com/haskell/core-libraries-committee/issues/336#issuecomment-2968318206) they do not want `nubOrdBy`
+
+
+    So from what I see containers will not implement this proposal. And the proposer said he wants to move forward as-is.
+
+
+    Unless there''s sudden agreement between the proposer and containers maintainers, I think there''s no other way than proceeding with an MR and moving to a vote.'
+  reactions: []
+- issue_index: 336
+  index: 15
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2025-07-21T12:16:28Z'
+  updated: '2025-07-21T12:16:28Z'
+  content: I for one would be happy to have `nubOrd` and `nubOrdOn` for `NonEmpty` in `containers` as well. I'm fairly negative about adding `nubOrdBy` to either `containers` or `base`. People who want to cheat it in can do so by combining `containers` with `reflection`.
+  reactions: []
+- issue_index: 336
+  index: 16
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2025-07-21T18:42:54Z'
+  updated: '2025-07-21T18:42:54Z'
+  content: "More concretely, one could write something like this (untested)\n\n```haskell\n{-# LANGUAGE FlexibleContexts, ScopedTypeVariables, MultiParamTypeClasses, TypeApplications #-}\nimport Data.Reflection\nimport Data.Containers.ListUtils\nimport Data.Proxy\nimport Data.Coerce\n\nnewtype O s a = O a\n\ninstance Reifies s (a -> a -> Bool) => Eq (O s a) where\n  a == b = a <= b && b <= a\n\ninstance Reifies s (a -> a -> Bool) => Ord (O s a) where\n  (<=) = coerce (reflect (Proxy @s))\n\nnubOrdBy :: (a -> a -> Bool) -> [a] -> [a]\nnubOrdBy le = reify le (\\(_ :: Proxy s) -> nubOrdOn (O @s))\n```"
+  reactions: []
+- issue_index: 336
+  index: 17
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2025-07-21T23:53:58Z'
+  updated: '2025-07-21T23:53:58Z'
+  content: "As elaborated in https://github.com/haskell/core-libraries-committee/issues/336#issuecomment-3033944157, I think that the main point of contention is whether we add `nubOrd` to `base` at all or say that `containers:Data.Containers.ListUtils.nubOrd` is accessible enough. The discussion of `nubOrdBy` vs `nubOrdOn` is of secondary importance.\n\nI don't mean to say that `containers` (or any other package) is particularly inaccessible. But I believe that `Data.List` should provide a coherent API without forcing us all the time to pick that one helper from `containers`, another one from [`extra`](https://hackage-content.haskell.org/package/extra-1.8/docs/Data-List-Extra.html), and one more from [`MissingH`](https://hackage-content.haskell.org/package/MissingH-1.6.0.2/docs/Data-List-Utils.html), etc. On the other hand, I'm not arguing to pull all possible functions for lists into `Data.List`; where to draw a line is indeed a matter of taste and people may disagree. \n\nIf the proposal gets accepted, every time a user types `nub` in their editor, HLS autocompletion will readily suggest `nubOrd` as an option. This is a solid footgun mitigation, worlds apart from \"users are expected to know upfront, remember at the moment and care about it enough that they drop everything they were doing, jump to the top, add an import of `containers:Data.Containers.ListUtils`, go back and replace `nub` with `nubOrd`\", but I accept that opinions may vary.\n\n----\n\nI'll prepare an MR to facilitate further discussion later this week."
+  reactions:
+  - user_id: 13716304
+    user_name: meooow25
+    content: '+1'
+- issue_index: 336
+  index: 18
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2025-07-22T20:56:03Z'
+  updated: '2025-07-22T20:56:03Z'
+  content: '> I think this would lead to quite a bit of breakage
+
+
+    I ran `clc-stackage`, the only breakage is a name clash in `extra` (which is expected).'
+  reactions: []
+- issue_index: 336
+  index: 19
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-08-17T09:41:58Z'
+  updated: '2025-08-17T09:41:58Z'
+  content: '@Bodigrim I think a proper MR is the only thing keeping us from voting then.'
+  reactions: []
+- issue_index: 336
+  index: 20
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2025-08-20T23:43:45Z'
+  updated: '2025-08-20T23:43:45Z'
+  content: Sorry, there are few bits and pieces which I'd like to benchmark before presenting the MR to the committee, but I'm thinly stretched. I hope to get back to it in September.
+  reactions: []
+- issue_index: 336
+  index: 21
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2025-11-19T22:35:42Z'
+  updated: '2025-11-19T22:35:42Z'
+  content: "The MR is at https://gitlab.haskell.org/ghc/ghc/-/merge_requests/14535. \n\nI benchmarked the performance of the proposed `nubOrd` in `base` vs. `nubOrd` in `containers` vs. `nubOrd` in `extra` for lists of different length (from 10 to 10000), variability (from 10 to 1000 distinct elements) and structure (random, ascending sublists, descending sublists). The complete benchmark can be found at https://gist.github.com/Bodigrim/ffd5aa501738d69483f8e0514537c880.\n\nThe results are that the proposed implementation is on par or even marginally faster than the one in `containers` and consistently 2x-3x faster than the one in `extra`:\n\n```\nAll\n  10 numbers from 1 to 10\n    random\n      extra:      OK\n        508  ns ±  18 ns\n      containers: OK\n        295  ns ± 7.6 ns\n      base:       OK\n        262  ns ± 6.5 ns\n    ascending\n      extra:      OK\n        798  ns ±  26 ns\n      containers: OK\n        451  ns ±  13 ns\n      base:       OK\n        402  ns ±  14 ns\n    descending\n      extra:      OK\n        770  ns ±  26 ns\n      containers: OK\n        428  ns ±  13 ns\n      base:       OK\n        380  ns ±  14 ns\n  30 numbers from 1 to 10\n    random\n      extra:      OK\n        1.36 μs ±  52 ns\n      containers: OK\n        685  ns ±  26 ns\n      base:       OK\n        602  ns ±  15 ns\n    ascending\n      extra:      OK\n        1.50 μs ±  55 ns\n      containers: OK\n        688  ns ±  17 ns\n      base:       OK\n        643  ns ±  13 ns\n    descending\n      extra:      OK\n        1.49 μs ±  52 ns\n      containers: OK\n        672  ns ±  14 ns\n      base:       OK\n        623  ns ±  15 ns\n  100 numbers from 1 to 10\n    random\n      extra:      OK\n        3.61 μs ± 139 ns\n      containers: OK\n        1.23 μs ±  26 ns\n      base:       OK\n        1.19 μs ±  27 ns\n    ascending\n      extra:      OK\n        3.56 μs ± 111 ns\n      containers: OK\n        1.22 μs ±  28 ns\n      base:       OK\n        1.22 μs ±  26 ns\n    descending\n      extra:      OK\n        3.64 μs ± 108 ns\n      containers: OK\n        1.19 μs ±  30 ns\n      base:       OK\n        1.22 μs ±  26 ns\n  100 numbers from 1 to 100\n    random\n      extra:      OK\n        10.8 μs ± 422 ns\n      containers: OK\n        5.26 μs ±  65 ns\n      base:       OK\n        4.46 μs ± 108 ns\n    ascending\n      extra:      OK\n        22.2 μs ± 821 ns\n      containers: OK\n        9.42 μs ± 209 ns\n      base:       OK\n        7.00 μs ± 238 ns\n    descending\n      extra:      OK\n        20.6 μs ± 413 ns\n      containers: OK\n        8.38 μs ± 227 ns\n      base:       OK\n        6.79 μs ± 207 ns\n  300 numbers from 1 to 100\n    random\n      extra:      OK\n        27.6 μs ± 1.1 μs\n      containers: OK\n        10.5 μs ± 261 ns\n      base:       OK\n        9.40 μs ± 206 ns\n    ascending\n      extra:      OK\n        33.2 μs ± 837 ns\n      containers: OK\n        12.2 μs ± 146 ns\n      base:       OK\n        9.64 μs ± 208 ns\n    descending\n      extra:      OK\n        31.7 μs ± 1.1 μs\n      containers: OK\n        11.0 μs ± 422 ns\n      base:       OK\n        9.38 μs ± 230 ns\n  1000 numbers from 1 to 100\n    random\n      extra:      OK\n        84.2 μs ± 2.0 μs\n      containers: OK\n        20.7 μs ± 755 ns\n      base:       OK\n        19.7 μs ± 656 ns\n    ascending\n      extra:      OK\n        70.3 μs ± 1.7 μs\n      containers: OK\n        20.6 μs ± 417 ns\n      base:       OK\n        18.5 μs ± 462 ns\n    descending\n      extra:      OK\n        69.8 μs ± 2.3 μs\n      containers: OK\n        19.1 μs ± 435 ns\n      base:       OK\n        17.9 μs ± 416 ns\n  1000 numbers from 1 to 1000\n    random\n      extra:      OK\n        251  μs ± 6.7 μs\n      containers: OK\n        114  μs ± 3.8 μs\n      base:       OK\n        82.9 μs ± 1.6 μs\n    ascending\n      extra:      OK\n        388  μs ±  13 μs\n      containers: OK\n        162  μs ± 3.6 μs\n      base:       OK\n        161  μs ± 3.8 μs\n    descending\n      extra:      OK\n        370  μs ± 8.3 μs\n      containers: OK\n        150  μs ± 3.5 μs\n      base:       OK\n        151  μs ± 4.5 μs\n  3000 numbers from 1 to 1000\n    random\n      extra:      OK\n        650  μs ±  14 μs\n      containers: OK\n        344  μs ± 8.4 μs\n      base:       OK\n        307  μs ± 7.8 μs\n    ascending\n      extra:      OK\n        618  μs ±  17 μs\n      containers: OK\n        225  μs ± 7.8 μs\n      base:       OK\n        237  μs ± 8.2 μs\n    descending\n      extra:      OK\n        599  μs ±  14 μs\n      containers: OK\n        220  μs ± 1.9 μs\n      base:       OK\n        231  μs ± 3.2 μs\n  10000 numbers from 1 to 1000\n    random\n      extra:      OK\n        1.62 ms ±  60 μs\n      containers: OK\n        858  μs ±  32 μs\n      base:       OK\n        814  μs ±  15 μs\n    ascending\n      extra:      OK\n        1.38 ms ±  33 μs\n      containers: OK\n        421  μs ± 8.3 μs\n      base:       OK\n        433  μs ± 2.9 μs\n    descending\n      extra:      OK\n        1.39 ms ±  40 μs\n      containers: OK\n        466  μs ±  16 μs\n      base:       OK\n        443  μs ±  16 μs\n```"
+  reactions:
+  - user_id: 3134804
+    user_name: velveteer
+    content: heart
+- issue_index: 336
+  index: 22
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2025-11-19T22:50:00Z'
+  updated: '2025-11-19T22:50:00Z'
+  content: I've updated the top post; I think this is ready for a committee vote.
+  reactions: []
+- issue_index: 336
+  index: 23
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-11-20T09:27:52Z'
+  updated: '2025-11-20T09:27:52Z'
+  content: "This has been sitting for enough of time and the MR is rather straightforward.\n\nDear CLC members, let's vote on the proposal of adding `[ \"Data.List.nubOrd\", \"Data.List.nubOrdBy\", \"Data.List.NonEmpty.nubOrd\", \"Data.List.NonEmpty.nubOrdBy\"]` to base.\nThere are performance metrics in the previous comment and the MR is here: https://gitlab.haskell.org/ghc/ghc/-/merge_requests/14535\n\n@angerman @parsonsmatt @velveteer @TeofilC @Daniel-Diaz @ChickenProp @noughtmare @mpscholten @doyougnu \n\n----\n\n+1 from me"
+  reactions: []

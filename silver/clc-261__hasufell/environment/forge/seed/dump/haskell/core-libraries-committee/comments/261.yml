@@ -1,0 +1,200 @@
+- issue_index: 261
+  index: 1
+  comment_type: comment
+  poster_id: 1153317
+  poster_name: adamgundry
+  poster_email: ''
+  created: '2024-03-13T08:01:44Z'
+  updated: '2024-03-13T08:01:44Z'
+  content: "I don't think \"Terminated with exception\" makes sense in `displayException`, because it may be called in other contexts. By all means let's add the type information to `displayException` though. (And perhaps \"exception type\" is better than \"name\" because it isn't clear that \"name\" refers to a type name rather than e.g. a data constructor name.)\r\n\r\nWe could add \"terminated with exception\" to the start of the message printed by the default handler, before the exception gets rendered at all, but am I right in thinking that even the default uncaught exception handler won't be followed by termination if the exception occurred on a non-main thread?\r\n"
+  reactions: []
+- issue_index: 261
+  index: 2
+  comment_type: comment
+  poster_id: 2856188
+  poster_name: tbidne
+  poster_email: ''
+  created: '2024-03-13T09:49:55Z'
+  updated: '2024-03-13T09:49:55Z'
+  content: "@adamgundry  \r\n\r\n> I don't think \"Terminated with exception\" makes sense in `displayException`, because it may be called in other contexts. By all means let's add the type information to `displayException` though. (And perhaps \"exception type\" is better than \"name\" because it isn't clear that \"name\" refers to a type name rather than e.g. a data constructor name.)\r\n\r\nGood point.\r\n\r\n> We could add \"terminated with exception\" to the start of the message printed by the default handler, before the exception gets rendered at all, but am I right in thinking that even the default uncaught exception handler won't be followed by termination if the exception occurred on a non-main thread?\r\n\r\nAh good catch, you are right. The following program:\r\n\r\n```haskell\r\nmain :: IO ()\r\nmain = do\r\n  putStrLn \"main: before fork\"\r\n  _ <- forkIO throwEx\r\n  putStrLn \"main: after fork\"\r\n\r\n  threadDelay 1_000_000\r\n  putStrLn \"after delay\"\r\n  where\r\n    throwEx = do\r\n      putStrLn \"in throwEx\"\r\n      throwIO $\r\n        IOError\r\n          { ioe_handle = Nothing,\r\n            ioe_type = OtherError,\r\n            ioe_location = \"throwEx\",\r\n            ioe_description = \"Some error\",\r\n            ioe_errno = Nothing,\r\n            ioe_filename = Nothing\r\n          }\r\n```\r\n\r\nprints:\r\n\r\n```\r\nλ. ./Main\r\nmain: before fork\r\nmain: after fork\r\nin throwEx\r\nMain: Terminated with exception:\r\n\r\nthrowEx: failed (Some error)\r\n\r\nPackage: ghc-internal\r\nModule: GHC.Internal.IO.Exception\r\nType: IOException\r\n\r\nHasCallStack backtrace:\r\n  collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:92:13 in ghc-internal:GHC.Internal.Exception\r\n  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/IO.hs:260:11 in ghc-internal:GHC.Internal.IO\r\n  throwIO, called at Main.hs:44:7 in main:Main\r\n\r\n\r\nafter delay\r\n\r\n```\r\n\r\nSo probably \"Termination\" is not a good idea. Perhaps a header like `Uncaught exception:`, if the consensus is that some header is helpful."
+  reactions: []
+- issue_index: 261
+  index: 3
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2024-03-13T12:16:12Z'
+  updated: '2024-03-13T12:16:12Z'
+  content: "I agree that \"Uncaught exception\" has a nicer ring to it, though an \"uncaught\" exception is one that, by definition, terminates the program, no?\r\n\r\nIn any case I view this as a positive change. I personally would prefer the name of the exception to be printed before the backtraces, as I find they can sometimes get quite long!"
+  reactions: []
+- issue_index: 261
+  index: 4
+  comment_type: comment
+  poster_id: 2856188
+  poster_name: tbidne
+  poster_email: ''
+  created: '2024-03-14T00:37:27Z'
+  updated: '2024-03-14T00:37:27Z'
+  content: "> I agree that \"Uncaught exception\" has a nicer ring to it, though an \"uncaught\" exception is one that, by definition, terminates the program, no?\r\n\r\nI think it is debatable (directly uncaught by the user vs. the rts), but you raise a good point that this could run up against reasonable intuition. Anticipating all use-cases is tricky!\r\n\r\nI agree that moving the type metadata before the stacktraces is the most important part of this change.\r\n\r\nAs to a potential header in the handler, maybe the least likely to confuse is simply `Exception:`. This addresses the original comment that the message should mention the word `Exception` somewhere, which is not otherwise guaranteed unless it shows up in the name of the type or message. The Java example that lists the thread is interesting, and we could do something similar here:\r\n\r\n```haskell\r\ntid <- myThreadId\r\nlet msg = \"Exception in thread: \" ++ show (fromThreadId tid) ++ \"\\n\\n\" ++ exMsg\r\n```\r\n\r\n```\r\nλ. ./Main\r\nMain: Exception in thread: 1\r\n\r\nthread blocked indefinitely in an MVar operation\r\n\r\nPackage: ghc-internal\r\nModule: GHC.Internal.IO.Exception\r\nType: BlockedIndefinitelyOnMVar\r\n\r\nHasCallStack backtrace:\r\n  collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:92:13 in ghc-internal:GHC.Internal.Exception\r\n  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/IO.hs:260:11 in ghc-internal:GHC.Internal.IO\r\n  throwIO, called at Main.hs:37:9 in main:Main\r\n\r\n\r\n\r\n```\r\n\r\nBut I don't know how useful that is."
+  reactions: []
+- issue_index: 261
+  index: 5
+  comment_type: comment
+  poster_id: 1153317
+  poster_name: adamgundry
+  poster_email: ''
+  created: '2024-03-14T07:59:21Z'
+  updated: '2024-03-14T07:59:21Z'
+  content: Adding the thread ID is an interesting idea, it's potentially useful if one can correlate it with the eventlog or other debugging information. What about using `threadLabel` to retrieve and display the thread's label, if there is one? I don't know how widely used `labelThread` is, but printing it in the uncaught exception handler could be motivation to use it.
+  reactions: []
+- issue_index: 261
+  index: 6
+  comment_type: comment
+  poster_id: 7310112
+  poster_name: parsonsmatt
+  poster_email: ''
+  created: '2024-03-14T14:16:36Z'
+  updated: '2024-03-14T14:16:36Z'
+  content: 'Would we want a stack of `ThreadId`? Consider async exceptions: thrown in one thread, received in another, and potentially bubbling up to `main` via `async` and `link`.'
+  reactions: []
+- issue_index: 261
+  index: 7
+  comment_type: comment
+  poster_id: 2856188
+  poster_name: tbidne
+  poster_email: ''
+  created: '2024-03-15T00:12:08Z'
+  updated: '2024-03-15T00:12:08Z'
+  content: "> Adding the thread ID is an interesting idea, it's potentially useful if one can correlate it with the eventlog or other debugging information. What about using `threadLabel` to retrieve and display the thread's label, if there is one? I don't know how widely used `labelThread` is, but printing it in the uncaught exception handler could be motivation to use it.\r\n\r\nNeat, I didn't know about labels. With something like:\r\n\r\n```haskell\r\nmyThreadIdAndLabel :: IO String\r\nmyThreadIdAndLabel = do\r\n  tid <- myThreadId\r\n  mLabel <- threadLabel tid\r\n    `catchAny` \\_ -> pure (Just \"<error retrieving thread label>\")\r\n\r\n  let idMsg = \"id: \" ++ showThreadId tid\r\n\r\n  pure $ case mLabel of\r\n    Nothing -> idMsg\r\n    Just label -> idMsg ++ \", label: \" ++ label\r\n```\r\n\r\nWe can have `Exception in thread with id: ThreadId 1` or `Exception in thread id: ThreadId 1, label: main`.\r\n\r\nThe latter requires adding lines like `flip labelThread \"main\" =<< myThreadId`, but it's definitely worth it to me to possibly get a better error message.\r\n\r\n> Would we want a stack of `ThreadId`? Consider async exceptions: thrown in one thread, received in another, and potentially bubbling up to `main` via `async` and `link`.\r\n\r\nInteresting idea, though I worry about complexity. Do you have an idea for implementation?\r\n\r\nAlso, I opened a [draft MR](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/12242) to make discussion easier."
+  reactions: []
+- issue_index: 261
+  index: 8
+  comment_type: comment
+  poster_id: 2856188
+  poster_name: tbidne
+  poster_email: ''
+  created: '2024-03-15T04:17:31Z'
+  updated: '2024-03-15T04:17:31Z'
+  content: "I've stumbled upon one downside of the thread ids: non-determinism. 1 of the 130 affected GHC tests failed on CI since it received a different thread id (7) than my local machine (8). On the one hand, that ratio isn't bad, and I think the trade-off is worth it. But this could definitely annoy someone.\r\n\r\nA possible mitigation could be to ignore the id when the label exists."
+  reactions: []
+- issue_index: 261
+  index: 9
+  comment_type: comment
+  poster_id: 1153317
+  poster_name: adamgundry
+  poster_email: ''
+  created: '2024-03-18T09:14:22Z'
+  updated: '2024-03-18T09:14:22Z'
+  content: "Good point about non-determinism. That suggests not adding the thread IDs to the message printed by default IMHO. \r\n\r\nhttps://github.com/haskell/core-libraries-committee/issues/261#issuecomment-1997563277 is a good point. It does seem that \"Exception in thread with id: ThreadId 1\" may be misleading if the exception occurred in a different thread and was subsequently re-thrown. What about making the thread ID or label into an exception annotation (like a very poor-resolution backtrace)? That would mean capturing it when backtraces are collected, in the thread on which it occurs, rather than in the top-level handler. (Perhaps we might worry that an exception could keep a ThreadId and hence a thread alive when it would otherwise by GCd, though.)"
+  reactions: []
+- issue_index: 261
+  index: 10
+  comment_type: comment
+  poster_id: 2856188
+  poster_name: tbidne
+  poster_email: ''
+  created: '2024-03-28T04:29:21Z'
+  updated: '2024-03-28T04:29:21Z'
+  content: "Okay, I have been convinced that mentioning threads by default is a bad idea.\r\n\r\nThe annotation idea is interesting. I presume this would involve adding a new instance to `ExceptionAnnotation`. This is worth exploring, but for now I'd like to table it in this PR, since it is independent of the main thrust of this proposal (move type metadata from handler to `SomeException`), and could possibly be investigated in some library outside of `base` (e.g. `ghc-experimental` or something bespoke).\r\n\r\nIn light of that, this PR contains two changes:\r\n\r\n1. Move type metadata from default handler to `SomeException`'s `displayException`. IMO the resultant output is clearer, and it means people will still receive type info even if they override the handler.\r\n2. Add `Exception:` header message to default handler. This isn't as interesting as originally envisioned, but the comments in https://github.com/haskell/core-libraries-committee/issues/261#issuecomment-1993767358 and https://github.com/haskell/core-libraries-committee/issues/261#issuecomment-1994251331 do a good job of showing that coming up with anything more precise (yet not misleading!) is hard. Unless anyone (@michaelpj?) has a better idea here, I'm fine with it as-is.\r\n\r\nThe [MR](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/12242), then, is up-to-date. The test updates give a good idea of what it looks like."
+  reactions: []
+- issue_index: 261
+  index: 11
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-06-22T12:31:18Z'
+  updated: '2024-06-22T12:31:18Z'
+  content: "@tbidne sorry for the wait. Now that GHC 9.10 is released people should have more hands-on experience with backtrace annotations to evaluate the changes.\r\n\r\n@adamgundry @michaelpj @bgamari @tomjaguarpaw @mixphix @parsonsmatt are you happy with the proposal now?"
+  reactions: []
+- issue_index: 261
+  index: 12
+  comment_type: comment
+  poster_id: 2856188
+  poster_name: tbidne
+  poster_email: ''
+  created: '2024-06-24T00:51:56Z'
+  updated: '2024-06-24T00:51:56Z'
+  content: "No problem @Bodigrim, thanks for the ping.\r\n\r\n---\r\n\r\nJust so no one is surprised: CI is _almost_ green, though about a month ago the `size_hello_artifact` test on fedora started [failing](https://gitlab.haskell.org/tbidne/ghc/-/pipelines/97263):\r\n\r\n```\r\n                        Test Metric         value     New value Change    \r\n--------------------------------------------------------------------------\r\n size_hello_artifact(normal)   size     1,145,880     2,265,736 +97.7% BAD\r\n```\r\n\r\nMy assumption is that this is not relevant to design discussions here (CI was fine for months before this failure came out of nowhere), hence can be resolved on the issue tracker. But I wanted to highlight this issue here (and if anyone has ideas / advice please do comment on the trac; unfortunately I have not been able to make much headway)."
+  reactions: []
+- issue_index: 261
+  index: 13
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2024-06-24T07:05:57Z'
+  updated: '2024-06-24T07:05:57Z'
+  content: Looks good to me
+  reactions: []
+- issue_index: 261
+  index: 14
+  comment_type: comment
+  poster_id: 7310112
+  poster_name: parsonsmatt
+  poster_email: ''
+  created: '2024-06-24T13:18:21Z'
+  updated: '2024-06-24T13:18:21Z'
+  content: Looks great to me, thanks for putting this together!
+  reactions: []
+- issue_index: 261
+  index: 15
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-06-24T19:32:53Z'
+  updated: '2024-06-24T19:32:53Z'
+  content: "> My assumption is that this is not relevant to design discussions here (CI was fine for months before this failure came out of nowhere), hence can be resolved on the issue tracker. But I wanted to highlight this issue here (and if anyone has ideas / advice please do comment on the trac; unfortunately I have not been able to make much headway).\r\n\r\nCould it be related to https://gitlab.haskell.org/ghc/ghc/-/issues/24504? Feels like because of additional imports a dependency on `Read` crawled back again."
+  reactions: []
+- issue_index: 261
+  index: 16
+  comment_type: comment
+  poster_id: 2856188
+  poster_name: tbidne
+  poster_email: ''
+  created: '2024-06-25T11:52:38Z'
+  updated: '2024-06-25T11:52:38Z'
+  content: Thanks for the link @Bodigrim, I believe you are correct. The issue has been resolved (the extra imports do not seem necessary anymore).
+  reactions: []
+- issue_index: 261
+  index: 17
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-06-25T21:32:12Z'
+  updated: '2024-06-25T21:32:12Z'
+  content: '@tbidne could you please update the top post to bring it in line with the latest proposal as implemented in the MR? (Or is it already up to date?)'
+  reactions: []
+- issue_index: 261
+  index: 18
+  comment_type: comment
+  poster_id: 2856188
+  poster_name: tbidne
+  poster_email: ''
+  created: '2024-06-25T22:22:30Z'
+  updated: '2024-06-25T22:22:30Z'
+  content: The OP is up to date (I'll update the description to make this more clear).
+  reactions: []
+- issue_index: 261
+  index: 19
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-06-26T19:25:16Z'
+  updated: '2024-06-26T19:25:16Z'
+  content: Unless there are more comments / suggestions, I'll open the vote soon.
+  reactions: []
+- issue_index: 261
+  index: 20
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-06-29T10:44:32Z'
+  updated: '2024-06-29T10:44:32Z'
+  content: "Dear CLC members, let's vote on the proposal to modify displayed exception metadata. This is a follow up on #231, which we approved earlier, improving it in two aspects: a) there is a new line `Exception:` to be clear about the purpose, b) the exception type info precedes backtrace info (which is available since GHC 9.10). Please refer to the examples in [the top post](https://github.com/haskell/core-libraries-committee/issues/261#issue-2182939842), comparing output under \"Current proposal\" and \"Proposed change\" sections.\r\n\r\n@tomjaguarpaw @parsonsmatt @hasufell @mixphix @angerman @velveteer \r\n\r\n----\r\n\r\n+1 from me. I'm all for better, more detailed error messages. It has long been a pain point for me to decipher provenance of IO exceptions."
+  reactions: []

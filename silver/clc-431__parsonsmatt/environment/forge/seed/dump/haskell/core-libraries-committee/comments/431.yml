@@ -1,0 +1,121 @@
+- issue_index: 431
+  index: 1
+  comment_type: comment
+  poster_id: 875630
+  poster_name: rickowens
+  poster_email: ''
+  created: '2026-07-02T19:52:36Z'
+  updated: '2026-07-02T19:52:36Z'
+  content: This seems like an excellent idea.
+  reactions: []
+- issue_index: 431
+  index: 2
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2026-07-07T09:33:12Z'
+  updated: '2026-07-07T09:33:12Z'
+  content: 'Any more thoughts @velveteer @Daniel-Diaz @ChickenProp @noughtmare @mpscholten @parsonsmatt @jeltsch @rickowens ?
+
+
+    The next step here is an MR. This likely won''t need much of an impact assessment since it''s just adding new exports'
+  reactions: []
+- issue_index: 431
+  index: 3
+  comment_type: comment
+  poster_id: 2072185
+  poster_name: mpscholten
+  poster_email: ''
+  created: '2026-07-07T10:16:30Z'
+  updated: '2026-07-07T10:16:30Z'
+  content: '+1'
+  reactions: []
+- issue_index: 431
+  index: 4
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2026-07-09T20:56:17Z'
+  updated: '2026-07-09T20:56:17Z'
+  content: The MR is available at https://gitlab.haskell.org/ghc/ghc/-/merge_requests/16324
+  reactions:
+  - user_id: 1336440
+    user_name: Daniel-Diaz
+    content: '+1'
+  - user_id: 875630
+    user_name: rickowens
+    content: '+1'
+- issue_index: 431
+  index: 5
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2026-07-14T20:56:20Z'
+  updated: '2026-07-14T20:56:20Z'
+  content: '@TeofilC what are the next steps?'
+  reactions: []
+- issue_index: 431
+  index: 6
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2026-07-15T09:28:48Z'
+  updated: '2026-07-15T09:28:48Z'
+  content: "Let's vote @velveteer @Daniel-Diaz @ChickenProp @noughtmare @mpscholten @parsonsmatt @jeltsch @rickowens \n\n+1 from me"
+  reactions: []
+- issue_index: 431
+  index: 7
+  comment_type: comment
+  poster_id: 5949153
+  poster_name: jeltsch
+  poster_email: ''
+  created: '2026-07-15T09:39:43Z'
+  updated: '2026-07-15T09:39:43Z'
+  content: ':+1: from me as well.'
+  reactions: []
+- issue_index: 431
+  index: 8
+  comment_type: comment
+  poster_id: 1336440
+  poster_name: Daniel-Diaz
+  poster_email: ''
+  created: '2026-07-15T10:12:14Z'
+  updated: '2026-07-15T10:12:14Z'
+  content: '+1'
+  reactions: []
+- issue_index: 431
+  index: 9
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2026-07-15T11:06:15Z'
+  updated: '2026-07-15T11:06:15Z'
+  content: '+1'
+  reactions: []
+- issue_index: 431
+  index: 10
+  comment_type: comment
+  poster_id: 2665074
+  poster_name: noughtmare
+  poster_email: ''
+  created: '2026-07-15T11:33:08Z'
+  updated: '2026-07-15T11:33:08Z'
+  content: '+1
+
+    '
+  reactions: []
+- issue_index: 431
+  index: 11
+  comment_type: comment
+  poster_id: 875630
+  poster_name: rickowens
+  poster_email: ''
+  created: '2026-07-15T12:30:31Z'
+  updated: '2026-07-15T12:30:31Z'
+  content: '+1'
+  reactions: []

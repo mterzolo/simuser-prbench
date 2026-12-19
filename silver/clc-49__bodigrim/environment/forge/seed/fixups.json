@@ -1,0 +1,33 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "Bodigrim",
+ "identities": [
+  "Bodigrim"
+ ],
+ "users": [
+  "AndreasPK",
+  "Bodigrim",
+  "bgamari",
+  "sjakobi",
+  "tomjaguarpaw"
+ ],
+ "reactions": [
+  {
+   "issue": 49,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "sjakobi",
+   "content": "+1",
+   "created": "2022-03-06T14:28:10Z"
+  }
+ ]
+}

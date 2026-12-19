@@ -1,0 +1,427 @@
+- issue_index: 4
+  index: 1
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-10-27T21:35:50Z'
+  updated: '2021-10-27T21:35:50Z'
+  content: For example, we could (sort of) borrow from Okasaki's random access lists, lazily converting the number to skew binary and tacking the `bitCount` extras on the front in unary.
+  reactions: []
+- issue_index: 4
+  index: 2
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-10-27T21:39:03Z'
+  updated: '2021-10-27T21:39:03Z'
+  content: Heck, a balanced tree in *pre-order* should be better than the current leaf tree.
+  reactions: []
+- issue_index: 4
+  index: 3
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2021-10-28T00:21:22Z'
+  updated: '2021-10-28T00:21:22Z'
+  content: '@treeowl could you possibly please elaborate what exactly is suboptimal with the current approach, and what and how can become better with alternative ones?'
+  reactions: []
+- issue_index: 4
+  index: 4
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-10-28T00:31:52Z'
+  updated: '2021-10-28T00:31:52Z'
+  content: '@Bodigrim, suppose I write ``appEndo (Endo f `stimes` n)``. This will produce something like this:
+
+
+    ```haskell
+
+    ((f . f) . (f . f)) . ((f . f) . (f . f))
+
+    ```
+
+
+    This is notionally a tree, but with shared subtrees. So the space usage is very good.
+
+
+    To actually make progress applying this to an argument, however, requires walking down the left spine of the tree to reach a leaf. This doesn''t seem ideal; I would expect to reach the `k`th function call in `O(k)` time. The easiest way to achieve this is to give up on sharing. To achieve it with sharing seems considerably trickier, but achievable. So far I''ve only figured out how to do it (I *think*) with a sort of zeroless skew binary system, and I''m still working out some fenceposts. I can post the result when I''m done if you like.'
+  reactions: []
+- issue_index: 4
+  index: 5
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-10-28T03:17:20Z'
+  updated: '2021-10-28T03:17:20Z'
+  content: "@Bodigrim, here's a \"fancy\" way. It will need some adjustments to support arbitrary `Integral` types if we decide to do something like this. (Basically, we'll need to come up with some fall-back for the case where the passed value is greater than `maxBound :: Word64`.)\n\n```haskell\nimport Data.Bits (popCount)\n\nstimesEndo :: Int -> Endo a -> Endo a\nstimesEndo n0 x0 = case compare n0 0 of\n   LT -> error \"Negative multiplier.\"\n   EQ -> mempty\n   GT -> start (popCount n0) (n0 `quot` 2)\n  where\n    start 1 0 = x0\n    start 0 1 = x0\n    start 0 n = f x0 n\n    start k n = x0 <> start (k - 1) n\n\n    f acc 1 = acc\n    f acc n\n      | odd n = acc <> f acc' (n `quot` 2)\n      | otherwise = acc <> acc <> g acc' (n `quot` 2)\n      where\n        acc' = x0 <> acc <> acc\n\n    g acc 1 = x0\n    g acc n\n      | odd n = x0 <> f acc' (n `quot` 2)\n      | otherwise = x0 <> acc <> g acc' (n `quot` 2)\n      where\n        acc' = x0 <> acc <> acc\n```\n\nKey points:\n\n1. The accumulator is always updated to `x0 <> acc <> acc` rather than to `acc <> acc`. This means that we never have to dig deeper to get the next function than we've \"paid for\" in an amortized sense.\n2. We produce function blobs even on 0 bits, for the same reason.\n\nI would not be at all surprised if there were a simpler way; this is just what I was able to come up with."
+  reactions: []
+- issue_index: 4
+  index: 6
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-10-28T03:29:05Z'
+  updated: '2021-10-28T03:29:05Z'
+  content: "Ah, here's a simplification! It avoids the `popCount` complications by doing that along the way.\n\n```haskell\nstimesEndo :: Integral n => n -> Endo a -> Endo a\nstimesEndo n0 x0 = case compare n0 0 of\n   LT -> error \"Negative\"\n   EQ -> mempty\n   GT\n     | n0 == 1 -> x0\n     | even n0 -> f x0 (n0 `quot` 2)\n     | otherwise -> x0 <> f x0 (n0 `quot` 2)\n  where\n    f acc 1 = x0 <> acc\n    f acc n\n      | odd n = x0 <> acc <> f acc' (n `quot` 2)\n      | otherwise = x0 <> acc <> acc <> g acc' (n `quot` 2)\n      where\n        acc' = x0 <> acc <> acc\n\n    g acc 1 = x0\n    g acc n\n      | odd n = x0 <> f acc' (n `quot` 2)\n      | otherwise = x0 <> acc <> g acc' (n `quot` 2)\n      where\n        acc' = x0 <> acc <> acc\n```"
+  reactions: []
+- issue_index: 4
+  index: 7
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-10-28T04:05:20Z'
+  updated: '2021-10-28T04:05:20Z'
+  content: Informal tests suggest my version is around twice as fast as the current version, so it's not *just* a theoretical improvement.
+  reactions: []
+- issue_index: 4
+  index: 8
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-10-28T04:57:03Z'
+  updated: '2021-10-28T04:57:03Z'
+  content: ~~I've [opened an MR](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/6849) for review.~~
+  reactions: []
+- issue_index: 4
+  index: 9
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-10-28T05:30:26Z'
+  updated: '2021-10-28T05:30:26Z'
+  content: Oh duh... Never mind that. The simple way is obviously better. [Here's a new MR](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/6850).
+  reactions: []
+- issue_index: 4
+  index: 10
+  comment_type: comment
+  poster_id: 7033452
+  poster_name: cgibbard
+  poster_email: ''
+  created: '2021-10-28T18:59:06Z'
+  updated: '2021-10-28T18:59:06Z'
+  content: It would be really interesting to see performance tests on this, but overall, this looks like a good idea to me. If we can beat the default, let's do it.
+  reactions: []
+- issue_index: 4
+  index: 11
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-10-28T19:04:23Z'
+  updated: '2021-10-28T19:04:23Z'
+  content: '@cgibbard , I just did some informal tests with `Endo (1:)` and `Endo (1+)` and found them pretty convincing. Give it a go!'
+  reactions: []
+- issue_index: 4
+  index: 12
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2021-10-28T19:20:48Z'
+  updated: '2021-10-28T19:20:48Z'
+  content: "Let me write down my understanding of the proposal.\n\n[`Semigroup.stimes`](https://hackage.haskell.org/package/base-4.14.0.0/docs/Data-Semigroup.html#v:stimes) is a short-cut for `sconcat (replicate n a)`. The latter, implemented naively, takes O(n) time to produce a result. \n\n[`stimesMonoid`](https://hackage.haskell.org/package/base-4.14.0.0/docs/Data-Semigroup.html#v:stimesMonoid) implements `stimes n a = sconcat (replicate n a)` by building `a`, `a2 = a <> a`, `a4 = a2 <> a2`, `a8 = a4 <> a4`, and concatenating intermediate values corresponding to non-zero binary digits of `n`. This usually gives us O(log n) complexity. \n\nIn case of [`newtype Endo a = Endo { appEndo :: a -> a }`](https://hackage.haskell.org/package/base-4.14.0.0/docs/Data-Semigroup.html#t:Endo) we can indeed build a thunk, corresponding to `stimes n f`, in O(log n) time. However, we rarely wish to build such thunk just to adorn our heap, and most likely we intend to apply it to an argument. Unless `f = const foo`, evaluation of `appEndo (stimes n f) x` must invoke `f` repeatedly `n` times. However, the binary tree built by `stimesMonoid` is likely to hide from GHC the exact nature of computation and cause high constant factor.\n\nThe proposal is to implement `stimes` for `Endo` not via `stimesMonoid`, but rather via a generalized version of [`stimesList`](https://hackage.haskell.org/package/base-4.14.0.0/docs/src/Data.Semigroup.Internal.html#stimesList). This has two-fold advantage: a thunk itself is built in O(1), and its evaluation, while still O(n), is much friendlier to GHC optimizer and runtime, likely to lead to performance gains. \n\n@treeowl, is my rendering correct? Could you please share results for `Endo (1+)` benchmarks?"
+  reactions: []
+- issue_index: 4
+  index: 13
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-10-28T19:49:24Z'
+  updated: '2021-10-28T19:49:24Z'
+  content: '@Bodigrim, yes, that''s correct. I don''t have proper benchmarks to show; I could probably try to produce some this weekend. The current way seems to be somewhere around three-ish times slower than the simple way.'
+  reactions: []
+- issue_index: 4
+  index: 14
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2021-10-30T21:59:15Z'
+  updated: '2021-10-30T21:59:15Z'
+  content: "I made a simplistic benchmark \n\n```haskell\nmodule Main where\n\nimport Test.Tasty.Bench\nimport Data.Semigroup\nimport Data.Word\n\nnewStimes n _ | n < 0 = error \"Cannot apply a function a negative number of times.\"\nnewStimes n0 e = go (fromIntegral n0)\n  where\n    go 0 = mempty\n    go n = e <> go (n - 1 :: Word64)\n\nmain :: IO ()\nmain = defaultMain $ map mkGroup [1, 10, 100, 1000, 10000, 100000]\n\nmkGroup :: Int -> Benchmark\nmkGroup n = bgroup (show n)\n  [ bench \"current\" $ nf (appEndo (stimes n (Endo (+1)))) (1 :: Int)\n  , bcompare (\"$NF == \\\"current\\\" && $(NF-1)==\\\"\" ++ show n ++ \"\\\"\") $\n    bench \"proposed\" $ nf (appEndo (newStimes n (Endo (+1)))) (1 :: Int)\n  ]\n```\n\nResults are \n\n```\nAll\n  1\n    current:  OK (1.33s)\n      4.94 ns ± 448 ps\n    proposed: OK (1.91s)\n      7.13 ns ± 482 ps, 1.44x\n  10\n    current:  OK (2.04s)\n      120  ns ± 9.0 ns\n    proposed: OK (1.43s)\n      21.1 ns ± 1.8 ns, 0.18x\n  100\n    current:  OK (2.79s)\n      1.31 μs ±  66 ns\n    proposed: OK (1.69s)\n      201  ns ±  17 ns, 0.15x\n  1000\n    current:  OK (1.82s)\n      13.8 μs ± 1.3 μs\n    proposed: OK (1.66s)\n      1.57 μs ± 139 ns, 0.11x\n  10000\n    current:  OK (1.76s)\n      214  μs ±  18 μs\n    proposed: OK (1.71s)\n      52.0 μs ± 4.5 μs, 0.24x\n  100000\n    current:  OK (2.84s)\n      5.56 ms ± 216 μs\n    proposed: OK (2.85s)\n      691  μs ±  68 μs, 0.12x\n```\n\nCould we improve case of `stimes 1`?"
+  reactions: []
+- issue_index: 4
+  index: 15
+  comment_type: comment
+  poster_id: 7033452
+  poster_name: cgibbard
+  poster_email: ''
+  created: '2021-10-30T22:02:47Z'
+  updated: '2021-10-30T22:02:47Z'
+  content: 'What happens if you add a special case:
+
+    `go 1 = e`'
+  reactions: []
+- issue_index: 4
+  index: 16
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-10-30T22:06:08Z'
+  updated: '2021-10-30T22:06:08Z'
+  content: It's worth testing also with `Endo (() :)` and (for *very* large `n`) `Endo (const ())`.
+  reactions: []
+- issue_index: 4
+  index: 17
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2021-10-30T22:08:13Z'
+  updated: '2021-10-30T22:08:13Z'
+  content: 'Feel free to benchmark, source code is all there. '
+  reactions: []
+- issue_index: 4
+  index: 18
+  comment_type: comment
+  poster_id: 7033452
+  poster_name: cgibbard
+  poster_email: ''
+  created: '2021-10-30T23:03:36Z'
+  updated: '2021-10-30T23:03:36Z'
+  content: "Adding special cases to go doesn't work, but adding the branch at the top level does:\n\n```\nmodule Main where\n\nimport GHC.IO.Encoding\nimport Test.Tasty.Bench\nimport Data.Semigroup\nimport Data.Word\n\nnewStimes :: (Integral b, Monoid m) => b -> m -> m\nnewStimes n _ | n < 0 = error \"Cannot apply a function a negative number of times.\"\nnewStimes 0 e = mempty\nnewStimes 1 e = e\nnewStimes n0 e = go (fromIntegral n0)\n  where\n    go 0 = mempty\n    go n = e <> go (n - 1 :: Word64)\n\nmain :: IO ()\nmain = do\n  setLocaleEncoding utf8\n  defaultMain $ map mkGroup [0, 1, 10, 100, 1000, 10000, 100000]\n\nmkGroup :: Int -> Benchmark\nmkGroup n = bgroup (show n)\n  [ bench \"current\" $ nf (appEndo (stimes n (Endo (+1)))) (1 :: Int)\n  , bcompare (\"$NF == \\\"current\\\" && $(NF-1)==\\\"\" ++ show n ++ \"\\\"\") $\n    bench \"proposed\" $ nf (appEndo (newStimes n (Endo (+1)))) (1 :: Int)\n  ]\n```\ngives:\n\n```\nAll\n  0\n    current:  OK (0.19s)\n      5.5 ns ± 460 ps\n    proposed: OK (0.19s)\n      5.5 ns ± 434 ps, 1.00x\n  1\n    current:  OK (0.21s)\n      6.2 ns ± 470 ps\n    proposed: OK (0.21s)\n      6.2 ns ± 416 ps, 1.00x\n  10\n    current:  OK (0.26s)\n      122 ns ± 8.7 ns\n    proposed: OK (0.25s)\n       29 ns ± 2.2 ns, 0.24x\n  100\n    current:  OK (0.17s)\n      1.3 μs ±  96 ns\n    proposed: OK (0.25s)\n      238 ns ±  11 ns, 0.19x\n  1000\n    current:  OK (0.24s)\n       14 μs ± 688 ns\n    proposed: OK (0.16s)\n      2.4 μs ± 189 ns, 0.17x\n  10000\n    current:  OK (0.12s)\n      222 μs ±  21 μs\n    proposed: OK (0.11s)\n       58 μs ± 5.7 μs, 0.26x\n  100000\n    current:  OK (0.18s)\n      5.7 ms ± 516 μs\n    proposed: OK (0.20s)\n      799 μs ±  50 μs, 0.14x\n\nAll 14 tests passed (2.77s)\n```\n\n(Note that there was also a slowdown in the 0 case originally.)"
+  reactions: []
+- issue_index: 4
+  index: 19
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-10-30T23:14:03Z'
+  updated: '2021-10-30T23:14:03Z'
+  content: 'My current draft implementation is here: https://gitlab.haskell.org/ghc/ghc/-/merge_requests/6863
+
+
+    It would probably make sense to benchmark that.'
+  reactions: []
+- issue_index: 4
+  index: 20
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-10-30T23:15:41Z'
+  updated: '2021-10-30T23:15:41Z'
+  content: The main special bit about my version is that `stimes` is guaranteed to have arity 3 even if GHC switches to `-fpedantic-bottoms`.
+  reactions: []
+- issue_index: 4
+  index: 21
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-10-31T04:34:40Z'
+  updated: '2021-10-31T04:34:40Z'
+  content: I finally got https://gitlab.haskell.org/ghc/ghc/-/merge_requests/6863 to compile, so I'd appreciate reviews. Can anyone remind me how to add a perf test for GHC?
+  reactions: []
+- issue_index: 4
+  index: 22
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-10-31T18:09:58Z'
+  updated: '2021-10-31T18:09:58Z'
+  content: '@Bodigrim , since you asked, I''m specifically seeking approval for this: https://gitlab.haskell.org/ghc/ghc/-/merge_requests/6863'
+  reactions: []
+- issue_index: 4
+  index: 23
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-10-31T20:32:47Z'
+  updated: '2021-10-31T20:32:47Z'
+  content: I just incorporated @cgibbard's adjustment.
+  reactions: []
+- issue_index: 4
+  index: 24
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2021-10-31T21:42:18Z'
+  updated: '2021-10-31T21:42:18Z'
+  content: '@treeowl the linked change does not compile. '
+  reactions: []
+- issue_index: 4
+  index: 25
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-10-31T21:55:17Z'
+  updated: '2021-10-31T21:55:17Z'
+  content: Yeah, minor error in an update; I'll fix it now.
+  reactions: []
+- issue_index: 4
+  index: 26
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-10-31T22:00:01Z'
+  updated: '2021-10-31T22:00:01Z'
+  content: '@Bodigrim, it should be fixed now. It was a very silly mistake.'
+  reactions: []
+- issue_index: 4
+  index: 27
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-11-01T00:14:02Z'
+  updated: '2021-11-01T00:14:02Z'
+  content: "I just realized something: `stimes` for `Endo` is lousy when applied to *strict* functions. There are two ways to approach this:\n\n1. Use a different `StrictEndo` type (in `base` or not) with a different `stimes` implementation.\n2. Use rewrite rules to (try to) detect when `stimes` is applied to a strict function.\n\nI'm leaning toward (1), but if we *want* to do (2), here's how it would work, roughly (I've actually made this sort of thing work before, but it's a bit fiddly):\n\nDefine\n\n```haskell\n{-# NOINLINE knownBottom #-}\nknownBottom :: a\nknownBottom = errorWithoutStackTrace \"This should never be reached\"\n```\n\nThen add some rewrite rules:\n\n```haskell\n{-# RULES\n\"stimesEndo\" [~1] forall n e. stimesEndo n (Endo e) = stimesEndoMagic n e (e knownBottom)\n\"stimesEndoMagic\" [~1] forall n e. stimesEndoMagic n e knownBottom = stimesEndo' n e\n #-}\n\nstimesEndoMagic n e _ = stimesEndo n e\n{-# INLINE [1] stimesEndoMagic #-}\n\n-- A verson of stimesEndo for strict functions\nstimesEndo' :: Int -> Endo a -> Endo a\nstimesEndo' n0 (Endo e) a0 = case n0 of\n  _ | n0 < 0 -> errorWithoutStackTrace \"negative\"\n  0 -> a0\n  1 -> e a0\n  n -> go n0 a\n  where\n    go 0 a = a\n    go n a = go n $! e a\n```"
+  reactions: []
+- issue_index: 4
+  index: 28
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2021-11-01T21:10:49Z'
+  updated: '2021-11-01T21:10:49Z'
+  content: "I certainly do not want to enshrine such black magic in `base` without a very strong justification, so I suggest we stick to the original scope. \n\n----\n\nAccording to https://gitlab.haskell.org/ghc/ghc/-/merge_requests/6863/diffs @treeowl seeks CLC's approval to change `stimes` for `Endo a` from `stimesMonoid` to \n\n```haskell\n    stimes n0 (Endo e) = Endo (\\a0 ->\n      -- We check separately for 0 and 1 per\n      -- https://github.com/haskell/core-libraries-committee/issues/4#issuecomment-955605592\n      case n0 of\n        _ | n0 < 0 -> stimesEndoError\n        0 -> a0\n        1 -> e a0\n        _ -> go n0 a0)\n      where\n        go 0 a = a\n        go n a = e (go (n - 1) a)\n\n{-# NOINLINE stimesEndoError #-}\n-- There's no reason to put this gunk in the unfolding.\nstimesEndoError :: a\nstimesEndoError = errorWithoutStackTrace \"stimes (for Endo): negative multiplier\"\n```\n\n(Other changes in the same MR are tracked in #8 and will require a separate approval). \n\n@treeowl would you like to trigger vote immediately?"
+  reactions: []
+- issue_index: 4
+  index: 29
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-11-01T21:27:51Z'
+  updated: '2021-11-01T21:27:51Z'
+  content: '@Bodigrim , yes please.'
+  reactions: []
+- issue_index: 4
+  index: 30
+  comment_type: comment
+  poster_id: 7033452
+  poster_name: cgibbard
+  poster_email: ''
+  created: '2021-11-01T21:43:45Z'
+  updated: '2021-11-01T21:43:45Z'
+  content: 'Did anyone rerun the benchmarks on the actual code? If it''s an improvement or equivalent for the basic cases we tried above, you have my vote. I might be able to get around to it tonight if nobody else does.
+
+
+    With regard to strict functions, presumably the existing instance isn''t any better? If the functions you''re combining are all strict, you''re basically asking for a giant pile of pattern matches to be put on the stack the moment you evaluate the application of that function. In most cases of that sort, I''d usually just switch from accumulating an Endo in some way, to accumulating the result of applying the functions instead. Using a different monoid whose operation isn''t exactly ordinary composition, but builds in the $! is another option, but that''s typically worse unless you need to apply the resulting function at inputs that are unknown at the outset (since you''re still building a big function closure when you may not need to).'
+  reactions: []
+- issue_index: 4
+  index: 31
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-11-01T21:45:35Z'
+  updated: '2021-11-01T21:45:35Z'
+  content: '@cgibbard , it''s not worse in that case; they''re both bad. There''s a nice way to do the accumulation: see #13.'
+  reactions: []
+- issue_index: 4
+  index: 32
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2021-11-02T02:17:21Z'
+  updated: '2021-11-02T02:17:21Z'
+  content: +1 for a well-scoped, well-argued, and well-solved proposal.
+  reactions: []
+- issue_index: 4
+  index: 33
+  comment_type: comment
+  poster_id: 18648043
+  poster_name: chessai
+  poster_email: ''
+  created: '2021-11-03T00:00:46Z'
+  updated: '2021-11-03T00:00:46Z'
+  content: 'Maybe I''m missing something simple, but would we not want a bang on the Int argument in `go`?
+
+
+    I''m +1'
+  reactions: []
+- issue_index: 4
+  index: 34
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-11-03T00:10:48Z'
+  updated: '2021-11-03T00:10:48Z'
+  content: '@chessai, we certainly could do that. Maybe we should. It won''t matter once it specializes because `==` is always strict. If it doesn''t specialize, everything will be slow anyway, but that might help a tad.'
+  reactions: []
+- issue_index: 4
+  index: 35
+  comment_type: comment
+  poster_id: 18648043
+  poster_name: chessai
+  poster_email: ''
+  created: '2021-11-03T01:19:13Z'
+  updated: '2021-11-03T01:19:13Z'
+  content: '> @chessai, we certainly could do that. Maybe we should. It won''t matter once it specializes because `==` is always strict. If it doesn''t specialize, everything will be slow anyway, but that might help a tad.
+
+
+    I''d rather err on the side of caution and add a bang. It''s low-cost and doesn''t lose us anything, with only potential, albeit small, upside.'
+  reactions: []
+- issue_index: 4
+  index: 36
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-11-03T01:20:39Z'
+  updated: '2021-11-03T01:20:39Z'
+  content: Sure, I'm fine with that.
+  reactions: []
+- issue_index: 4
+  index: 37
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-11-04T01:28:34Z'
+  updated: '2021-11-04T01:28:34Z'
+  content: '@Bodigrim, when benchmarking the "current" version, I suggest you write a copy of `Endo` and give it a `Semigroup` instance with `stimes = stimesMonoid`. As discussed in #8, the actual current version is dealing with a jammed up optimizer along with a seemingly extraneous tree.'
+  reactions: []
+- issue_index: 4
+  index: 38
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2021-11-04T22:06:00Z'
+  updated: '2021-11-04T22:06:00Z'
+  content: '@treeowl I''m already convinced and voted in favor, but if you wish to provide other benchmarks, feel free to share them. '
+  reactions: []
+- issue_index: 4
+  index: 39
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-11-04T22:38:52Z'
+  updated: '2021-11-04T22:38:52Z'
+  content: '@Bodigrim, oh, my comment was confused.... I mixed up `Endo` with something else. I''m just waiting on approval on this and approval (or abstention) on #8 to proceed.'
+  reactions: []
+- issue_index: 4
+  index: 40
+  comment_type: comment
+  poster_id: 10459342
+  poster_name: emilypi
+  poster_email: ''
+  created: '2021-11-05T20:16:07Z'
+  updated: '2021-11-05T20:16:07Z'
+  content: Approved on my end
+  reactions: []

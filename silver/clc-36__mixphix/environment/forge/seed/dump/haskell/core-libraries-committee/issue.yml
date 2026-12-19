@@ -1,0 +1,55 @@
+- number: 36
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  title: Add functions traceWith, traceShowWith to Debug.Trace
+  content: "(Historical note: originally this used `On` instead of `With`, but consensus seems to prefer `With`.)\r\n\r\nThese could be implemented simply as\r\n\r\n```\r\ntraceWith :: (a -> String) -> a -> a\r\ntraceWith f a = trace (f a) a\r\n\r\ntraceShowWith :: Show b => (a -> b) -> a -> a\r\ntraceShowWith f a = traceShow (f a) a\r\n```\r\n\r\nI'd frequently find these functions useful when debugging, to give me just a small part of the large data structure being produced. But since I don't keep Debug.Trace imported long-term, I'm not going to have these defined as helper functions anywhere, so I basically just end up writing the definition inline - where I want `traceShowWith f a` I'd write `(\\x -> traceShow (f x) x) a` which is awkward and obscures the actual code I'm trying to debug.\r\n\r\n(I think `flip traceShow <*> f` is the same, but I wouldn't be confident I've remembered it correctly - and when I'm debugging, the last thing I want is to be wondering whether my debugging functions are doing what they should.)\r\n\r\nThis is admittedly only a mild quality-of-life improvement. But I think it's low cost. There's potential breakage because it adds exports, but I'd strongly expect there to be little-or-none in practice, and it's easy to fix where it does show up. \r\n\r\nETA: @noughtmare points out we'd also want to do this for `traceEvent`."
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2022-01-30T14:20:26Z'
+  updated: '2022-03-23T03:32:03Z'
+  closed: null
+  labels: []
+  reactions:
+  - user_id: 10101851
+    user_name: NoelleBruenker
+    content: '+1'
+  - user_id: 8667384
+    user_name: googleson78
+    content: '+1'
+  - user_id: 283443
+    user_name: stephen-smith
+    content: '+1'
+  - user_id: 49000
+    user_name: gelisam
+    content: '+1'
+  - user_id: 29600376
+    user_name: Boarders
+    content: '+1'
+  - user_id: 8547573
+    user_name: soupi
+    content: '+1'
+  - user_id: 25432517
+    user_name: blmage
+    content: '+1'
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: '+1'
+  - user_id: 27091646
+    user_name: stevenfontanella
+    content: '+1'
+  - user_id: 46135727
+    user_name: zmrocze
+    content: '+1'
+  - user_id: 486682
+    user_name: dpwiz
+    content: '+1'
+  - user_id: 3874017
+    user_name: jappeace
+    content: '+1'
+  - user_id: 17613703
+    user_name: bradrn
+    content: '+1'
+  assignees: []

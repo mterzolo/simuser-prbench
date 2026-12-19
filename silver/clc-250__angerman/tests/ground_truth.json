@@ -1,0 +1,12 @@
+{
+  "participant": "angerman",
+  "signal": "comment",
+  "cutoff": "2024-06-06T04:27:18Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "+1 from me. The fact that @parsonsmatt and @bgamari both consider this useful, makes me believe this is the right direction. While class changes always have me a bit uneasy, as this is not breaking anything right now. I've no objections.",
+  "reasoning_url": "https://github.com/haskell/core-libraries-committee/issues/250#issuecomment-2151387306",
+  "reactions": [],
+  "action": null,
+  "polarity": "direct"
+}

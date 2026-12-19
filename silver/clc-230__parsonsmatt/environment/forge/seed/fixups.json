@@ -1,0 +1,41 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "parsonsmatt",
+ "identities": [
+  "parsonsmatt"
+ ],
+ "users": [
+  "Bodigrim",
+  "TeofilC",
+  "parsonsmatt",
+  "tomjaguarpaw",
+  "velveteer"
+ ],
+ "reactions": [
+  {
+   "issue": 230,
+   "comment_created": "2023-11-29T14:46:10Z",
+   "comment_poster": "TeofilC",
+   "user": "tomjaguarpaw",
+   "content": "+1",
+   "created": "2023-11-29T15:56:40Z"
+  },
+  {
+   "issue": 230,
+   "comment_created": "2024-02-11T21:15:27Z",
+   "comment_poster": "Bodigrim",
+   "user": "TeofilC",
+   "content": "+1",
+   "created": "2024-02-12T10:00:02Z"
+  }
+ ]
+}

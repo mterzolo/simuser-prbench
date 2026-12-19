@@ -1,0 +1,16 @@
+- number: 129
+  poster_id: 1216657
+  poster_name: mpickering
+  poster_email: ''
+  title: Add INLINABLE pragmas to `generic*` functions in Data.OldList
+  content: "These functions are\r\n\r\n* recursive\r\n* overloaded\r\n\r\nSo it's important to add an `INLINABLE` pragma to each so that they can be specialised at the use site when the specific numeric type is known. Adding these pragmas improves the LazyText replicate benchmark (see https://gitlab.haskell.org/ghc/ghc/-/issues/22886#note_481020)\r\n\r\nGHC MR: https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9952"
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2023-02-09T16:18:39Z'
+  updated: '2023-02-15T21:17:54Z'
+  closed: null
+  labels: []
+  reactions: []
+  assignees: []

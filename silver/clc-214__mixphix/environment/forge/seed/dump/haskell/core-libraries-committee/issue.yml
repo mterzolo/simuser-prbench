@@ -1,0 +1,25 @@
+- number: 214
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  title: Expose unit ID in info table provenance information
+  content: "Currently `GHC.InfoProv.InfoProv` exposes module names but not the unit ID where the module lives. I propose that we fill this gap by adding the following field to `InfoProv`:\r\n```haskell\r\nipUnitId :: InfoProv -> String\r\n```\r\n\r\nProviding this information without significantly increasing the binary size overhead of IPE information requires some refactoring of the `whereFrom#` primop, which is currently exposed by `GHC.Exts`. As this primop is not intended for use by end-users, I propose that we remove it from `GHC.Exts` as nearly all users can instead rely on the safer and more stable `GHC.InfoProv.whereFrom`.\r\n\r\nImplementation: https://gitlab.haskell.org/ghc/ghc/-/merge_requests/11341"
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2023-09-27T15:52:29Z'
+  updated: '2024-02-13T03:59:11Z'
+  closed: null
+  labels:
+  - name: vote-in-progress
+    color: 9A9842
+    description: ''
+  reactions:
+  - user_id: 43023876
+    user_name: FinleyMcIlwaine
+    content: '+1'
+  - user_id: 3134804
+    user_name: velveteer
+    content: '+1'
+  assignees: []

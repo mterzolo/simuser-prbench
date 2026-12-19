@@ -1,0 +1,12 @@
+{
+  "participant": "chessai",
+  "signal": "comment",
+  "cutoff": "2022-01-22T02:45:57Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "+1 to the weakest semantics described in the MR",
+  "reasoning_url": "https://github.com/haskell/core-libraries-committee/issues/21#issuecomment-1019023837",
+  "reactions": [],
+  "action": null,
+  "polarity": "direct"
+}
