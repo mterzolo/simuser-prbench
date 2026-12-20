@@ -104,12 +104,14 @@ def write_forge_seed(
     participant: str,
     label_colors: dict[str, str],
     identities: list[str] | None = None,
+    code_repos: list[tuple[str, str, str]] | None = None,  # (owner/name, description, default branch)
 ) -> dict:
     """Write seed/ under out_dir. Returns the fixups manifest (also written).
 
     `participant` is the default identity; `identities` lists every login that
     gets a token (the default included), for tasks whose steps sign in as
-    different people.
+    different people. `code_repos` are restored beside `repo` with their code
+    only: no issues, labels or comments.
     """
     owner, name = repo.split("/")
     dump = out_dir / "seed" / "dump" / owner / name
@@ -193,19 +195,52 @@ def write_forge_seed(
                         "created": iso(r.created_at),
                     }
                 )
+    code_repos = code_repos or []
+    for full, desc, branch in code_repos:
+        c_owner, c_name = full.split("/")
+        c_dump = out_dir / "seed" / "dump" / c_owner / c_name
+        c_dump.mkdir(parents=True, exist_ok=True)
+        dump_yaml(
+            c_dump / "repo.yml",
+            {
+                "name": c_name,
+                "owner": c_owner,
+                "description": desc,
+                "website": "",
+                "original_url": "",
+                "is_private": False,
+                "default_branch": branch,
+                "issues": False,
+                "labels": False,
+                "comments": False,
+                "milestones": False,
+                "releases": False,
+                "pulls": False,
+                "wiki": False,
+            },
+        )
+        dump_yaml(c_dump / "label.yml", [])
+
     logins = sorted({participant, *(identities or [])}, key=str.lower)
     for login in logins:
         users.setdefault(login, None)
 
     # No secrets here: Gitea's internal secrets, the admin password and the
     # identities' API tokens are all generated inside the forge image at build time.
+    orgs = sorted({owner, *(full.split("/")[0] for full, _, _ in code_repos)}, key=str.lower)
+    accounts = {gitea_username(u) for u in users}
+    clash = {u for u in accounts if u.lower() in {o.lower() for o in orgs if o != owner}}
+    if clash:
+        raise ValueError(f"a forge user would share its name with a repository owner: {sorted(clash)}")
     manifest = {
         "owner": owner,
         "repo": name,
         "default_branch": default_branch,
+        "orgs": orgs,
+        "code_repos": [full for full, _, _ in code_repos],
         "participant": gitea_username(participant),
         "identities": [gitea_username(u) for u in logins],
-        "users": sorted({gitea_username(u) for u in users} - {owner}),
+        "users": sorted(accounts - {owner}),
         "reactions": reaction_times,
     }
     (out_dir / "seed" / "fixups.json").write_text(json.dumps(manifest, indent=1))
