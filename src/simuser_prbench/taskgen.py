@@ -28,7 +28,7 @@ from .models import Thread
 from .persona import build_persona
 from .render import thread_header
 from .scrub import Scrubber
-from .snapshot import Snapshot, build_snapshot
+from .snapshot import Snapshot, build_snapshot, collective_cutoff, collective_snapshot
 from .spec import GroundTruth, Spec, TaskSpec, outcome_phrases, resolve_ground_truth
 from .tiers import TierResult, deliberation_tier
 from .timeutil import human, iso
@@ -200,6 +200,7 @@ class Builder:
         scrubber: Scrubber | None,
         common: dict,
         record_head: bool = False,
+        historical_only: bool = False,
     ) -> None:
         """Write environment/: the workspace image with every checkout, and the forge
         seeded with the snapshots and every repository.
@@ -220,14 +221,14 @@ class Builder:
         write_forge_seed(
             env_dir / "forge",
             repo=rfc.repo,
-            description=self.gh.get(f"repos/{rfc.repo}").get("description") or "",
+            description="" if historical_only else self.gh.get(f"repos/{rfc.repo}").get("description") or "",
             default_branch=commit["branch"],
             snapshots=[(shown, False), *shown_related],
             participant=default_login,
             label_colors=self.label_colors(all_labels),
             identities=identities,
             code_repos=[
-                (c.repo, self.gh.get(f"repos/{c.repo}").get("description") or "", c.branch)
+                (c.repo, "" if historical_only else self.gh.get(f"repos/{c.repo}").get("description") or "", c.branch)
                 for c in checkouts
                 if not c.primary
             ],
@@ -256,6 +257,77 @@ class Builder:
 
         for sh in (env_dir / "forge" / "build_forge.sh", env_dir / "forge" / "start.sh", env_dir / "tea"):
             sh.chmod(0o755)
+
+    def build_collective(self, out_root: Path) -> Path:
+        decision = self.spec.decision
+        if decision is None:
+            raise ValueError("A collective task requires a decision")
+        rfc = self.spec.rfc
+        thread = self.thread()
+        stage = "proposal_opening"
+        cutoff = collective_cutoff(thread, stage)
+        evidence_id = int(decision.evidence.split(":")[1])
+        evidence = [c for c in thread.comments if c.id == evidence_id and c.kind == "comment"]
+        if len(evidence) != 1 or evidence[0].created_at < cutoff:
+            raise ValueError(f"{decision.evidence} must identify a decision comment on {thread.ref}")
+        snap = collective_snapshot(thread, cutoff, opening=True)
+        related = []
+        for number in rfc.related:
+            t = self.thread(number)
+            if t.created_at < cutoff:
+                related.append((collective_snapshot(t, cutoff, opening=False), t.kind == "pull"))
+        checkouts = self.checkouts(cutoff)
+        name = f"{rfc.id}.collective"
+        dest = out_root / name
+        if dest.exists():
+            shutil.rmtree(dest)
+        ctx = {
+            "task_name": name,
+            "repo": rfc.repo,
+            "participant": OBSERVER,
+            "cutoff": iso(cutoff),
+            "history_depth": HISTORY_DEPTH_COMMITS,
+            "forge_url": FORGE_URL,
+            "scrub": False,
+            "checkouts": checkouts,
+        }
+        self._write_environment(
+            dest / "environment",
+            shown=snap,
+            shown_related=related,
+            default_login=OBSERVER,
+            identities=[OBSERVER],
+            commit={"branch": checkouts[0].branch},
+            scrubber=None,
+            common=ctx,
+            historical_only=True,
+        )
+        self._write(
+            dest / "instruction.md",
+            "collective/instruction.md.j2",
+            proposal=snap.thread,
+            proposition=rfc.proposition,
+            **ctx,
+        )
+        self._write(dest / "task.toml", "collective/task.toml.j2", context_stage=stage, rfc_ref=thread.ref, **ctx)
+        tests = dest / "tests"
+        self._write(tests / "Dockerfile", "tests/Dockerfile.j2", base_image=PYTHON_IMAGE)
+        shutil.copy(Path(__file__).parent / "templates/collective/test.sh", tests / "test.sh")
+        (tests / "test.sh").chmod(0o755)
+        truth = {"decision": decision.outcome, "reasoning": evidence[0].body}
+        (tests / "ground_truth.json").write_text(json.dumps(truth, indent=2) + "\n")
+        self._write(
+            dest / "solution/solve.sh",
+            "solution/solve.sh.j2",
+            participant=OBSERVER,
+            answer_json=json.dumps({"decision": decision.outcome, "reasoning": "Reference answer."}),
+        )
+        (dest / "solution/solve.sh").chmod(0o755)
+        findings = leakcheck.check_task(dest, cutoff, [], evidence[0].body, thread.number, proposal_opening=True)
+        self._write(dest / "README.md", "collective/README.md.j2", decision=decision, findings=findings, **ctx)
+        if any(f.level == "error" for f in findings):
+            raise LeakError(dest, findings)
+        return dest
 
     def build_task(self, task: TaskSpec, arms: Arms, out_root: Path, allow_errors: bool = False) -> BuildResult:
         rfc = self.spec.rfc

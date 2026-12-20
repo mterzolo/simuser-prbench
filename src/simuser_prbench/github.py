@@ -221,6 +221,7 @@ class GitHub:
             timeline.append(
                 TimelineEvent(
                     event=ev,
+                    previous_title=(e.get("rename") or {}).get("from"),
                     actor=(e.get("actor") or {}).get("login"),
                     created_at=parse_ts(ts),
                     label=(e.get("label") or {}).get("name"),

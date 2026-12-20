@@ -28,6 +28,13 @@ NEGATIVE = {"-1", "confused"}
 NEUTRAL = {"laugh", "eyes"}
 
 
+class ProductDecision(BaseModel, extra="forbid"):
+    type: Literal["product_taste"]
+    outcome: Literal["support", "major_revision", "defer", "decline"]
+    evidence: str = Field(pattern=r"^comment:[1-9][0-9]*$")
+    notes: str = ""
+
+
 class TaskSpec(BaseModel):
     participant: str
     evidence: str  # "comment:<id>" or "reaction:<comment_id|body>"
@@ -94,15 +101,21 @@ class RfcSpec(BaseModel):
 class Spec(BaseModel):
     rfc: RfcSpec
     tasks: list[TaskSpec]
+    decision: ProductDecision | None = None
     repos: list[RepoSpec] = Field(default_factory=list)
     path: Path | None = None
 
     @classmethod
     def load(cls, path: Path) -> Spec:
         data = tomllib.loads(Path(path).read_text())
+        decision = data.pop("decision", None)
+        if decision is not None:
+            extra = data.keys() - {"url", "proposition", "related", "repos"}
+            if extra:
+                raise ValueError(f"Unexpected collective spec fields: {sorted(extra)}")
         tasks = data.pop("tasks", [])
         repos = data.pop("repos", [])
-        spec = cls.model_validate({"rfc": data, "tasks": tasks, "repos": repos})
+        spec = cls.model_validate({"rfc": data, "tasks": tasks, "repos": repos, "decision": decision})
         spec.rfc._match()
         names = [spec.rfc.repo.lower(), *(r.repo.lower() for r in spec.repos)]
         if len(set(names)) != len(names):

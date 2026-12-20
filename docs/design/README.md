@@ -11,3 +11,4 @@ write one, the process, and the template.
 | 0003 | [Distribution tasks: top-down and bottom-up from one spec](0003-distribution-tasks-top-down-and-bottom-up.md) |
 | 0004 | [Seed spec: haskell/core-libraries-committee#110 replaces scikit-learn#16705](0004-seed-spec-clc-110.md) |
 | 0005 | [Multiple code repositories per task](0005-multiple-code-repositories.md) |
+| 0006 | [Collective product decisions](0006-collective-product-decisions.md) |

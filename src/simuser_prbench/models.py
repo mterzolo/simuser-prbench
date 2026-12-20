@@ -54,6 +54,7 @@ class Comment(BaseModel):
 
 
 class TimelineEvent(BaseModel):
+    previous_title: str | None = None
     event: str  # labeled, unlabeled, closed, reopened, cross-referenced, mentioned, ...
     actor: str | None = None
     created_at: datetime

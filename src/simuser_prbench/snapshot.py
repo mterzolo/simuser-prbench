@@ -248,6 +248,51 @@ def build_snapshot(
     return Snapshot(thread=snap_thread, cutoff=cutoff, participants=targets, redactions=red, flags=flags)
 
 
+def collective_cutoff(thread: Thread, context_stage: str) -> datetime:
+    if context_stage == "proposal_opening":
+        return thread.created_at
+    raise ValueError(f"Unsupported context stage: {context_stage}")
+
+
+def collective_snapshot(thread: Thread, cutoff: datetime, *, opening: bool) -> Snapshot:
+    """Restore the title and body without admitting events tied with opening."""
+    title = thread.title
+    for event in reversed(thread.timeline):
+        if event.event == "renamed" and event.created_at >= cutoff:
+            if not event.previous_title:
+                raise ValueError(f"{thread.ref}: unavailable historical title")
+            title = event.previous_title
+    thread = thread.model_copy(update={"title": title})
+    if opening:
+        if thread.created_at != cutoff:
+            raise ValueError("Opening snapshot requires the creation timestamp")
+        body = thread.body
+        if thread.body_edits:
+            originals = [e for e in thread.body_edits if e.edited_at == cutoff]
+            if len(originals) != 1 or originals[0].body is None:
+                raise ValueError(f"{thread.ref}: cannot reconstruct original proposal text")
+            body = originals[0].body
+        shown = thread.model_copy(
+            update={
+                "body": body,
+                "body_edits": [],
+                "body_reactions": [],
+                "comments": [],
+                "timeline": [],
+                "final_state": "open",
+                "final_state_reason": None,
+                "closed_at": None,
+                "closed_by": None,
+                "final_labels": [],
+            }
+        )
+        return Snapshot(thread=shown, cutoff=cutoff)
+    snap = build_snapshot(thread, cutoff, participant=None)
+    if any("edit" in flag for flag in snap.flags):
+        raise ValueError(f"{thread.ref}: unavailable historical text: {snap.flags}")
+    return snap
+
+
 def reaction_summary(reactions) -> dict[str, int]:
     out: dict[str, int] = {}
     for r in reactions:
