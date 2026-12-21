@@ -1,0 +1,126 @@
+- issue_index: 335
+  index: 1
+  comment_type: comment
+  poster_id: 13716304
+  poster_name: meooow25
+  poster_email: ''
+  created: '2025-06-14T10:05:35Z'
+  updated: '2025-06-14T10:05:35Z'
+  content: This seems uncontroversial so far. What's the next step?
+  reactions: []
+- issue_index: 335
+  index: 2
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2025-06-22T17:37:11Z'
+  updated: '2025-06-22T17:37:11Z'
+  content: '`iterate` is a simplified version of `scanl`. Does it hold that `iterate'' f seed == scanl'' (const . f) seed (repeat ())` or does `scanl''` definition needs an adjustment too?'
+  reactions: []
+- issue_index: 335
+  index: 3
+  comment_type: comment
+  poster_id: 13716304
+  poster_name: meooow25
+  poster_email: ''
+  created: '2025-06-22T19:05:29Z'
+  updated: '2025-06-22T19:05:29Z'
+  content: '`scanl''`''s definition is okay and does not suffer from either of the two points mentioned here*. Like the proposed version of `iterate''` here, it has a bang on the accumulator: https://hackage.haskell.org/package/ghc-internal-9.1201.0/docs/src/GHC.Internal.List.html#line-609
+
+
+    The property you describe does not hold right now but will after this proposal.
+
+
+    *But it looks like the rewritten version of it suffers from point 2. I just filed a bug for it: [GHC #26143](https://gitlab.haskell.org/ghc/ghc/-/issues/26143)'
+  reactions: []
+- issue_index: 335
+  index: 4
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-07-02T12:32:39Z'
+  updated: '2025-07-02T12:32:39Z'
+  content: Are there any more opinions on this? Otherwise I guess we can move to a vote soon.
+  reactions:
+  - user_id: 13716304
+    user_name: meooow25
+    content: '+1'
+- issue_index: 335
+  index: 5
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2025-07-05T17:58:59Z'
+  updated: '2025-07-05T17:58:59Z'
+  content: "As we discussed elsewhere, it might be intentional that `iterate'` and (rewritten by RULE) `scanl'` do not force the initial element. The documentation for `scanl'` is very scarce, but `iterate'` goes into more detail by saying that it \"forces the result of each application of the function to weak head normal form (WHNF) before proceeding\". This property currently holds, and the description nowhere states a (stronger) property that \"all elements of the output list are in WHNF\". \n\nIf I were to play advocatus diaboli, It kinda could make sense as a separation of concerns: `iterate'` just says \"I will not create excessive thunks myself\", but does not take responsibility for things which a user could have forced himself. \n\nAs for other functions in `Data.List` / `Data.Foldable`, we have `foldl'` which forces the initial value of accumulator and `foldr'` which does not:\n\n```haskell\n> foldl' (const $ const 42) undefined ['a'..'z']\n*** Exception: Prelude.undefined\n> foldr' (const $ const 42) undefined ['a'..'z']\n42\n```\n\nI wonder if looking into Git history or mail archives could reveal anything useful. \n\n----\n\n(FWIW I personally would prefer both `iterate'` and `scanl'` to guarantee that all elements of output lists are in WHNF, so I'm in favor of the proposal)"
+  reactions: []
+- issue_index: 335
+  index: 6
+  comment_type: comment
+  poster_id: 13716304
+  poster_name: meooow25
+  poster_email: ''
+  created: '2025-07-06T12:57:41Z'
+  updated: '2025-07-06T12:57:41Z'
+  content: '> As we discussed elsewhere, it might be intentional that `iterate''` and (rewritten by RULE) `scanl''` do not force the initial element.
+
+
+    If it was intentional, I can find no record of it.
+
+
+    * `iterate''` was added in [GHC #3474](https://gitlab.haskell.org/ghc/ghc/-/issues/3474). The issue or commit message does not discuss the implementation.
+
+    * `scanl''` was added together with its rewrite rule in [GHC #9356](https://gitlab.haskell.org/ghc/ghc/-/issues/9356). A rewrite rule that changes behavior is a bug.
+
+
+    > As for other functions in `Data.List` / `Data.Foldable`, we have `foldl''` which forces the initial value of accumulator and `foldr''` which does not:
+
+
+    For this can of worms see [GHC #25508](https://gitlab.haskell.org/ghc/ghc/-/issues/25508).'
+  reactions: []
+- issue_index: 335
+  index: 7
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-07-21T10:30:54Z'
+  updated: '2025-07-21T10:30:54Z'
+  content: 'Dear CLC members, let''s vote on the proposal to adjust the strictness of `Data.List.iterate''` to also force the first element to WHNF.
+
+
+    @angerman @parsonsmatt @velveteer @TeofilC @Daniel-Diaz @ChickenProp @noughtmare @mpscholten @doyougnu '
+  reactions: []
+- issue_index: 335
+  index: 8
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2025-07-21T10:37:24Z'
+  updated: '2025-07-21T10:37:24Z'
+  content: '+1'
+  reactions: []
+- issue_index: 335
+  index: 9
+  comment_type: comment
+  poster_id: 40449
+  poster_name: angerman
+  poster_email: ''
+  created: '2025-07-21T10:38:03Z'
+  updated: '2025-07-21T10:38:03Z'
+  content: '+1, I''m weakly in favour of this proposal. Weakly because I''m afraid we''ll break some obscure usecase, I can''t foresee right now; and I''m staunchly opposed to breaking changes. '
+  reactions: []
+- issue_index: 335
+  index: 10
+  comment_type: comment
+  poster_id: 2072185
+  poster_name: mpscholten
+  poster_email: ''
+  created: '2025-07-21T14:59:16Z'
+  updated: '2025-07-21T14:59:16Z'
+  content: '👍 '
+  reactions: []

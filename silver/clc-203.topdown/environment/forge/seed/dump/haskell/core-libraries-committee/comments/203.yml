@@ -1,0 +1,20 @@
+- issue_index: 203
+  index: 1
+  comment_type: comment
+  poster_id: 1297748
+  poster_name: sheaf
+  poster_email: ''
+  created: '2023-09-07T09:51:47Z'
+  updated: '2023-09-07T09:51:47Z'
+  content: I've clarified in the proposal that we would like to backport this to GHC 9.6 and 9.8 to limit the impact of the performance regression as much as possible (given that we do not currently plan to make any more 9.4 releases).
+  reactions: []
+- issue_index: 203
+  index: 2
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2023-09-12T13:13:43Z'
+  updated: '2023-09-12T13:13:43Z'
+  content: If we're voting, then it'll be +1 from me
+  reactions: []

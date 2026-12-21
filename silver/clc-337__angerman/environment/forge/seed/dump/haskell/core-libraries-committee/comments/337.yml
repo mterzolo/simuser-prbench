@@ -1,0 +1,255 @@
+- issue_index: 337
+  index: 1
+  comment_type: comment
+  poster_id: 7310112
+  poster_name: parsonsmatt
+  poster_email: ''
+  created: '2025-06-02T14:53:53Z'
+  updated: '2025-06-02T14:53:53Z'
+  content: I kinda feel like `NonEmpty` functions should be preserving or promoting the `NonEmpty` character, and functions that are essentially `foo . NonEmpty.toList` are a bit less worthy of taking space in the API. Is there a reason it is preferable to avoid `NonEmpty.toList` in these sorts of cases?
+  reactions:
+  - user_id: 1951567
+    user_name: tomjaguarpaw
+    content: heart
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: '+1'
+  - user_id: 3857587
+    user_name: benjamin-hodgson
+    content: '+1'
+  - user_id: 193679659
+    user_name: sjeulu
+    content: '+1'
+  - user_id: 93312805
+    user_name: tobz619
+    content: '+1'
+  - user_id: 3521180
+    user_name: NorfairKing
+    content: '+1'
+  - user_id: 10459342
+    user_name: emilypi
+    content: '+1'
+  - user_id: 261693
+    user_name: kostmo
+    content: '+1'
+  - user_id: 28897240
+    user_name: matil019
+    content: '+1'
+- issue_index: 337
+  index: 2
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2025-06-02T20:42:33Z'
+  updated: '2025-06-02T20:42:33Z'
+  content: "> I kinda feel like `NonEmpty` functions should be preserving or promoting the `NonEmpty` character, and functions that are essentially `foo . NonEmpty.toList` are a bit less worthy of taking space in the API. \n\nThat's a reasonable principle, but I don't think the existing API of `Data.List.NonEmpty` adheres to it: `length`, `take`, `drop`, `splitAt`, `takeWhile`, `dropWhile`, `span`, `break`, `partition` all could have been eliminated, but they are not. Since `filter :: (a -> Bool) -> NonEmpty a -> [a]` belongs to `Data.List.NonEmpty`, it would only be consistent to add `mapMaybe :: (a -> Maybe b) -> NonEmpty a -> [b]` there as well."
+  reactions:
+  - user_id: 7310112
+    user_name: parsonsmatt
+    content: '+1'
+  - user_id: 3134804
+    user_name: velveteer
+    content: '+1'
+  - user_id: 1651325
+    user_name: maralorn
+    content: '+1'
+  - user_id: 152020
+    user_name: josefs
+    content: '+1'
+  - user_id: 193679659
+    user_name: sjeulu
+    content: '+1'
+  - user_id: 991345
+    user_name: noinia
+    content: '+1'
+  - user_id: 3521180
+    user_name: NorfairKing
+    content: '+1'
+  - user_id: 56868
+    user_name: unhammer
+    content: '+1'
+  - user_id: 1699466
+    user_name: michaelpj
+    content: '+1'
+  - user_id: 10744914
+    user_name: gusbicalho
+    content: '+1'
+  - user_id: 124545
+    user_name: acowley
+    content: '+1'
+  - user_id: 459923
+    user_name: bcardiff
+    content: '+1'
+  - user_id: 5345745
+    user_name: Qqwy
+    content: '+1'
+  - user_id: 832540
+    user_name: PPKFS
+    content: '+1'
+  - user_id: 10480926
+    user_name: effectfully
+    content: '+1'
+  - user_id: 71664219
+    user_name: davey4
+    content: '+1'
+  - user_id: 10200200
+    user_name: SamuelSchlesinger
+    content: '+1'
+  - user_id: 44379470
+    user_name: KZol102
+    content: '+1'
+  - user_id: 261693
+    user_name: kostmo
+    content: '+1'
+- issue_index: 337
+  index: 3
+  comment_type: comment
+  poster_id: 5500646
+  poster_name: AndreasPK
+  poster_email: ''
+  created: '2025-06-08T08:04:06Z'
+  updated: '2025-06-08T08:04:06Z'
+  content: "I would have expected mapMaybe to be `(a -> Maybe b) -> NonEmpty a -> Maybe (NonEmpty b)`. But I also see the appeal in the proposed variant. \n\nAfter all using `nonEmpty . NE.mapMaybe` would give us the same thing and it's more in line with the existing functions. \n\nMaybe there is space for a different API that promotes/preserves NonEmpty in some other place."
+  reactions: []
+- issue_index: 337
+  index: 4
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2025-06-11T02:50:32Z'
+  updated: '2025-06-11T02:50:32Z'
+  content: '> Maybe there is space for a different API that promotes/preserves NonEmpty in some other place.
+
+
+    I made [`list1`](https://hackage.haskell.org/package/list1-0.1.0) ([github](https://github.com/mixphix/list1)) for just that reason!'
+  reactions:
+  - user_id: 5500646
+    user_name: AndreasPK
+    content: '+1'
+  - user_id: 3134804
+    user_name: velveteer
+    content: '+1'
+- issue_index: 337
+  index: 5
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2025-06-16T22:32:57Z'
+  updated: '2025-06-16T22:32:57Z'
+  content: 'I prepared an MR for this: https://gitlab.haskell.org/ghc/ghc/-/merge_requests/14415'
+  reactions: []
+- issue_index: 337
+  index: 6
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-07-02T12:36:10Z'
+  updated: '2025-07-02T12:36:10Z'
+  content: Do we want an impact assessment for this, given that it can break code that imports `Data.List.NonEmpty` unqualified?
+  reactions: []
+- issue_index: 337
+  index: 7
+  comment_type: comment
+  poster_id: 2665074
+  poster_name: noughtmare
+  poster_email: ''
+  created: '2025-07-02T13:02:30Z'
+  updated: '2025-07-02T13:02:30Z'
+  content: 'I just quickly searched for this regex on Serokell''s online Hackage search: `^import\s*Data.List.NonEmpty\s+(hiding.*)?[^\(q]*$`. It finds only 67 matches across 51 packages. This is not 100% accurate, but I think it is a pretty close approximation of the number of packages that could possibly be affected if they also use `mapMaybe`.
+
+
+    The documentation of `Data.List.NonEmpty` says that it should be imported qualified and it already contains many commonly used named that could conflict.
+
+
+    So, I don''t need to see a more detailed impact assessment.'
+  reactions: []
+- issue_index: 337
+  index: 8
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2025-07-03T18:37:53Z'
+  updated: '2025-07-03T18:37:53Z'
+  content: "I ran [`clc-stackage`](https://github.com/haskell/clc-stackage) and there are only two packages broken, both because of name clashes:\n\n* [`Agda:Agda.Utils.List1`](https://hackage.haskell.org/package/Agda-2.7.0.1/docs/Agda-Utils-List1.html) is essentially `NonEmpty`-with-batteries: it re-exports entire `Data.List.NonEmpty` and defines a number of helpers, including `mapMaybe`. Now that `Data.List.NonEmpty` exports `mapMaybe` itself, there is a name clash. This could be fixed either by refining import lists or by CPP guard.\n\n* [`registry:Data.Registry.Internal.Types`](https://hackage-content.haskell.org/package/registry-0.6.3.2/docs/Data-Registry-Internal-Types.html) happens to export both [`Protolude`](https://hackage-content.haskell.org/package/protolude-0.3.5/docs/Protolude.html) and `Data.List.NonEmpty` unqualified. Again, a name clash between two `mapMaybe`s; `Data.List.NonEmpty` is really meant to be used qualified. \n\nI'd be happy to provide patches for both packages if the proposal is accepted."
+  reactions: []
+- issue_index: 337
+  index: 9
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-07-14T01:22:32Z'
+  updated: '2025-07-14T01:22:32Z'
+  content: 'Dear CLC members, let''s vote on the proposal to add `Data.List.NonEmpty.mapMaybe`, MR at https://gitlab.haskell.org/ghc/ghc/-/merge_requests/14415
+
+
+    @angerman @parsonsmatt @velveteer @TeofilC @Daniel-Diaz @ChickenProp @noughtmare @mpscholten @doyougnu'
+  reactions: []
+- issue_index: 337
+  index: 10
+  comment_type: comment
+  poster_id: 1336440
+  poster_name: Daniel-Diaz
+  poster_email: ''
+  created: '2025-07-14T11:35:29Z'
+  updated: '2025-07-14T11:35:29Z'
+  content: Given that `filter` is there, its more general cousin `mapMaybe` should also be. +1
+  reactions: []
+- issue_index: 337
+  index: 11
+  comment_type: comment
+  poster_id: 2072185
+  poster_name: mpscholten
+  poster_email: ''
+  created: '2025-07-14T12:27:40Z'
+  updated: '2025-07-14T12:27:40Z'
+  content: '👍 '
+  reactions: []
+- issue_index: 337
+  index: 12
+  comment_type: comment
+  poster_id: 7284712
+  poster_name: doyougnu
+  poster_email: ''
+  created: '2025-07-14T13:57:04Z'
+  updated: '2025-07-14T13:57:04Z'
+  content: +1 @AndreasPK addressed my concerns
+  reactions: []
+- issue_index: 337
+  index: 13
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2025-07-14T13:59:28Z'
+  updated: '2025-07-14T13:59:28Z'
+  content: '+1'
+  reactions: []
+- issue_index: 337
+  index: 14
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2025-07-14T17:18:59Z'
+  updated: '2025-07-14T17:18:59Z'
+  content: '+1
+
+
+    '
+  reactions: []
+- issue_index: 337
+  index: 15
+  comment_type: comment
+  poster_id: 3134804
+  poster_name: velveteer
+  poster_email: ''
+  created: '2025-07-14T20:28:19Z'
+  updated: '2025-07-14T20:28:19Z'
+  content: '+1'
+  reactions: []

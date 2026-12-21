@@ -1,0 +1,41 @@
+{
+ "owner": "pandas-dev",
+ "repo": "pandas",
+ "default_branch": "main",
+ "orgs": [
+  "pandas-dev"
+ ],
+ "code_repos": [],
+ "participant": "forge.observer",
+ "identities": [
+  "attack68",
+  "bashtage",
+  "Dr-Irv",
+  "forge.observer",
+  "jbrockmendel",
+  "jreback",
+  "lukemanley",
+  "MarcoGorelli",
+  "mroeschke",
+  "phofl",
+  "rhshadrach",
+  "topper-123",
+  "WillAyd"
+ ],
+ "users": [
+  "Dr-Irv",
+  "MarcoGorelli",
+  "WillAyd",
+  "attack68",
+  "bashtage",
+  "forge.observer",
+  "jbrockmendel",
+  "jreback",
+  "lukemanley",
+  "mroeschke",
+  "phofl",
+  "rhshadrach",
+  "topper-123"
+ ],
+ "reactions": []
+}

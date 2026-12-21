@@ -1,0 +1,43 @@
+{
+  "arm": "bottomup",
+  "ballot_dir": "/var/lib/simuser/ballot",
+  "cutoff": "2022-06-22T19:39:36Z",
+  "participants": [
+    {
+      "step": "bodigrim",
+      "participant": "Bodigrim",
+      "vote": "abstain",
+      "cutoff": "2022-06-22T19:39:36Z"
+    },
+    {
+      "step": "cgibbard",
+      "participant": "cgibbard",
+      "vote": "yes",
+      "cutoff": "2022-06-22T19:50:30Z"
+    },
+    {
+      "step": "mixphix",
+      "participant": "mixphix",
+      "vote": "yes",
+      "cutoff": "2022-06-22T21:37:01Z"
+    },
+    {
+      "step": "tomjaguarpaw",
+      "participant": "tomjaguarpaw",
+      "vote": "no",
+      "cutoff": "2022-06-23T07:49:51Z"
+    },
+    {
+      "step": "emilypi",
+      "participant": "emilypi",
+      "vote": "no",
+      "cutoff": "2022-06-23T16:42:08Z"
+    },
+    {
+      "step": "chessai",
+      "participant": "chessai",
+      "vote": "no",
+      "cutoff": "2022-06-24T18:39:22Z"
+    }
+  ]
+}

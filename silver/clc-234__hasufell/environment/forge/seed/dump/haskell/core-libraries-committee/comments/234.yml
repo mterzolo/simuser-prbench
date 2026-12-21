@@ -1,0 +1,20 @@
+- issue_index: 234
+  index: 1
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-01-13T14:14:18Z'
+  updated: '2024-01-13T14:14:18Z'
+  content: The only change in question is in `cbits/InputReady.c`, not even in Haskell parts of `base`, and indeed guarded by `#if defined(wasm32_HOST_ARCH)`. I trust @TerrorJack to know what is best for WASM backend; unless there are other opinions, I'll trigger a vote soon.
+  reactions: []
+- issue_index: 234
+  index: 2
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-01-15T19:55:06Z'
+  updated: '2024-01-15T19:55:06Z'
+  content: "Dear CLC members, let's vote on the proposal to change `fdReady` in `cbits/InputReady` to be `const True` under WASM backend. See https://gitlab.haskell.org/ghc/ghc/-/merge_requests/11697/diffs for details and tests. \r\n\r\n@mixphix @hasufell @velveteer @angerman @parsonsmatt @tomjaguarpaw \r\n\r\n----\r\n\r\n+1 from me. The change fixes several tests, which were marked as fragile before."
+  reactions: []

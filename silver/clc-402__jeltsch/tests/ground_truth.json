@@ -1,0 +1,12 @@
+{
+  "participant": "jeltsch",
+  "signal": "comment",
+  "cutoff": "2026-04-27T19:34:08Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "+1, but it would be nice if the implementation would use `inf`, which will be introduced if #394 is accepted.",
+  "reasoning_url": "https://github.com/haskell/core-libraries-committee/issues/402#issuecomment-4329887515",
+  "reactions": [],
+  "action": null,
+  "polarity": "direct"
+}

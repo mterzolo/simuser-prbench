@@ -1,0 +1,12 @@
+{
+  "participant": "velveteer",
+  "signal": "comment",
+  "cutoff": "2024-03-01T02:17:24Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "I'm in favor of consistency, but I also agree the principle here is a slippery slope. I cautiously support this change, if only because GHC2021 is thrust upon us in GHCi.\r\n\r\n+1",
+  "reasoning_url": "https://github.com/haskell/core-libraries-committee/issues/177#issuecomment-1972332710",
+  "reactions": [],
+  "action": null,
+  "polarity": "direct"
+}

@@ -1,0 +1,345 @@
+- issue_index: 86
+  index: 1
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2022-09-08T16:49:42Z'
+  updated: '2022-09-08T16:49:42Z'
+  content: "I would want to change the implementation as well, so as not to be gratuitously lazy (and memory leaky).\n\n```haskell\nunzip ((a, b) :| abs) = (a :| as, b :| bs)\n  where\n    (as, bs) = Data.List.unzip abs\n```"
+  reactions: []
+- issue_index: 86
+  index: 2
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2022-09-08T17:17:05Z'
+  updated: '2022-09-08T17:17:05Z'
+  content: Many things in that module may be lazier than they should be. I haven't looked at it recently. The current `unzip` seems pretty awful, but maybe there should be a separate proposal to stricten everything up?
+  reactions: []
+- issue_index: 86
+  index: 3
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-09-08T18:26:01Z'
+  updated: '2022-09-08T18:26:01Z'
+  content: '`Data.List.NonEmpty` API is extremely lazy, but let''s leave this for another proposal.
+
+    ```haskell
+
+    > [quoted text removed]
+
+    ()
+
+    ```'
+  reactions:
+  - user_id: 8667384
+    user_name: googleson78
+    content: '+1'
+  - user_id: 88687152
+    user_name: jcarr-awake
+    content: '+1'
+- issue_index: 86
+  index: 4
+  comment_type: comment
+  poster_id: 20878
+  poster_name: ocharles
+  poster_email: ''
+  created: '2022-09-12T13:34:07Z'
+  updated: '2022-09-12T13:34:07Z'
+  content: I opened https://github.com/haskell/core-libraries-committee/issues/88 today (completely independently of this - weird timing!). That proposal discusses having `Data.Functor.unzip`
+  reactions: []
+- issue_index: 86
+  index: 5
+  comment_type: comment
+  poster_id: 16061266
+  poster_name: josephcsible
+  poster_email: ''
+  created: '2022-09-12T17:34:22Z'
+  updated: '2022-09-12T17:34:22Z'
+  content: '> overgeneralized functions
+
+
+    I don''t understand why this is a bad thing. With the exception of functions whose sole purpose is to restrict types (`asTypeOf`), why would you ever want a less general function when you could have an equivalent more general one instead?'
+  reactions:
+  - user_id: 1362807
+    user_name: blackheaven
+    content: '+1'
+  - user_id: 1074598
+    user_name: mitchellwrosen
+    content: '-1'
+- issue_index: 86
+  index: 6
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2022-09-12T19:14:27Z'
+  updated: '2022-09-12T19:14:27Z'
+  content: "Since I was being a bit vague above.... For `[]`, say, we have\n\n```haskell\ntraverseBia :: Biapplicative f => (a -> f b c) -> [a] -> f [b] [c]\ntraverseBia _ [] = bipure [] []\ntraverseBia f (x : xs) = biliftA2 (:) (:) (f x) (traverseBia f xs)\n```\n\nIn particular,\n```haskell\ntraverseBia :: (a -> (b, c)) -> [a] -> ([b], [c])\n```\n\nThe `Biapplicative` instance for `(,)` is still a mess on Hackage (not matching the `Bifunctor` instance), but in the next release they'll both be lazy. One could also write a custom pair type with stricter versions. Anyway, we'll have\n\n```haskell\nbipure = (,)\nbiliftA2 f g ~(a, b) ~(c, d) = (f a c, g b d)\n```\n\nInlining,\n\n```haskell\ntraverseBia :: (a -> (b, c)) -> [a] -> ([b], [c])\ntraverseBia _ [] = ([], [])\ntraverseBia f (x : xs) = (fx1 : r1, fx2 : r2)\n  where\n    (fx1, fx2) = f x\n    (r1, r2) = traverseBia f xs\n```\n\nWalking one of the result lists will cause the other one to be realized, with selector thunks for elements (assuming the optimizer doesn't do anything horrible). Memory leak averted, despite remaining very lazy. It'll still be quite a bit lazier than the hand-written `unzip`, but I think it's about the only reasonable way to write a lazy `unzip` for an arbitrary `Traversable`. Of course, if you want a totally *eager* unzip, you can do that too, by using a custom pair type with strict `Bifunctor` and `Biapplicative` instances."
+  reactions: []
+- issue_index: 86
+  index: 7
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2022-09-12T20:11:13Z'
+  updated: '2022-09-12T20:11:13Z'
+  content: To sum up my position, I think `Data.Functor`, `Data.Traversable`, and `Data.NonEmpty` are *all* good places for `unzip`, each with a different implementation.
+  reactions: []
+- issue_index: 86
+  index: 8
+  comment_type: comment
+  poster_id: 20878
+  poster_name: ocharles
+  poster_email: ''
+  created: '2022-09-12T21:00:46Z'
+  updated: '2022-09-12T21:00:46Z'
+  content: "FWIW, I would be fine to have all three. \n\nAlso,\n\n> why would you ever want a less general function when you could have an equivalent more general one instead?\n\nMore specific types can lead to more specific type errors."
+  reactions:
+  - user_id: 8667384
+    user_name: googleson78
+    content: '+1'
+  - user_id: 1055245
+    user_name: Ericson2314
+    content: '+1'
+  - user_id: 28897240
+    user_name: matil019
+    content: '+1'
+  - user_id: 1074598
+    user_name: mitchellwrosen
+    content: '+1'
+- issue_index: 86
+  index: 9
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2022-09-13T19:49:08Z'
+  updated: '2022-09-13T19:49:08Z'
+  content: 'I think this is a corollary of #22/#76/... When that is done, this could be done as well.'
+  reactions:
+  - user_id: 1055245
+    user_name: Ericson2314
+    content: '+1'
+  - user_id: 28897240
+    user_name: matil019
+    content: '+1'
+- issue_index: 86
+  index: 10
+  comment_type: comment
+  poster_id: 425891
+  poster_name: xplat
+  poster_email: ''
+  created: '2022-09-14T16:45:38Z'
+  updated: '2022-09-14T16:45:38Z'
+  content: '> To sum up my position, I think `Data.Functor`, `Data.Traversable`, and `Data.NonEmpty` are _all_ good places for `unzip`, each with a different implementation.
+
+
+    While I see the merits of each of these versions of `unzip` on their own, having them all seems like a namespacing nightmare.'
+  reactions: []
+- issue_index: 86
+  index: 11
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-09-14T18:55:51Z'
+  updated: '2022-09-14T18:55:51Z'
+  content: Since this is a breaking change, an impact assessment is due. It's quite possible that someone exported `Data.List.NonEmpty.unzip` and used it with another `Functor`.
+  reactions:
+  - user_id: 16061266
+    user_name: josephcsible
+    content: '+1'
+  - user_id: 88687152
+    user_name: jcarr-awake
+    content: '+1'
+- issue_index: 86
+  index: 12
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-01-12T21:49:26Z'
+  updated: '2023-01-12T21:49:26Z'
+  content: Yes, impact assessment.
+  reactions: []
+- issue_index: 86
+  index: 13
+  comment_type: comment
+  poster_id: 20878
+  poster_name: ocharles
+  poster_email: ''
+  created: '2023-01-13T18:56:40Z'
+  updated: '2023-01-13T18:56:40Z'
+  content: You got it! I'll try and put together an impact assessment in the next few days
+  reactions: []
+- issue_index: 86
+  index: 14
+  comment_type: comment
+  poster_id: 20878
+  poster_name: ocharles
+  poster_email: ''
+  created: '2023-01-19T15:22:42Z'
+  updated: '2023-01-19T15:22:42Z'
+  content: 'If I did everything correctly, I believe I''ve completed the impact assessment. I used https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9757 to build a new version of GHC, then built `clc-stackage` without needing to patch any libraries*.
+
+
+    So, to reiterate: the proposed change doesn''t seem to break anything in `clc-stackage`. I''d like to submit the proposal (precisely what''s in the above MR) to the committee.
+
+
+    * HLint and stylish-haskell don''t build for other reasons - https://github.com/Bodigrim/clc-stackage/issues/7'
+  reactions: []
+- issue_index: 86
+  index: 15
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-01-27T20:07:51Z'
+  updated: '2023-01-27T20:07:51Z'
+  content: Thanks, @ocharles. I'll trigger the vote once a new cast of CLC is selected in February.
+  reactions:
+  - user_id: 20878
+    user_name: ocharles
+    content: '+1'
+- issue_index: 86
+  index: 16
+  comment_type: comment
+  poster_id: 20878
+  poster_name: ocharles
+  poster_email: ''
+  created: '2023-02-13T14:23:45Z'
+  updated: '2023-02-13T14:23:45Z'
+  content: '@Bodigrim Good to go with a vote now?'
+  reactions: []
+- issue_index: 86
+  index: 17
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-02-18T00:45:52Z'
+  updated: '2023-02-18T00:45:52Z'
+  content: "Dear CLC members, the proposal is to restrict [`Data.List.NonEmpty.unzip`](https://hackage.haskell.org/package/base-4.17.0.0/docs/Data-List-NonEmpty.html#v:unzip) from `unzip :: Functor f => f (a, b) -> (f a, f b)` to a more monomorphic `unzip :: NonEmpty (a, b) -> (NonEmpty a, NonEmpty b)`. The impact assessment found no Stackage packages affected by this change.\n\nStrategically the proposed change is in line with [the monomorphisation of `Data.List`](https://github.com/haskell/core-libraries-committee/blob/main/guides/monomorphic-data-list.md), approved earlier.\n\nCLC has approved addition of polymorphic `unzip` to `Data.Functor` in #88, but this change happened to late to be included in `base-4.18` to be shipped with GHC 9.6. \n\nBefore we trigger a vote, I would like to hear (non-binding) opinions from new members of CLC. \nCC @chshersh @angerman @parsonsmatt @hasufell "
+  reactions: []
+- issue_index: 86
+  index: 18
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-02-18T11:40:18Z'
+  updated: '2023-02-18T11:40:18Z'
+  content: "What worries me in the current plan is that if anywhere out there exists a consumer of polymorphic `unzip` from `Data.List.NonEmpty`, they won't be able to maintain backward compatibility without CPP, because `Data.Functor.unzip` has not been in `base` for long enough (in fact, it is not in `base` yet ;). \n\nhttps://github.com/haskell/core-libraries-committee/issues/88#issuecomment-1247093730 describes a possible approach to gradual replacement, but I think inroducing `Data.List.NonEmpty.unzipNonEmpty` only to deprecate it later is too grotesque for the task at hand. \n\nIf there is an appetite for a smoother transition, I'd suggest the following:\n\n* GHC 9.8 introduces `Data.Functor.unzip` (already approved, @ocharles please land the MR) and adds a warning to `Data.List.NonEmpty.unzip`, suggesting to use `Data.Functor.unzip` instead.\n* GHC 9.10 restricts the type of `Data.List.NonEmpty.unzip` to `f ~ NonEmpty` and removes the warning.\n\nThis is slightly antithetical to the purpose of the proposal, because until GHC 9.10 users would not have access to a monomorphic `unzip`, but this is no worse than status quo. "
+  reactions: []
+- issue_index: 86
+  index: 19
+  comment_type: comment
+  poster_id: 40449
+  poster_name: angerman
+  poster_email: ''
+  created: '2023-02-18T13:04:03Z'
+  updated: '2023-02-18T13:04:03Z'
+  content: Reading through this thread, I find the justification for this change rather weak. It also comes with not deprecation as far as I can see. This thread got me wondering how a proper deprecation warning for this might look. We really only want to inform users of the "overgeneralised" use case, not those who use the function in its proposed monomorphised form. Lacking a better (usage dependent) deprecation, I'd argue that this should first be implemented with a regular deprecation warning, and the suggestion on how to migrate, before being restricted. Again ideally we'd have some deprecation based on actual use.
+  reactions: []
+- issue_index: 86
+  index: 20
+  comment_type: comment
+  poster_id: 10101851
+  poster_name: NoelleBruenker
+  poster_email: ''
+  created: '2023-02-18T13:22:49Z'
+  updated: '2023-02-18T13:22:49Z'
+  content: 'With https://github.com/ghc-proposals/ghc-proposals/pull/575, you could have use-dependent deprecation:
+
+
+    ```haskell
+
+    unzip :: UnzipDeprecation f => Functor f => f (a,b) -> (f a, f b)
+
+    unzip xs = (fst <$> xs, snd <$> xs)
+
+
+    class UnzipDeprecation f
+
+
+    instance UnzipDeprecation f {-# DEPRECATED "..." #-}
+
+
+    instance {-# OVERLAPPING #-} UnzipDeprecation NonEmpty
+
+    ```
+
+    Edit: However, see Oleg''s comment here and Tom''s followup https://github.com/ghc-proposals/ghc-proposals/pull/575#issuecomment-1435741892 i.e. this wouldn''t actually be backwards compatible, though if one uses `INCOHERENT` instead of `OVERLAPPING` it might be'
+  reactions:
+  - user_id: 40449
+    user_name: angerman
+    content: eyes
+- issue_index: 86
+  index: 21
+  comment_type: comment
+  poster_id: 40449
+  poster_name: angerman
+  poster_email: ''
+  created: '2023-02-18T14:50:21Z'
+  updated: '2023-02-18T14:50:21Z'
+  content: Ok! That is some creative idea!
+  reactions: []
+- issue_index: 86
+  index: 22
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2023-02-18T14:58:12Z'
+  updated: '2023-02-18T14:58:12Z'
+  content: I think the main justification is that we don't really want that implementation.
+  reactions: []
+- issue_index: 86
+  index: 23
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-02-18T15:02:34Z'
+  updated: '2023-02-18T15:02:34Z'
+  content: '> [quoted text removed]
+
+
+    The extreme laziness of `Data.List.NonEmpty` is tracked in #107.'
+  reactions: []
+- issue_index: 86
+  index: 24
+  comment_type: comment
+  poster_id: 1055245
+  poster_name: Ericson2314
+  poster_email: ''
+  created: '2023-02-19T13:31:32Z'
+  updated: '2023-02-19T13:31:32Z'
+  content: I would suggest `Data.Functor.unzip` be backported to older compilers, which could help with the depreciation/migration story.
+  reactions: []
+- issue_index: 86
+  index: 25
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-02-22T21:06:31Z'
+  updated: '2023-02-22T21:06:31Z'
+  content: '@ocharles since you took over the proposal, what would you like to do? We can vote on the original proposal, but judging from the discussion above this is likely to fail. I think that changing the proposal to a warning now and monomorphisation later (say, in GHC 9.14) has much better chances to succeed. '
+  reactions: []
+- issue_index: 86
+  index: 26
+  comment_type: comment
+  poster_id: 20878
+  poster_name: ocharles
+  poster_email: ''
+  created: '2023-03-07T14:23:51Z'
+  updated: '2023-03-07T14:23:51Z'
+  content: '@Bodigrim could you remove "awaits-impact-assessment", as that has been done (https://github.com/haskell/core-libraries-committee/issues/86#issuecomment-1397145338)'
+  reactions: []

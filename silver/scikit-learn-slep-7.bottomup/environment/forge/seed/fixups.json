@@ -1,0 +1,31 @@
+{
+ "owner": "scikit-learn",
+ "repo": "enhancement_proposals",
+ "default_branch": "main",
+ "orgs": [
+  "scikit-learn"
+ ],
+ "code_repos": [],
+ "participant": "forge.observer",
+ "identities": [
+  "adrinjalali",
+  "agramfort",
+  "forge.observer",
+  "glemaitre",
+  "jjerphan",
+  "lorentzenchr",
+  "thomasjpfan",
+  "TomDLT"
+ ],
+ "users": [
+  "TomDLT",
+  "adrinjalali",
+  "agramfort",
+  "forge.observer",
+  "glemaitre",
+  "jjerphan",
+  "lorentzenchr",
+  "thomasjpfan"
+ ],
+ "reactions": []
+}

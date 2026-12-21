@@ -1,0 +1,12 @@
+{
+  "participant": "hasufell",
+  "signal": "decision",
+  "cutoff": "2026-01-07T06:27:15Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "@parsonsmatt @velveteer @TeofilC @Daniel-Diaz @ChickenProp @noughtmare @mpscholten @doyougnu \n\nLet's vote on the proposal to deprecate GHC internals from GHC.Num and then remove them after 1 major version.\n\n----\n\n+1",
+  "reasoning_url": "https://github.com/haskell/core-libraries-committee/issues/360#issuecomment-3717499576",
+  "reactions": [],
+  "action": "labeled",
+  "polarity": "direct"
+}

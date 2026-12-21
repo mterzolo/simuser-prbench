@@ -1,0 +1,19 @@
+- number: 55095
+  poster_id: 15113894
+  poster_name: Dr-Irv
+  poster_email: ''
+  title: 'VOTE:  PDEP-12: compact-and-reversible-JSON-interface'
+  content: "Vote on PDEP-12: compact-and-reversible-JSON-interface\r\n\r\nPull request with discussion:  https://github.com/pandas-dev/pandas/pull/53714\r\n\r\nRendered PDEP for easy reading:  https://github.com/pandas-dev/pandas/blob/fbc5fe5d7ae6aa64406756d07897963aa5f96294/web/pandas/pdeps/0012-compact-and-reversible-JSON-interface.md\r\n\r\nNumber of voting members participating in discussion:  6 (maximum number of disapproval votes)\r\n\r\nVoting will close in 15 days, i.e., on September 26, 2023.\r\n\r\nCast your vote in a comment below.\r\n * +1: approve.\r\n* 0: abstain.\r\n   * Reason: A one sentence reason is required.\r\n* -1: disapprove\r\n   * Reason: A one sentence reason is required.\r\n       - A disapprove vote requires prior participation in the linked discussion PR.\r\n\r\n@pandas-dev/pandas-core \r\n"
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2023-09-11T18:57:10Z'
+  updated: '2023-09-22T00:57:50Z'
+  closed: null
+  labels:
+  - name: Vote
+    color: 4D0D12
+    description: ''
+  reactions: []
+  assignees: []

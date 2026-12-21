@@ -1,0 +1,109 @@
+- issue_index: 179
+  index: 1
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2023-06-19T00:20:28Z'
+  updated: '2023-06-19T00:20:28Z'
+  content: LGTM, but I left a comment suggesting that the relevant documentation be updated to reflect these changes as well. I only noticed because I'm not familiar with rewrite rules myself!
+  reactions:
+  - user_id: 29676050
+    user_name: alex-mckenna
+    content: '+1'
+- issue_index: 179
+  index: 2
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2023-06-19T00:50:22Z'
+  updated: '2023-06-19T00:50:22Z'
+  content: Can you give examples of rules that would be desirable, and that actually work (when applied to userland copies of the functions)?
+  reactions: []
+- issue_index: 179
+  index: 3
+  comment_type: comment
+  poster_id: 29676050
+  poster_name: alex-mckenna
+  poster_email: ''
+  created: '2023-06-19T17:52:26Z'
+  updated: '2023-06-19T17:52:26Z'
+  content: "An example from the GHC issue:\r\n\r\n```\r\n{-# RULES \"maximumByInt\" forall. maximumBy compareInt = maximum #-}\r\n```\r\n\r\nThe potential may also be there to define more elaborate rules, e.g.\r\n\r\n```\r\n{-# RULES \"compareAndEq/Leq\" forall x y. compareInt x y == LT = ltInt x y #-}\r\n```\r\n\r\nbut I'm not sure how brittle these would be.\r\n\r\nI think a more compelling motivation isn't the extra rules you could define per se, but the increased uniformity of implementation between `compareInt` / `compareWord` and the other functions defined for their `Eq` and `Ord` instances.\r\n\r\nSide note: This was a newcomers issue from the recent _GHC Contributors Workshop_, so you'll have to forgive me for not being able to conjure a more compelling example. Perhaps @AndreasPK would have a better argument if you remain unconvinced."
+  reactions:
+  - user_id: 148037
+    user_name: nomeata
+    content: '+1'
+- issue_index: 179
+  index: 4
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-06-24T15:42:38Z'
+  updated: '2023-06-24T15:42:38Z'
+  content: '@alex-mckenna would it be possible to extend your MR by adding tests (which failed before, but pass after your change)?'
+  reactions: []
+- issue_index: 179
+  index: 5
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-07-07T18:54:09Z'
+  updated: '2023-07-07T18:54:09Z'
+  content: 'The motivation of the proposal seems to be that `{-# INLINE[1] compareInt #-}` will allow more fancy rewrite `RULE`s to be triggered. The proposal however does not list any existing rules which benefit from the change and does not propose any new rules to be included in `base`. As such the motivation seems to me a bit hollow: what''s the point of adding `{-# INLINE[1] #-}` speculatively if no one benefits?'
+  reactions:
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: '+1'
+- issue_index: 179
+  index: 6
+  comment_type: comment
+  poster_id: 5500646
+  poster_name: AndreasPK
+  poster_email: ''
+  created: '2023-07-07T21:03:26Z'
+  updated: '2023-07-07T21:03:26Z'
+  content: "If nothing else adding the pragma will make compareInt consistent with the boolean operators which is why I opened a GHC ticket about this originally. I couldn't (and still can't) imagine a reason why we should do this for the boolean operators but not for `compare`.\r\n\r\nThere are very concrete issues when such a pragma doesn't exist and I feel like the note below taken from GHC explains this reasonably well.\r\n\r\n```haskell\r\n{- $matching_overloaded_methods_in_rules\r\n\r\nMatching on class methods (e.g. @(==)@) in rewrite rules tends to be a bit\r\nfragile. For instance, consider this motivating example from the @bytestring@\r\nlibrary,\r\n\r\n@\r\nbreak :: (Word8 -> Bool) -> ByteString -> (ByteString, ByteString)\r\nbreakByte :: Word8 -> ByteString -> (ByteString, ByteString)\r\n\\{\\-\\# RULES \"break -> breakByte\" forall a. break (== x) = breakByte x \\#\\-\\}\r\n@\r\n\r\nHere we have two functions, with @breakByte@ providing an optimized\r\nimplementation of @break@ where the predicate is merely testing for equality\r\nwith a known @Word8@. As written, however, this rule will be quite fragile as\r\nthe @(==)@ class operation rule may rewrite the predicate before our @break@\r\nrule has a chance to fire.\r\n\r\nFor this reason, most of the primitive types in @base@ have 'Eq' and 'Ord'\r\ninstances defined in terms of helper functions with inlinings delayed to phase\r\n1. For instance, @Word8@\\'s @Eq@ instance looks like,\r\n\r\n@\r\ninstance Eq Word8 where\r\n    (==) = eqWord8\r\n    (/=) = neWord8\r\n\r\neqWord8, neWord8 :: Word8 -> Word8 -> Bool\r\neqWord8 (W8# x) (W8# y) = ...\r\nneWord8 (W8# x) (W8# y) = ...\r\n\\{\\-\\# INLINE [1] eqWord8 \\#\\-\\}\r\n\\{\\-\\# INLINE [1] neWord8 \\#\\-\\}\r\n@\r\n\r\nThis allows us to save our @break@ rule above by rewriting it to instead match\r\nagainst @eqWord8@,\r\n\r\n@\r\n\\{\\-\\# RULES \"break -> breakByte\" forall a. break (`eqWord8` x) = breakByte x \\#\\-\\}\r\n@\r\n\r\nCurrently this is only done for @('==')@, @('/=')@, @('<')@, @('<=')@, @('>')@,\r\nand @('>=')@ for the types in \"GHC.Word\" and \"GHC.Int\".\r\n-}\r\n```\r\n\r\n--------\r\n\r\nFor a different example this could also benefit rules like the ones below from `text`\r\n\r\n```\r\n{-# RULES\r\n\"TEXT compareN/length -> compareLength\" [~1] forall t n.\r\n    compare (length t) n = compareLength t n\r\n  #-}\r\n\r\n{-# RULES\r\n\"TEXT ==N/length -> compareLength/==EQ\" [~1] forall t n.\r\n    eqInt (length t) n = compareLength t n == EQ\r\n  #-}\r\n```\r\n\r\nAfter adding the pragma one could rewrite the first rule to match on `compareInt (length t) n` instead which should fire more reliably."
+  reactions: []
+- issue_index: 179
+  index: 7
+  comment_type: comment
+  poster_id: 5500646
+  poster_name: AndreasPK
+  poster_email: ''
+  created: '2023-07-20T14:18:00Z'
+  updated: '2023-07-20T14:18:00Z'
+  content: Is there any more information that would be helpful before a decision on this proposal?
+  reactions: []
+- issue_index: 179
+  index: 8
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-07-21T21:07:54Z'
+  updated: '2023-07-21T21:07:54Z'
+  content: "Dear CLC members, let's vote on the proposal to add `{-# INLINE[1] #-}` to `compareInt` / `compareWord`. The MR is available at https://gitlab.haskell.org/ghc/ghc/-/merge_requests/10615. The motivation is explained in the relevant GHC ticket https://gitlab.haskell.org/ghc/ghc/-/issues/22643 and above.\r\n\r\n@tomjaguarpaw @chshersh @mixphix @hasufell @angerman @parsonsmatt \r\n\r\n----\r\n\r\n+1 from me, I'm convinced by the [explanation](https://github.com/haskell/core-libraries-committee/issues/179#issuecomment-1626113201) from @AndreasPK above."
+  reactions: []
+- issue_index: 179
+  index: 9
+  comment_type: comment
+  poster_id: 7310112
+  poster_name: parsonsmatt
+  poster_email: ''
+  created: '2023-07-21T22:44:22Z'
+  updated: '2023-07-21T22:44:22Z'
+  content: '+1 '
+  reactions: []
+- issue_index: 179
+  index: 10
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2023-07-21T22:57:05Z'
+  updated: '2023-07-21T22:57:05Z'
+  content: '+1'
+  reactions: []

@@ -1,0 +1,84 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "forge.observer",
+ "identities": [
+  "ChickenProp",
+  "Daniel-Diaz",
+  "forge.observer",
+  "jeltsch",
+  "noughtmare",
+  "parsonsmatt",
+  "rickowens",
+  "TeofilC",
+  "velveteer"
+ ],
+ "users": [
+  "BinderDavid",
+  "Bodigrim",
+  "ChickenProp",
+  "Daniel-Diaz",
+  "TeofilC",
+  "endgame",
+  "forge.observer",
+  "jappeace",
+  "jeltsch",
+  "mmhat",
+  "mpscholten",
+  "noughtmare",
+  "parsonsmatt",
+  "rickowens",
+  "sjakobi",
+  "velveteer"
+ ],
+ "reactions": [
+  {
+   "issue": 431,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "BinderDavid",
+   "content": "+1",
+   "created": "2026-07-07T09:48:46Z"
+  },
+  {
+   "issue": 431,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "jappeace",
+   "content": "+1",
+   "created": "2026-07-07T10:09:07Z"
+  },
+  {
+   "issue": 431,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "sjakobi",
+   "content": "+1",
+   "created": "2026-07-07T10:53:58Z"
+  },
+  {
+   "issue": 431,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "mmhat",
+   "content": "+1",
+   "created": "2026-07-07T23:53:32Z"
+  },
+  {
+   "issue": 431,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "endgame",
+   "content": "+1",
+   "created": "2026-07-08T00:05:21Z"
+  }
+ ]
+}

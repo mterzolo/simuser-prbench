@@ -1,0 +1,41 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "hasufell",
+ "identities": [
+  "hasufell"
+ ],
+ "users": [
+  "TeofilC",
+  "angerman",
+  "hasufell",
+  "jeltsch",
+  "mmhat"
+ ],
+ "reactions": [
+  {
+   "issue": 370,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "mmhat",
+   "content": "+1",
+   "created": "2025-10-14T11:31:36Z"
+  },
+  {
+   "issue": 370,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "TeofilC",
+   "content": "+1",
+   "created": "2025-10-20T17:28:09Z"
+  }
+ ]
+}

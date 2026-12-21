@@ -1,0 +1,12 @@
+{
+  "participant": "tomjaguarpaw",
+  "signal": "comment",
+  "cutoff": "2024-01-11T22:25:38Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "+1\r\n\r\n----\r\n\r\nIt seems like part of the point of having `Compose` is carrying all the instances over.",
+  "reasoning_url": "https://github.com/haskell/core-libraries-committee/issues/226#issuecomment-1888067166",
+  "reactions": [],
+  "action": null,
+  "polarity": "direct"
+}

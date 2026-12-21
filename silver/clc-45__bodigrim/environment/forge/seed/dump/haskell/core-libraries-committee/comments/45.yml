@@ -1,0 +1,10 @@
+- issue_index: 45
+  index: 1
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2022-02-25T14:53:12Z'
+  updated: '2022-02-25T14:53:12Z'
+  content: This particular definition of `minusNaturalMaybe` uses primitives, so it would be marginally faster than the obvious workaround would be, handwritten. If you'd like to draw up a PR for us to vote on, I'd most likely be in favour.
+  reactions: []

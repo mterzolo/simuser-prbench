@@ -1,0 +1,16 @@
+- number: 179
+  poster_id: 29676050
+  poster_name: alex-mckenna
+  poster_email: ''
+  title: Add INLINE[1] to compareInt / compareWord
+  content: "Currently, most typeclass methods on `Int` and `Word` have an inline pragma which delays inlining until phase 1 of the simplifier. This allows rewrite rules to be defined in terms of the concrete functions themselves, which can be useful in some circumstances. However, the concrete implementations for `compare :: a -> a -> Ordering` for `Int` and `Word` do not have these pragmas, making it infeasible in practice to create these rules with any certainty they will get to fire.\r\n\r\nA GHC Issue (https://gitlab.haskell.org/ghc/ghc/-/issues/22643) proposes changing the inline spec of these functions to `INLINE [1]` to be consistent with the other functions for these types where we can define rewrite rules. An accompanying merge request lives at https://gitlab.haskell.org/ghc/ghc/-/merge_requests/10615. The implementation is finished, but needs CLC approval."
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2023-06-18T13:51:25Z'
+  updated: '2023-07-22T03:32:45Z'
+  closed: null
+  labels: []
+  reactions: []
+  assignees: []

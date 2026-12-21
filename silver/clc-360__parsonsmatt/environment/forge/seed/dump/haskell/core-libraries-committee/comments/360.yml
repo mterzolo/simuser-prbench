@@ -1,0 +1,139 @@
+- issue_index: 360
+  index: 1
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2025-12-11T20:07:54Z'
+  updated: '2025-12-11T20:07:54Z'
+  content: "GHC MR is here: https://gitlab.haskell.org/ghc/ghc/-/merge_requests/15156\n\nAs this is merely a deprecation, no libraries will be broken by this.\n\nA subset of: \n- constraints\n- aeson-jsonpath\n- bencoding\n- Mantissa\n- text-show\n- flatparse\n- mempack\n\nwill gain new warnings, and I will fix those if this is accepted.\n\nI am proposing to keep conversion functions in the interface as they are actually used and they should be very stable."
+  reactions:
+  - user_id: 1951567
+    user_name: tomjaguarpaw
+    content: heart
+  - user_id: 5009522
+    user_name: mmhat
+    content: heart
+- issue_index: 360
+  index: 2
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2025-12-12T09:40:22Z'
+  updated: '2025-12-12T09:40:22Z'
+  content: You proposed keeping `integerFromNatural`, but it's deprecated in the MR?
+  reactions: []
+- issue_index: 360
+  index: 3
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2025-12-12T10:52:03Z'
+  updated: '2025-12-12T10:52:03Z'
+  content: 'Good spot! I''ve fixed that. '
+  reactions: []
+- issue_index: 360
+  index: 4
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2025-12-12T12:53:01Z'
+  updated: '2025-12-12T12:53:01Z'
+  content: '@hasufell @angerman @parsonsmatt @velveteer @Daniel-Diaz @ChickenProp @noughtmare @mpscholten @doyougnu
+
+
+    Any thoughts on this? If not let''s put it to a vote in a week or so'
+  reactions: []
+- issue_index: 360
+  index: 5
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2025-12-14T09:38:40Z'
+  updated: '2025-12-14T09:38:40Z'
+  content: "I'm positive on the proposal.\n\nThe MR also continues to expose the constructors of `Integer` and `Natural`. I'm not sure if it's possible to deprecate the exposed constructors without deprecating the exposed types. Possibly something like\n\n```\n  , Integer\n  , {-# DEPRECATED ... #-}\n    Integer(..)\n```\n\ncould work?\n\nI did a quick check and confirmed that on the MR as-is (90813e70), the same symbols are exposed as before, and other than the constructors, the non-deprecated symbols exposed are the ones you suggested."
+  reactions: []
+- issue_index: 360
+  index: 6
+  comment_type: comment
+  poster_id: 1055245
+  poster_name: Ericson2314
+  poster_email: ''
+  created: '2025-12-14T15:40:17Z'
+  updated: '2025-12-14T15:40:17Z'
+  content: If we can't deprecate the constructors by themselves, we should just implement that in GHC if it's not too hard.
+  reactions: []
+- issue_index: 360
+  index: 7
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2025-12-14T18:58:12Z'
+  updated: '2025-12-14T18:58:12Z'
+  content: Another great spot! I've updated the MR to fix this. It seems that we can support this by placing the deprecation pragma just on the export that we want to warn on.
+  reactions: []
+- issue_index: 360
+  index: 8
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2026-01-05T10:14:33Z'
+  updated: '2026-01-05T10:14:33Z'
+  content: '@hasufell let''s trigger a vote'
+  reactions: []
+- issue_index: 360
+  index: 9
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2026-01-07T06:27:15Z'
+  updated: '2026-01-07T06:27:15Z'
+  content: "@parsonsmatt @velveteer @TeofilC @Daniel-Diaz @ChickenProp @noughtmare @mpscholten @doyougnu \n\nLet's vote on the proposal to deprecate GHC internals from GHC.Num and then remove them after 1 major version.\n\n----\n\n+1"
+  reactions: []
+- issue_index: 360
+  index: 10
+  comment_type: comment
+  poster_id: 1336440
+  poster_name: Daniel-Diaz
+  poster_email: ''
+  created: '2026-01-07T08:22:47Z'
+  updated: '2026-01-07T08:22:47Z'
+  content: '+1'
+  reactions: []
+- issue_index: 360
+  index: 11
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2026-01-07T10:38:59Z'
+  updated: '2026-01-07T10:38:59Z'
+  content: '+1'
+  reactions: []
+- issue_index: 360
+  index: 12
+  comment_type: comment
+  poster_id: 3134804
+  poster_name: velveteer
+  poster_email: ''
+  created: '2026-01-07T15:13:52Z'
+  updated: '2026-01-07T15:13:52Z'
+  content: '+1'
+  reactions: []
+- issue_index: 360
+  index: 13
+  comment_type: comment
+  poster_id: 2665074
+  poster_name: noughtmare
+  poster_email: ''
+  created: '2026-01-07T15:49:47Z'
+  updated: '2026-01-07T15:49:47Z'
+  content: '+1'
+  reactions: []

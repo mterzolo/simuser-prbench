@@ -1,0 +1,12 @@
+{
+  "participant": "jbrockmendel",
+  "signal": "comment",
+  "cutoff": "2023-09-12T22:54:52Z",
+  "vote": "no",
+  "vote_source": "human",
+  "reasoning": "-1; agree with richard",
+  "reasoning_url": "https://github.com/pandas-dev/pandas/issues/55095#issuecomment-1716626486",
+  "reactions": [],
+  "action": null,
+  "polarity": "direct"
+}
