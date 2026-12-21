@@ -1,0 +1,12 @@
+{
+  "participant": "noughtmare",
+  "signal": "comment",
+  "cutoff": "2026-06-14T13:00:21Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "Thanks for the reminder. I think the monoid of no mappend proposal makes this more compelling, since `mconcat` is used less often so it is easier for bugs to creep in unnoticed. Generically derived instances should always satisfy `mappend x y = mconcat [x, y]` and that's exactly what this proposal ensures.\n\n+1",
+  "reasoning_url": "https://github.com/haskell/core-libraries-committee/issues/413#issuecomment-4701822124",
+  "reactions": [],
+  "action": null,
+  "polarity": "direct"
+}

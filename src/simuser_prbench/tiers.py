@@ -6,9 +6,10 @@ Tiers (docs/design/0000-initial-setup.md, "Candidates and deliberation tiers"):
 * light  - a little activity, no long back-and-forth
 * heavy  - long or repeated argument before acting; the answer is on the page
 
-A heavy task is refused at build time, with a suggested re-cut at the
-participant's first comment, which turns it into "predict their initial
-reaction".
+The build records the tier and does not refuse heavy tasks
+(docs/design/0008-heavy-tier-as-a-ranking-signal.md): curation ranks on it.
+`recut_cutoff` is the participant's first comment, for a reviewer who wants
+"predict their initial reaction" instead.
 """
 
 from __future__ import annotations

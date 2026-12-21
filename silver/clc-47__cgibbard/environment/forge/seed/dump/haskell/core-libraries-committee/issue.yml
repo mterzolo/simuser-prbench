@@ -1,0 +1,19 @@
+- number: 47
+  poster_id: 1216657
+  poster_name: mpickering
+  poster_email: ''
+  title: Remove default method from Bitraversable
+  content: "# Background\r\n\r\nThe `Bitraversable` class generalises the `Traversable` class to allow traversing over structures with two different types of holes.\r\n\r\n```\r\nclass (Bifunctor t, Bifoldable t) => Bitraversable t where                                                                         \r\n    bitraverse :: Applicative f => (a -> f c) -> (b -> f d) -> t a b -> f (t c d) \r\n```\r\n\r\nThe class contains a default implementation for `bitraverse`:\r\n\r\n```\r\nbitraverse f g = bisequenceA . bimap f g \r\n```\r\n# Motivation\r\n\r\nThe problem is that the default instance leads to an infinite loop. `bisequenceA` is defined in terms of `bisquence` which is defined in terms of `bitraverse`. \r\n\r\n```\r\nbitraverse f g\r\n= (defn of bitraverse)\r\nbisequenceA . bimap f g \r\n= (defn of bisequenceA)\r\nbitraverse id id . bimap f g \r\n= (defn of bitraverse)\r\n...\r\n```\r\n\r\n# Proposal\r\n\r\nRemove the default method. Any instances defined without an explicit implementation are currently broken. \r\n\r\n# Relevant Links\r\n\r\n* https://gitlab.haskell.org/ghc/ghc/-/issues/20329\r\n* https://gitlab.haskell.org/ghc/ghc/-/issues/18901\r\n* https://gitlab.haskell.org/ghc/ghc/-/merge_requests/4692"
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2022-02-28T13:52:50Z'
+  updated: '2022-02-28T20:09:44Z'
+  closed: null
+  labels: []
+  reactions:
+  - user_id: 1155218
+    user_name: andreasabel
+    content: '+1'
+  assignees: []

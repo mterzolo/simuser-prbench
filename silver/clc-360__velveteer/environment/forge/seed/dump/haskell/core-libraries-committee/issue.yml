@@ -1,0 +1,25 @@
+- number: 360
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  title: Don't expose GHC internals from GHC.Num
+  content: "Related to: https://github.com/haskell/core-libraries-committee/issues/359\n\nWe currently re-export `GHC.Num.{BigNat,Integer,Natural}` from `GHC.Num` wholesale. This includes many functions which are internal to GHC.\n\nI propose that we only export:\n```\nNum(..)\nInteger, -- NB: type only\nNatural, -- NB: type only\nsubtract, \nquotRemInteger,\nintegerToWord,\nintegerFromWord,\nintegerToInt,\nintegerFromInt,\nintegerToNatural,\nintegerFromNatural,\n```\nand we drop everything else after a deprecation period.\n\nI think deprecating these for 1 major version is enough since they are compiler internals and usage is quite likely to be rare. But if I find that they are widely used, then I think we should go with 3.\n\nMR and impact assessment will follow soon."
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2025-08-24T11:44:12Z'
+  updated: '2026-01-07T10:38:59Z'
+  closed: null
+  labels:
+  - name: vote-in-progress
+    color: 9A9842
+    description: ''
+  reactions:
+  - user_id: 1951567
+    user_name: tomjaguarpaw
+    content: heart
+  - user_id: 538538
+    user_name: chreekat
+    content: '+1'
+  assignees: []

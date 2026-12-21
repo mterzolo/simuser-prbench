@@ -1,0 +1,12 @@
+{
+  "participant": "parsonsmatt",
+  "signal": "comment",
+  "cutoff": "2023-02-15T21:24:53Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "+1\r\n\r\nSeems like a great improvement if we can make polymorphism less costly",
+  "reasoning_url": "https://github.com/haskell/core-libraries-committee/issues/129#issuecomment-1432053735",
+  "reactions": [],
+  "action": null,
+  "polarity": "direct"
+}

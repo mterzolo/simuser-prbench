@@ -1,0 +1,12 @@
+{
+  "participant": "angerman",
+  "signal": "comment",
+  "cutoff": "2025-07-21T10:38:03Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "+1, I'm weakly in favour of this proposal. Weakly because I'm afraid we'll break some obscure usecase, I can't foresee right now; and I'm staunchly opposed to breaking changes. ",
+  "reasoning_url": "https://github.com/haskell/core-libraries-committee/issues/335#issuecomment-3096132905",
+  "reactions": [],
+  "action": null,
+  "polarity": "direct"
+}

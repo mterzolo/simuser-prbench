@@ -1,0 +1,106 @@
+- number: 59
+  poster_id: 3842915
+  poster_name: wismill
+  poster_email: ''
+  title: Pure Haskell implementation of GHC.Unicode
+  content: "Following this [discussion](https://gitlab.haskell.org/ghc/ghc/-/issues/21375), the goal of this proposal is to **refactor `GHC.Unicode` from a C implementation to a pure Haskell implementation**.\r\n\r\n## Motivation\r\n\r\n- [Reportedly up to 4× faster](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/8072#note_427599)\r\n- Simplified maintenance (no FFI).\r\n- More portable code.\r\n\r\n## Implementation\r\n\r\nI opened a [merge request](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/8072) with a working implementation.\r\n\r\nThis work is based on the package [`unicode-data`](https://hackage.haskell.org/package/unicode-data), developed by @Bodigrim, @harendra-kumar, @adithyaov, me and others.\r\n\r\nThe re-licensing is discussed in [this issue](https://github.com/composewell/unicode-data/issues/62).\r\n\r\n## Relevant links\r\n- Package `unicode-data`: [Github](https://github.com/composewell/unicode-data), [Hackage](https://hackage.haskell.org/package/unicode-data) and [Discourse](https://discourse.haskell.org/t/ann-unicode-data-0-3-0-apis-to-efficiently-access-the-unicode-character-database).\r\n- [GHC ticket](https://gitlab.haskell.org/ghc/ghc/-/issues/21375)\r\n- [GHC MR](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/8072)\r\n\r\n## Further discussion\r\n\r\nOther interesting functions could be imported from `unicode-data`. This proposal only use those already in `base`, in order to keep the interface unchanged.\r\n\r\n## Aknowledgement\r\n\r\nI would like to thank @Bodigrim, @harendra-kumar and @adithyaov for making `unicode-data` and @nomeata for his guidance."
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2022-05-06T11:06:54Z'
+  updated: '2022-05-17T19:49:12Z'
+  closed: null
+  labels: []
+  reactions:
+  - user_id: 10101851
+    user_name: NoelleBruenker
+    content: '+1'
+  - user_id: 1951567
+    user_name: tomjaguarpaw
+    content: '+1'
+  - user_id: 148037
+    user_name: nomeata
+    content: '+1'
+  - user_id: 54035
+    user_name: jneira
+    content: heart
+  - user_id: 5860491
+    user_name: harendra-kumar
+    content: '+1'
+  - user_id: 2293557
+    user_name: Bodigrim
+    content: '+1'
+  - user_id: 8667384
+    user_name: googleson78
+    content: '+1'
+  - user_id: 1083819
+    user_name: timjs
+    content: heart
+  - user_id: 3874017
+    user_name: jappeace
+    content: '+1'
+  - user_id: 210815
+    user_name: jberryman
+    content: heart
+  - user_id: 16826028
+    user_name: santiweight
+    content: heart
+  - user_id: 6832600
+    user_name: ulysses4ever
+    content: '+1'
+  - user_id: 79544976
+    user_name: qaziquza
+    content: '+1'
+  - user_id: 79544976
+    user_name: qaziquza
+    content: heart
+  - user_id: 37621
+    user_name: lorenzo
+    content: '+1'
+  - user_id: 4061728
+    user_name: int-index
+    content: '+1'
+  - user_id: 1241845
+    user_name: hasufell
+    content: '+1'
+  - user_id: 4276606
+    user_name: chshersh
+    content: '+1'
+  - user_id: 4276606
+    user_name: chshersh
+    content: heart
+  - user_id: 8463814
+    user_name: fendor
+    content: '+1'
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: heart
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: '+1'
+  - user_id: 10144
+    user_name: simonmichael
+    content: '+1'
+  - user_id: 51175208
+    user_name: symbiont-larry-diehl
+    content: '+1'
+  - user_id: 51175208
+    user_name: symbiont-larry-diehl
+    content: heart
+  - user_id: 1055245
+    user_name: Ericson2314
+    content: heart
+  - user_id: 48378098
+    user_name: deemp
+    content: '+1'
+  - user_id: 21295306
+    user_name: alt-romes
+    content: '+1'
+  - user_id: 21295306
+    user_name: alt-romes
+    content: heart
+  - user_id: 56868
+    user_name: unhammer
+    content: heart
+  assignees: []

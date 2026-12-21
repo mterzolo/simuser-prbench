@@ -1,0 +1,121 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "TeofilC",
+ "identities": [
+  "TeofilC"
+ ],
+ "users": [
+  "BinderDavid",
+  "Bodigrim",
+  "ChickenProp",
+  "Daniel-Diaz",
+  "TeofilC",
+  "endgame",
+  "jappeace",
+  "mmhat",
+  "mpscholten",
+  "noughtmare",
+  "rickowens",
+  "sjakobi",
+  "velveteer"
+ ],
+ "reactions": [
+  {
+   "issue": 431,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "ChickenProp",
+   "content": "+1",
+   "created": "2026-07-02T21:18:54Z"
+  },
+  {
+   "issue": 431,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "velveteer",
+   "content": "+1",
+   "created": "2026-07-03T02:29:09Z"
+  },
+  {
+   "issue": 431,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "Daniel-Diaz",
+   "content": "+1",
+   "created": "2026-07-03T06:22:56Z"
+  },
+  {
+   "issue": 431,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "BinderDavid",
+   "content": "+1",
+   "created": "2026-07-07T09:48:46Z"
+  },
+  {
+   "issue": 431,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "jappeace",
+   "content": "+1",
+   "created": "2026-07-07T10:09:07Z"
+  },
+  {
+   "issue": 431,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "sjakobi",
+   "content": "+1",
+   "created": "2026-07-07T10:53:58Z"
+  },
+  {
+   "issue": 431,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "noughtmare",
+   "content": "+1",
+   "created": "2026-07-07T14:20:49Z"
+  },
+  {
+   "issue": 431,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "mmhat",
+   "content": "+1",
+   "created": "2026-07-07T23:53:32Z"
+  },
+  {
+   "issue": 431,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "endgame",
+   "content": "+1",
+   "created": "2026-07-08T00:05:21Z"
+  },
+  {
+   "issue": 431,
+   "comment_created": "2026-07-09T20:56:17Z",
+   "comment_poster": "Bodigrim",
+   "user": "Daniel-Diaz",
+   "content": "+1",
+   "created": "2026-07-09T21:24:40Z"
+  },
+  {
+   "issue": 431,
+   "comment_created": "2026-07-09T20:56:17Z",
+   "comment_poster": "Bodigrim",
+   "user": "rickowens",
+   "content": "+1",
+   "created": "2026-07-10T12:51:26Z"
+  }
+ ]
+}

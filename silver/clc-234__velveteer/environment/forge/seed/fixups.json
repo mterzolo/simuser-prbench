@@ -1,0 +1,41 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "velveteer",
+ "identities": [
+  "velveteer"
+ ],
+ "users": [
+  "Bodigrim",
+  "TerrorJack",
+  "hasufell",
+  "mixphix",
+  "velveteer"
+ ],
+ "reactions": [
+  {
+   "issue": 234,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "mixphix",
+   "content": "+1",
+   "created": "2023-12-31T11:33:13Z"
+  },
+  {
+   "issue": 234,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "hasufell",
+   "content": "+1",
+   "created": "2024-01-14T06:00:00Z"
+  }
+ ]
+}

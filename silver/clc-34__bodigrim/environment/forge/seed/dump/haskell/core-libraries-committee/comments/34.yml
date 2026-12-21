@@ -1,0 +1,214 @@
+- issue_index: 34
+  index: 1
+  comment_type: comment
+  poster_id: 27799541
+  poster_name: brandon-leapyear
+  poster_email: ''
+  created: '2022-03-22T01:34:09Z'
+  updated: '2022-03-22T01:34:09Z'
+  content: 'Because I''m trying to make `printf "foo: %d" 1` return a Text instead of a
+
+    String.
+
+
+    On Mon, Mar 21, 2022, 6:28 PM ˌbodʲɪˈɡrʲim ***@***.***> wrote:
+
+
+    > [quoted text removed]'
+  reactions: []
+- issue_index: 34
+  index: 2
+  comment_type: comment
+  poster_id: 27799541
+  poster_name: brandon-leapyear
+  poster_email: ''
+  created: '2022-03-22T01:42:37Z'
+  updated: '2022-03-22T01:42:37Z'
+  content: 'No, it''s not terrible to just call pack, but why not give users the option
+
+    to defining PrintfType for more types? I see zero downside to just
+
+    exporting it.
+
+
+    On Mon, Mar 21, 2022, 6:38 PM ˌbodʲɪˈɡrʲim ***@***.***> wrote:
+
+
+    > [quoted text removed]'
+  reactions: []
+- issue_index: 34
+  index: 3
+  comment_type: comment
+  poster_id: 27799541
+  poster_name: brandon-leapyear
+  poster_email: ''
+  created: '2022-03-22T02:05:41Z'
+  updated: '2022-03-22T02:05:41Z'
+  content: '> [quoted text removed]
+
+
+    Well today, it''s `String` or `IO ()`, so the typechecker already has to make a choice.
+
+
+    > [quoted text removed]
+
+
+    I agree that `printf` can be a source for cryptic error messages. What I''m saying is that exporting `PrintfType` and even adding extra instances for it (for the sake of argument, let''s pretend overlapping instances don''t exist) wouldn''t make the current situation any worse.
+
+
+    Can you give an example of a code snippet that would result in worse UX by adding a `PrintfType Text` instance in scope (and again, just to be clear, I''m not saying `base` should add this instance, I''m asking to make it possible for some other library like `text` to add it)? To my understanding, any ambiguous usage of `printf` with `PrintfType Text` in scope is ambiguous today, and the error message should be not much more cryptic than it is today (it should just be an extra "These potential instances exist" line in the error message)'
+  reactions:
+  - user_id: 148037
+    user_name: nomeata
+    content: '+1'
+  - user_id: 45576110
+    user_name: funketh
+    content: '+1'
+- issue_index: 34
+  index: 4
+  comment_type: comment
+  poster_id: 27799541
+  poster_name: brandon-leapyear
+  poster_email: ''
+  created: '2022-05-20T20:43:58Z'
+  updated: '2022-05-20T20:43:58Z'
+  content: 'Sure:
+
+    ```hs
+
+    output :: [Text] -> IO ()
+
+
+    output [T.toUpper key, printf "number: %d" x, printf "string: %s" str]
+
+    -- vs
+
+    output [T.toUpper key, T.pack $ printf "number: %d" x, T.pack $ printf "string: %s" str]
+
+    -- or
+
+    output $ map T.pack [map toUpper key, printf "number: %d" x, printf "string: %s" str]
+
+    ```
+
+    It''s certainly _nice to have_; it''s completely workaroundable. But this is just an example; it''s not inconceivable for someone''s personal project to have some special `MyString` type that they''d like to overload `printf` for, to easy ergonomics for their particular use-case.
+
+
+    My point, though, is to increase flexibility; there is absolutely no benefit to not re-export `PrintfType`. The comment linked above says that re-exporting it would cause cryptic error messages, but I don''t see anything more cryptic than usual. I''m not suggesting we add `instance PrintfType Text` in `base`; it''s probably not "useful enough" to make the change there. But why should we stop a user from being able to define it themselves in their own project because they like it?'
+  reactions: []
+- issue_index: 34
+  index: 5
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2022-05-20T20:58:26Z'
+  updated: '2022-05-20T20:58:26Z'
+  content: "I'm confused. [Your link](https://gitlab.haskell.org/ghc/ghc/-/blob/master/libraries/base/Text/Printf.hs#L81-88) shows that `PrintfType` _is_ exported (as is `HPrintfType`). Do you rather mean \"Export `spr` (and `hspr`)\"?\n\nIf so, given that their types leak implementation details, if we are going to consider this, I would rather define an abstract type for them. I believe this would be a non-breaking change as their type is not currently publicly exposed.\n\nExisting types:\n\n```haskell\nclass PrintfType t where\n    spr :: String -> [UPrintf] -> t\n\n-- | The 'HPrintfType' class provides the variable argument magic for\n-- 'hPrintf'.  Its implementation is intentionally not visible from\n-- this module.\nclass HPrintfType t where\n    hspr :: Handle -> String -> [UPrintf] -> t\n\n-- This is the type carried around for arguments in\n-- the varargs code.\ntype UPrintf = (ModifierParser, FieldFormatter)\n```\n\nProposed change:\n\n```haskell\nspr :: Spr t\nhspr :: HSpr t\n```\n\n`Spr` and `Hspr` can be given functor instances, and then the instance for `Text` written as\n\n```haskell\ninstance PrintfType Text where\n    spr = fmap pack spr\n```"
+  reactions: []
+- issue_index: 34
+  index: 6
+  comment_type: comment
+  poster_id: 27799541
+  poster_name: brandon-leapyear
+  poster_email: ''
+  created: '2022-05-20T21:06:03Z'
+  updated: '2022-05-20T21:06:03Z'
+  content: "> I'm confused. [Your link](https://gitlab.haskell.org/ghc/ghc/-/blob/master/libraries/base/Text/Printf.hs#L81-88) shows that PrintfType is exported (as is HPrintfType). Do you rather mean \"Export spr (and hspr)\"?\n\nYes, you're right. I'm specifically wishing to change this sentence:\n\n> Their implementation is intentionally not visible from this module.\n\nUpdated the issue title to reflect this.\n\n> `Spr` and `Hspr` can be given functor instances, and then the instance for `Text` written as\n> \n> ```haskell\n> instance PrintfType Text where\n>     spr = fmap pack spr\n> ```\n\nThat would solve my issue, so if that's good with everyone, that's good enough for me."
+  reactions: []
+- issue_index: 34
+  index: 7
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2022-05-20T21:11:02Z'
+  updated: '2022-05-20T21:11:02Z'
+  content: I think exporting that abstract interface is worth considering, though I'd like some evidence from maintainers of relevant libraries (including `text`) that they would want to take advantage of it.
+  reactions: []
+- issue_index: 34
+  index: 8
+  comment_type: comment
+  poster_id: 27799541
+  poster_name: brandon-leapyear
+  poster_email: ''
+  created: '2022-05-20T22:16:41Z'
+  updated: '2022-05-20T22:16:41Z'
+  content: No worries! Happy to wait for more input
+  reactions: []
+- issue_index: 34
+  index: 9
+  comment_type: comment
+  poster_id: 231483
+  poster_name: endgame
+  poster_email: ''
+  created: '2022-05-21T00:08:23Z'
+  updated: '2022-05-21T00:08:23Z'
+  content: '> I think it''s worthwhile to do even if libraries like `text` don''t want it, so that users could define `instance PrintfType Text` in their own projects if they so want.
+
+
+    This really doesn''t look that compelling to me - my experience is that the more "implicit conversion"-ish stuff that happens through typeclasses, the less I know what''s going on. I also don''t think "allowing people to define more orphan instances" is an especially compelling argument.'
+  reactions: []
+- issue_index: 34
+  index: 10
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2022-05-21T08:14:42Z'
+  updated: '2022-05-21T08:14:42Z'
+  content: An even less radical alternative is to not expose the `Functor` instance of `Spr` and `HSpr` but instance to only expose values of types `IsString s => Spr s` and `IsString s => HSpr s`.
+  reactions:
+  - user_id: 231483
+    user_name: endgame
+    content: '+1'
+- issue_index: 34
+  index: 11
+  comment_type: comment
+  poster_id: 27799541
+  poster_name: brandon-leapyear
+  poster_email: ''
+  created: '2022-06-17T21:29:42Z'
+  updated: '2022-06-17T21:29:42Z'
+  content: 'Sorry! I swore I replied, but I guess I didn''t. Yes, feel free to move to a
+
+    vote.
+
+
+    On Fri, Jun 17, 2022, 2:28 PM ˌbodʲɪˈɡrʲim ***@***.***> wrote:
+
+
+    > @brandon-leapyear <https://github.com/brandon-leapyear> just a gentle
+
+    > reminder.
+
+    >
+
+    > —
+
+    > Reply to this email directly, view it on GitHub
+
+    > <https://github.com/haskell/core-libraries-committee/issues/34#issuecomment-1159238439>,
+
+    > or unsubscribe
+
+    > <https://github.com/notifications/unsubscribe-auth/AGUC75O6PHFYFAIWIGZSKD3VPTUXHANCNFSM5M4BHCKQ>
+
+    > .
+
+    > You are receiving this because you were mentioned.Message ID:
+
+    > ***@***.***>
+
+    >'
+  reactions: []
+- issue_index: 34
+  index: 12
+  comment_type: comment
+  poster_id: 27799541
+  poster_name: brandon-leapyear
+  poster_email: ''
+  created: '2022-06-17T21:38:17Z'
+  updated: '2022-06-17T21:38:17Z'
+  content: done
+  reactions: []

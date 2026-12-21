@@ -1,0 +1,35 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "cgibbard",
+ "identities": [
+  "cgibbard"
+ ],
+ "users": [
+  "Bodigrim",
+  "andreasabel",
+  "cgibbard",
+  "chessai",
+  "mixphix",
+  "mpickering",
+  "tomjaguarpaw"
+ ],
+ "reactions": [
+  {
+   "issue": 47,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "andreasabel",
+   "content": "+1",
+   "created": "2022-02-28T14:32:04Z"
+  }
+ ]
+}

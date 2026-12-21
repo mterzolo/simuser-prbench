@@ -1,0 +1,34 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "parsonsmatt",
+ "identities": [
+  "parsonsmatt"
+ ],
+ "users": [
+  "Bodigrim",
+  "RyanGlScott",
+  "mixphix",
+  "monoidal",
+  "parsonsmatt",
+  "treeowl"
+ ],
+ "reactions": [
+  {
+   "issue": 148,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "monoidal",
+   "content": "+1",
+   "created": "2023-03-22T22:47:44Z"
+  }
+ ]
+}

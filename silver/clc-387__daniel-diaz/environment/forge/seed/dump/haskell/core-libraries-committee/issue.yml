@@ -1,0 +1,58 @@
+- number: 387
+  poster_id: 8463814
+  poster_name: fendor
+  poster_email: ''
+  title: Hide implementation details when throwing exceptions in `throw` and `throwSTM`
+  content: "The stacktraces of `throwSTM` and `throw` contain implementation details that are vastly irrelevant to the end users:\n\n```\nHasCallStack backtrace:\n   collectExceptionAnnotation, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:175:37 in ghc-internal:GHC.Internal.Exception\n   toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/STM.hs:190:26 in ghc-internal:GHC.Internal.STM\n   throwSTM, called at T15395c.hs:8:5 in main:Main\n```\n\nand\n\n```\nHasCallStack backtrace:\n  collectExceptionAnnotation, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:170:37 in ghc-internal:GHC.Internal.Exception\n  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:90:42 in ghc-internal:GHC.Internal.Exception\n  throw, called at T26806b.hs:17:9 in main:Main\n```\n\nThe details `collectExceptionAnnotation` and `toExceptionWithBacktrace` are noise to the end user, so we propose to hide them by freezing the `CallStack` in `throw` and `throwSTM` respectively.\n\nThis change would make it more consistent with `throwIO` which already freezes the `CallStack` before calling `toExceptionWithBacktrace`\n\nThe final stack traces would then look like:\n\n```\nHasCallStack backtrace:\n  throw, called at T15395a.hs:5:3 in main:Main\n```\n\nand \n\n```\nHasCallStack backtrace:\n  throwSTM, called at T15395c.hs:8:5 in main:Main\n```\n\nImplemented in [GHC !15395](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/15395)"
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2026-01-20T15:50:44Z'
+  updated: '2026-02-03T17:46:20Z'
+  closed: null
+  labels:
+  - name: vote-in-progress
+    color: 9A9842
+    description: ''
+  reactions:
+  - user_id: 2665074
+    user_name: noughtmare
+    content: heart
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: heart
+  - user_id: 1297748
+    user_name: sheaf
+    content: heart
+  - user_id: 1216657
+    user_name: mpickering
+    content: '+1'
+  - user_id: 3842915
+    user_name: wismill
+    content: heart
+  - user_id: 635786
+    user_name: TeofilC
+    content: heart
+  - user_id: 7310112
+    user_name: parsonsmatt
+    content: '+1'
+  - user_id: 7310112
+    user_name: parsonsmatt
+    content: heart
+  - user_id: 1651325
+    user_name: maralorn
+    content: heart
+  - user_id: 5009522
+    user_name: mmhat
+    content: heart
+  - user_id: 1153317
+    user_name: adamgundry
+    content: heart
+  - user_id: 3134804
+    user_name: velveteer
+    content: heart
+  - user_id: 1369693
+    user_name: edmundnoble
+    content: heart
+  assignees: []

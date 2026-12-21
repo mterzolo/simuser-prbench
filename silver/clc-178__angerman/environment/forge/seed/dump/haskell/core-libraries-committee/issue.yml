@@ -1,0 +1,16 @@
+- number: 178
+  poster_id: 1297748
+  poster_name: sheaf
+  poster_email: ''
+  title: Add COMPLETE pragma to BufferCodec pattern synonym
+  content: " [GHC commit fbe3fe00](https://gitlab.haskell.org/ghc/ghc/-/commit/fbe3fe003ac8d4a065c80041c0a9f9c74b6366ac) refactored the `BufferCodec` datatype defined in `GHC.IO.Encoding.Types`, changing it from\r\n\r\n```haskell\r\ndata BufferCodec from to state = BufferCodec { encode, recover, close, getState, setState :: ... }\r\n```\r\n\r\nto\r\n\r\n```haskell\r\ndata BufferCodec from to state = BufferCodec# { encode#, recover#, close#, getState#, setState# :: ... }\r\npattern BufferCodec {encode, recover, close, getState, setState} = ...\r\n```\r\n\r\nHowever, it omitted adding a `COMPLETE` pragma to this backwards-compatibility pattern synonym, which can cause inexhaustive pattern match warnings to be emitted when using the back-compat API:\r\n\r\n```haskell\r\nfoo :: BufferCodec from to state -> CodeBuffer from to\r\nfoo (BufferCodec { encode }) = encode\r\n```\r\n\r\n```\r\nwarning: [GHC-62161] [-Wincomplete-patterns]\r\n    Pattern match(es) are non-exhaustive\r\n    In an equation for `foo':\r\n        Patterns of type `BufferCodec from to state' not matched:\r\n            BufferCodec# _ _ _ _ _\r\n```\r\n\r\nThis proposal simply suggests adding the `COMPLETE` pragma `{-# COMPLETE BufferCodec #-}` in `GHC.IO.Encoding.Types`, in order to avoid these warnings.   \r\n\r\nI will implement this change if the proposal is accepted.\r\n"
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2023-06-16T12:16:49Z'
+  updated: '2023-06-18T14:48:16Z'
+  closed: null
+  labels: []
+  reactions: []
+  assignees: []
