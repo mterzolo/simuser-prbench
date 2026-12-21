@@ -11,11 +11,13 @@
  ],
  "participant": "forge.observer",
  "identities": [
+  "Bodigrim",
   "cgibbard",
   "chessai",
   "emilypi",
   "forge.observer",
-  "mixphix"
+  "mixphix",
+  "tomjaguarpaw"
  ],
  "users": [
   "Bodigrim",
@@ -46,22 +48,6 @@
    "user": "funketh",
    "content": "+1",
    "created": "2022-05-21T12:14:18Z"
-  },
-  {
-   "issue": 34,
-   "comment_created": "2022-05-21T08:14:42Z",
-   "comment_poster": "tomjaguarpaw",
-   "user": "endgame",
-   "content": "+1",
-   "created": "2022-05-21T22:36:46Z"
-  },
-  {
-   "issue": 34,
-   "comment_created": "2022-05-21T20:52:59Z",
-   "comment_poster": "Bodigrim",
-   "user": "endgame",
-   "content": "+1",
-   "created": "2022-05-21T22:36:49Z"
   }
  ]
 }

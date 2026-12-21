@@ -9,16 +9,13 @@
   state: open
   is_locked: false
   created: '2024-11-16T22:12:56Z'
-  updated: '2025-01-22T16:24:50Z'
+  updated: '2025-01-19T20:21:42Z'
   closed: null
   labels:
   - name: vote-in-progress
     color: 9A9842
     description: ''
   reactions:
-  - user_id: 1241845
-    user_name: hasufell
-    content: '+1'
   - user_id: 1010174
     user_name: bgamari
     content: '+1'

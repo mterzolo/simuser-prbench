@@ -9,12 +9,9 @@
   state: open
   is_locked: false
   created: '2026-03-16T13:42:38Z'
-  updated: '2026-04-27T19:34:08Z'
+  updated: '2026-03-19T08:53:35Z'
   closed: null
-  labels:
-  - name: vote-in-progress
-    color: 9A9842
-    description: ''
+  labels: []
   reactions:
   - user_id: 2293557
     user_name: Bodigrim

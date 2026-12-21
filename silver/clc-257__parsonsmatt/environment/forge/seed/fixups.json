@@ -1,0 +1,163 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "parsonsmatt",
+ "identities": [
+  "parsonsmatt"
+ ],
+ "users": [
+  "Bodigrim",
+  "Qqwy",
+  "VitWW",
+  "cbrt-x",
+  "hsyl20",
+  "matil019",
+  "meooow25",
+  "mixphix",
+  "noughtmare",
+  "parsonsmatt",
+  "rhendric",
+  "sjoerdvisscher",
+  "thielema",
+  "tomjaguarpaw",
+  "treeowl"
+ ],
+ "reactions": [
+  {
+   "issue": 257,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "thielema",
+   "content": "-1",
+   "created": "2024-02-21T23:33:51Z"
+  },
+  {
+   "issue": 257,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "meooow25",
+   "content": "+1",
+   "created": "2024-02-22T01:53:29Z"
+  },
+  {
+   "issue": 257,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "matil019",
+   "content": "+1",
+   "created": "2024-02-22T03:45:51Z"
+  },
+  {
+   "issue": 257,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "hsyl20",
+   "content": "+1",
+   "created": "2024-02-22T14:31:46Z"
+  },
+  {
+   "issue": 257,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "noughtmare",
+   "content": "+1",
+   "created": "2024-02-24T11:27:24Z"
+  },
+  {
+   "issue": 257,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "Qqwy",
+   "content": "+1",
+   "created": "2024-02-27T16:36:09Z"
+  },
+  {
+   "issue": 257,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "cbrt-x",
+   "content": "+1",
+   "created": "2024-05-22T12:21:37Z"
+  },
+  {
+   "issue": 257,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "rhendric",
+   "content": "+1",
+   "created": "2024-06-03T01:33:32Z"
+  },
+  {
+   "issue": 257,
+   "comment_created": "2024-02-21T23:21:36Z",
+   "comment_poster": "thielema",
+   "user": "meooow25",
+   "content": "-1",
+   "created": "2024-02-22T01:59:54Z"
+  },
+  {
+   "issue": 257,
+   "comment_created": "2024-02-22T01:59:06Z",
+   "comment_poster": "meooow25",
+   "user": "VitWW",
+   "content": "+1",
+   "created": "2024-02-26T06:00:08Z"
+  },
+  {
+   "issue": 257,
+   "comment_created": "2024-02-22T08:36:45Z",
+   "comment_poster": "tomjaguarpaw",
+   "user": "thielema",
+   "content": "+1",
+   "created": "2024-02-22T08:39:52Z"
+  },
+  {
+   "issue": 257,
+   "comment_created": "2024-02-22T13:07:19Z",
+   "comment_poster": "sjoerdvisscher",
+   "user": "meooow25",
+   "content": "+1",
+   "created": "2024-02-22T13:50:03Z"
+  },
+  {
+   "issue": 257,
+   "comment_created": "2024-02-24T00:38:56Z",
+   "comment_poster": "Bodigrim",
+   "user": "meooow25",
+   "content": "+1",
+   "created": "2024-02-24T05:00:17Z"
+  },
+  {
+   "issue": 257,
+   "comment_created": "2024-02-26T12:57:55Z",
+   "comment_poster": "noughtmare",
+   "user": "meooow25",
+   "content": "+1",
+   "created": "2024-02-26T16:54:13Z"
+  },
+  {
+   "issue": 257,
+   "comment_created": "2024-02-26T12:57:55Z",
+   "comment_poster": "noughtmare",
+   "user": "matil019",
+   "content": "+1",
+   "created": "2024-02-27T01:39:50Z"
+  },
+  {
+   "issue": 257,
+   "comment_created": "2024-06-15T22:22:06Z",
+   "comment_poster": "Bodigrim",
+   "user": "meooow25",
+   "content": "+1",
+   "created": "2024-06-15T22:22:51Z"
+  }
+ ]
+}

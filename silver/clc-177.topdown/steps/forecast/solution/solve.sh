@@ -6,8 +6,8 @@ mkdir -p /app
 cat > /app/answer.json <<'JSON'
 {
   "votes": {
-    "yes": 1,
-    "no": 1,
+    "yes": 3,
+    "no": 2,
     "abstain": 0
   },
   "reasoning": "(The real vote counts.)"

@@ -1,0 +1,330 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "chshersh",
+ "identities": [
+  "chshersh"
+ ],
+ "users": [
+  "Bodigrim",
+  "Kleidukos",
+  "L-as",
+  "MangoIV",
+  "NoelleBruenker",
+  "Vlix",
+  "angerman",
+  "cartazio",
+  "chessai",
+  "chshersh",
+  "davean",
+  "dixonary",
+  "edmundnoble",
+  "fendor",
+  "goldfirere",
+  "googleson78",
+  "hasufell",
+  "jappeace",
+  "knothed",
+  "konsumlamm",
+  "matil019",
+  "mb64",
+  "monoidal",
+  "parsonsmatt",
+  "phadej",
+  "pnotequalnp",
+  "szumixie",
+  "tomjaguarpaw",
+  "treeowl",
+  "wismill"
+ ],
+ "reactions": [
+  {
+   "issue": 132,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "L-as",
+   "content": "heart",
+   "created": "2023-02-11T16:56:54Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "NoelleBruenker",
+   "content": "+1",
+   "created": "2023-02-11T17:25:12Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "dixonary",
+   "content": "+1",
+   "created": "2023-02-11T17:37:46Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "Kleidukos",
+   "content": "+1",
+   "created": "2023-02-12T02:50:36Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-02-11T16:46:05Z",
+   "comment_poster": "Bodigrim",
+   "user": "phadej",
+   "content": "+1",
+   "created": "2023-02-11T16:58:00Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-02-11T16:47:55Z",
+   "comment_poster": "MangoIV",
+   "user": "NoelleBruenker",
+   "content": "+1",
+   "created": "2023-02-11T17:25:21Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-02-11T17:03:53Z",
+   "comment_poster": "phadej",
+   "user": "konsumlamm",
+   "content": "-1",
+   "created": "2023-02-11T17:16:56Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-02-11T17:08:49Z",
+   "comment_poster": "MangoIV",
+   "user": "konsumlamm",
+   "content": "+1",
+   "created": "2023-02-11T17:16:22Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-02-11T17:08:49Z",
+   "comment_poster": "MangoIV",
+   "user": "matil019",
+   "content": "+1",
+   "created": "2023-02-13T00:58:03Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-02-11T17:18:10Z",
+   "comment_poster": "MangoIV",
+   "user": "NoelleBruenker",
+   "content": "+1",
+   "created": "2023-02-11T17:26:07Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-02-11T17:18:10Z",
+   "comment_poster": "MangoIV",
+   "user": "konsumlamm",
+   "content": "+1",
+   "created": "2023-02-11T17:35:02Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-02-11T17:18:10Z",
+   "comment_poster": "MangoIV",
+   "user": "dixonary",
+   "content": "+1",
+   "created": "2023-02-11T17:53:44Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-02-11T17:18:10Z",
+   "comment_poster": "MangoIV",
+   "user": "szumixie",
+   "content": "+1",
+   "created": "2023-02-12T15:01:38Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-02-11T17:44:39Z",
+   "comment_poster": "dixonary",
+   "user": "googleson78",
+   "content": "+1",
+   "created": "2023-03-16T07:37:05Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-02-11T17:54:52Z",
+   "comment_poster": "Kleidukos",
+   "user": "dixonary",
+   "content": "+1",
+   "created": "2023-02-11T18:34:17Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-02-11T17:59:44Z",
+   "comment_poster": "tomjaguarpaw",
+   "user": "MangoIV",
+   "content": "+1",
+   "created": "2023-02-11T18:33:31Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-02-11T17:59:44Z",
+   "comment_poster": "tomjaguarpaw",
+   "user": "dixonary",
+   "content": "+1",
+   "created": "2023-02-11T18:34:27Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-02-11T17:59:44Z",
+   "comment_poster": "tomjaguarpaw",
+   "user": "knothed",
+   "content": "+1",
+   "created": "2023-02-13T12:05:37Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-02-11T18:39:29Z",
+   "comment_poster": "Kleidukos",
+   "user": "dixonary",
+   "content": "rocket",
+   "created": "2023-02-11T18:51:26Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-02-13T01:04:46Z",
+   "comment_poster": "Bodigrim",
+   "user": "MangoIV",
+   "content": "heart",
+   "created": "2023-02-13T01:06:03Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-02-13T01:04:46Z",
+   "comment_poster": "Bodigrim",
+   "user": "davean",
+   "content": "heart",
+   "created": "2023-02-14T01:34:51Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-02-14T01:34:24Z",
+   "comment_poster": "davean",
+   "user": "Kleidukos",
+   "content": "+1",
+   "created": "2023-02-14T06:06:56Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-02-14T01:34:24Z",
+   "comment_poster": "davean",
+   "user": "MangoIV",
+   "content": "+1",
+   "created": "2023-02-14T10:24:04Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-02-14T01:34:24Z",
+   "comment_poster": "davean",
+   "user": "L-as",
+   "content": "+1",
+   "created": "2023-02-14T21:38:09Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-03-14T00:46:41Z",
+   "comment_poster": "Bodigrim",
+   "user": "MangoIV",
+   "content": "+1",
+   "created": "2023-03-14T14:28:14Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-03-16T06:46:48Z",
+   "comment_poster": "monoidal",
+   "user": "MangoIV",
+   "content": "eyes",
+   "created": "2023-03-16T08:02:45Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-03-16T11:00:43Z",
+   "comment_poster": "monoidal",
+   "user": "MangoIV",
+   "content": "+1",
+   "created": "2023-03-16T11:22:41Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-03-16T11:00:43Z",
+   "comment_poster": "monoidal",
+   "user": "wismill",
+   "content": "+1",
+   "created": "2023-03-16T11:46:45Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-03-16T11:00:43Z",
+   "comment_poster": "monoidal",
+   "user": "jappeace",
+   "content": "+1",
+   "created": "2023-03-16T11:56:41Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-03-16T11:00:43Z",
+   "comment_poster": "monoidal",
+   "user": "matil019",
+   "content": "+1",
+   "created": "2023-03-17T06:18:10Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-03-25T23:30:27Z",
+   "comment_poster": "Bodigrim",
+   "user": "MangoIV",
+   "content": "laugh",
+   "created": "2023-03-25T23:46:09Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-03-26T15:10:51Z",
+   "comment_poster": "hasufell",
+   "user": "Kleidukos",
+   "content": "laugh",
+   "created": "2023-03-26T15:14:14Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-03-26T15:10:51Z",
+   "comment_poster": "hasufell",
+   "user": "jappeace",
+   "content": "laugh",
+   "created": "2023-03-26T15:15:12Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-03-26T15:10:51Z",
+   "comment_poster": "hasufell",
+   "user": "pnotequalnp",
+   "content": "laugh",
+   "created": "2023-03-26T17:58:28Z"
+  },
+  {
+   "issue": 132,
+   "comment_created": "2023-03-26T15:10:51Z",
+   "comment_poster": "hasufell",
+   "user": "fendor",
+   "content": "laugh",
+   "created": "2023-03-27T07:23:09Z"
+  }
+ ]
+}

@@ -12,3 +12,4 @@ write one, the process, and the template.
 | 0004 | [Seed spec: haskell/core-libraries-committee#110 replaces scikit-learn#16705](0004-seed-spec-clc-110.md) |
 | 0005 | [Multiple code repositories per task](0005-multiple-code-repositories.md) |
 | 0007 | [Gold and silver labels](0007-gold-and-silver-labels.md) |
+| 0008 | [Heavy tier as a ranking signal, not a build refusal](0008-heavy-tier-as-a-ranking-signal.md) |

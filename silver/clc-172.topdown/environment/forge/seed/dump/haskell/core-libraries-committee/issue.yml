@@ -9,7 +9,7 @@
   state: open
   is_locked: false
   created: '2023-06-08T11:09:53Z'
-  updated: '2024-02-15T21:13:21Z'
+  updated: '2024-02-15T21:06:42Z'
   closed: null
   labels:
   - name: vote-in-progress

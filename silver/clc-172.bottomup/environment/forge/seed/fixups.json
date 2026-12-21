@@ -13,6 +13,9 @@
  "identities": [
   "angerman",
   "forge.observer",
+  "hasufell",
+  "mixphix",
+  "parsonsmatt",
   "velveteer"
  ],
  "users": [
@@ -106,14 +109,6 @@
   },
   {
    "issue": 172,
-   "comment_created": "2023-06-08T12:28:31Z",
-   "comment_poster": "mixphix",
-   "user": "tomjaguarpaw",
-   "content": "+1",
-   "created": "2024-02-15T21:04:10Z"
-  },
-  {
-   "issue": 172,
    "comment_created": "2023-06-08T12:33:25Z",
    "comment_poster": "phadej",
    "user": "googleson78",
@@ -178,83 +173,11 @@
   },
   {
    "issue": 172,
-   "comment_created": "2023-10-19T12:06:54Z",
-   "comment_poster": "tomjaguarpaw",
-   "user": "hasufell",
-   "content": "+1",
-   "created": "2023-10-19T13:12:07Z"
-  },
-  {
-   "issue": 172,
-   "comment_created": "2023-10-19T14:34:00Z",
-   "comment_poster": "hasufell",
-   "user": "tomjaguarpaw",
-   "content": "+1",
-   "created": "2023-10-19T14:34:56Z"
-  },
-  {
-   "issue": 172,
-   "comment_created": "2023-10-19T15:08:56Z",
-   "comment_poster": "parsonsmatt",
-   "user": "rhendric",
-   "content": "+1",
-   "created": "2023-10-19T20:25:23Z"
-  },
-  {
-   "issue": 172,
-   "comment_created": "2023-10-19T20:45:20Z",
-   "comment_poster": "Bodigrim",
-   "user": "hasufell",
-   "content": "+1",
-   "created": "2023-10-20T03:22:05Z"
-  },
-  {
-   "issue": 172,
-   "comment_created": "2023-10-19T21:02:22Z",
-   "comment_poster": "mixphix",
-   "user": "hasufell",
-   "content": "+1",
-   "created": "2023-10-20T03:16:44Z"
-  },
-  {
-   "issue": 172,
-   "comment_created": "2023-10-20T14:06:59Z",
-   "comment_poster": "mixphix",
-   "user": "rhendric",
-   "content": "+1",
-   "created": "2023-10-20T21:14:51Z"
-  },
-  {
-   "issue": 172,
-   "comment_created": "2023-10-20T20:48:23Z",
-   "comment_poster": "Bodigrim",
-   "user": "hasufell",
-   "content": "+1",
-   "created": "2023-10-21T09:57:56Z"
-  },
-  {
-   "issue": 172,
-   "comment_created": "2023-10-20T20:48:23Z",
-   "comment_poster": "Bodigrim",
-   "user": "tomjaguarpaw",
-   "content": "+1",
-   "created": "2023-10-21T10:02:12Z"
-  },
-  {
-   "issue": 172,
    "comment_created": "2024-01-09T22:52:57Z",
    "comment_poster": "Bodigrim",
    "user": "googleson78",
    "content": "+1",
    "created": "2024-01-10T12:03:24Z"
-  },
-  {
-   "issue": 172,
-   "comment_created": "2024-02-15T21:13:21Z",
-   "comment_poster": "mixphix",
-   "user": "tomjaguarpaw",
-   "content": "+1",
-   "created": "2024-02-15T21:21:32Z"
   }
  ]
 }

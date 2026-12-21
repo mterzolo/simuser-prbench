@@ -1,8 +1,20 @@
 {
   "arm": "topdown",
   "ballot_dir": "/var/lib/simuser/ballot",
-  "cutoff": "2026-04-27T20:17:16Z",
+  "cutoff": "2026-04-27T19:10:23Z",
   "participants": [
+    {
+      "step": "teofilc",
+      "participant": "TeofilC",
+      "vote": "yes",
+      "cutoff": "2026-04-27T19:10:23Z"
+    },
+    {
+      "step": "jeltsch",
+      "participant": "jeltsch",
+      "vote": "yes",
+      "cutoff": "2026-04-27T19:34:08Z"
+    },
     {
       "step": "noughtmare",
       "participant": "noughtmare",
@@ -14,6 +26,12 @@
       "participant": "doyougnu",
       "vote": "yes",
       "cutoff": "2026-04-27T20:25:59Z"
+    },
+    {
+      "step": "rickowens",
+      "participant": "rickowens",
+      "vote": "no",
+      "cutoff": "2026-04-28T01:42:56Z"
     },
     {
       "step": "chickenprop",

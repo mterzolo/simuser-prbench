@@ -1,0 +1,40 @@
+- issue_index: 58
+  index: 1
+  comment_type: comment
+  poster_id: 3664523
+  poster_name: sjakobi
+  poster_email: ''
+  created: '2022-05-11T17:58:25Z'
+  updated: '2022-05-11T17:58:25Z'
+  content: '> * `Real`: if the type also implements `Fractional`, then `fromRational` is a left inverse for `toRational`, i.e. `fromRational (toRational i) == i`.
+
+    > * `Fractional`: `toRational` is total, and if the type also implements `Real`, then `fromRational` is a left inverse for `toRational`, i.e. `fromRational (toRational i) == i`.
+
+
+    It seems that `NaN` is the usual exception here:
+
+
+    ```
+
+    ghci> toRational (0 / 0 :: Float)
+
+    (-510423550381407695195061911147652317184) % 1
+
+    ghci> fromRational $ toRational (0 / 0 :: Float) :: Float
+
+    -Infinity
+
+    ```
+
+
+    I think that''s acceptable though. Many `Float` and `Double` instances already have documentation like this example from `Fractional`:
+
+
+    > Note that due to the presence of NaN, not all elements of Double have an multiplicative inverse.
+
+    >
+
+    > \>>> 0/0 * (recip 0/0 :: Double)
+
+    > NaN'
+  reactions: []

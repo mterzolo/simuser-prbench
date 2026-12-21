@@ -1,8 +1,26 @@
 {
   "arm": "bottomup",
   "ballot_dir": "/var/lib/simuser/ballot",
-  "cutoff": "2024-03-01T02:17:24Z",
+  "cutoff": "2024-02-21T22:13:51Z",
   "participants": [
+    {
+      "step": "parsonsmatt",
+      "participant": "parsonsmatt",
+      "vote": "yes",
+      "cutoff": "2024-02-21T22:13:51Z"
+    },
+    {
+      "step": "tomjaguarpaw",
+      "participant": "tomjaguarpaw",
+      "vote": "yes",
+      "cutoff": "2024-02-26T13:02:11Z"
+    },
+    {
+      "step": "hasufell",
+      "participant": "hasufell",
+      "vote": "no",
+      "cutoff": "2024-02-26T13:11:55Z"
+    },
     {
       "step": "velveteer",
       "participant": "velveteer",

@@ -12,7 +12,10 @@
  "participant": "forge.observer",
  "identities": [
   "angerman",
+  "chshersh",
   "forge.observer",
+  "hasufell",
+  "parsonsmatt",
   "tomjaguarpaw"
  ],
  "users": [
@@ -28,7 +31,6 @@
   "chshersh",
   "davean",
   "dixonary",
-  "edmundnoble",
   "forge.observer",
   "goldfirere",
   "googleson78",
@@ -36,11 +38,9 @@
   "jappeace",
   "konsumlamm",
   "matil019",
-  "mb64",
   "monoidal",
   "parsonsmatt",
   "phadej",
-  "pnotequalnp",
   "szumixie",
   "tomjaguarpaw",
   "treeowl",
@@ -270,30 +270,6 @@
    "user": "MangoIV",
    "content": "laugh",
    "created": "2023-03-25T23:46:09Z"
-  },
-  {
-   "issue": 132,
-   "comment_created": "2023-03-26T15:10:51Z",
-   "comment_poster": "hasufell",
-   "user": "Kleidukos",
-   "content": "laugh",
-   "created": "2023-03-26T15:14:14Z"
-  },
-  {
-   "issue": 132,
-   "comment_created": "2023-03-26T15:10:51Z",
-   "comment_poster": "hasufell",
-   "user": "jappeace",
-   "content": "laugh",
-   "created": "2023-03-26T15:15:12Z"
-  },
-  {
-   "issue": 132,
-   "comment_created": "2023-03-26T15:10:51Z",
-   "comment_poster": "hasufell",
-   "user": "pnotequalnp",
-   "content": "laugh",
-   "created": "2023-03-26T17:58:28Z"
   }
  ]
 }

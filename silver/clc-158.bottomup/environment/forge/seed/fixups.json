@@ -13,6 +13,7 @@
  "identities": [
   "chshersh",
   "forge.observer",
+  "hasufell",
   "mixphix",
   "parsonsmatt",
   "tomjaguarpaw"
@@ -92,22 +93,6 @@
   },
   {
    "issue": 158,
-   "comment_created": "2023-04-24T06:44:25Z",
-   "comment_poster": "andreasabel",
-   "user": "googleson78",
-   "content": "+1",
-   "created": "2023-04-24T08:08:14Z"
-  },
-  {
-   "issue": 158,
-   "comment_created": "2023-04-24T06:47:35Z",
-   "comment_poster": "hasufell",
-   "user": "stephen-smith",
-   "content": "+1",
-   "created": "2023-05-07T16:09:54Z"
-  },
-  {
-   "issue": 158,
    "comment_created": "2023-04-24T07:29:26Z",
    "comment_poster": "treeowl",
    "user": "wismill",
@@ -166,25 +151,9 @@
    "issue": 158,
    "comment_created": "2023-04-24T18:09:02Z",
    "comment_poster": "Bodigrim",
-   "user": "hasufell",
-   "content": "+1",
-   "created": "2023-04-25T01:03:46Z"
-  },
-  {
-   "issue": 158,
-   "comment_created": "2023-04-24T18:09:02Z",
-   "comment_poster": "Bodigrim",
    "user": "stephen-smith",
    "content": "+1",
    "created": "2023-05-07T16:11:48Z"
-  },
-  {
-   "issue": 158,
-   "comment_created": "2023-04-25T01:26:52Z",
-   "comment_poster": "konsumlamm",
-   "user": "hasufell",
-   "content": "+1",
-   "created": "2023-04-25T01:30:58Z"
   }
  ]
 }

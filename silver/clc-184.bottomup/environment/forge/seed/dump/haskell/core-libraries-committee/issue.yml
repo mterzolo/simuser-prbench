@@ -1,0 +1,22 @@
+- number: 184
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  title: Expose unsafeThawByteArray# from GHC.Exts
+  content: "In [GHC#22710](https://gitlab.haskell.org/ghc/ghc/-/issues/22710) it was suggested that GHC introduce a `unsafeThawByteArray#` primop to serve as a proper implementation of `Data.Primitive.ByteArray.unsafeThawByteArray` provided by [`primitive`](https://hackage.haskell.org/package/primitive-0.7.4.0/docs/src/Data.Primitive.ByteArray.html#unsafeThawByteArray):\r\n```haskell\r\nunsafeThawByteArray# :: ByteArray# s -> State# s -> (# State# s, MutableByteArray# #)\r\n```\r\n\r\nI have implemented this primop in [GHC!9739](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9739) and propose to expose it from `GHC.Exts`."
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2023-06-30T16:07:21Z'
+  updated: '2023-07-06T20:46:42Z'
+  closed: null
+  labels: []
+  reactions:
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: '+1'
+  - user_id: 1893117
+    user_name: treeowl
+    content: '+1'
+  assignees: []

@@ -1,0 +1,32 @@
+- issue_index: 160
+  index: 1
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-04-24T18:16:49Z'
+  updated: '2023-04-24T18:16:49Z'
+  content: "> [quoted text removed]\n\nAs long as one is fine with `1 :: Odd Int` and `1 :: Positive Int` (which might be somewhat questionable, I agree), I don't see an issue with `1 :: Compose Odd Positive Int`. \n\nBasically the proposal is just to use `{-# LANGUAGE GeneralizedNewtypeDeriving #-}` for `newtype Compose f g a = Compose (f (g a))`. If for some reason there is already `instance Foo (f (g a))`, there is very little to win from not providing `instance Foo (Compose f g a)`, it's just `coerce`-away anyways. We already have this kind of instances for `Eq`, `Ord`, `Show`, and I'd like to extend to other standard type classes as well."
+  reactions:
+  - user_id: 283443
+    user_name: stephen-smith
+    content: '+1'
+  - user_id: 3764592
+    user_name: raehik
+    content: '+1'
+  - user_id: 304657
+    user_name: ekmett
+    content: '+1'
+- issue_index: 160
+  index: 2
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-05-10T18:10:13Z'
+  updated: '2023-05-10T18:10:13Z'
+  content: "> [quoted text removed]\n\nOther `newtype`s under `Data.Functor` (which are `Identity` and `Const`) already have full set of instances. \n\n----\n\nI've raised a draft MR with the proposed changes: https://gitlab.haskell.org/ghc/ghc/-/merge_requests/10419"
+  reactions:
+  - user_id: 283443
+    user_name: stephen-smith
+    content: heart

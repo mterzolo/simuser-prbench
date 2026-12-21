@@ -1,7 +1,7 @@
 # 0007: Gold and silver labels
 
 - **Created:** 2026-12-18
-- **Related:** [0000](0000-initial-setup.md) ("Curation"), [0004](0004-seed-spec-clc-110.md) (the first spec, silver until its labels are reviewed). 0006 is reserved by an unmerged PHP proposal.
+- **Related:** [0000](0000-initial-setup.md) ("Curation"), [0004](0004-seed-spec-clc-110.md) (the first spec, silver until its labels are reviewed). 0006 is reserved by an unmerged PHP proposal. Heavy-tier refusal and the selection: superseded in part by [0008](0008-heavy-tier-as-a-ranking-signal.md).
 
 ## Summary
 
@@ -139,29 +139,8 @@ authors and the future-date failures).
 
 ### Selection: the first silver set
 
-The first silver set is **50** of the 139: 291 participant tasks (271 yes,
-15 no, 5 abstain) and 100 distribution tasks. Every filter above passes all
-139, so the selection ranks on what still varies:
-
-1. **Pinned (14):** clc-110, and every RFC with a `no` vote or a declined
-   decision (pandas PDEP-12; clc-9, 34, 88, 126, 132, 158, 172, 177, 245,
-   306, 402, 413). Ranking alone would keep only one of them, because
-   dissenting threads deliberate more and lose more participants to the
-   heavy tier. Pinning keeps all 15 `no` tasks that build. It adds RFCs and
-   excludes none, so the class balance is still not a filter.
-2. **Ranked (36):** the rest, ordered by
-   - projects other than Haskell CLC first (scikit-learn SLEP-7);
-   - participant tasks built, descending;
-   - build rate (tasks built ÷ votes), descending;
-   - rule-based extraction before agent-read;
-   - fewer leak drops.
-
-   The 36th pick, clc-201, ties clc-55 on every key; sheet order breaks the
-   tie.
-
-The other 89 RFCs keep their specs out of the repository and are marked
-deferred in the shared review sheet, which tracks every RFC's status and
-batch-1 rank so the search is not repeated.
+The first silver set is 50 of these RFCs, selected after rebuilding them with
+heavy tasks kept: [0008](0008-heavy-tier-as-a-ranking-signal.md).
 
 ## Alternatives considered
 

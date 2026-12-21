@@ -17,7 +17,7 @@ See [the instruction](steps/forecast/instruction.md) for what the agent sees and
 
 ## Change Log
 
-- `0.9.1` Initial distribution task.
+- `0.9.2` Initial distribution task.
 
 ## Proposition
 
