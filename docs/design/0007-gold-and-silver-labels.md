@@ -1,7 +1,7 @@
 # 0007: Gold and silver labels
 
 - **Created:** 2026-12-18
-- **Related:** [0000](0000-initial-setup.md) ("Curation"), [0004](0004-seed-spec-clc-110.md) (the first spec, silver until its labels are reviewed). PHP wiki votes and the first PHP silver set: [0006](0006-php-rfcs-and-the-wiki-asset.md). Heavy-tier refusal and the selection: superseded in part by [0008](0008-heavy-tier-as-a-ranking-signal.md).
+- **Related:** [0000](0000-initial-setup.md) ("Curation"), [0004](0004-seed-spec-clc-110.md) (the first spec, silver until its labels are reviewed). PHP wiki votes and the first PHP silver set: [0006](0006-php-rfcs-and-the-wiki-asset.md). Heavy-tier refusal and the selection: superseded in part by [0008](0008-heavy-tier-as-a-ranking-signal.md). Committing silver tasks: superseded by [0006](0006-php-rfcs-and-the-wiki-asset.md), "Silver tasks are built locally".
 
 ## Summary
 

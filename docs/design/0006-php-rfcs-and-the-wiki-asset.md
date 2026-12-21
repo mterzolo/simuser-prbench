@@ -19,7 +19,11 @@ mailing list. This doc:
   vote tables rebuilt per cutoff;
 - builds the first PHP silver set: **15 RFCs, 612 participant tasks** (413
   yes, 187 no, 12 abstain) and 30 distribution tasks, selected the way the
-  first silver set was ([0008](0008-heavy-tier-as-a-ranking-signal.md)).
+  first silver set was ([0008](0008-heavy-tier-as-a-ranking-signal.md));
+- stops committing silver tasks: specs for every candidate are committed,
+  their tasks build locally, and only gold tasks go into git ("Silver tasks
+  are built locally"; this replaces that part of
+  [0007](0007-gold-and-silver-labels.md)).
 
 ## Context and problem
 
@@ -249,6 +253,48 @@ direct-execution-opcode, exit-as-function, remove-utf8-decode-and-utf8-encode,
 is-literal, friend-classes, limit-maximum-number-of-filter-chains, clamp-v2,
 fsync-function, parameter-doccomments, json-encode-indentation. 10 accepted
 and 5 declined, decided between 2018 and 2026. Short Closures 2.0 ranks 35th.
+
+### Silver tasks are built locally
+
+Committing silver tasks, as [0007](0007-gold-and-silver-labels.md) did,
+does not scale to this source. The first silver set is 9,890 files. This PHP
+set would add 17,176 files and 74 MB, most of it per-task copies of the same
+wiki history. Any template change regenerates every silver task: the wiki
+step changed `build_forge.sh` in all 412 GitHub silver tasks. And because
+committing is expensive, batches are capped. The specs already determine
+the tasks, and builds are deterministic, so committed silver tasks add
+nothing the specs lack.
+
+- `.gitignore` lists `silver/`, and the committed tree is removed. `tasks/`
+  (gold) stays committed.
+- Specs for every candidate RFC are committed, with no cap on the pool.
+- `build` writes as 0007 describes: gold specs to `tasks/`, silver specs to
+  `silver/` with its own `dataset.toml`, and promotion moves an RFC's tasks.
+  It takes several specs, so `build specs/*.toml` builds the whole pool, and
+  it exits non-zero if any task in any spec fails the leak check.
+- People build candidates locally and run them with Harbor
+  (`harbor run -p silver/<task>`). A reviewer who trusts an RFC's labels
+  promotes its spec (`quality = "gold"` and a `[review]`), rebuilds, and
+  opens a PR with the spec edit and the RFC's `tasks/` directories. That
+  diff shows what the agent sees, which is what the reviewer signs off.
+
+Alternatives: committing a sample still churns and leaves the sample to
+whoever builds a batch; publishing silver tasks elsewhere adds a second
+source of truth for content the specs determine; dropping silver specs too
+would lose the drafted labels that reviewers check.
+
+Validation: `build specs/*.toml -o <dir>` rebuilt the 50 first-batch specs
+(413 entries) in one call. Every file is byte-identical to the removed
+`silver/` tree. The only differences are 15 empty `comments/` directories,
+which git does not store, and the `dataset.toml` name under `-o`. Tests
+cover building several specs in one call and the `.gitignore` rule. No task
+version changes.
+
+Risks: a silver task built from a `data/raw` fetched at another time can
+differ, and a run on silver tasks cannot be traced to a commit. Gold is the
+reference; report the spec's git revision with silver results. Building
+silver tasks needs `fetch`, and network access, once per spec; that was
+already true, since `data/raw` is not committed.
 
 ## Alternatives considered
 

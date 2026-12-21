@@ -39,3 +39,10 @@ def test_a_review_names_its_reviewer_and_nothing_else(tmp_path):
         _load(tmp_path, 'quality = "gold"\n' + REVIEW.replace('by = "a-reviewer"', 'by = ""'))
     with pytest.raises(ValueError):
         _load(tmp_path, 'quality = "gold"\n' + REVIEW + 'basis = "trials"\n')
+
+
+def test_silver_tasks_are_not_committed():
+    """silver/ is built locally and gitignored; tasks/ (gold) is committed (0006)."""
+    lines = (Path(__file__).parent.parent / ".gitignore").read_text().splitlines()
+    assert "silver/" in lines
+    assert not any(line.strip("/") == "tasks" for line in lines)

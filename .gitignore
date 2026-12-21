@@ -15,6 +15,9 @@ trials/
 # Credentials for harbor --env-file; keep them out of git (better: outside the repo)
 .env
 *.env
+# silver tasks: built locally from specs/, never committed (docs/design/0006-php-rfcs-and-the-wiki-asset.md, "Silver tasks are built locally")
+silver/
+
 # experiment variants (not committed); rebuild with e.g. `simuser-prbench build --scrub -o datasets/scrubbed`
 datasets/
 
