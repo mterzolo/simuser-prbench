@@ -1,0 +1,43 @@
+{
+  "arm": "bottomup",
+  "ballot_dir": "/var/lib/simuser/ballot",
+  "cutoff": "2023-09-12T18:44:18Z",
+  "participants": [
+    {
+      "step": "bodigrim",
+      "participant": "Bodigrim",
+      "vote": "yes",
+      "cutoff": "2023-09-12T18:44:18Z"
+    },
+    {
+      "step": "parsonsmatt",
+      "participant": "parsonsmatt",
+      "vote": "yes",
+      "cutoff": "2023-09-12T19:07:46Z"
+    },
+    {
+      "step": "chshersh",
+      "participant": "chshersh",
+      "vote": "yes",
+      "cutoff": "2023-09-12T19:09:49Z"
+    },
+    {
+      "step": "hasufell",
+      "participant": "hasufell",
+      "vote": "yes",
+      "cutoff": "2023-09-13T00:49:37Z"
+    },
+    {
+      "step": "angerman",
+      "participant": "angerman",
+      "vote": "yes",
+      "cutoff": "2023-09-13T01:20:40Z"
+    },
+    {
+      "step": "mixphix",
+      "participant": "mixphix",
+      "vote": "yes",
+      "cutoff": "2023-09-13T18:06:09Z"
+    }
+  ]
+}

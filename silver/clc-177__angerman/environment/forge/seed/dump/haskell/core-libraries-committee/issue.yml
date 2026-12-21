@@ -1,0 +1,28 @@
+- number: 177
+  poster_id: 13533446
+  poster_name: damhiya
+  poster_email: ''
+  title: Make `read` accept binary integer notation
+  content: "The `BinaryLiterals` extension, included in `GHC2021`, enables binary integer notation (a binary sequence prefixed by `0b` or `0B`), but the current implementation of `read` function rejects such input. I propose modifying the `read` function, along with `readEither` and `readMaybe`, to accept binary integer notation in order to maintain consistency with the `GHC2021` syntax.\r\n\r\nrelated issue : https://gitlab.haskell.org/ghc/ghc/-/issues/23518\r\nmerge request : https://gitlab.haskell.org/ghc/ghc/-/merge_requests/10680"
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2023-06-15T20:26:59Z'
+  updated: '2024-03-01T03:06:37Z'
+  closed: null
+  labels:
+  - name: vote-in-progress
+    color: 9A9842
+    description: ''
+  reactions:
+  - user_id: 11487436
+    user_name: nattybear
+    content: heart
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: '+1'
+  - user_id: 1055245
+    user_name: Ericson2314
+    content: '+1'
+  assignees: []

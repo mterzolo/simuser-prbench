@@ -1,0 +1,14 @@
+name: ghc
+owner: ghc
+description: Mirror of the Glasgow Haskell Compiler. Please submit issues and patches to GHC's Gitlab instance (https://gitlab.haskell.org/ghc/ghc). First time contributors are encouraged to get started with the newcomers info (https://gitlab.haskell.org/ghc/ghc/wikis/contributing).
+website: ''
+original_url: ''
+is_private: false
+default_branch: master
+issues: false
+labels: false
+comments: false
+milestones: false
+releases: false
+pulls: false
+wiki: false

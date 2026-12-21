@@ -13,4 +13,5 @@ write one, the process, and the template.
 | 0005 | [Multiple code repositories per task](0005-multiple-code-repositories.md) |
 | 0006 | [Collective product decisions](0006-collective-product-decisions.md) |
 | 0007 | [Gold and silver labels](0007-gold-and-silver-labels.md) |
-| 0008 | [Product decisions on specific PR revisions](0008-versioned-product-decisions.md) |
+| 0008 | [Heavy tier as a ranking signal, not a build refusal](0008-heavy-tier-as-a-ranking-signal.md) |
+| 0009 | [Product decisions on specific PR revisions](0009-versioned-product-decisions.md) |

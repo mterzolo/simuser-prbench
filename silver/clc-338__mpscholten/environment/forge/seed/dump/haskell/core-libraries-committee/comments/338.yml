@@ -1,0 +1,312 @@
+- issue_index: 338
+  index: 1
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2025-06-07T15:12:34Z'
+  updated: '2025-06-07T15:12:34Z'
+  content: CC @NorfairKing
+  reactions:
+  - user_id: 3521180
+    user_name: NorfairKing
+    content: heart
+- issue_index: 338
+  index: 2
+  comment_type: comment
+  poster_id: 5245086
+  poster_name: augustss
+  poster_email: ''
+  created: '2025-06-26T05:03:00Z'
+  updated: '2025-06-26T05:03:00Z'
+  content: I like this. It's what MicroHs already does. No need to have an obvious footgun like toRational.
+  reactions: []
+- issue_index: 338
+  index: 3
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-06-26T05:10:08Z'
+  updated: '2025-06-26T05:10:08Z'
+  content: My guess is this would mostly just break some obscure unit/golden tests, which doesn't seem too bad.
+  reactions:
+  - user_id: 3521180
+    user_name: NorfairKing
+    content: '+1'
+  - user_id: 7310112
+    user_name: parsonsmatt
+    content: '+1'
+- issue_index: 338
+  index: 4
+  comment_type: comment
+  poster_id: 3521180
+  poster_name: NorfairKing
+  poster_email: ''
+  created: '2025-06-26T05:13:46Z'
+  updated: '2025-06-26T05:13:46Z'
+  content: '> My guess is this would mostly just break some obscure unit/golden tests, which doesn''t seem too bad.
+
+
+    Yes, and it would "break" my WAT list: https://github.com/NorfairKing/haskell-WAT#real-double'
+  reactions:
+  - user_id: 1241845
+    user_name: hasufell
+    content: laugh
+  - user_id: 1831376
+    user_name: TheOddler
+    content: laugh
+  - user_id: 26578969
+    user_name: Swordlash
+    content: laugh
+  - user_id: 7310112
+    user_name: parsonsmatt
+    content: laugh
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: laugh
+- issue_index: 338
+  index: 5
+  comment_type: comment
+  poster_id: 399535
+  poster_name: nh2
+  poster_email: ''
+  created: '2025-06-26T17:12:19Z'
+  updated: '2025-06-26T17:12:19Z'
+  content: 'Thank you @Bodigrim for investing your time into cleaning up these historical messes!
+
+
+    Not having 100s of small gotchas keeps Haskell a modern, sensible language, and saves lots of people time and hacks.
+
+
+    Type system correctness isn''t the only correctness we need; the values also have to be right!'
+  reactions:
+  - user_id: 3521180
+    user_name: NorfairKing
+    content: '+1'
+  - user_id: 3053204
+    user_name: theGhostJW
+    content: '+1'
+- issue_index: 338
+  index: 6
+  comment_type: comment
+  poster_id: 5245086
+  poster_name: augustss
+  poster_email: ''
+  created: '2025-06-26T17:19:14Z'
+  updated: '2025-06-26T17:19:14Z'
+  content: 'You might want to consider preserving -0 as well. It''s nice when converting between floating types. '
+  reactions: []
+- issue_index: 338
+  index: 7
+  comment_type: comment
+  poster_id: 4290
+  poster_name: cartazio
+  poster_email: ''
+  created: '2025-06-26T17:37:18Z'
+  updated: '2025-06-26T17:37:18Z'
+  content: "this plus lennarts suggestion sounds nice.  looks good to me \n\n\n(i have a now ancient sketch of how to improve some related api stuff on the ghc tracker i should make more legible when i find some time)"
+  reactions: []
+- issue_index: 338
+  index: 8
+  comment_type: comment
+  poster_id: 1162320
+  poster_name: ivanperez-keera
+  poster_email: ''
+  created: '2025-06-27T01:27:32Z'
+  updated: '2025-06-27T01:27:32Z'
+  content: '@RyanGlScott anything this would break in Copilot?
+
+    '
+  reactions: []
+- issue_index: 338
+  index: 9
+  comment_type: comment
+  poster_id: 2364661
+  poster_name: RyanGlScott
+  poster_email: ''
+  created: '2025-06-27T13:03:19Z'
+  updated: '2025-06-27T13:03:19Z'
+  content: If anything, I'd say that Copilot is _currently_ broken (in a subtle way) because of this issue, and fixing this issue would improve Copilot. See https://github.com/Copilot-Language/copilot/issues/633.
+  reactions: []
+- issue_index: 338
+  index: 10
+  comment_type: comment
+  poster_id: 4290
+  poster_name: cartazio
+  poster_email: ''
+  created: '2025-06-27T19:50:33Z'
+  updated: '2025-06-27T19:50:33Z'
+  content: 'https://gitlab.haskell.org/ghc/ghc/-/issues/16519#note_488041 This little design sketch I wrote a while ago talks about one way to fix some of the underlying issues. I’ve some time this summer to flesh it out if there’s interest /appetite to support something in that direction '
+  reactions: []
+- issue_index: 338
+  index: 11
+  comment_type: comment
+  poster_id: 5245086
+  poster_name: augustss
+  poster_email: ''
+  created: '2025-06-28T07:10:32Z'
+  updated: '2025-06-28T07:10:32Z'
+  content: 'Don''t let the perfect be the enemy of the good. Making realToFrac work by a hack is not perfect, but it sure is better than the current situation. '
+  reactions: []
+- issue_index: 338
+  index: 12
+  comment_type: comment
+  poster_id: 4290
+  poster_name: cartazio
+  poster_email: ''
+  created: '2025-06-28T20:29:18Z'
+  updated: '2025-06-28T20:29:18Z'
+  content: 'Yeah the immediate fix is good.  '
+  reactions: []
+- issue_index: 338
+  index: 13
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-07-02T12:26:38Z'
+  updated: '2025-07-02T12:26:38Z'
+  content: Does anyone have further objections or cases this might break? Otherwise we can move to a vote soon.
+  reactions: []
+- issue_index: 338
+  index: 14
+  comment_type: comment
+  poster_id: 12776503
+  poster_name: clyring
+  poster_email: ''
+  created: '2025-07-09T02:49:21Z'
+  updated: '2025-07-09T02:49:21Z'
+  content: '`GHC.Real.infinity` and `GHC.Real.notANumber` are not really legitimate `Rational` values, and trying to do much of anything with them can result in exceptions or unexpected results:
+
+
+    ```
+
+    ghci> GHC.Real.notANumber + 0
+
+    *** Exception: Ratio has zero denominator
+
+    ghci> let x = GHC.Real.infinity ; y = negate x in (x < y, x > y, x == y)
+
+    (False,False,False)
+
+    ```
+
+
+    I think it''s much more principled for `toRational x` to throw an exception if `x` is infinite or a `NaN`. And given the above I''m not sure it''s any more severe breakage-wise.
+
+
+    `realToFrac` is a fundamentally broken way to convert between floating-point types; the reasonably-sane conversion functions are the monomorphic `GHC.Float.float2Double` and `GHC.Float.double2Float`.'
+  reactions: []
+- issue_index: 338
+  index: 15
+  comment_type: comment
+  poster_id: 5245086
+  poster_name: augustss
+  poster_email: ''
+  created: '2025-07-09T07:28:19Z'
+  updated: '2025-07-09T07:28:19Z'
+  content: "I think it's good that arithmetic on the \"bad\" Rationals cause an error. Their only purpose is to make realToFrac work. \n\nA better solution would be to have a type class to convert between different FP types. But we don't have that. "
+  reactions: []
+- issue_index: 338
+  index: 16
+  comment_type: comment
+  poster_id: 4290
+  poster_name: cartazio
+  poster_email: ''
+  created: '2025-07-09T19:27:16Z'
+  updated: '2025-07-09T19:27:16Z'
+  content: 'Lennart is correct.  As much as I dislike it, never let perfect in a few years be the enemy of much better tomorrow / this year. '
+  reactions: []
+- issue_index: 338
+  index: 17
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2025-07-21T21:49:04Z'
+  updated: '2025-07-21T21:49:04Z'
+  content: "> You might want to consider preserving -0 as well. \n\nI looked into it, but preserving negative zero isn't that straightforward: e. g., making `toRational (-0.0) = 0 :% (-1)` does not help because `fromRational (0 :% (-1)) :: Double` still returns a positive zero. Let me leave this direction to future proposers to pursue ;)"
+  reactions:
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+- issue_index: 338
+  index: 18
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-07-22T04:00:01Z'
+  updated: '2025-07-22T04:00:01Z'
+  content: 'Dear CLC members, let''s vote on the proposal to fix toRational and realToFrac for Float and Double as described in MR https://gitlab.haskell.org/ghc/ghc/-/merge_requests/14413
+
+
+    @angerman @parsonsmatt @velveteer @TeofilC @Daniel-Diaz @ChickenProp @noughtmare @mpscholten @doyougnu
+
+
+    ----
+
+
+    +1'
+  reactions: []
+- issue_index: 338
+  index: 19
+  comment_type: comment
+  poster_id: 5245086
+  poster_name: augustss
+  poster_email: ''
+  created: '2025-07-22T07:00:53Z'
+  updated: '2025-07-22T07:00:53Z'
+  content: Well, I preserve -0 in the MicroHs base library using 0:%-1
+  reactions: []
+- issue_index: 338
+  index: 20
+  comment_type: comment
+  poster_id: 2665074
+  poster_name: noughtmare
+  poster_email: ''
+  created: '2025-07-22T09:12:30Z'
+  updated: '2025-07-22T09:12:30Z'
+  content: '+1'
+  reactions: []
+- issue_index: 338
+  index: 21
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2025-07-22T09:13:51Z'
+  updated: '2025-07-22T09:13:51Z'
+  content: '+1'
+  reactions: []
+- issue_index: 338
+  index: 22
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2025-07-22T10:00:32Z'
+  updated: '2025-07-22T10:00:32Z'
+  content: '+1'
+  reactions: []
+- issue_index: 338
+  index: 23
+  comment_type: comment
+  poster_id: 1336440
+  poster_name: Daniel-Diaz
+  poster_email: ''
+  created: '2025-07-22T11:04:16Z'
+  updated: '2025-07-22T11:04:16Z'
+  content: '+1'
+  reactions: []
+- issue_index: 338
+  index: 24
+  comment_type: comment
+  poster_id: 7310112
+  poster_name: parsonsmatt
+  poster_email: ''
+  created: '2025-07-22T13:20:48Z'
+  updated: '2025-07-22T13:20:48Z'
+  content: '+1'
+  reactions: []

@@ -1,0 +1,16 @@
+- number: 130
+  poster_id: 1216657
+  poster_name: mpickering
+  poster_email: ''
+  title: Remove INLINE pragma from generalCategory
+  content: "In module GHC.Unicode.Internal.Char.UnicodeData.GeneralCategory:\r\n\r\ngeneralCategory contains a huge literal string but is marked INLINE, this will duplicate the string into any use site of generalCategory. In particular `generalCategory` is used in functions like `isSpace` and the literal gets inlined into this function which makes it massive. \r\n\r\nMy recommendation: Extract the literal into a top-level string (marked NOINLINE) and remove `INLINE` pragma from `generalCategory.\r\n\r\nhttps://gitlab.haskell.org/ghc/ghc/-/merge_requests/9958/"
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2023-02-10T09:14:43Z'
+  updated: '2023-02-12T14:55:12Z'
+  closed: null
+  labels: []
+  reactions: []
+  assignees: []

@@ -1,0 +1,37 @@
+- number: 158
+  poster_id: 1155218
+  poster_name: andreasabel
+  poster_email: ''
+  title: Make the type of `(&)` analogous to the one of `($)`
+  content: "Proposal: establish uniformity between `($)` and `(&)`.  They are currently out of sync (`base-4.18`).  \r\n```haskell\r\n($) :: forall r a (b :: TYPE r). (a -> b) -> (a -> b)\r\n(&) :: a -> (a -> b) -> b\r\n```\r\nI think when `($)` was generalized to its present form, `(&)` was forgotten.\r\n\r\n<img width=\"909\" alt=\"Screenshot 2023-04-11 at 16 28 52\" src=\"https://user-images.githubusercontent.com/1155218/231197147-2bdcb96c-b187-4936-bc0f-df1c0165d1ab.png\">\r\n\r\nProposal: change to\r\n```haskell\r\n(&) :: forall r a (b :: TYPE r). a -> (a -> b) -> b\r\n```\r\n\r\nNote: #132 generalizes the type of `($)` even further, but @phadej thinks the same is not possible for `(&)`:\r\n- https://github.com/haskell/core-libraries-committee/issues/132#issuecomment-1503807757\r\n\r\nDisclaimer: I'll probably won't make a MR myself.\r\n"
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2023-04-11T18:20:10Z'
+  updated: '2023-05-08T14:23:06Z'
+  closed: null
+  labels:
+  - name: awaits-impact-assessment
+    color: EA7154
+    description: ''
+  reactions:
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: '+1'
+  - user_id: 18648043
+    user_name: chessai
+    content: '+1'
+  - user_id: 39803844
+    user_name: szumixie
+    content: '+1'
+  - user_id: 932697
+    user_name: j0xaf
+    content: '+1'
+  - user_id: 29952159
+    user_name: rahulfromearth
+    content: '+1'
+  - user_id: 1136927
+    user_name: danidiaz
+    content: '+1'
+  assignees: []

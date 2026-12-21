@@ -1,0 +1,520 @@
+- issue_index: 177
+  index: 1
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2023-06-15T20:46:15Z'
+  updated: '2023-06-15T20:46:15Z'
+  content: 'So you want `read` to accept this expression: `read @Integer "0b11001001"`.
+
+
+    Right now it seems the workaround is `read @Integer . show $ 0b11001001`.
+
+
+    What about octal or hexadecimal notation? It seems not accepted either.'
+  reactions: []
+- issue_index: 177
+  index: 2
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2023-06-15T21:42:36Z'
+  updated: '2023-06-15T21:42:36Z'
+  content: '~That `0o` and `0x` prefixes are not supported in the `Read` instance makes me hesitate. The name of the extension is (excuse the pun) literally `BinaryLiterals`: it is meant for values made explicit at compile time, written by the programmer. It makes no assumptions about how numbers are to be parsed from other sources.~'
+  reactions: []
+- issue_index: 177
+  index: 3
+  comment_type: comment
+  poster_id: 13533446
+  poster_name: damhiya
+  poster_email: ''
+  created: '2023-06-16T03:16:41Z'
+  updated: '2023-06-16T03:16:41Z'
+  content: "> So you want `read` to accept this expression: `read @Integer \"0b11001001\"`.\n> \n> Right now it seems the workaround is `read @Integer . show $ 0b11001001`.\n> \n> What about octal or hexadecimal notation? It seems not accepted either.\n\nOctal and hexadecimal notations are accepted. Try this:\n```hs\nread \"0x10\" :: Int\n```"
+  reactions: []
+- issue_index: 177
+  index: 4
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2023-06-16T06:56:00Z'
+  updated: '2023-06-16T06:56:00Z'
+  content: "> > So you want `read` to accept this expression: `read @Integer \"0b11001001\"`.\n> > \n> > Right now it seems the workaround is `read @Integer . show $ 0b11001001`.\n> > \n> > What about octal or hexadecimal notation? It seems not accepted either.\n> \n> Octal and hexadecimal notations are accepted. Try this:\n> ```hs\n> read \"0x10\" :: Int\n> ```\n\nYou're right. I'm not sure why it didn't work the first time I tried.\n\nIn that case it seems an addition that makes things more consistent. "
+  reactions:
+  - user_id: 1055245
+    user_name: Ericson2314
+    content: '+1'
+- issue_index: 177
+  index: 5
+  comment_type: comment
+  poster_id: 13533446
+  poster_name: damhiya
+  poster_email: ''
+  created: '2023-06-16T07:05:38Z'
+  updated: '2023-06-16T07:05:38Z'
+  content: Maybe you missed type annotation or type application. `read "0x10"` gives no parse exception in ghci.
+  reactions: []
+- issue_index: 177
+  index: 6
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2023-06-16T09:02:00Z'
+  updated: '2023-06-16T09:02:00Z'
+  content: https://play.haskell.org/saved/UsbskHHi
+  reactions: []
+- issue_index: 177
+  index: 7
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2023-06-16T11:45:23Z'
+  updated: '2023-06-16T11:45:23Z'
+  content: 'Wouldn''t you know it! Thanks for the demo.
+
+
+    It''s unfortunate that binary literals were not supported from the beginning. If we do this and one begins a project without `-XBinaryLiterals`, they may end up in a situation where `read "0b10"` succeeds but writing `0b10` in source code errors. Does GHCi use `GHC2021` by default these days?'
+  reactions: []
+- issue_index: 177
+  index: 8
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2023-06-16T11:50:01Z'
+  updated: '2023-06-16T11:50:01Z'
+  content: Then it is truly a sad state of affairs that reading binary is unsupported. Please, @damhiya, feel free to open a merge request on which we can vote!
+  reactions: []
+- issue_index: 177
+  index: 9
+  comment_type: comment
+  poster_id: 13533446
+  poster_name: damhiya
+  poster_email: ''
+  created: '2023-06-16T14:07:12Z'
+  updated: '2023-06-16T14:07:12Z'
+  content: 'Here is the fix : https://gitlab.haskell.org/ghc/ghc/-/merge_requests/10680
+
+
+    Is this what do you mean? @mixphix '
+  reactions: []
+- issue_index: 177
+  index: 10
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2023-06-16T17:11:02Z'
+  updated: '2023-06-16T17:11:02Z'
+  content: Yes, typically the CLC votes on merge requests, not just issues. Thank you!
+  reactions:
+  - user_id: 13533446
+    user_name: damhiya
+    content: '+1'
+- issue_index: 177
+  index: 11
+  comment_type: comment
+  poster_id: 13533446
+  poster_name: damhiya
+  poster_email: ''
+  created: '2023-06-17T11:44:41Z'
+  updated: '2023-06-17T11:44:41Z'
+  content: 'https://gitlab.haskell.org/ghc/ghc/-/merge_requests/10680#note_505297
+
+    Oleg Grenrus informed me that `NumericUnderscores` and `HexFloatLiterals` are also included in `GHC2021`, and the current implementation of `read` does not support for these notational extensions.
+
+
+    Here, I am proposing a principle rather than a specific implementation change: to make the `Read` class consider every language extension related to literal syntax that is included in `GHC2021`. Following this principle, I suggest adding support for `BinaryIntegerLiterals`, `NumericUnderscores`, and `HexFloatLiterals` to `read`.
+
+
+    We have to modify definition of `Text.Read.Lex.Number` type to support 16-base if we accept `HexFloatLiterals`, but fortunately `Text.Read.Lex` does not export constructors of `Number` type so I think there is no problem.'
+  reactions: []
+- issue_index: 177
+  index: 12
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-06-19T22:01:56Z'
+  updated: '2023-06-19T22:01:56Z'
+  content: '> Here, I am proposing a principle rather than a specific implementation change: to make the `Read` class consider every language extension related to literal syntax that is included in `GHC2021`. Following this principle, I suggest adding support for `BinaryIntegerLiterals`, `NumericUnderscores`, and `HexFloatLiterals` to `read`.
+
+
+    Is it possible to actually reuse a parser used by GHC itself? Technically it''s more likely to be vice versa: a parser in `ghc` package can reuse a parser from `base`. It would be nice to avoid accidental bugs.'
+  reactions: []
+- issue_index: 177
+  index: 13
+  comment_type: comment
+  poster_id: 13533446
+  poster_name: damhiya
+  poster_email: ''
+  created: '2023-06-20T01:34:28Z'
+  updated: '2023-06-20T01:34:28Z'
+  content: "> > Here, I am proposing a principle rather than a specific implementation change: to make the `Read` class consider every language extension related to literal syntax that is included in `GHC2021`. Following this principle, I suggest adding support for `BinaryIntegerLiterals`, `NumericUnderscores`, and `HexFloatLiterals` to `read`.\n> \n> Is it possible to actually reuse a parser used by GHC itself? Technically it's more likely to be vice versa: a parser in `ghc` package can reuse a parser from `base`. It would be nice to avoid accidental bugs.\n\nI agree that this is ideal, but GHC's lexer is written in alex. I guess it will be hard to integrate them."
+  reactions: []
+- issue_index: 177
+  index: 14
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-06-24T15:40:47Z'
+  updated: '2023-06-24T15:40:47Z'
+  content: '@damhiya I like the suggested principle, but I''m somewhat worried about arising complexity and an element of surprise. Current state of [`GHC.Read`](https://hackage.haskell.org/package/base-4.18.0.0/docs/GHC-Read.html#v:readNumber) is already underspecified. For instance, there is no documented semantics of `readNumber` at all.
+
+
+    Could you possibly provide a complete MR with improved documentation and added tests?'
+  reactions: []
+- issue_index: 177
+  index: 15
+  comment_type: comment
+  poster_id: 13533446
+  poster_name: damhiya
+  poster_email: ''
+  created: '2023-06-24T15:43:04Z'
+  updated: '2023-06-24T15:43:04Z'
+  content: "> @damhiya I like the suggested principle, but I'm somewhat worried about arising complexity and an element of surprise. Current state of [`GHC.Read`](https://hackage.haskell.org/package/base-4.18.0.0/docs/GHC-Read.html#v:readNumber) is already underspecified. For instance, there is no documented semantics of `readNumber` at all.\n> \n> Could you possibly provide a complete MR with improved documentation and added tests?\n\nSure! I'll work on it."
+  reactions: []
+- issue_index: 177
+  index: 16
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-07-06T21:11:23Z'
+  updated: '2023-07-06T21:11:23Z'
+  content: '@damhiya just a gentle reminder to make some progress.'
+  reactions: []
+- issue_index: 177
+  index: 17
+  comment_type: comment
+  poster_id: 13533446
+  poster_name: damhiya
+  poster_email: ''
+  created: '2023-07-07T17:01:33Z'
+  updated: '2023-07-07T17:01:33Z'
+  content: Sorry for inactivity! I updated MR while it is still WIP.
+  reactions: []
+- issue_index: 177
+  index: 18
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-07-21T21:21:22Z'
+  updated: '2023-07-21T21:21:22Z'
+  content: '@damhiya could you please add some tests to your MR? It''s somewhat challenging to review without them.'
+  reactions: []
+- issue_index: 177
+  index: 19
+  comment_type: comment
+  poster_id: 13533446
+  poster_name: damhiya
+  poster_email: ''
+  created: '2023-07-22T12:26:00Z'
+  updated: '2023-07-22T12:26:00Z'
+  content: '> @damhiya could you please add some tests to your MR? It''s somewhat challenging to review without them.
+
+
+    I modified some test files.'
+  reactions: []
+- issue_index: 177
+  index: 20
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2023-08-06T02:04:04Z'
+  updated: '2023-08-06T02:04:04Z'
+  content: 'The report doesn''t seem to demand a specific implementation, so it seems ok.
+
+
+    I can imagine that additional accepted input can in fact lead to bugs (for people misusing read in parser code). So I''m not too excited, but will not block this proposal.'
+  reactions: []
+- issue_index: 177
+  index: 21
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2023-08-06T16:38:02Z'
+  updated: '2023-08-06T16:38:02Z'
+  content: I'd certainly prefer to have all the `GHC2021` extensions' functionality supported, and to have that fact documented, than to depend runtime behaviour on the compile-time activation of extensions.
+  reactions: []
+- issue_index: 177
+  index: 22
+  comment_type: comment
+  poster_id: 7310112
+  poster_name: parsonsmatt
+  poster_email: ''
+  created: '2023-08-07T17:39:52Z'
+  updated: '2023-08-07T17:39:52Z'
+  content: "hmmm\n\n`Read`, alone, has little to go on. The informal guidance that `Show` should produce valid Haskell code, and that `Read` should work on the output of `Show` is great. But this takes it a little farther - that `Read` should work on any literal means of constructing a value in question. I am hesitant about this new understanding of `Read`.\n\nLet's consider a record datatype:\n\n```haskell\ndata X = X { x :: Int, y :: Char }\n    deriving (Show, Read)\n```\n\nThere are many ways of constructing this with valid Haskell syntax.\n\n```haskell\nx0 = X { x = 1, y = 'c' }\nx1 = X { y = 'c', x = 1 }\nx2 = X 1 'c'\n```\n\n`x0` is what you get if you call `show` on any of those values. `read` will accept `x0`, and also `x0` with whitespace added anywhere in the string - so it is already slightly more lax than \"`Read` only accepts the output of `Show`.\" However, it will accept neither `x1` nor `x2`. So there is some prior art to not accepting valid Haskell syntax *that isn't the output of `Show`*.\n\nConsider `Map Int Char`. If you `show` one, you'll get `\"fromList [(1, 'c')]\"`. And you can `read \"fromList [(1, 'c')]\" :: Map Int Char` which parses successfully. You can also construct a `Map Int Char` with `singleton 1 'c'`, which will fail to `Read`.\n\nIf we make this change to `Read`, does it imply further changes to other datatypes and instance? If so, what are they? If not, what's the guiding principle that we can use to know?"
+  reactions: []
+- issue_index: 177
+  index: 23
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2023-08-08T01:25:33Z'
+  updated: '2023-08-08T01:25:33Z'
+  content: 'The docs for `GHC.Read` only make assumptions for *derived* instances:
+
+
+    ```hs
+
+
+    -- | Parsing of ''String''s, producing values.
+
+    --
+
+    -- Derived instances of ''Read'' make the following assumptions, which
+
+    -- derived instances of ''Text.Show.Show'' obey:
+
+    --
+
+    -- * If the constructor is defined to be an infix operator, then the
+
+    --   derived ''Read'' instance will parse only infix applications of
+
+    --   the constructor (not the prefix form).
+
+    --
+
+    -- * Associativity is not used to reduce the occurrence of parentheses,
+
+    --   although precedence may be.
+
+    --
+
+    -- * If the constructor is defined using record syntax, the derived ''Read''
+
+    --   will parse only the record-syntax form, and furthermore, the fields
+
+    --   must be given in the same order as the original declaration.
+
+    --
+
+    -- * The derived ''Read'' instance allows arbitrary Haskell whitespace
+
+    --   between tokens of the input string.  Extra parentheses are also
+
+    --   allowed.
+
+    ```
+
+
+    Since `Int`''s instance of `Read` is [not derived](https://hackage.haskell.org/package/base-4.18.0.0/docs/src/GHC.Read.html#line-586), I think it''s a fairly localized change that need not affect the typical interpretation of `Read`.'
+  reactions: []
+- issue_index: 177
+  index: 24
+  comment_type: comment
+  poster_id: 13533446
+  poster_name: damhiya
+  poster_email: ''
+  created: '2023-08-08T03:27:29Z'
+  updated: '2023-08-08T03:27:29Z'
+  content: '> If we make this change to Read, does it imply further changes to other datatypes and instance? If so, what are they? If not, what''s the guiding principle that we can use to know?
+
+
+    If we accept this proposal, then the set of accepted inputs will change even for non-numeric types. e.g. `fromList [(1_0, ''a'')] :: Map Int Char`. However, it only affects the lexical level and does not change the set of accepted parse trees (If we does not distinguish different kinds of numeric literals as a token).
+
+
+    I believe this could serve as a guideline for determining whether to accept a new syntactic extension or not. If an extension only impacts the lexical level, then I think it generally acceptable. Conversely, if an extension alters the set of accepted parse trees, I believe further discussion is required.'
+  reactions: []
+- issue_index: 177
+  index: 25
+  comment_type: comment
+  poster_id: 40449
+  poster_name: angerman
+  poster_email: ''
+  created: '2023-08-11T12:04:18Z'
+  updated: '2023-08-11T12:04:18Z'
+  content: 'I''m sympathetic to this change. I find it hard to judge the risk of breaking existing code with such a change. Do we have any guidance on this? Was a smoke test done?
+
+
+    I''m wirh @hasufell on this, that is rather err on the side of caution, but won''t be blocking this if I can be convinced that this won''t break existing code. If it does, I''ll be supportive given a migration path with warnings exists and is used.'
+  reactions: []
+- issue_index: 177
+  index: 26
+  comment_type: comment
+  poster_id: 4276606
+  poster_name: chshersh
+  poster_email: ''
+  created: '2023-08-11T15:17:20Z'
+  updated: '2023-08-11T15:17:20Z'
+  content: 'The code in the MR is a bit difficult to review with lots of changes. But I trust the exhaustive test suite.
+
+
+    However, looks like the MR also changes `read` to support `NumericUnderscores` while this proposal talks only about binary literals. I believe, it would be fair to change the title of this CLC proposal and the title of MR to reflect this important implementation detail.
+
+
+    <hr/>
+
+
+    Generally, I don''t mind, I value consistency. But I''d rather see a more efficient parsing mechanism to be developed instead of encouraging more usages of `Read`.'
+  reactions: []
+- issue_index: 177
+  index: 27
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-11-03T23:57:15Z'
+  updated: '2023-11-03T23:57:15Z'
+  content: "@damhiya first of all, I'm terribly sorry for dropping the ball for so long.\n\nThe existing semantics of `read :: String -> Int` is not arbitary, it was designed to match [`strtol`](https://cplusplus.com/reference/cstdlib/strtol/) (for `base = 0`). Is extending it to cover binary numbers a good idea? At least several other languages do so, including [OCaml](https://v2.ocaml.org/api/Stdlib.html#VALint_of_string_opt) and JavaScript:\n\n```js\n> Number(\"0x123\")\n291\n> Number(\"0o123\")\n83\n> Number(\"0b101\")\n5 \n```\n\nGiven that GHC2021 accepts numeric literals in all three forms (thus we improve consistency), I'm in favor of such change.\n\n----\n\nI'm however negative on the rest of the proposal, which suggests to extend accepted syntaxes of `read :: String -> Int` any further. Semantic changes are the worst. \n\nIt's easy to imagine an ~~Comma~~ Underscore Separated Value format, whose parsing is completely broken by ignoring underscores between digits, as `{-# LANGUAGE NumericUnderscores #-}` demands. If in future `{-# LANGUAGE NumDecimals #-}` becomes a part of GHC20XX and `read :: String -> Int` is made to support it, we'll get into a huge trouble breaking a ton of parsers for `Double`. And we also open a way to DDoS attack by supplying arbitrarily huge exponents, as discussed recently.\n\nIn my opinion going anywhere beyond supporting binary numbers a) violates the principle of least astonishment, b) exposes us to semantic breakage and vulnerabilities. \n\nIf other CLC members are in favor of the extended proposal, I strongly encourage them to conduct a technical review of changes in https://gitlab.haskell.org/ghc/ghc/-/merge_requests/10680/diffs and report back that there are no vulnerabilities / bugs / loops **before** we go for a vote."
+  reactions:
+  - user_id: 13533446
+    user_name: damhiya
+    content: '+1'
+- issue_index: 177
+  index: 28
+  comment_type: comment
+  poster_id: 13533446
+  poster_name: damhiya
+  poster_email: ''
+  created: '2023-11-06T02:01:05Z'
+  updated: '2023-11-06T02:01:05Z'
+  content: '@Bodigrim''s point out about numeric underscores seems appropriate to me. In that case, I agree that we should not accept `NumericUnderscores` while I have no opinion about `HexFloatLiterals` on my own because I know nothing about security.
+
+
+    I''ll remove changes related to these extensions if we have a consensus about it.'
+  reactions: []
+- issue_index: 177
+  index: 29
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-11-06T19:31:34Z'
+  updated: '2023-11-06T19:31:34Z'
+  content: '@damhiya I suggest we vote first on extending `read` to binary literals only. It would be nice if you can prepare a comparison of `read` semantics with other languages: which of them parse binary notation in a standard `string -> int` function?
+
+
+    If it passes and you have an appetite for further extensions, they can be voted separately.'
+  reactions:
+  - user_id: 1241845
+    user_name: hasufell
+    content: '+1'
+  - user_id: 13533446
+    user_name: damhiya
+    content: '+1'
+- issue_index: 177
+  index: 30
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-01-09T00:17:56Z'
+  updated: '2024-01-09T00:17:56Z'
+  content: '> I''ll remove changes related to these extensions if we have a consensus about it.
+
+
+    @damhiya did you get a change to update the proposal and the MR? If there is no progress by the end of January, I''ll close as abandoned.'
+  reactions: []
+- issue_index: 177
+  index: 31
+  comment_type: comment
+  poster_id: 13533446
+  poster_name: damhiya
+  poster_email: ''
+  created: '2024-01-19T13:50:22Z'
+  updated: '2024-01-19T13:50:22Z'
+  content: "> > I'll remove changes related to these extensions if we have a consensus about it.\n> \n> @damhiya did you get a change to update the proposal and the MR? If there is no progress by the end of January, I'll close as abandoned.\n\nI'm sorry for being late. I updated the MR based on feedbacks."
+  reactions: []
+- issue_index: 177
+  index: 32
+  comment_type: comment
+  poster_id: 7310112
+  poster_name: parsonsmatt
+  poster_email: ''
+  created: '2024-02-21T22:13:51Z'
+  updated: '2024-02-21T22:13:51Z'
+  content: '+1'
+  reactions: []
+- issue_index: 177
+  index: 33
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2024-02-22T02:09:58Z'
+  updated: '2024-02-22T02:09:58Z'
+  content: 'It doesn''t look like there''s an impact assessment or a possible migration path (as demanded by @angerman )?
+
+
+    How is this change deployed? '
+  reactions: []
+- issue_index: 177
+  index: 34
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2024-02-23T00:21:35Z'
+  updated: '2024-02-23T00:21:35Z'
+  content: I'm confused. How would one imagine an impact assessment or a migration path here?
+  reactions: []
+- issue_index: 177
+  index: 35
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2024-02-23T01:19:16Z'
+  updated: '2024-02-23T01:19:16Z'
+  content: "> I'm confused. How would one imagine an impact assessment or a migration path here?\n\nImpact assessment: Running test suites. \n\nMigration path: a generic compiler warning (with our new warning classes that can be disabled) when using read with e.g. `Int` and a way to opt out of the behavior through e.g. a language pragma."
+  reactions: []
+- issue_index: 177
+  index: 36
+  comment_type: comment
+  poster_id: 13533446
+  poster_name: damhiya
+  poster_email: ''
+  created: '2024-02-26T11:11:48Z'
+  updated: '2024-02-26T11:11:48Z'
+  content: '@hasufell I thought that I ran required test suites (https://gitlab.haskell.org/damhiya/ghc/-/pipelines/88881). Do you mean impact assessment for the real world code base e.g. the Hackage?
+
+
+    For migration path, I think providing a way to opt out of the behavior is not appropriate, since the change is made on the `base` library rather than the language. I agree that giving a compiler warning might be good, but is there a way to enable warning for every instances that affected by this change? For example, I think we need to enable warnings for `Read Int`, `Read [Int]`, `Read [[Int]]`, `Read (Maybe Int)`, ... etc'
+  reactions: []
+- issue_index: 177
+  index: 37
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2024-02-26T12:22:33Z'
+  updated: '2024-02-26T12:22:33Z'
+  content: "> Do you mean impact assessment for the real world code base e.g. the Hackage?\n\nYes, a selection of packages.\n\n> For migration path, I think providing a way to opt out of the behavior is not appropriate\n\nWell, changing behavior of instances is generally a difficult thing. If we emit an unconditional warning, the `-Werror` fraction will hunt us down (should warnings be used for informing about upcoming semantic changes? This is a debate on principles of warnings). If we just change it, the stability fraction will be pissed off. Opting out isn't particularly elegant. \n\nSo what does that leave us with?\n\nIt probably means I will vote Nay, I guess."
+  reactions: []
+- issue_index: 177
+  index: 38
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2024-02-26T12:28:26Z'
+  updated: '2024-02-26T12:28:26Z'
+  content: '> [quoted text removed]
+
+
+    In backtracking parsers, this is very well possible.'
+  reactions: []
+- issue_index: 177
+  index: 39
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2024-02-26T12:47:19Z'
+  updated: '2024-02-26T12:47:19Z'
+  content: Yes, if you accept more input, you're potentially breaking `try parser1 <|> parser2`
+  reactions: []

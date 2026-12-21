@@ -1,0 +1,22 @@
+- number: 45
+  poster_id: 902215
+  poster_name: Zemyla
+  poster_email: ''
+  title: Export minusNaturalMaybe from Numeric.Natural
+  content: The function `minusNaturalMaybe` already exists in `GHC.Natural`, is safe, and is faster and more total than comparing two `Natural`s and optionally subtracting them.
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2022-02-25T00:49:24Z'
+  updated: '2022-05-20T07:43:36Z'
+  closed: null
+  labels: []
+  reactions:
+  - user_id: 3664523
+    user_name: sjakobi
+    content: '+1'
+  - user_id: 79544976
+    user_name: qaziquza
+    content: '+1'
+  assignees: []

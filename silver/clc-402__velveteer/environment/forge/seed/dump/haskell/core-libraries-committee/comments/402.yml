@@ -1,0 +1,301 @@
+- issue_index: 402
+  index: 1
+  comment_type: comment
+  poster_id: 5949153
+  poster_name: jeltsch
+  poster_email: ''
+  created: '2026-03-16T16:20:23Z'
+  updated: '2026-03-16T16:20:23Z'
+  content: 'Could you perhaps summarize the context a bit, in particular saying why `Bounded` instances for `Float` and `Double` would be useful?
+
+
+    My impression is that there would be no inherent problem with those instances as such. The problems that you mention regarding the interplay of them with the `Ord` instances of `Float` and `Double` would in fact be caused by those `Ord` instances being bogus. I think that those `Ord` instances should better let comparisons with NaN fail instead of letting them return `False`. Well, this still wouldn’t be a really convincing solution, and there probably cannot be any: IEEE floating point numbers are just a catastrophe from a mathematical point of view.'
+  reactions: []
+- issue_index: 402
+  index: 2
+  comment_type: comment
+  poster_id: 12593462
+  poster_name: AliceRixte
+  poster_email: ''
+  created: '2026-03-16T22:37:21Z'
+  updated: '2026-03-16T22:37:21Z'
+  content: "> Could you perhaps summarize the context a bit, in particular saying why `Bounded` instances for `Float` and `Double` would be useful?\n\nSure ! One simple real life use case comes from Kmett's [intervals](https://hackage.haskell.org/package/intervals) library which defines intervals as\n\n``` haskell\ndata Interval a = I !a !a | Empty\n```\n\nthen how to define the [whole](https://hackage.haskell.org/package/intervals-0.9.3/docs/Numeric-Interval.html#v:whole) interval that contains every number in `a` ?\n\nFor now, it is defined as\n\n``` haskell\nwhole :: Fractional a => Interval a\nwhole = I (-1/0) (1/0)\n```\n\nBut this is quite wrong, because we get `whole` intervals for types for which it does not make sense (e.g. `Complex`) and we do not get `whole` for type for which it would make sense,  (e.g. `Int`, or even `Bool`).\n\nInstead, we want to write \n\n``` haskell\nwhole :: Bounded a => Interval a\nwhole = I minBound maxBound\n```\n\n---\n\nMost other examples I can think about are  variants of the above. For instance, I found myself needing a `Bounded` instance for `Double` when computing the codomain of a monotonic, continuous function : \n\n``` haskell\nmonotonicCodomain :: Bounded a => (a -> b) -> (b, b)\nmonotonicCodomain f = (f minBound, f maxBound)\n```\n"
+  reactions: []
+- issue_index: 402
+  index: 3
+  comment_type: comment
+  poster_id: 5949153
+  poster_name: jeltsch
+  poster_email: ''
+  created: '2026-03-17T11:03:56Z'
+  updated: '2026-03-17T11:03:56Z'
+  content: Are the bounds passed to the `I` constructor of `Interval` considered included in or excluded from the interval? My guess is that they are meant to be included. However, specifying the interval of all real numbers by giving included bounds is simply not possible, as this interval is open. Constructing it as `I (-1/0) (1/0)` or equivalently `I minBound maxBound` with the `Bounded` instances you propose gives you not the interval of all real numbers but that of all real numbers and additionally −∞ and ∞. There might be a largest and smallest real number representable by `Float` or `Double`, and using these would give you the interval of all representable real numbers then, but using these numbers as `minBound` and `maxBound` wouldn’t be a good idea, as negative and positive infinity are still there.
+  reactions: []
+- issue_index: 402
+  index: 4
+  comment_type: comment
+  poster_id: 12593462
+  poster_name: AliceRixte
+  poster_email: ''
+  created: '2026-03-17T15:55:54Z'
+  updated: '2026-03-17T15:55:54Z'
+  content: "TL;DR\n\nMy main point is that it is useful to have an efficient representation for extended reals. Floats are such a representation. \n\nHaving a `Bounded` instance for  floats allow using extended reals polymorphically in a more general and principled way than `RealFloat` does (one wants to be able to declare intervals of `Int`).\n\nProperly modeling infinities yields slower code, for no useful reason. \n\n---\n\n> Are the bounds passed to the `I` constructor of `Interval` considered included in or excluded from the interval? \n\nThey are included.\n\n> However, specifying the interval of all real numbers by giving included bounds is simply not possible, as this interval is open. \n\nWhile this is true for $\\mathbb{R}$, it is not for extended reals $\\overline{\\mathbb{R}}$. Here I'm seeing floats as a model of extended reals, not for reals. One could argue that floats are a terrible model for extended reals and I would not disagree. But similarly floats are also a terrible model for reals, and we still get things done with them.\n\nTo properly define infinities, one could use the `extended-reals` package, that defines [Extended](https://hackage-content.haskell.org/package/extended-reals-0.2.7.0/docs/src/Data.ExtendedReal.html#line-92) as\n\n``` haskell\ndata Extended r\n  = NegInf    -- ^ negative infinity (-∞)\n  | Finite !r -- ^ finite value\n  | PosInf    -- ^ positive infinity (+∞)\n```\n\nand then use `Interval (Extended Double)` which has a bounded instance, but what would we gain except slowing things down ? Instead of having three edge values (`1/0`, `(-1/0)` and `0/0`) that do not behave properly, we gained two additional ones, as the `Num` instance fails for some values : \n\n``` haskell\n  Finite a + Finite b = Finite (a+b)\n  PosInf + NegInf = error \"PosInf + NegInf is undefined\"\n  NegInf + PosInf = error \"NegInf + PosInf is undefined\"\n  PosInf + _ = PosInf\n  _ + PosInf = PosInf\n  NegInf + _ = NegInf\n  _ + NegInf = NegInf\n```\n\nSo in the end, by trying to model infinity properly, we end up with errors instead of `NaN`, and a code that is likely to be slower, and take up more memory, for no additional gain.\n\n----\n\nNow I have to mention that Masahiro Sakai's [data-interval](https://hackage.haskell.org/package/data-interval) handles that in a quite elegant way, by defining intervals as \n\n``` haskell\ndata Interval r\n  = Whole\n  | Empty\n  | Point !r\n  | LessThan !r\n  | LessOrEqual !r\n  | GreaterThan !r\n  | GreaterOrEqual !r\n  -- For constructors below\n  -- the first argument is strictly less than the second one\n  | BothClosed !r !r\n  | LeftOpen !r !r\n  | RightOpen !r !r\n  | BothOpen !r !r\n```\n\nBounds can then be accessed via\n\n``` haskell\nlowerBound' :: Interval r -> (Extended r, Boundary)\nlowerBound' = \\case\n  Whole            -> (NegInf,   Open)\n  Empty            -> (PosInf,   Open)\n  Point r          -> (Finite r, Closed)\n  ...\n```\n\nBut then, we constantly have to pattern match the `Extended` bounds every time we want to make some comparison with a float. So while we gain some type safety, we do lose efficiency, which can be best achieved by seeing intervals as mere pairs.\n\n"
+  reactions: []
+- issue_index: 402
+  index: 5
+  comment_type: comment
+  poster_id: 5949153
+  poster_name: jeltsch
+  poster_email: ''
+  created: '2026-03-17T18:26:13Z'
+  updated: '2026-03-17T18:26:13Z'
+  content: Alright, so you see `Float` and `Double` not as approximations of the reals (ℝ) but of the extended reals (ℝ ∪ {−∞, +∞}). That’s a sensible view, and with this view introducing `Bounded` instances that specify −∞ and +∞ as `minBound` and `maxBound` makes perfect sense. I cannot judge whether viewing IEEE floating point types as extended reals is appropriate for your application areas, but it is at least pretty appropriate in general. With this in mind, I’m in favor of adding those `Bounded` instances.
+  reactions:
+  - user_id: 2665074
+    user_name: noughtmare
+    content: '+1'
+- issue_index: 402
+  index: 6
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2026-03-17T19:52:25Z'
+  updated: '2026-03-17T19:52:25Z'
+  content: "The next step here is to create a GHC MR. Take a look at https://gitlab.haskell.org/ghc/ghc/-/wikis/contributing#newcomers-to-ghc or https://ghc.dev if you haven't contributed before. (I can help in person at ZuriHac if you are going)\n\nYou'll want to add the instances to the files where these types are defined, eg, https://gitlab.haskell.org/ghc/ghc/-/blob/master/libraries/ghc-internal/src/GHC/Internal/Float.hs\n\nAs you are just adding instances, this can only break existing code if users have written orphan instances. It seems that the following packages have written orphan instances:\n- Etage-Graph\n- wavy\n- Gamgine\n\nNote that subhask defines its own Bounded type with the same definition as what you gave. Most orphan instances also use the same definition, except for `Gamgine` which has:\n```\nmaxFloat :: RealFloat a => a -> a\nmaxFloat a = encodeFloat m n\n   where\n      b = floatRadix a\n      e = floatDigits a\n      (_, e') = floatRange a\n      m = b ^ e - 1\n      n = e' - e\n\ninstance Bounded Double where\n   maxBound = maxFloat (0 :: Double)\n   minBound = -maxBound\n```\nIt's unclear to me if that is equivalent.\n\nI imagine the breakage from this change would be small.\n\nIt seems like a sensible change to me!"
+  reactions:
+  - user_id: 12593462
+    user_name: AliceRixte
+    content: '+1'
+- issue_index: 402
+  index: 7
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2026-03-17T20:39:30Z'
+  updated: '2026-03-17T20:39:30Z'
+  content: "> Could you perhaps summarize the context a bit, in particular saying why `Bounded` instances for `Float` and `Double` would be useful?\n\nHere are a few examples, which this proposal will fix:\n\n```\n> import Data.Semigroup\nghci> getMax $ foldMap Max [3,42,15] :: Int\n42\nghci> getMax $ foldMap Max [3,42,15] :: Double\n<interactive>:5:10: error: [GHC-39999]\n    • No instance for ‘Bounded Double’ arising from a use of ‘foldMap’\n```\n\n```\n> import Data.Ord\n> [Down 5 .. Down 1] :: [Down Int]\n[Down 5,Down 4,Down 3,Down 2,Down 1]\nghci> [Down 5 .. Down 1] :: [Down Double]\n<interactive>:9:1: error: [GHC-39999]\n    • No instance for ‘Bounded Double’\n```\n\n----\n\n> It seems that the following packages have written orphan instances:\n> \n>  * Etage-Graph\n>  * wavy\n>  * Gamgine\n\nNeither of them is on Stackage, so I assume an impact assessment with https://github.com/haskell/clc-stackage will flag no issues."
+  reactions:
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+  - user_id: 2665074
+    user_name: noughtmare
+    content: '+1'
+  - user_id: 5949153
+    user_name: jeltsch
+    content: '+1'
+  - user_id: 2072185
+    user_name: mpscholten
+    content: '+1'
+  - user_id: 12593462
+    user_name: AliceRixte
+    content: '+1'
+- issue_index: 402
+  index: 8
+  comment_type: comment
+  poster_id: 12593462
+  poster_name: AliceRixte
+  poster_email: ''
+  created: '2026-03-18T17:28:07Z'
+  updated: '2026-03-18T17:28:07Z'
+  content: "@TeofilC \n> The next step here is to create a GHC MR. Take a look at https://gitlab.haskell.org/ghc/ghc/-/wikis/contributing#newcomers-to-ghc or https://ghc.dev if you haven't contributed before. (I can help in person at ZuriHac if you are going)\n> \n\nThank you for your explanation, it helped a lot. I won't be in ZuriHac, sadly, but thank you for offering.\n"
+  reactions: []
+- issue_index: 402
+  index: 9
+  comment_type: comment
+  poster_id: 12593462
+  poster_name: AliceRixte
+  poster_email: ''
+  created: '2026-03-18T17:28:23Z'
+  updated: '2026-03-18T17:28:23Z'
+  content: "\nI opened  both a [GHC ticket](https://gitlab.haskell.org/ghc/ghc/-/issues/27063) and a [GHC MR](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/15744).\n\nDeclaring instances for `CDouble` and `CFloat` is pretty awkward. I had to go and modify some C macros and I'm actually unsure whether I did that right (it does yield the expected results in GHCi though), which is why I marked the MR as draft.\n\nThe whole file `ghc-internals/include/CTypes.h` confuses me : \n\n1.  Grepping for `FLOATING_TYPE_WITH_CTYPE` yields no result in the whole GHC code base, so I think this is dead code.\n1. There is a comment saying \n ``` \n    As long as there is no automatic derivation of classes for newtypes we resort\n    // to extremely dirty cpp-hackery.\n ```\n\nfollowed by another comment saying the exact contrary (or maybe there is something I don't undertand ?)\n\n```\nGHC can derive any class for a newtype, so we make use of that here...\n```\n\n\n\n\n\n"
+  reactions: []
+- issue_index: 402
+  index: 10
+  comment_type: comment
+  poster_id: 5949153
+  poster_name: jeltsch
+  poster_email: ''
+  created: '2026-03-18T18:22:05Z'
+  updated: '2026-03-18T18:22:05Z'
+  content: '@AliceRixte, I guess it’d be good to point these things out in a comment to your merge request, so that in particular reviewers will have a closer look at your corresponding changes.'
+  reactions: []
+- issue_index: 402
+  index: 11
+  comment_type: comment
+  poster_id: 875630
+  poster_name: rickowens
+  poster_email: ''
+  created: '2026-03-18T22:47:46Z'
+  updated: '2026-03-18T22:47:46Z'
+  content: 'I do not believe that IEEE floating point number form a bounded poset do they, because of NaN?
+
+
+    I am worried that treating IEEE Float as an idealized extended reals (`ℝ ∪ {−∞, +∞}`) and ignoring what it actually _is_ from a programming perspective (`ℝ ∪ {−∞, +∞} ∪ {NaN}`) might generally cause more harm than good. I think I would like to rely, for instance on a property test that claims `minBound <= a`, for all possible values of `a`.'
+  reactions: []
+- issue_index: 402
+  index: 12
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2026-03-19T00:05:22Z'
+  updated: '2026-03-19T00:05:22Z'
+  content: 'If we could remove `Eq` and `Ord` from these types I''d be very tempted go for that. (IIUC Rust has `PartialEq` and `PartialOrd`, does anyone know how it works for them?) But that''s obviously not viable.
+
+
+    Given that we treat them as extended-reals for those classes, it doesn''t feel to me like adding `Bounded` makes things much worse. Slightly worse, admittedly. But IMO the uses give here are strong enough to be worth it.'
+  reactions: []
+- issue_index: 402
+  index: 13
+  comment_type: comment
+  poster_id: 875630
+  poster_name: rickowens
+  poster_email: ''
+  created: '2026-03-19T02:40:11Z'
+  updated: '2026-03-19T02:40:11Z'
+  content: "Well, I definitely sympathize with `Eq` and `Ord`. In the absence of a widely used or standardized `PartialEq` or `PartialOrd`, floats would be would be nigh on useless if you couldn't compare them.\n\nWhile ignoring `NaN` in `Bounded` falls into the same category of pragmatism as ignoring it in `Eq` and `Ord`, I'm not sure it provides anywhere near the same _degree_ of pragmatism as for `Eq` and `Ord`.\n\nMy sense is that we've historically built ourselves a number of foot guns by being a little less principled for a little more convenience. And the trend these days is to try to revert that. Like, for instance, people complaining of all the partial functions in Prelude. At the time, I'm sure it seemed like, \"It's such a chore to force me to pattern match my call to `head` on `Maybe` when I know this list is not empty\" was a perfectly reasonable argument at that time.\n\nTo your point though, I agree, it does not seem like this has anywhere near the same degree of risk as some of those examples. So the stakes aren't nearly so high as all that. But it still feels a bit unsettling IMO, like we'll end up on the wrong side of history somehow.\n\nLooking at this from another perspective: For the motivating example given here, the first thing I would do when writing code for my day job would be to reify the polymorphic type to a concrete type that's appropriate for whatever business logic I'm coding.\n\n```haskell\nlet\n  startInterval = whole @Float\nin\n  aBunchOfOperationsOn startInterval\n```\nFor this case, I don't think I would be particularly inconvenienced if I were to have to write \n\n```haskell\nlet\n  startInterval = wholefloatInterval\nin\n  aBunchOfOperationsOn startInterval\n```\ninstead.\n\nThe difference between this and the situation with `Eq` and `Ord` is that `aBunchOfOperationsOn` is likely to require a lot of calls to `Eq` and `Ord` methods (and `Num` methods while we're at it), but is probably unlikely to require a bunch of calls to `Bounded` methods.\n"
+  reactions: []
+- issue_index: 402
+  index: 14
+  comment_type: comment
+  poster_id: 875630
+  poster_name: rickowens
+  poster_email: ''
+  created: '2026-03-19T02:47:32Z'
+  updated: '2026-03-19T02:47:32Z'
+  content: '> Having a Bounded instance for Double is generally useful as soon as one uses 1/0 and -1/0 to represent infinity.
+
+
+    I''m somewhat surprised that there doesn''t seem to be `posInfinity` or `negInfinity` functions exposed in `base`.
+
+    '
+  reactions: []
+- issue_index: 402
+  index: 15
+  comment_type: comment
+  poster_id: 12593462
+  poster_name: AliceRixte
+  poster_email: ''
+  created: '2026-03-19T08:44:43Z'
+  updated: '2026-03-19T08:44:43Z'
+  content: "> Looking at this from another perspective: For the motivating example given here, the first thing I would do when writing code for my day job would be to reify the polymorphic type to a concrete type that's appropriate for whatever business logic I'm coding.\n> \n> let\n>   startInterval = whole @Float\n> in\n>   aBunchOfOperationsOn startInterval\n> \n\nThat is not true in my experience. I constantly use a polymorphic version of `whole`.  The reason I work with intervals is that I'm writing a library for representing locally invertible  functions. And by \"locally\" I mean  here \"on some interval\".\n\nTo do so, I combine bijective partial functions of the form \n\n``` haskell\ndata BijectiveRestriction a b = BijectiveRestriction\n  { total :: a -> b                      -- ^ The bijection as a function\n  , inverse :: b -> a                    -- ^ The bijection's inverse\n  , domain :: Interval a                 -- ^ The bijection's domain\n  , codomain :: Interval b               -- ^ The bijection's codomain\n  , monotonicity :: StrictMonotonicity   -- ^ The bijection's monotonicity\n  }\n```\n\nNow `BijectiveRestriction` forms a category (a groupoid even), and even though there cannot be a `Category` instance because we need `Ord` to compose two restrictions, we want to declare\n\n``` haskell\nid :: Bounded a => BijectiveRestriction a a\nid = BijectiveRestriction\n  { total = Prelude.id\n  , inverse = Prelude.id\n  , domain = whole\n  , codomain = whole\n  , monotonicity = Increasing\n  }\n```\n\nThen of course you could argue that eventually we will only use `Restriction.id @Float`, but one could also say that about `Prelude.id`. "
+  reactions: []
+- issue_index: 402
+  index: 16
+  comment_type: comment
+  poster_id: 12593462
+  poster_name: AliceRixte
+  poster_email: ''
+  created: '2026-03-19T08:53:35Z'
+  updated: '2026-03-19T08:53:35Z'
+  content: '> I''m somewhat surprised that there doesn''t seem to be `posInfinity` or `negInfinity` functions exposed in `base`.
+
+
+    There is a recent proposal for adding those #394
+
+
+
+    '
+  reactions: []
+- issue_index: 402
+  index: 17
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2026-04-27T18:48:36Z'
+  updated: '2026-04-27T18:48:36Z'
+  content: 'It looks like the discussion has settled, there''s an MR and an informal impact assessment has been done.
+
+
+    @AliceRixte would you like to trigger a vote?'
+  reactions: []
+- issue_index: 402
+  index: 18
+  comment_type: comment
+  poster_id: 12593462
+  poster_name: AliceRixte
+  poster_email: ''
+  created: '2026-04-27T19:06:54Z'
+  updated: '2026-04-27T19:06:54Z'
+  content: "> It looks like the discussion has settled, there's an MR and an informal impact assessment has been done.\n> \n> [@AliceRixte](https://github.com/AliceRixte) would you like to trigger a vote?\n\n@TeofilC Yes, please\n\n"
+  reactions: []
+- issue_index: 402
+  index: 19
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2026-04-27T19:10:23Z'
+  updated: '2026-04-27T19:10:23Z'
+  content: 'Let''s vote @velveteer @Daniel-Diaz @ChickenProp @noughtmare @mpscholten @doyougnu @parsonsmatt @jeltsch @rickowens
+
+
+    +1 from me'
+  reactions: []
+- issue_index: 402
+  index: 20
+  comment_type: comment
+  poster_id: 5949153
+  poster_name: jeltsch
+  poster_email: ''
+  created: '2026-04-27T19:34:08Z'
+  updated: '2026-04-27T19:34:08Z'
+  content: '+1, but it would be nice if the implementation would use `inf`, which will be introduced if #394 is accepted.'
+  reactions:
+  - user_id: 12593462
+    user_name: AliceRixte
+    content: '+1'
+- issue_index: 402
+  index: 21
+  comment_type: comment
+  poster_id: 2665074
+  poster_name: noughtmare
+  poster_email: ''
+  created: '2026-04-27T20:17:16Z'
+  updated: '2026-04-27T20:17:16Z'
+  content: '+1'
+  reactions: []
+- issue_index: 402
+  index: 22
+  comment_type: comment
+  poster_id: 7284712
+  poster_name: doyougnu
+  poster_email: ''
+  created: '2026-04-27T20:25:59Z'
+  updated: '2026-04-27T20:25:59Z'
+  content: '+1'
+  reactions: []
+- issue_index: 402
+  index: 23
+  comment_type: comment
+  poster_id: 875630
+  poster_name: rickowens
+  poster_email: ''
+  created: '2026-04-28T01:42:56Z'
+  updated: '2026-04-28T01:42:56Z'
+  content: -1 (I remain skeptical)
+  reactions: []
+- issue_index: 402
+  index: 24
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2026-04-28T08:49:03Z'
+  updated: '2026-04-28T08:49:03Z'
+  content: '+1'
+  reactions: []
+- issue_index: 402
+  index: 25
+  comment_type: comment
+  poster_id: 2072185
+  poster_name: mpscholten
+  poster_email: ''
+  created: '2026-04-28T09:09:03Z'
+  updated: '2026-04-28T09:09:03Z'
+  content: '+1'
+  reactions: []

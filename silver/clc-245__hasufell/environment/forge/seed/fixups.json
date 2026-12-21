@@ -1,0 +1,77 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "hasufell",
+ "identities": [
+  "hasufell"
+ ],
+ "users": [
+  "Bodigrim",
+  "TeofilC",
+  "hasufell",
+  "konsumlamm",
+  "mixphix",
+  "phadej",
+  "rhendric",
+  "sjoerdvisscher",
+  "tomjaguarpaw"
+ ],
+ "reactions": [
+  {
+   "issue": 245,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "konsumlamm",
+   "content": "+1",
+   "created": "2024-01-19T23:14:27Z"
+  },
+  {
+   "issue": 245,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "TeofilC",
+   "content": "+1",
+   "created": "2024-01-21T15:00:54Z"
+  },
+  {
+   "issue": 245,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "rhendric",
+   "content": "+1",
+   "created": "2024-03-07T19:32:11Z"
+  },
+  {
+   "issue": 245,
+   "comment_created": "2024-02-16T19:52:23Z",
+   "comment_poster": "mixphix",
+   "user": "tomjaguarpaw",
+   "content": "+1",
+   "created": "2024-02-16T20:00:11Z"
+  },
+  {
+   "issue": 245,
+   "comment_created": "2024-02-19T14:27:00Z",
+   "comment_poster": "sjoerdvisscher",
+   "user": "rhendric",
+   "content": "+1",
+   "created": "2024-03-07T19:32:21Z"
+  },
+  {
+   "issue": 245,
+   "comment_created": "2024-02-20T12:14:02Z",
+   "comment_poster": "sjoerdvisscher",
+   "user": "mixphix",
+   "content": "+1",
+   "created": "2024-02-23T19:59:26Z"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+- number: 226
+  poster_id: 1744045
+  poster_name: jship
+  poster_email: ''
+  title: Derive instance {Fractional, RealFrac, Floating, RealFloat} Compose f g a
+  content: "In the same vein as #160, seems like `Compose` could use a few more instances:\r\n\r\n```haskell\r\nderiving instance Fractional (f (g a)) => Fractional (Compose f g a)\r\nderiving instance RealFrac (f (g a)) => RealFrac (Compose f g a)\r\nderiving instance Floating (f (g a)) => Floating (Compose f g a)\r\nderiving instance RealFloat (f (g a)) => RealFloat (Compose f g a)\r\n```\r\n\r\nI'm working with a DSL that is compatible with `Compose`, so with these instances (in particular, `Fractional` and `Floating`) I can make numerical functions that are unconcerned with whether or not `Compose` is used under the hood for the values."
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2023-11-12T01:32:04Z'
+  updated: '2024-01-11T00:44:14Z'
+  closed: null
+  labels: []
+  reactions: []
+  assignees: []

@@ -1,0 +1,12 @@
+{
+  "participant": "Daniel-Diaz",
+  "signal": "comment",
+  "cutoff": "2026-07-15T10:12:14Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "+1",
+  "reasoning_url": "https://github.com/haskell/core-libraries-committee/issues/431#issuecomment-4979410974",
+  "reactions": [],
+  "action": null,
+  "polarity": "direct"
+}

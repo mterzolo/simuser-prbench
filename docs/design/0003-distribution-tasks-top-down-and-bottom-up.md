@@ -1,7 +1,7 @@
 # 0003: Distribution tasks: top-down and bottom-up from one spec
 
 - **Created:** 2026-12-18
-- **Related:** [0000](0000-initial-setup.md) ("Unit of work", "Snapshot", "Persona", "Environment", "Verifier", "Leak check"), [0001](0001-scrub-arm.md) (the scrub arm applies unchanged), [0002](0002-agent-clis-and-prebuilt-images.md) (shared base image); Harbor 0.28.0 multi-step tasks (`[[steps]]`, `harbor/trial/multi_step.py`)
+- **Related:** [0000](0000-initial-setup.md) ("Unit of work", "Snapshot", "Persona", "Environment", "Verifier", "Leak check"), [0001](0001-scrub-arm.md) (the scrub arm applies unchanged), [0002](0002-agent-clis-and-prebuilt-images.md) (shared base image); Harbor 0.28.0 multi-step tasks (`[[steps]]`, `harbor/trial/multi_step.py`); superseded in part by [0008](0008-heavy-tier-as-a-ranking-signal.md) (a heavy participant no longer blocks the build)
 
 ## Summary
 

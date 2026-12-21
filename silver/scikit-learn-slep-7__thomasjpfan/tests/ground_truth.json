@@ -1,0 +1,12 @@
+{
+  "participant": "thomasjpfan",
+  "signal": "comment",
+  "cutoff": "2021-11-01T17:41:21Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": "+1 with minor adjustment to `verbose_feature_names_out` in `ColumnTransformer`: https://github.com/scikit-learn/enhancement_proposals/pull/60",
+  "reasoning_url": "https://github.com/scikit-learn/enhancement_proposals/pull/59#issuecomment-956441998",
+  "reactions": [],
+  "action": null,
+  "polarity": "direct"
+}
