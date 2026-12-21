@@ -1,0 +1,749 @@
+- issue_index: 9
+  index: 1
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2021-10-30T10:26:19Z'
+  updated: '2021-10-30T10:26:19Z'
+  content: 'I still think that `Foldable1` (or whichever name it''s renamed to) should be moved out of `semigroupoids` into own package (`Bifoldable1` can be there on in `bifunctors`), as `semigroupoids` is just too dependency heavy as used as compatibility package. People don''t want to depend on it. If `semigroupoids` is used as a compat package, the adoption may be abysmal. (I know an example where a maintainer didn''t want to depend on `semigroups`, and `Semigroup` instances were added only when the support for older GHCs were dropped to avoid non-uniform APIs).
+
+
+    I.e. First move & rename functionality into own package (like https://github.com/phadej/foldable1), then make `semigroupoids` depend on it (like in https://github.com/ekmett/semigroupoids/pull/87).
+
+
+    I don''t see a need to wait for ecosystem to settle `Foldable1` is defined in handful of packages: `instance.*Foldable1` search shows 50 packages https://hackage-search.serokell.io/?q=instance.*Foldable1 (also good part is Edwards packages) I.e. if change is done today to `semigroupoids`, the next `base` (released in 6 months?) could well have `Foldable1` in it.'
+  reactions:
+  - user_id: 8667384
+    user_name: googleson78
+    content: '+1'
+  - user_id: 340132
+    user_name: bb010g
+    content: '+1'
+- issue_index: 9
+  index: 2
+  comment_type: comment
+  poster_id: 8112688
+  poster_name: gwils
+  poster_email: ''
+  created: '2021-10-31T07:26:33Z'
+  updated: '2021-10-31T07:26:33Z'
+  content: As you'd expect, I'm yes on 1 and 2.
+  reactions: []
+- issue_index: 9
+  index: 3
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2021-10-31T14:06:56Z'
+  updated: '2021-10-31T14:06:56Z'
+  content: "> [quoted text removed]\n\nMy proposal had different naming schemes. `NonEmptyFoldable` naming scheme is not horrible. And doesn't try to make `Semi` prefix to mean *non empty*. EDIT: `semi` means \"not completely: `semigroup` is almost group, no inverse so no identity; `semimaximum` doesn't make sense; `semifoldr` more, as that's a `foldr` without initial element; `semifoldrMap` is questionable, `foldrMap1` means \"map 1, foldr rest\" :)\n\nAnother \n\n`head`, `maximum` and `foldr1` already exist in `base`.\nThese are good names, but they are partial. So there is argument\n- for some methods and functions to be named even without an affix, i.e. have good names for the right things.\n- or against, as that would cause name clashes (yet, people using `Foldable1` probably won't use `maximum` from `Foldable` or `head` from `Data.List`; but these are `Prelude` names, so inconvenience is present)."
+  reactions:
+  - user_id: 283443
+    user_name: stephen-smith
+    content: '+1'
+  - user_id: 458666
+    user_name: awpr
+    content: '+1'
+  - user_id: 5902760
+    user_name: ocramz
+    content: '+1'
+  - user_id: 459138
+    user_name: BardurArantsson
+    content: '+1'
+  - user_id: 3842915
+    user_name: wismill
+    content: '+1'
+  - user_id: 340132
+    user_name: bb010g
+    content: '+1'
+- issue_index: 9
+  index: 4
+  comment_type: comment
+  poster_id: 206806
+  poster_name: szabi
+  poster_email: ''
+  created: '2021-11-06T08:04:09Z'
+  updated: '2021-11-06T08:04:09Z'
+  content: '> [quoted text removed]
+
+
+    (Not a CLC member): I think this argument (re naming schemes) should be considered as particularly important.
+
+
+    I''d also consider `Semi-` as way to jargon-y without actually having good precedent for it. Current `Foldable1` seems fine; `NonEmptyFoldable` seems ok, but `nonEmpty-` for the class functions seems unergonomically verbose.
+
+
+    So, I feel like it would be `Foldable1` or `NonEmptyFoldable` for me, and unprefixed functions, at the current state of the discussion.
+
+
+    These are the two cents of a bystander.
+
+    '
+  reactions:
+  - user_id: 8667384
+    user_name: googleson78
+    content: '+1'
+  - user_id: 3842915
+    user_name: wismill
+    content: '+1'
+  - user_id: 7310112
+    user_name: parsonsmatt
+    content: '+1'
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: '+1'
+- issue_index: 9
+  index: 5
+  comment_type: comment
+  poster_id: 4276606
+  poster_name: chshersh
+  poster_email: ''
+  created: '2021-11-06T09:04:26Z'
+  updated: '2021-11-06T09:04:26Z'
+  content: '(Not a CLC member)
+
+
+    I''d love to see typeclasses `Foldable1` in `base`. I''m -1 on renaming them. I don''t think that renaming solves any problem. It''ll introduce even more work for volunteers to migrate their packages and I don''t get the reasons for asking people to do more work because new names somehow make more sense. They don''t to me and I think that `Foldable1` is already perfectly fine.
+
+
+    Regarding `Eq1` and `Show1` typeclasses: we now have `QuantifiedConstraints` in GHC and those classes can be safely deprecated. So there''s no need to continue this naming convention with the meaning "typeclasses for higher-kinded data types".'
+  reactions:
+  - user_id: 486682
+    user_name: dpwiz
+    content: '+1'
+  - user_id: 7310112
+    user_name: parsonsmatt
+    content: '+1'
+  - user_id: 3953669
+    user_name: sullyj3
+    content: '+1'
+- issue_index: 9
+  index: 6
+  comment_type: comment
+  poster_id: 5902760
+  poster_name: ocramz
+  poster_email: ''
+  created: '2021-11-06T11:04:48Z'
+  updated: '2021-11-06T11:04:48Z'
+  content: "Let's not forget that there are multiple \"user personas\" involved here:\n\n* people who have never used Foldable1 or `semigroupoids` : Perhaps they would start using folds over non-empty data once it's in base but they don't face breaking change.\n* authors who are currently relying on `semigroupoids`: they would be impacted by a renaming of Foldable1.\n* all the work around Generic: like it or not, Show1, Eq1 and Generic1 have been in base for a while and many libraries rely upon them. While we can argue that the `1` is not a suggestive naming choice, it's become canon by now. \n\nQuestions : \n\n* is the deprecation of Show1, Eq1 \"a thing\"? What's the timeline and/or process for deprecating them ? I cannot wrap my head around this use of QuantifiedConstraints.\n* ~~Generic1 and Generically have recently landed in base (https://gitlab.haskell.org/ghc/ghc/-/merge_requests/5726/diffs), should they be renamed too?~~\n\n"
+  reactions:
+  - user_id: 340132
+    user_name: bb010g
+    content: '+1'
+- issue_index: 9
+  index: 7
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2021-11-06T11:45:43Z'
+  updated: '2021-11-06T11:45:43Z'
+  content: "> is the deprecation of Show1, Eq1 \"a thing\"?\n\nIt's not that simple. In particular `Eq1 f` is strictly more powerful than `forall a. Eq a => Eq (f a)`. We can do\n\n```haskell\napplesAndOranges :: :: [Apple] -> [Orange] -> Bool\napplesAndOranges = liftEq appleAndOrange where\n  appleAndOrange :: Apple -> Orange -> Bool\n  appleAndOrange = ...\n```\n\ni.e. compare containers of different values.\n\nSimilarly `liftShowsPrec` would allow to show `Set Apple` using canonical instance `Set` showing function, but let the user supply how to show an `Apple`. (I use `Set` as an example because you cannot `coerce` whole `Set Apple` to `Set MyApple`, and have a `Show MyApple` instance you'd like).\n\nSo `Eq1/Show1/...` add expressive power & vocabulary.\n\nWhat will probably happen is that `QuantifiedConstraints` will become a constraints of `Eq1`, `Show1` etc.:\n\n```haskell\nclass (forall a. Eq a => Eq (f a)) => Eq1 f where\n  liftEq :: (a -> b -> Bool) -> (f a -> f b -> Bool)\n```\n\nThe effect is that instead of `eq1 :: (Eq1 f, Eq a) => f a -> f a -> Bool` you could directly use `==`, as `Eq1 f, Eq a` constraints will imply `Eq (f a)`.\n\nThere is a [Merge Request !4727](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/4727), but it's currently a draft. I guess the change there will eventually be brought up to CLC.\n\n--- \n\n`Generic1` has been in `base` essentially forever now. Since GHC-7.4 / [`base-4.6`](https://hackage.haskell.org/package/base-4.6.0.0/docs/GHC-Generics.html). Renaming it would break quite a lot of code.\n\nI don't see anything wrong with `Generically` name."
+  reactions:
+  - user_id: 5902760
+    user_name: ocramz
+    content: '+1'
+  - user_id: 340132
+    user_name: bb010g
+    content: '+1'
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: '+1'
+- issue_index: 9
+  index: 8
+  comment_type: comment
+  poster_id: 304657
+  poster_name: ekmett
+  poster_email: ''
+  created: '2021-11-06T14:24:47Z'
+  updated: '2021-11-06T14:24:47Z'
+  content: I'm happy to go with whatever the CLC wants to do here, up to and including handing the package over to the CLC.
+  reactions:
+  - user_id: 340132
+    user_name: bb010g
+    content: '+1'
+  - user_id: 6439644
+    user_name: ChrisPenner
+    content: '+1'
+  - user_id: 1784505
+    user_name: Heimdell
+    content: '+1'
+- issue_index: 9
+  index: 9
+  comment_type: comment
+  poster_id: 7033452
+  poster_name: cgibbard
+  poster_email: ''
+  created: '2021-11-10T21:19:47Z'
+  updated: '2021-11-10T21:19:47Z'
+  content: 'Naming issue aside, after looking into this a bit, I''m still pretty unclear why these classes can''t just keep living in semigroupoids. I guess I''ve never yet had to use them in anger, so they still seem pretty rarely-occurring to me... but maybe I''m just not aware of what kinds of code people are writing these days outside of my own bubbles.
+
+
+    I wonder what the ratio of packages transitively depending on semigroupoids due to the need to write Foldable1/Bifoldable1 instances vs. all packages transitively depending on semigroupoids is. That is to say, how much would the transitive dependency set of semigroupoids be reduced if these classes got moved into base?
+
+
+    At least in my case, while I''ve never really touched these classes, semigroupoids is almost always in my transitive dependency set on any medium to large project already, so depending on it once more never seems very painful.
+
+
+    Also, if it''s really the case that separating these classes out would help, perhaps another answer that wouldn''t require the blessing of the CLC at all would just be to split the package (as insufferable as it is to suggest a tiny package like that).'
+  reactions: []
+- issue_index: 9
+  index: 10
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2021-11-10T22:01:39Z'
+  updated: '2021-11-10T22:01:39Z'
+  content: "> Also, if it's really the case that separating these classes out would help, perhaps another answer that wouldn't require the blessing of the CLC at all would just be to split the package (as insufferable as it is to suggest a tiny package like that).\n\nOne argument is that without `Foldable1` in `base` there is no way `Applicative` would get `Apply` as a superclass (which naturally would pull `Traversable1` into `base` as well). Whether that (very very) long-term plan is viable is a separate question, but by not having `Foldable1` in `base` the answer is definitive: `Apply` won't ever be in `base`.\n\nOtherwise I agree, tiny packages are fine: `some`, `these`, `data-fix`, `witherable`. I don't see a real need to roll these into the `base` in any form.\n\nThere is a dilemma though, what if someone would need a `kind-generics` instance for `these`. Would `kind-generics` maintainer depend on `these` for that instance (i'm somewhat sure they wont). I know that `these` won't depend on `kind-generics` (as there are too many generics libraries to depend on). Luckily nobody yet needed that (or were happy to define an orphan in their application). \n\nThe last point is kind of a motivation  for a (very quick, without process) migration of `Data.ByteArray` from `primitive` to `base`. The motivation is that `bytestring` and `text` would like to use that type, and would need to depend on `primitive`, so the option was to either make `primitive` boot library or move the type to `base`. I think the wrong choice was made, I'd preferred whole `primitive` made into a boot library. (The compatibility story is still unclear to me in that move, will `text`  depend on `primitive` for older `base`?).\n\nEDIT: or was it because `ghc` itself needs `ByteArray`? Still not a reason, `ghc` library depends on a lot of libraries, `primitive` could been one of them. (https://hackage.haskell.org/package/base-4.16.0.0/docs/GHC-Arr.html is in `base`, but the proper package to use it is `array`. That's another potential design.)\n\nBut if CLC wants to be consistent, then `Foldable1` should be moved `base` too, at least when https://github.com/haskell/containers/pull/616 (nonempty `Map` and `Set` and ...) is closer to the finish line."
+  reactions: []
+- issue_index: 9
+  index: 11
+  comment_type: comment
+  poster_id: 761865
+  poster_name: fumieval
+  poster_email: ''
+  created: '2021-11-11T01:11:50Z'
+  updated: '2021-11-11T01:11:50Z'
+  content: '-1 to renaming.
+
+
+    Semi prefix gives a strong impression that it''s weaker than the original, while it''s the other way around.
+
+    I''m concerned about the confusion this could cause than confusion with Eq1, Show1, etc (they are kind of niche; I rarely use them). Even for experts who know what they are, it''s a lot of work to rename the use sites.'
+  reactions: []
+- issue_index: 9
+  index: 12
+  comment_type: comment
+  poster_id: 3953669
+  poster_name: sullyj3
+  poster_email: ''
+  created: '2021-11-11T01:42:26Z'
+  updated: '2021-11-11T01:42:26Z'
+  content: '> Naming issue aside, after looking into this a bit, I''m still pretty unclear why these classes can''t just keep living in semigroupoids. I guess I''ve never yet had to use them in anger, so they still seem pretty rarely-occurring to me... but maybe I''m just not aware of what kinds of code people are writing these days outside of my own bubbles.
+
+
+    It''s true that it''s not a huge inconvenience for intermediate to advanced users who are familiar with setting up projects and pulling in dependencies. However it would be nice to have this in base for people just learning the language. Part of teaching Haskell is teaching Haskell values such as "make invalid states unrepresentable". Nonempty structures are a clear example of this principle, and having better support for accessing them ergonomically in base would make that easier to teach.'
+  reactions:
+  - user_id: 206806
+    user_name: szabi
+    content: '+1'
+- issue_index: 9
+  index: 13
+  comment_type: comment
+  poster_id: 5902760
+  poster_name: ocramz
+  poster_email: ''
+  created: '2021-11-13T08:21:01Z'
+  updated: '2021-11-13T08:21:01Z'
+  content: (not CLC) Just to summarise, there seems to be a weak consensus _for_ importing `Foldable1` and friends into `base` (with the associated deprecation cycle for `semigroupoids` ) and _against_ renaming them. AFAICT renaming is the most contentious issue, which would cause maintenance busywork on those that currently import those typeclasses (users of `semigroupoids`).
+  reactions:
+  - user_id: 206806
+    user_name: szabi
+    content: heart
+- issue_index: 9
+  index: 14
+  comment_type: comment
+  poster_id: 399718
+  poster_name: chris-martin
+  poster_email: ''
+  created: '2021-11-14T09:31:07Z'
+  updated: '2021-11-14T09:31:07Z'
+  content: 'If it comes down to a choice is between:
+
+
+    1. `Foldable1` et al are moved into a minimal `foldable1` package; or
+
+    2. `Foldable1` at al are moved into `base`, and a minimal `foldable1` compatibility package is also provided
+
+
+    then I think the decision rests largely on what you want to communicate to the general Haskell-aware public.
+
+
+    Some connotations I expect casual observers are likely to perceive as a result of including Foldable1 in base:
+
+
+    - Foldable1 is something that a person who learns Haskell ought to be aware of. It is something that is recommended. It is not something exotic.
+
+    - If you''re going to publish a library that defines and exports a datatype, you can be reasonably expected to provide a Foldable1 instance for your datatype, if applicable.
+
+
+    (Taking the further step of including Foldable1 in Prelude would convey the same things, of course, more emphatically.)
+
+
+    Moving it into base is a cultural change that makes it a part of what Haskell is. So, is that what you want to do?'
+  reactions:
+  - user_id: 206806
+    user_name: szabi
+    content: '+1'
+  - user_id: 8098270
+    user_name: argumatronic
+    content: '+1'
+  - user_id: 1699466
+    user_name: michaelpj
+    content: '+1'
+- issue_index: 9
+  index: 15
+  comment_type: comment
+  poster_id: 206806
+  poster_name: szabi
+  poster_email: ''
+  created: '2021-11-15T08:34:05Z'
+  updated: '2021-11-15T08:34:05Z'
+  content: "(musings of a non-CLC member)\n\n> * Foldable1 is something that a person who learns Haskell ought to be aware of. It is something that is recommended. It is not something exotic.\n> \n> * If you're going to publish a library that defines and exports a datatype, you can be reasonably expected to provide a Foldable1 instance for your datatype, if applicable.\n\nI think these are reasonable goals, in line with enabling and promoting \"more correct\"/\"more safe\" Haskell coding practices ergonomically. I personally believe we should promote that, and as you wrote, including them in `base` makes exactly this statement.\n\nWhile additions to `base` should be very thoroughly and well considered, lest we end up stuck with suboptimal representations for decades, cf. partial `head`, a mere addition is not a breaking change, so after ample consideration this alone should not be contentious. Utilizing these new classes as constrains for existing functions is breaking, but obviously must be the path forward (potentially with a sufficient migration period and plan with warnings, etc.) if the committee decides to include the classes in `base`."
+  reactions:
+  - user_id: 8098270
+    user_name: argumatronic
+    content: '+1'
+  - user_id: 8667384
+    user_name: googleson78
+    content: '+1'
+- issue_index: 9
+  index: 16
+  comment_type: comment
+  poster_id: 6666514
+  poster_name: recursion-ninja
+  poster_email: ''
+  created: '2021-11-15T23:30:25Z'
+  updated: '2021-11-15T23:30:25Z'
+  content: I have had to roll my own `foldlMap'` twice. Both times it involved consuming a linear, non-empty structure of "commands" into "effects."
+  reactions: []
+- issue_index: 9
+  index: 17
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-11-15T23:35:27Z'
+  updated: '2021-11-15T23:35:27Z'
+  content: How bad is it to just let those extra methods be functions? Do people actually want to define them? I know I would prefer to avoid doing so if possible.
+  reactions: []
+- issue_index: 9
+  index: 18
+  comment_type: comment
+  poster_id: 8098270
+  poster_name: argumatronic
+  poster_email: ''
+  created: '2021-11-15T23:36:09Z'
+  updated: '2021-11-15T23:36:09Z'
+  content: 'I''m in favor of including `Foldable1` and see it as part of the larger goal of "departializing" the `Prelude` etc. I''d be happier with the change knowing that this wasn''t just an *ad hoc* measure and that there is a plan or goal to clean up the `Prelude`, normalize using non-empties, and generally working toward more correct/safer Haskell.
+
+
+    This goal, to be sure, will render most of the existing educational resources for Haskell "broken" to one degree or another, but since most of them were produced before `NonEmpty` was even in `base` and many (most?) don''t even mention it or any functions over it. So, perhaps we should already be considering them *broken* in that regard. This could seriously change the things we show first (in absolute beginner tutorials, for example) for the better. If this were Twitter, I''d have to insert some clapping hands and say NORMALIZE NONEMPTY.
+
+
+    For my purposes, I''d prefer a naming scheme involving a mention of `NonEmpty` but understand this is cumbersome to type, and we all know programmers hate typing, and I don''t find generally find names themselves are a serious impediment to learning.
+
+
+    I don''t have much occasion myself to use `Bifoldable1`  so have no comment on that. '
+  reactions:
+  - user_id: 399718
+    user_name: chris-martin
+    content: '+1'
+  - user_id: 8667384
+    user_name: googleson78
+    content: '+1'
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: '+1'
+  - user_id: 1699466
+    user_name: michaelpj
+    content: '+1'
+- issue_index: 9
+  index: 19
+  comment_type: comment
+  poster_id: 399718
+  poster_name: chris-martin
+  poster_email: ''
+  created: '2021-11-16T00:07:35Z'
+  updated: '2021-11-16T00:07:35Z'
+  content: I should add that advance warning of big-picture changes is also very helpful for tutorial maintainers. If the main reason the committee approves this proposal is because its members each privately hope that it will lead to larger changes (Departialization Of Prelude), I would personally find it preferable to see an explicit plan for the larger project, rather than watch the process unfold piece-by-piece without knowing the overall trajectory. Sometimes things get pulled into base and wholly embraced; sometimes things get pulled into base with greater ambitions that never end up getting fulfilled. Knowing what's going to happen informs what I'm going to choose to recommend that will best serve readers in the years to come. It would be much more comfortable to start emphasizing NonEmpty in intro courses because the committee has committed to supporting it, rather than to make a guess based on reading behind the lines in proposal discussions.
+  reactions:
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: '+1'
+  - user_id: 8098270
+    user_name: argumatronic
+    content: '+1'
+  - user_id: 206806
+    user_name: szabi
+    content: '+1'
+- issue_index: 9
+  index: 20
+  comment_type: comment
+  poster_id: 6666514
+  poster_name: recursion-ninja
+  poster_email: ''
+  created: '2021-11-16T02:10:14Z'
+  updated: '2021-11-16T02:10:14Z'
+  content: '> How bad is it to just let those extra methods be functions? Do people actually want to define them? I know I would prefer to avoid doing so if possible.
+
+
+    I think it would be fine to define them as functions within the module that defines and exports `Foldable1`.'
+  reactions: []
+- issue_index: 9
+  index: 21
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2021-11-16T07:01:10Z'
+  updated: '2021-11-16T07:01:10Z'
+  content: "> How bad is it to just let those extra methods be functions? Do people actually want to define them? I know I would prefer to avoid doing so if possible.\n\nNote the default definitions:\n\n```haskell\n  foldMap1 :: Semigroup m => (a -> m) -> t a -> m\n  foldMap1 f = foldrMap1 f (\\a m -> f a <> m)\n\n  foldrMap1 :: (a -> b) -> (a -> b -> b) -> t a -> b\n  foldrMap1 f g xs =\n      appFromMaybe (foldMap1 (FromMaybe #. h) xs) Nothing\n    where\n      h a Nothing  = f a\n      h a (Just b) = g a b    \n```\n\nAlso IIRC my benchmarks (in https://github.com/phadej/foldable1) showed that when you can use foldrMap1 or foldlMap1\nit's often more efficient. (Then foldr1Map defined in terms of foldMap1)."
+  reactions: []
+- issue_index: 9
+  index: 22
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2021-11-16T07:04:24Z'
+  updated: '2021-11-16T07:04:24Z'
+  content: 'For example
+
+    ![Screenshot from 2021-11-16 09-03-12](https://user-images.githubusercontent.com/51087/141936957-239590c6-82d8-4e3d-b78c-609b3aaaedef.png)
+
+
+    - vanilla is all methods defined: fast
+
+    - Just foldMap1 and foldr1Map variants are slower
+
+
+    For Tree it was a lot worse:
+
+
+    ![Screenshot from 2021-11-16 09-07-12](https://user-images.githubusercontent.com/51087/141937462-37523756-9348-496a-a383-03e7db3027fd.png)'
+  reactions: []
+- issue_index: 9
+  index: 23
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-11-16T07:13:01Z'
+  updated: '2021-11-16T07:13:01Z'
+  content: I'm curious *why* they're slower. I'm not opposed to the new methods, but can you explain what makes them helpful?
+  reactions: []
+- issue_index: 9
+  index: 24
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2021-11-16T09:53:35Z'
+  updated: '2021-11-16T09:53:35Z'
+  content: '> but can you explain what makes them helpful?
+
+
+    I honestly don''t have any energy to discuss this issue. I''m very sorry.
+
+
+    EDIT: my implementation has `maximum` implemented using `foldMap1`, but it probably should use `foldMap1''`, as that is changed in `base` for its `maximum` in the meantime.
+
+
+    EDIT: `foldr1Map` is more general then `foldr1`. General enough that we can define `foldMap1` using `foldrMap1`, I couldn''t figure out whether we can define `foldMap1` using `foldr1` (I think it''s impossible). So, if for performance sake users define `foldr`, then they probably should define `foldr1Map` too. If there are no such examples, then `foldr1` should not be in the class either.'
+  reactions: []
+- issue_index: 9
+  index: 25
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2021-11-16T11:19:47Z'
+  updated: '2021-11-16T11:19:47Z'
+  content: "i found some energy:\n\nConsider an alternative definition of `NonEmpty`:\n\n```haskell\ndata NonEmpty2 a\n    = L a\n    | a :$ NonEmpty2 a\n```\n\nIt's natural eliminator is `foldr1Map`:\n\n```haskell\nfoldr1Map :: (a -> b -> b) -> (a -> b) -> NonEmpty2 a -> b\nfoldr1Map _ g (L a)     = g a\nfoldr1Map f g (a :$ as) = f a (foldr1Map f g as)\n```\n\nThen we can look at usual `NonEmpty` is \"new\" light,\nit's one element in front of many cons:\n\n```haskell\ndata NonEmpty a = a :| [a]\n```\n\nThus it's quite natural eliminator is `foldl1Map`:\n\n```haskell\nfoldl1Map :: (b -> a -> b) -> (a -> b) -> NonEmpty a -> b\nfoldl1Map f g (a :| as) = foldl f (g a) as\n```\n\n---\n\n@treeowl\n\n> How bad is it to just let those extra methods be functions? Do people actually want to define them? I know I would prefer to avoid doing so if possible.\n\nYou don't need to, they have default definitions using `foldMap1`.\nbut they do very much make sense for `NonEmpty` variants.\n(i.e. linear containers @recursion-ninja mentioned).\nThey (left-folds) also make sense for `Tree`."
+  reactions: []
+- issue_index: 9
+  index: 26
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-11-16T13:40:02Z'
+  updated: '2021-11-16T13:40:02Z'
+  content: '@phadej the usual `NonEmpty` comes out looking a tad awkward in that context, I think. `data NR a = NR a (Reverse [] a)` would be a better fit for `foldl1Map`, wouldn''t it?'
+  reactions: []
+- issue_index: 9
+  index: 27
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2021-11-16T13:48:54Z'
+  updated: '2021-11-16T13:48:54Z'
+  content: '@treeowl not if you think of strict `foldl''`.'
+  reactions: []
+- issue_index: 9
+  index: 28
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-11-16T13:55:44Z'
+  updated: '2021-11-16T13:55:44Z'
+  content: '@phadej , yes, the strict version makes sense for that, and the lazy one seems to be the natural fold for the `Reverse` version. Messy, but I''m starting to see why they''re desirable.'
+  reactions:
+  - user_id: 51087
+    user_name: phadej
+    content: '+1'
+- issue_index: 9
+  index: 29
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2021-11-16T19:34:53Z'
+  updated: '2021-11-16T19:34:53Z'
+  content: 'That''s why `sum` is defined as
+
+
+    ```haskell
+
+    sum :: (Foldable t, Num a) => t a -> a
+
+    sum = getSum #. foldMap'' Sum
+
+    ```
+
+
+    in `base`.
+
+
+    Having qualified or prefixed `List.foldr`, `Set.foldr`, etc is inconvenient. Type-classes can be used for *adhoc polymorphism*, there is nothing wrong with that, and `Foldable` is good home for `foldr` etc.'
+  reactions:
+  - user_id: 206806
+    user_name: szabi
+    content: rocket
+- issue_index: 9
+  index: 30
+  comment_type: comment
+  poster_id: 44230978
+  poster_name: konsumlamm
+  poster_email: ''
+  created: '2021-11-16T20:56:21Z'
+  updated: '2021-11-16T20:56:21Z'
+  content: 'Note: I''m only talking about `foldrMap1`, `foldlMap1` and `foldMap1` here, but ofc the same applies to `foldrMap1''`, `foldlMap1''` and `foldMap1''`.
+
+
+    At first, I wanted to ask why `foldrMap1`/`foldlMap1` are needed when we have `foldMap1`, until I realized that they actually do something different. I''m not sure naming them `foldrMap1`/`foldlMap1` is a good idea, since it suggests (at least to me) a close relationship to `foldMap1` (the real problem is rather that `foldMap` took the name for meaning "combine the results with `<>`", but it''s too late to change that now). However, I can''t think of anything better either, as the current names are pretty descriptive.'
+  reactions: []
+- issue_index: 9
+  index: 31
+  comment_type: comment
+  poster_id: 5332484
+  poster_name: andrewthad
+  poster_email: ''
+  created: '2021-11-17T16:55:55Z'
+  updated: '2021-11-17T16:55:55Z'
+  content: "Responding to the request in https://github.com/haskell/core-libraries-committee/issues/9#issuecomment-969433131 for the motivation behind `foldrMap1`:\n\n    foldrMap1  :: (a -> b) -> (a -> b -> b) -> t a -> b\n\nLet's say that I have a non-empty container and I want to encode everything in it as text and put commas between the elements. Here is what the builder type and functions might look like:\n\n    -- keeping this abstract for clarity\n    model Bldr where\n      data Builder\n      comma :: Builder\n      person :: Person -> Builder\n\nNext, we have a non-empty set of `Person` and we want to encode all people with commas between them:\n\n    encodeManyPeople :: NonEmptySet Person -> Builder\n    encodeManyPeople = foldrMap1 Bldr.person (\\p acc -> Bldr.person p <> Bldr.comma <> acc)\n\nThis was what originally made me want these functions in the class."
+  reactions: []
+- issue_index: 9
+  index: 32
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2021-11-17T17:02:11Z'
+  updated: '2021-11-17T17:02:11Z'
+  content: "Playing the devil's advocate:\n\n@andrewthad, in that case you could (and probably should if you write `Foldable1` polymorphic code) defined an auxiliary `newtype`:\n\n```haskell\nnewtype CommaBuilder = CommaBuilder { unCommaBuilder :: Builder }\n\ninstance Semigroup CommaBuilder where\n  CommaBuilder x <> CommaBuilder y = CommaBuilder (x <> Bldr.comma <> y)\n  \nencodeManyPeople :: Foldable1 f => f Person -> Builder\nencodeManyPeople xs = unCommaBuilder (foldMap1 (CommaBuilder . Bldr.person) xs)\n\n-- or using some newtype library:\nencodeManyPeople = alaf CommaBuilder foldMap1 Bldr.person\n```\n"
+  reactions:
+  - user_id: 206806
+    user_name: szabi
+    content: '+1'
+- issue_index: 9
+  index: 33
+  comment_type: comment
+  poster_id: 5332484
+  poster_name: andrewthad
+  poster_email: ''
+  created: '2021-11-17T17:22:28Z'
+  updated: '2021-11-17T17:22:28Z'
+  content: '@phadej That''s a neat trick. I had not considered that, and I think the performance should be the same. Haven''t tested it though.'
+  reactions: []
+- issue_index: 9
+  index: 34
+  comment_type: comment
+  poster_id: 8112688
+  poster_name: gwils
+  poster_email: ''
+  created: '2021-11-21T04:35:02Z'
+  updated: '2021-11-21T04:35:02Z'
+  content: 'I think enough time has passed that discussion has settled. It seems as though we have a vague consensus on:
+
+    * Bringing `Foldable1` and Bifoldable1 into base
+
+    * Not renaming them
+
+    * Using a new `foldable1` package as a compatibility package for `Foldable1`
+
+    * Using the existing `bifunctors` package as a compatibility package for `Bifoldable1`
+
+    * Including the `foldrmap1` etc. methods in the `Foldable1` class
+
+
+    Can I please get a CLC vote on this version of the proposal?
+
+
+    I''m +1.'
+  reactions:
+  - user_id: 3953669
+    user_name: sullyj3
+    content: '+1'
+  - user_id: 6666514
+    user_name: recursion-ninja
+    content: '+1'
+- issue_index: 9
+  index: 35
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2021-11-21T11:46:48Z'
+  updated: '2021-11-21T11:46:48Z'
+  content: '> [quoted text removed]
+
+
+    Good point. I haven''t found one.'
+  reactions: []
+- issue_index: 9
+  index: 36
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2021-11-21T12:15:07Z'
+  updated: '2021-11-21T12:15:07Z'
+  content: "> [quoted text removed]\n\nI think you are still unclear about the naming. I understand that the naming scheme you want is\n- not renaming\n- having un-affixed names for `head`, ... i.e.\n- You are unsure whether `foldr1`,... should be members.\n\n```haskell\nmodule Data.Foldable1 where\n\nclass Foldable t => Foldable1 t where\n  fold1      :: Semigroup m => t m -> m\n  foldMap1   :: Semigroup m => (a -> m) -> t a -> m\n  foldMap1'  :: Semigroup m => (a -> m) -> t a -> m\n\n  -- These four may or may not be a memberse\n  foldr1     :: (a -> a -> a) -> t a -> a\n  foldr1'    :: (a -> a -> a) -> t a -> a\n  foldl1     :: (a -> a -> a) -> t a -> a\n  foldl1'    :: (a -> a -> a) -> t a -> a\n\n  toNonEmpty :: t a -> NonEmpty a\n\n  maximum    :: Ord a => t a -> a\n  minimum    :: Ord a => t a -> a\n  head       :: t a -> a\n  last       :: t a -> a\n\n  foldrMap1  :: (a -> b) -> (a -> b -> b) -> t a -> b\n  foldlMap1' :: (a -> b) -> (b -> a -> b) -> t a -> b\n  foldlMap1  :: (a -> b) -> (b -> a -> b) -> t a -> b\n  foldrMap1' :: (a -> b) -> (a -> b -> b) -> t a -> b\n\nintercalate1 :: (Foldable1 t, Semigroup m) => m -> t m -> m\nfoldrM1      :: (Foldable1 t, Monad m) => (a -> a -> m a) -> t a -> m a\nfoldlM1      :: (Foldable1 t, Monad m) => (a -> a -> m a) -> t a -> m a\nfoldrMapM1   :: (Foldable1 t, Monad m) => (a -> m b) -> (a -> b -> m b) -> t a -> m b\nfoldlMapM1   :: (Foldable1 t, Monad m) => (a -> m b) -> (b -> a -> m b) -> t a -> m b\nmaximumBy    :: Foldable1 t => (a -> a -> Ordering) -> t a -> a\nminimumBy    :: Foldable1 t => (a -> a -> Ordering) -> t a -> a\n\n-- this comes for free from intercalate1 implementation\nintercalateMap1 :: (Foldable1 t, Semigroup m) => m -> (a -> m) -> t a -> m\n\nmodule Data.Bifoldable1 where\n\nclass Bifoldable p => Bifoldable1 p where\n  bifoldMap1 :: Semigroup s => (a -> s) -> (b -> s) -> p a b -> s\n```\n\nI'd suggest to nail this down before implementing. \n\n(This is essentially *Appendix: Foldable1 synopsis with clashing names* in https://oleg.fi/foldable1-proposal3.html, correcting Bifunctor -> Bifoldable typo)"
+  reactions: []
+- issue_index: 9
+  index: 37
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2021-11-21T15:26:08Z'
+  updated: '2021-11-21T15:26:08Z'
+  content: "I.e.\n\n```haskell\nmodule Data.Foldable1 where\n\nclass Foldable t => Foldable1 t where\n  fold1      :: Semigroup m => t m -> m\n  foldMap1   :: Semigroup m => (a -> m) -> t a -> m\n  foldMap1'  :: Semigroup m => (a -> m) -> t a -> m\n\n  toNonEmpty :: t a -> NonEmpty a\n\n  maximum    :: Ord a => t a -> a\n  minimum    :: Ord a => t a -> a\n  head       :: t a -> a\n  last       :: t a -> a\n\n  foldrMap1  :: (a -> b) -> (a -> b -> b) -> t a -> b\n  foldlMap1' :: (a -> b) -> (b -> a -> b) -> t a -> b\n  foldlMap1  :: (a -> b) -> (b -> a -> b) -> t a -> b\n  foldrMap1' :: (a -> b) -> (a -> b -> b) -> t a -> b\n\n-- These are trivially foldr1 = foldrMap1 id etc.\nfoldr1     :: Foldable1 t => (a -> a -> a) -> t a -> a\nfoldr1'    :: Foldable1 t => (a -> a -> a) -> t a -> a\nfoldl1     :: Foldable1 t => (a -> a -> a) -> t a -> a\nfoldl1'    :: Foldable1 t => (a -> a -> a) -> t a -> a\n\nintercalate1 :: (Foldable1 t, Semigroup m) => m -> t m -> m\nfoldrM1      :: (Foldable1 t, Monad m) => (a -> a -> m a) -> t a -> m a\nfoldlM1      :: (Foldable1 t, Monad m) => (a -> a -> m a) -> t a -> m a\nfoldrMapM1   :: (Foldable1 t, Monad m) => (a -> m b) -> (a -> b -> m b) -> t a -> m b\nfoldlMapM1   :: (Foldable1 t, Monad m) => (a -> m b) -> (b -> a -> m b) -> t a -> m b\nmaximumBy    :: Foldable1 t => (a -> a -> Ordering) -> t a -> a\nminimumBy    :: Foldable1 t => (a -> a -> Ordering) -> t a -> a\n\n-- this comes for free from intercalate1 implementation\nintercalateMap1 :: (Foldable1 t, Semigroup m) => m -> (a -> m) -> t a -> m\n\nmodule Data.Bifoldable1 where\n\nclass Bifoldable p => Bifoldable1 p where\n  bifoldMap1 :: Semigroup s => (a -> s) -> (b -> s) -> p a b -> s\n```\n\n?"
+  reactions:
+  - user_id: 6666514
+    user_name: recursion-ninja
+    content: '+1'
+- issue_index: 9
+  index: 38
+  comment_type: comment
+  poster_id: 44230978
+  poster_name: konsumlamm
+  poster_email: ''
+  created: '2021-11-21T19:04:37Z'
+  updated: '2021-11-21T19:04:37Z'
+  content: 'I really don''t see the point of adding `Bifoldable1` to `base`. I never even did or want to use `Bifoldable` and I think `Bifoldable1` is even more niche. The only instances for `Bifoldable` seem to be for `Either`, tuples and wrapper types, nothing particularly meaningful IMO.
+
+
+    I think that `base` already has too many classes that are rather niche and don''t belong in a standard library (`Category`, `Arrow`, `MonadFix`, `MonadZip`, `Bifunctor`, `Bitraversable`). So unless you can provide me a convincing use case for `Bifoldable1` (other than "`Foldable` has `Foldable1`, so `Bifoldable` needs `Bifoldable1`"), I really don''t see the point of adding it to `base`.'
+  reactions:
+  - user_id: 206806
+    user_name: szabi
+    content: '+1'
+- issue_index: 9
+  index: 39
+  comment_type: comment
+  poster_id: 1893117
+  poster_name: treeowl
+  poster_email: ''
+  created: '2021-11-21T19:27:12Z'
+  updated: '2021-11-21T19:27:12Z'
+  content: I personally haven't gotten anything from `Bifoldable` or `Bitraversable`. `Biapplicative` can do some neat tricks tricks, but the only reason to add it to `base` would be to make `traverseBia` a method of `Traversable`.
+  reactions: []
+- issue_index: 9
+  index: 40
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2021-11-21T19:30:48Z'
+  updated: '2021-11-21T19:30:48Z'
+  content: IMO CLC could just vote separately whether `Bifoldable1` should be moved to base or not. It can be moved to `bifunctors`. That's fine too.
+  reactions:
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: '+1'
+  - user_id: 6666514
+    user_name: recursion-ninja
+    content: '+1'
+  - user_id: 3953669
+    user_name: sullyj3
+    content: '+1'
+  - user_id: 1055245
+    user_name: Ericson2314
+    content: '+1'
+  - user_id: 206806
+    user_name: szabi
+    content: '+1'
+- issue_index: 9
+  index: 41
+  comment_type: comment
+  poster_id: 148037
+  poster_name: nomeata
+  poster_email: ''
+  created: '2021-11-25T08:10:19Z'
+  updated: '2021-11-25T08:10:19Z'
+  content: (if you have more than two options on the table that are not 100% independent, instead of multiple votes, I can strongly recommend using ranked voting and picking the Condorcet winner. This simplifies many things, and you don't have to be shy adding more variants to the ballot for example.)
+  reactions: []
+- issue_index: 9
+  index: 42
+  comment_type: comment
+  poster_id: 8112688
+  poster_name: gwils
+  poster_email: ''
+  created: '2021-11-26T01:42:29Z'
+  updated: '2021-11-26T01:42:29Z'
+  content: I'm in favour of both that interface and `Bifoldable1`
+  reactions: []
+- issue_index: 9
+  index: 43
+  comment_type: comment
+  poster_id: 6666514
+  poster_name: recursion-ninja
+  poster_email: ''
+  created: '2021-12-09T19:36:26Z'
+  updated: '2021-12-09T19:36:26Z'
+  content: "I don't think I'm a roadblocking decision maker. That said...\n\n 1. I think `Foldable1` looks ***great***. \n 2. I'm not knowledgeable enough to comment on `Bifoldable1`. If I had made an effort to utilize `Bifoldable` structures more, I might have some insight. Unless someone can identify a method to add to `Bifoldable1`, I think it's sufficient for now."
+  reactions: []
+- issue_index: 9
+  index: 44
+  comment_type: comment
+  poster_id: 7033452
+  poster_name: cgibbard
+  poster_email: ''
+  created: '2021-12-17T23:58:42Z'
+  updated: '2021-12-17T23:58:42Z'
+  content: 'I don''t have a very strong opinion either way on this, but it seems fine.
+
+
+    +1'
+  reactions: []
+- issue_index: 9
+  index: 45
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2022-06-18T16:37:35Z'
+  updated: '2022-06-18T16:37:35Z'
+  content: For anyone interested in making a MR, there's haddocks for a compatibility package of what I think is the most agreed implementation of `Data.Foldable1` and `Data.Bifoldable1` modules atm at https://oleg.fi/haddocks/foldable1/. The sources are at https://github.com/phadej/foldable1
+  reactions: []
+- issue_index: 9
+  index: 46
+  comment_type: comment
+  poster_id: 6666514
+  poster_name: recursion-ninja
+  poster_email: ''
+  created: '2022-06-19T15:55:42Z'
+  updated: '2022-06-19T15:55:42Z'
+  content: '@phadej , Thank you for your tireless efforts throughout the Haskell ecosystem. This is great work.'
+  reactions:
+  - user_id: 51087
+    user_name: phadej
+    content: '+1'

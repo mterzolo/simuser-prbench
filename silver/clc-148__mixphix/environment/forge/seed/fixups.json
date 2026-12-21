@@ -1,0 +1,33 @@
+{
+ "owner": "haskell",
+ "repo": "core-libraries-committee",
+ "default_branch": "main",
+ "orgs": [
+  "ghc",
+  "haskell"
+ ],
+ "code_repos": [
+  "ghc/ghc"
+ ],
+ "participant": "mixphix",
+ "identities": [
+  "mixphix"
+ ],
+ "users": [
+  "Bodigrim",
+  "RyanGlScott",
+  "mixphix",
+  "monoidal",
+  "treeowl"
+ ],
+ "reactions": [
+  {
+   "issue": 148,
+   "comment_created": null,
+   "comment_poster": null,
+   "user": "monoidal",
+   "content": "+1",
+   "created": "2023-03-22T22:47:44Z"
+  }
+ ]
+}

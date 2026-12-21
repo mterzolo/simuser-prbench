@@ -1,5 +1,5 @@
-- name: vote-in-progress
-  color: 9A9842
+- name: awaits-proposal
+  color: 6C3520
   description: ''
   exclusive: false
   archived: false

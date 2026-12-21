@@ -1,0 +1,46 @@
+- issue_index: 59
+  index: 1
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2022-05-06T12:10:53Z'
+  updated: '2022-05-06T12:10:53Z'
+  content: This sounds absolutely tremendous!
+  reactions: []
+- issue_index: 59
+  index: 2
+  comment_type: comment
+  poster_id: 148037
+  poster_name: nomeata
+  poster_email: ''
+  created: '2022-05-06T14:42:49Z'
+  updated: '2022-05-06T14:42:49Z'
+  content: Thanks for pushing this forward! Highly appreciated
+  reactions: []
+- issue_index: 59
+  index: 3
+  comment_type: comment
+  poster_id: 5860491
+  poster_name: harendra-kumar
+  poster_email: ''
+  created: '2022-05-06T17:24:51Z'
+  updated: '2022-05-06T17:24:51Z'
+  content: Nice to see one significant dependency on C libraries removed. I appreciate the contributions of @wismill to the `unicode-data` package, making it a drop-in replacement for `Data.Char` and now pushing this into GHC, actually replacing Data.Char! And thanks to @nomeata for taking the initiative and helping out on getting this done.
+  reactions: []
+- issue_index: 59
+  index: 4
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-05-17T19:49:12Z'
+  updated: '2022-05-17T19:49:12Z'
+  content: "I conducted a technical review of https://gitlab.haskell.org/ghc/ghc/-/merge_requests/8072 and it looks good to me. \r\n\r\nDear CLC members, let's vote on the proposal to speed up `Data.Char` 4 times :-P \r\n@tomjaguarpaw @cigsender @cgibbard @emilypi @chessai \r\n\r\n+1 from me."
+  reactions:
+  - user_id: 21295306
+    user_name: alt-romes
+    content: '+1'
+  - user_id: 148037
+    user_name: nomeata
+    content: hooray

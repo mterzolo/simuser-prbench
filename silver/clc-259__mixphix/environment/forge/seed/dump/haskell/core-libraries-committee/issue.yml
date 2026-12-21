@@ -1,0 +1,19 @@
+- number: 259
+  poster_id: 12776503
+  poster_name: clyring
+  poster_email: ''
+  title: Improve `toInteger @Word32` on 64-bit platforms
+  content: "MR: [!12164](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/12164)\r\n\r\nCommit message:\r\n\r\n> On 64-bit platforms, every `Word32` fits in an `Int`, so we can\r\n> convert to `Int#` without having to perform the overflow check\r\n> `integerFromWord#` uses internally.\r\n\r\nThis is not a breaking change; no impact assessment is required. The change is sufficiently invisible that I think it is probably fine to omit it from the user-facing changelogs.\r\n"
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2024-03-01T21:04:09Z'
+  updated: '2024-03-14T14:15:06Z'
+  closed: null
+  labels:
+  - name: vote-in-progress
+    color: 9A9842
+    description: ''
+  reactions: []
+  assignees: []

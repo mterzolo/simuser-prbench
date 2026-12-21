@@ -9,12 +9,9 @@
   state: open
   is_locked: false
   created: '2024-11-16T22:12:56Z'
-  updated: '2025-01-19T20:21:42Z'
+  updated: '2024-12-23T09:16:19Z'
   closed: null
-  labels:
-  - name: vote-in-progress
-    color: 9A9842
-    description: ''
+  labels: []
   reactions:
   - user_id: 1010174
     user_name: bgamari

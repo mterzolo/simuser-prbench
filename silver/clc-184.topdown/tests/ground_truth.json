@@ -1,8 +1,14 @@
 {
   "arm": "topdown",
   "ballot_dir": "/var/lib/simuser/ballot",
-  "cutoff": "2023-07-06T20:55:35Z",
+  "cutoff": "2023-07-06T20:46:42Z",
   "participants": [
+    {
+      "step": "bodigrim",
+      "participant": "Bodigrim",
+      "vote": "yes",
+      "cutoff": "2023-07-06T20:46:42Z"
+    },
     {
       "step": "mixphix",
       "participant": "mixphix",

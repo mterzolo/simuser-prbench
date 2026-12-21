@@ -1,8 +1,14 @@
 {
   "arm": "topdown",
   "ballot_dir": "/var/lib/simuser/ballot",
-  "cutoff": "2022-10-11T18:04:07Z",
+  "cutoff": "2022-10-11T17:49:20Z",
   "participants": [
+    {
+      "step": "bodigrim",
+      "participant": "Bodigrim",
+      "vote": "yes",
+      "cutoff": "2022-10-11T17:49:20Z"
+    },
     {
       "step": "cgibbard",
       "participant": "cgibbard",

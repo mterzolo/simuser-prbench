@@ -151,3 +151,19 @@ def test_seed_refuses_an_org_named_like_a_user(tmp_path, thread):
         write_forge_seed(
             tmp_path, "org/proj", "", "main", [(snap, False)], "carol", {}, code_repos=[("bob/x", "", "main")]
         )
+
+
+def test_verbatim_ignores_shared_links(tmp_path, thread):
+    d = _task_dir(tmp_path, thread, "carol", at(5))
+    gt = "-1, see https://github.com/haskell/core-libraries-committee/issues/91 and github.com/a/b/c/d/e/f/g"
+    (d / "instruction.md").write_text(
+        "Related: https://github.com/haskell/core-libraries-committee/issues/91\nalso github.com/a/b/c/d/e/f/g"
+    )
+    assert not [f for f in check_task(d, at(5), "carol", gt, 7) if f.check == "verbatim"]
+
+
+def test_verbatim_still_catches_reasoning_around_a_link(tmp_path, thread):
+    d = _task_dir(tmp_path, thread, "carol", at(5))
+    gt = "Per https://example.org/x the maintenance burden is far too high for us to accept"
+    (d / "instruction.md").write_text("quote: the maintenance burden is far too high for us to accept")
+    assert [f for f in check_task(d, at(5), "carol", gt, 7) if f.check == "verbatim"]

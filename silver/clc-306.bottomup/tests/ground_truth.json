@@ -1,8 +1,14 @@
 {
   "arm": "bottomup",
   "ballot_dir": "/var/lib/simuser/ballot",
-  "cutoff": "2025-01-22T01:27:12Z",
+  "cutoff": "2025-01-22T01:25:14Z",
   "participants": [
+    {
+      "step": "bodigrim",
+      "participant": "Bodigrim",
+      "vote": "yes",
+      "cutoff": "2025-01-22T01:25:14Z"
+    },
     {
       "step": "hasufell",
       "participant": "hasufell",
