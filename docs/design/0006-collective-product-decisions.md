@@ -1,6 +1,6 @@
 # 0006 · Collective product decisions
 
-Created 2026-12-20. Related designs: 0000, 0003, 0005.
+Created 2026-12-20. Related designs: 0000, 0003, 0005. Superseded for PRs by [0008](0008-versioned-product-decisions.md).
 
 ## Summary
 Predict a project's final response to a proposal from its opening context.

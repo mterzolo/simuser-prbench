@@ -35,6 +35,7 @@ class Edit(BaseModel):
 
 
 class Comment(BaseModel):
+    reviewed_sha: str | None = None
     id: int
     author: str
     author_id: int | None = None
