@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 import tomllib
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from typing import Literal
 
@@ -58,6 +58,20 @@ class RepoSpec(BaseModel):
         return v
 
 
+# Quality labels (docs/design/0007-gold-and-silver-labels.md). A silver spec's
+# labels come from recorded data and no one has reviewed them; a gold spec
+# names the person who reviewed its labels and generated tasks.
+Quality = Literal["silver", "gold"]
+
+
+class ReviewSpec(BaseModel, extra="forbid"):
+    """Who reviewed a spec's labels and generated tasks, promoting it to gold. Written by that person only."""
+
+    by: str = Field(min_length=1)  # GitHub login
+    date: date
+    notes: str = ""
+
+
 _GITHUB_URL = re.compile(r"https://github\.com/([^/]+/[^/]+)/(?:issues|pull)/(\d+)/?$")
 
 
@@ -95,6 +109,8 @@ class Spec(BaseModel):
     rfc: RfcSpec
     tasks: list[TaskSpec]
     repos: list[RepoSpec] = Field(default_factory=list)
+    quality: Quality = "silver"
+    review: ReviewSpec | None = None
     path: Path | None = None
 
     @classmethod
@@ -102,7 +118,10 @@ class Spec(BaseModel):
         data = tomllib.loads(Path(path).read_text())
         tasks = data.pop("tasks", [])
         repos = data.pop("repos", [])
-        spec = cls.model_validate({"rfc": data, "tasks": tasks, "repos": repos})
+        quality = data.pop("quality", "silver")
+        review = data.pop("review", None)
+        spec = cls.model_validate({"rfc": data, "tasks": tasks, "repos": repos, "quality": quality, "review": review})
+        spec._check_quality(path)
         spec.rfc._match()
         names = [spec.rfc.repo.lower(), *(r.repo.lower() for r in spec.repos)]
         if len(set(names)) != len(names):
@@ -110,6 +129,12 @@ class Spec(BaseModel):
         spec.rfc._id = Path(path).stem
         spec.path = Path(path)
         return spec
+
+    def _check_quality(self, path: Path) -> None:
+        if self.quality == "silver" and self.review is not None:
+            raise ValueError(f'{path}: a [review] promotes the spec; set quality = "gold" or remove it')
+        if self.quality == "gold" and self.review is None:
+            raise ValueError(f'{path}: quality = "gold" needs a [review] naming who reviewed it')
 
     def task(self, participant: str) -> TaskSpec:
         for t in self.tasks:

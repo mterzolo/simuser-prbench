@@ -12,7 +12,7 @@ authors = [{ name = "simuser-prbench" }]
 [metadata]
 category = "Simulation"
 subcategory = "Open-source governance"
-tags = ["user-simulation", "persona", "{{ source }}", "{{ signal }}"]
+tags = ["user-simulation", "persona", "{{ source }}", "{{ signal }}", "{{ quality }}"]
 source = "{{ source }}"
 rfc_id = "{{ rfc_id }}"
 rfc_ref = "{{ rfc_ref }}"
@@ -24,6 +24,7 @@ evidence = "{{ evidence }}"
 polarity = "{{ polarity }}"
 deliberation_tier = "{{ tier }}"
 scrub_arm = "{{ 'on' if scrub else 'off' }}"
+quality = "{{ quality }}"
 has_reasoning_ground_truth = {{ 'true' if has_reasoning else 'false' }}
 proposition = {{ proposition | tojson }}
 commit_sha = "{{ commit_sha }}"
