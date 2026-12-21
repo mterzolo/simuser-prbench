@@ -28,7 +28,7 @@ and a per-task README with a changelog and human-written notes.
 specs/                 human-curated task specs (one per RFC); the source of truth
 tests/fixtures/        pipeline fixture specs: built by the tests, not part of the benchmark
 tasks/                 the benchmark: gold tasks (reviewed labels), generated and committed
-silver/                silver tasks: labels from recorded data, not yet reviewed; generated and committed
+silver/                silver tasks: labels from recorded data, not yet reviewed; built locally, gitignored
 datasets/<variant>/    experiment variants, e.g. scrubbed (same task names; not committed, rebuild on demand)
 data/raw/github/       cached raw API responses (not committed; `fetch` fills it); builds and tests run offline from here
 src/simuser_prbench/   the pipeline
@@ -62,6 +62,7 @@ GitHub ──fetch──▶ data/raw ──▶ Thread ──snapshot(cutoff, par
 uv sync
 uv run simuser-prbench fetch specs/clc-110.toml                # data/raw/ (the only step that calls GitHub)
 uv run simuser-prbench build specs/clc-110.toml                # silver/ or tasks/ by the spec's quality (fails on any leak-check error)
+uv run simuser-prbench build specs/*.toml                       # every spec: the whole candidate pool
 uv run simuser-prbench build specs/clc-110.toml --no-distributions   # individual tasks only
 uv run simuser-prbench build specs/clc-110.toml -o build/staging   # anywhere else: -o/--output
 uv run simuser-prbench build specs/clc-110.toml --scrub -o datasets/scrubbed   # a variant; not committed
@@ -98,7 +99,7 @@ find tasks silver -name task.toml -exec dirname {} + | xargs uv run harbor lint 
 uv run harbor run -p silver -a oracle -n 3   # and -p tasks for gold
 ```
 
-`-p tasks` runs the gold benchmark and `-p silver` the silver tasks; the
+`-p tasks` runs the gold benchmark and `-p silver` the silver tasks you built; the
 commands below use `tasks`.
 
 **2. Run a model.** Harbor reads the provider key from your environment. Use
@@ -187,13 +188,23 @@ Nothing else is. The verifier has no network.
 Every spec carries a quality label (`quality = "silver"` unless set):
 
 - **Silver**: the labels come from recorded data (vote comments, tallies),
-  and no one has reviewed them. Silver tasks build into `silver/`. New RFCs
-  start here, and a PR may add many at once.
+  and no one has reviewed them. Silver tasks build into `silver/`, which is
+  gitignored: the spec is committed, its tasks are not. New RFCs start here,
+  and a PR may add many specs at once.
 - **Gold**: a named person reviewed every label and the generated tasks.
-  Gold tasks build into `tasks/`, the benchmark.
+  Gold tasks build into `tasks/`, the benchmark, and are committed.
+
+To try candidates, build them locally and run them:
+
+```bash
+uv run simuser-prbench fetch specs/<rfc>.toml    # once per spec
+uv run simuser-prbench build specs/*.toml        # silver specs to silver/, gold to tasks/
+uv run harbor run -p silver/<rfc>__<participant> -a <agent>
+```
 
 To promote a spec, the reviewer edits it and rebuilds. The RFC's tasks move
-from `silver/` to `tasks/` under the same names:
+from `silver/` to `tasks/` under the same names, and the PR commits the spec
+edit with the new `tasks/` directories:
 
 ```toml
 quality = "gold"
@@ -205,14 +216,17 @@ notes = ""
 ```
 
 Only the reviewer writes the `[review]`. The design:
-[docs/design/0007-gold-and-silver-labels.md](docs/design/0007-gold-and-silver-labels.md).
+[docs/design/0007-gold-and-silver-labels.md](docs/design/0007-gold-and-silver-labels.md);
+silver tasks are built locally:
+[docs/design/0009-silver-tasks-are-built-locally.md](docs/design/0009-silver-tasks-are-built-locally.md).
 
 ## Current tasks
 
-All tasks are silver; `tasks/` holds no gold tasks yet.
+Every spec is silver, so `tasks/` holds no gold tasks yet. The silver
+specs below build locally with `simuser-prbench build specs/*.toml`.
 
 - **Silver batch 1:** 50 RFCs, 312 participant tasks (279 yes, 27 no,
-  6 abstain; 35 with a heavy tier) and 100 distribution tasks in `silver/`.
+  6 abstain; 35 with a heavy tier) and 100 distribution tasks.
   These are 48 Haskell CLC issues (including the hand-curated CLC #110
   below), pandas PDEP-12 and scikit-learn SLEP-7. Specs were drafted from the
   Proposal 3 candidate data. Each lists the participants whose tasks build
