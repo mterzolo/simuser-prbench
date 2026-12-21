@@ -26,6 +26,8 @@ from __future__ import annotations
 
 import json
 import re
+from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 
 import yaml
@@ -35,6 +37,14 @@ from .snapshot import Snapshot
 from .timeutil import iso
 
 GITEA_USERNAME = re.compile(r"[^A-Za-z0-9_.-]")
+
+
+@dataclass(frozen=True)
+class WikiSeed:
+    """A repository wiki with one page: its revisions as (edit time, editor, Markdown), oldest first."""
+
+    page: str
+    revisions: list[tuple[datetime, str, str]]
 
 
 def gitea_username(login: str) -> str:
@@ -105,13 +115,15 @@ def write_forge_seed(
     label_colors: dict[str, str],
     identities: list[str] | None = None,
     code_repos: list[tuple[str, str, str]] | None = None,  # (owner/name, description, default branch)
+    wiki: WikiSeed | None = None,
 ) -> dict:
     """Write seed/ under out_dir. Returns the fixups manifest (also written).
 
     `participant` is the default identity; `identities` lists every login that
     gets a token (the default included), for tasks whose steps sign in as
     different people. `code_repos` are restored beside `repo` with their code
-    only: no issues, labels or comments.
+    only: no issues, labels or comments. `wiki` becomes `repo`'s wiki, one
+    commit per revision (docs/design/0006-php-rfcs-and-the-wiki-asset.md).
     """
     owner, name = repo.split("/")
     dump = out_dir / "seed" / "dump" / owner / name
@@ -243,5 +255,15 @@ def write_forge_seed(
         "users": sorted(accounts - {owner}),
         "reactions": reaction_times,
     }
+    if wiki:
+        manifest["wiki_page"] = wiki.page
+        wdir = out_dir / "seed" / "wiki"
+        wdir.mkdir(parents=True, exist_ok=True)
+        revisions = []
+        for i, (at, editor, text) in enumerate(wiki.revisions, start=1):
+            name = f"{i:03d}.md"
+            (wdir / name).write_text(text)
+            revisions.append({"file": name, "editor": editor, "date": iso(at)})
+        (wdir / "revisions.json").write_text(json.dumps({"page": wiki.page, "revisions": revisions}, indent=1) + "\n")
     (out_dir / "seed" / "fixups.json").write_text(json.dumps(manifest, indent=1))
     return manifest

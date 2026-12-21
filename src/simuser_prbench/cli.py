@@ -20,7 +20,8 @@ from typing import Annotated
 import typer
 
 from .github import GitHub
-from .spec import Spec, resolve_ground_truth
+from .phpwiki import PhpWiki
+from .spec import Spec
 from .taskgen import DISTRIBUTION_ARMS, Arms, Builder, LeakError, write_dataset_toml
 from .timeutil import iso
 
@@ -30,7 +31,9 @@ app = typer.Typer(no_args_is_help=True, add_completion=False)
 # so it never stays in tasks/ or a dataset.toml.
 REJECTED_DIR = Path("build") / "rejected"
 
-DataDir = Annotated[Path, typer.Option(help="Root of the raw cache (data/raw/github lives under it)")]
+DataDir = Annotated[
+    Path, typer.Option(help="Root of the raw cache (data/raw/github and data/raw/phpwiki live under it)")
+]
 
 
 # Where `build` writes by quality (docs/design/0007-gold-and-silver-labels.md).
@@ -55,19 +58,28 @@ def _gh(data_dir: Path, offline: bool = True) -> GitHub:
     return GitHub(data_dir / "raw" / "github", offline=offline)
 
 
+def _wiki(data_dir: Path, offline: bool = True) -> PhpWiki:
+    return PhpWiki(data_dir / "raw" / "phpwiki", offline=offline)
+
+
 @app.command()
 def fetch(spec_path: Path, data_dir: DataDir = Path("data")):
-    """Populate the raw cache with everything `build` reads. The only command that calls GitHub."""
+    """Populate the raw cache with everything `build` reads. The only command that calls GitHub or wiki.php.net."""
     spec = Spec.load(spec_path)
     gh = _gh(data_dir, offline=False)
-    thread = gh.fetch_thread(spec.rfc.repo, spec.rfc.number)
-    typer.echo(f"{thread.ref}: {len(thread.comments)} comments, {len(thread.timeline)} timeline events")
+    wiki = _wiki(data_dir, offline=False)
+    if spec.rfc.source == "php_wiki":
+        page = wiki.fetch(spec.rfc.slug)
+        typer.echo(f"{page.url}: {len(page.revisions)} known revisions, {len(page.polls)} vote table(s)")
+    else:
+        thread = gh.fetch_thread(spec.rfc.repo, spec.rfc.number)
+        typer.echo(f"{thread.ref}: {len(thread.comments)} comments, {len(thread.timeline)} timeline events")
     for n in spec.rfc.related:
         t = gh.fetch_thread(spec.rfc.repo, n)
         typer.echo(f"  related {t.ref}: {t.title} ({len(t.comments)} comments)")
-    builder = Builder(spec, gh)
+    builder = Builder(spec, gh, wiki)
     for task in spec.tasks:
-        gt = resolve_ground_truth(task, thread)
+        gt = builder.ground_truth(task)
         commits = ", ".join(f"{c.repo}@{c.sha[:10]}" for c in builder.checkouts(gt.cutoff))
         typer.echo(f"  {task.participant}: cutoff {iso(gt.cutoff)}, vote {gt.vote}, commits {commits}")
     # A throwaway default build caches any remaining request, such as label colours.
@@ -125,7 +137,7 @@ def build(
     else:
         out_root = out
     out_root.mkdir(parents=True, exist_ok=True)
-    builder = Builder(spec, _gh(data_dir))
+    builder = Builder(spec, _gh(data_dir), _wiki(data_dir))
     failed = 0
 
     def reject(e: LeakError) -> None:
@@ -182,7 +194,7 @@ def leakcheck(task_dir: Path):
         # A distribution task lists every participant; its real texts are not in ground_truth.json.
         participant=meta.get("participants") or meta["participant_id"],
         ground_truth_text=gt.get("reasoning"),
-        rfc_issue_number=int(meta["rfc_ref"].rsplit("#", 1)[1]),
+        rfc_issue_number=int(meta["rfc_ref"].rsplit("#", 1)[1]) if "#" in meta["rfc_ref"] else 0,
     )
     for f in findings:
         typer.echo(f"{f.level:8}{f.check:22}{f.file}: {f.detail}")

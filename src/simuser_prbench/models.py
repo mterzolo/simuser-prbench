@@ -94,6 +94,8 @@ class Thread(BaseModel):
 
     @property
     def ref(self) -> str:
+        if self.source == "php_wiki":  # a wiki page has no number; its address is its name
+            return self.url.removeprefix("https://")
         return f"{self.repo}#{self.number}"
 
     def comment(self, comment_id: int) -> Comment:

@@ -1,7 +1,7 @@
 # 0007: Gold and silver labels
 
 - **Created:** 2026-12-18
-- **Related:** [0000](0000-initial-setup.md) ("Curation"), [0004](0004-seed-spec-clc-110.md) (the first spec, silver until its labels are reviewed). 0006 is reserved by an unmerged PHP proposal. Heavy-tier refusal and the selection: superseded in part by [0008](0008-heavy-tier-as-a-ranking-signal.md).
+- **Related:** [0000](0000-initial-setup.md) ("Curation"), [0004](0004-seed-spec-clc-110.md) (the first spec, silver until its labels are reviewed). PHP wiki votes and the first PHP silver set: [0006](0006-php-rfcs-and-the-wiki-asset.md). Heavy-tier refusal and the selection: superseded in part by [0008](0008-heavy-tier-as-a-ranking-signal.md).
 
 ## Summary
 
@@ -95,7 +95,8 @@ voting record, which is mostly unanimous approval.
 | No related ballots | **141** | **821** |
 
 Notes on the filters:
-- **Excluded evidence types:** wiki votes (PHP), issue checkboxes and PR
+- **Excluded evidence types:** wiki votes (PHP; added in
+  [0006](0006-php-rfcs-and-the-wiki-asset.md)), issue checkboxes and PR
   reviews need new evidence types.
 - **The 141:** 138 Haskell CLC issues, plus conda CEP-13, pandas PDEP-12 and
   scikit-learn SLEP-7. 139 accepted, 2 declined. Labels: 787 yes, 28 no and
