@@ -20,6 +20,7 @@ from typing import TYPE_CHECKING, Literal
 from pydantic import BaseModel, Field, PrivateAttr, field_validator
 
 from .models import Reaction, Thread, Vote
+from .phpwiki import WIKI_URL, choice_kind
 
 if TYPE_CHECKING:
     from .phpwiki import WikiPage
@@ -76,7 +77,6 @@ class ReviewSpec(BaseModel, extra="forbid"):
 
 
 _GITHUB_URL = re.compile(r"https://github\.com/([^/]+/[^/]+)/(?:issues|pull)/(\d+)/?$")
-_WIKI_URL = re.compile(r"https://wiki\.php\.net/rfc/([A-Za-z0-9_.:-]+)/?$")
 # The code repository whose forge holds a wiki RFC's page (docs/design/0006-php-rfcs-and-the-wiki-asset.md).
 WIKI_REPO = "php/php-src"
 
@@ -94,7 +94,7 @@ class RfcSpec(BaseModel):
                 raise ValueError(f"{self.url}: a wiki RFC names its vote table in `poll`")
             if self.related:
                 raise ValueError(f"{self.url}: `related` lists GitHub threads; a wiki RFC has none")
-            return _WIKI_URL.match(self.url)  # type: ignore[return-value]
+            return WIKI_URL.match(self.url)  # type: ignore[return-value]
         m = _GITHUB_URL.match(self.url)
         if not m:
             raise ValueError(f"not a GitHub issue/PR URL or wiki.php.net RFC: {self.url}")
@@ -107,12 +107,12 @@ class RfcSpec(BaseModel):
 
     @property
     def source(self) -> str:
-        return "php_wiki" if _WIKI_URL.match(self.url) else "github"
+        return "php_wiki" if WIKI_URL.match(self.url) else "github"
 
     @property
     def slug(self) -> str:
         """A wiki RFC's page name under `rfc:`."""
-        return _WIKI_URL.match(self.url).group(1)  # type: ignore[union-attr]
+        return WIKI_URL.match(self.url).group(1)  # type: ignore[union-attr]
 
     @property
     def repo(self) -> str:
@@ -251,8 +251,6 @@ def resolve_ground_truth(task: TaskSpec, thread: Thread, wiki: WikiPage | None =
             action=action,
         )
     if kind == "wiki-vote":
-        from .phpwiki import choice_kind
-
         if wiki is None:
             raise ValueError(f"{task.evidence}: wiki-vote evidence needs a wiki.php.net RFC")
         if ref.lower() != who:

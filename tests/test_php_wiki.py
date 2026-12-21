@@ -103,7 +103,7 @@ def test_changed_vote_is_seen_in_captures(wiki: PhpWiki):
     page = wiki.page("widgets")
     assert page.changed_voters() == {"carol"}
     # Between carol's first and final vote, others see her first one.
-    shown = page.votes_at(0, at("2024/03/02 09:00"), {"bob"})
+    shown = page.votes_at(0, at("2024/03/02 09:00"))
     assert [(b.user, b.choice) for b in shown] == [("alice", "Yes"), ("carol", "No")]
 
 
@@ -133,7 +133,7 @@ def test_capture_times_in_local_time_are_converted(tmp_path: Path):
 
 def test_rewind_shows_only_earlier_votes_and_never_the_participant(wiki: PhpWiki):
     page = wiki.page("widgets")
-    rw = page.rewind(at("2024/03/02 09:00"), {"bob"})
+    rw = page.rewind(at("2024/03/02 09:00"))
     assert rw is not None and rw.exact == "voting"
     assert rw.revision.at == at("2024/02/28 18:00")
     assert "Status: Voting" in rw.markdown and "Accepted" not in rw.markdown
@@ -142,13 +142,13 @@ def test_rewind_shows_only_earlier_votes_and_never_the_participant(wiki: PhpWiki
     assert "| **Count:** | 1 | 1 |" in rw.markdown
     assert [r.at for r, _ in rw.history] == [at("2024/02/09 10:00"), at("2024/02/28 18:00")]
     # The first vote is captured (12:00) after the cutoff: proven.
-    assert page.rewind(at("2024/03/01 10:00"), {"alice"}).exact == "proven"
+    assert page.rewind(at("2024/03/01 10:00")).exact == "proven"
 
 
 def test_rewind_needs_a_capture_during_voting(wiki: PhpWiki):
     page = wiki.page("widgets")
     # Before voting, the draft revision was captured before any vote: not known to be the page at the cutoff.
-    assert page.rewind(at("2024/02/20 00:00"), set()) is None
+    assert page.rewind(at("2024/02/20 00:00")) is None
 
 
 def test_ground_truth_and_tier(wiki: PhpWiki, tmp_path: Path):

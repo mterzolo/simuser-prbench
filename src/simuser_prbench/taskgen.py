@@ -11,6 +11,7 @@ scrubbed one keeps the same task names, so results compare task-for-task. What t
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -26,7 +27,7 @@ from .github import CacheMiss, GitHub, GitHubError
 from .images import PYTHON_IMAGE, base_dockerfile
 from .models import Thread
 from .persona import build_persona
-from .phpwiki import PhpWiki, Rewound, WikiPage
+from .phpwiki import PhpWiki, Rewound, WikiPage, poll_markdown
 from .render import thread_header
 from .scrub import Scrubber
 from .snapshot import Snapshot, build_snapshot
@@ -188,11 +189,11 @@ class Builder:
             return wiki_tier(self.page(), participant, cutoff)
         return deliberation_tier(self.thread(), participant, cutoff)
 
-    def rewind(self, snap: Snapshot, exclude: list[str]) -> tuple[Snapshot, Rewound | None]:
+    def rewind(self, snap: Snapshot) -> tuple[Snapshot, Rewound | None]:
         """For a wiki RFC: the page as of the snapshot's cutoff, as the thread's body."""
         if not self.is_wiki:
             return snap, None
-        rewound = self.page().rewind(snap.cutoff, {p.lower() for p in exclude})
+        rewound = self.page().rewind(snap.cutoff)
         if rewound is None:
             raise ValueError(f"no capture shows {self.spec.rfc.url} as of {iso(snap.cutoff)}")
         flags = [
@@ -205,16 +206,9 @@ class Builder:
         thread = snap.thread.model_copy(update={"body": rewound.markdown})
         return snap.model_copy(update={"thread": thread, "flags": flags}), rewound
 
-    def wiki_context(self, rewound: Rewound | None) -> dict:
-        """Template variables that differ for a wiki RFC."""
-        if rewound is None:
-            return {"wiki_page": None}
-        page = self.page()
-        header = (
-            f"# RFC page rfc:{page.slug} on wiki.php.net\n\n"
-            f"- Last edited by {rewound.revision.editor or 'unknown'} on {human(rewound.revision.at)}\n"
-        )
-        return {"wiki_page": page.page_name, "thread_header": header.replace("# ", "### ", 1)}
+    def wiki_page_name(self, rewound: Rewound | None) -> str | None:
+        """The RFC's page in the forge wiki, or None for a GitHub RFC."""
+        return self.page().page_name if rewound else None
 
     def wiki_seed(self, rewound: Rewound | None) -> WikiSeed | None:
         if rewound is None:
@@ -357,7 +351,7 @@ class Builder:
         gt = self.ground_truth(task)
         cutoff = gt.cutoff
         tier = self.tier(task.participant, cutoff)
-        snap, rewound = self.rewind(build_snapshot(thread, cutoff, task.participant), [task.participant])
+        snap, rewound = self.rewind(build_snapshot(thread, cutoff, task.participant))
 
         related: list[tuple[Snapshot, bool]] = []
         for n in rfc.related:
@@ -407,7 +401,7 @@ class Builder:
             "scrub": arms.scrub,
             "checkouts": checkouts,
             "quality": self.spec.quality,
-            "wiki_page": self.wiki_context(rewound)["wiki_page"],
+            "wiki_page": self.wiki_page_name(rewound),
         }
         self._write_environment(
             env_dir,
@@ -542,7 +536,7 @@ class Builder:
         tiers: dict[str, TierResult] = {}
         for t, _ in ordered:
             tiers[t.participant] = self.tier(t.participant, cutoff)
-        snap, rewound = self.rewind(build_snapshot(thread, cutoff, handles), handles)
+        snap, rewound = self.rewind(build_snapshot(thread, cutoff, handles))
         related: list[tuple[Snapshot, bool]] = []
         for n in rfc.related:
             t = self.thread(n)
@@ -582,7 +576,7 @@ class Builder:
             "scrub": arms.scrub,
             "checkouts": checkouts,
             "quality": self.spec.quality,
-            "wiki_page": self.wiki_context(rewound)["wiki_page"],
+            "wiki_page": self.wiki_page_name(rewound),
         }
         self._write_environment(
             env_dir,
@@ -758,9 +752,29 @@ class Builder:
             ctx.update(
                 rfc_ref=f"PHP RFC rfc:{rfc.slug}",
                 thread_kind="RFC",
-                thread_header=self.wiki_context(rewound)["thread_header"],
+                thread_header=f"### RFC page rfc:{rfc.slug} on wiki.php.net, in brief\n",
+                thread_body=self._wiki_summary(rewound),
             )
         return ctx
+
+    def _wiki_summary(self, rewound: Rewound) -> str:
+        """A wiki RFC in the instruction: its title, status and vote so far, with a
+        link to the full page in the forge (docs/design/0006-php-rfcs-and-the-wiki-asset.md)."""
+        page, rev = self.page(), rewound.revision
+        status = re.search(r"(?im)^\W*status:\s*(.+?)\s*$", rewound.markdown)
+        index, poll = page.poll(self.spec.rfc.poll)
+        lines = [
+            f"- Title: {page.title}",
+            f"- Status: {status.group(1) if status else 'not stated'}",
+            f"- Last edited by {rev.editor or 'unknown'} on {human(rev.at)}",
+            "",
+            f"The full page, with its known edit history: {FORGE_URL}/{self.spec.rfc.repo}/wiki/{page.page_name}",
+            "",
+            "The vote so far:",
+            "",
+            poll_markdown(poll.caption, poll.fields, page.votes_at(index, rewound.cutoff)),
+        ]
+        return "\n".join(lines)
 
     def _write_step_setup(self, step_dir: Path, login: str, checkouts: list[Checkout]) -> None:
         path = step_dir / "workdir" / "setup.sh"

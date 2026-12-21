@@ -16,13 +16,10 @@ You are the GitHub user @{{ participant }}.
 > **{{ proposition }}**
 
 {{ thread_header }}
-{% if wiki_page -%}
-### The page as it reads now
-
-{%- else -%}
+{% if not wiki_page -%}
 ### Opening post by @{{ thread_author }}
-{%- endif %}
 
+{% endif -%}
 {{ thread_body }}
 
 ## Your environment

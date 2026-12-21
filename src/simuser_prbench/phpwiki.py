@@ -43,13 +43,13 @@ USER_AGENT = "simuser-prbench (research; wiki.php.net RFC snapshots)"
 CAPTURE_HORIZON = timedelta(days=60)
 
 # The wiki shows Central European time in captures taken before the first
-# date and UTC in captures taken from the second; between them the offset is
-# measured from the capture's votes.
+# date and UTC in captures taken from the second. Captures between them are
+# not used.
 LOCAL_TIME_UNTIL = datetime(2017, 7, 18, tzinfo=UTC)
 UTC_FROM = datetime(2017, 10, 28, tzinfo=UTC)
 LOCAL_TZ = ZoneInfo("Europe/Berlin")
 
-_SLUG = re.compile(r"^https://wiki\.php\.net/rfc/([A-Za-z0-9_.:-]+)/?$")
+WIKI_URL = re.compile(r"^https://wiki\.php\.net/rfc/([A-Za-z0-9_.:-]+)/?$")
 _FOOTER = re.compile(
     r"Last modified:\s*(?:<time datetime=\"([^\"]+)\">)?\s*(\d{4}/\d\d/\d\d \d\d:\d\d)\s*(?:</time>)?\s*"
     r"(?:by\s*(?:<[^>]+>\s*)*([^\s<()]+))?",
@@ -72,7 +72,7 @@ class WikiCacheMiss(WikiError):
 
 
 def slug_of(url: str) -> str:
-    m = _SLUG.match(url)
+    m = WIKI_URL.match(url)
     if not m:
         raise ValueError(f"not a wiki.php.net RFC URL: {url}")
     return m.group(1)
@@ -183,33 +183,14 @@ def to_utc(shown: datetime, local: bool) -> datetime:
     return shown.replace(tzinfo=LOCAL_TZ).astimezone(UTC)
 
 
-def capture_is_local(
-    captured: datetime, shown: list[tuple[Ballot, tuple[str, str]]], final: dict[tuple[str, str], Ballot]
-) -> bool | None:
-    """Whether a capture displays Central European time (True) or UTC (False);
-    None if unknown. By the capture's date, checked against the votes it shares
-    with the final page (`final` maps (poll key, voter) to the final vote)."""
-
-    def matches(local: bool) -> int:
-        return sum(
-            1
-            for b, key in shown
-            if (f := final.get(key)) is not None and f.choice == b.choice and to_utc(b.at, local) == f.at
-        )
-
-    shared = sum(1 for b, key in shown if (f := final.get(key)) is not None and f.choice == b.choice)
+def capture_is_local(captured: datetime) -> bool | None:
+    """Whether a capture displays Central European time (True) or UTC (False),
+    by when it was taken; None between the two periods, where it is not used."""
     if captured < LOCAL_TIME_UNTIL:
-        rule: bool | None = True
-    elif captured >= UTC_FROM:
-        rule = False
-    else:
-        rule = None
-    if not shared:
-        return rule
-    best = max((True, False), key=matches)
-    if matches(best) * 2 <= shared or (rule is not None and best != rule):
-        return None  # the capture's times fit neither clock, or contradict its date: not used
-    return best
+        return True
+    if captured >= UTC_FROM:
+        return False
+    return None
 
 
 def article(html: str) -> str:
@@ -248,6 +229,7 @@ class Rewound:
     revision: Revision
     history: list[tuple[Revision, str]]  # (revision, Markdown), oldest first; the last is `revision`
     markdown: str
+    cutoff: datetime
     exact: str  # "proven": captured at or after the cutoff; "voting": captured during voting, before it
     votes_shown: int
 
@@ -259,7 +241,6 @@ class WikiPage:
     polls: list[Poll]  # from the current page: every final vote with its time
     revisions: list[Revision]  # known revisions, oldest first
     events: dict[int, list[Ballot]]  # per poll index: every vote state seen, final and in captures
-    current_revision: tuple[datetime, str] | None = None
 
     @property
     def url(self) -> str:
@@ -313,11 +294,12 @@ class WikiPage:
         return [r.editor for r in self.revisions if r.at < cutoff]
 
     # ------------------------------------------------------------- rewinding
-    def votes_at(self, index: int, cutoff: datetime, exclude: set[str]) -> list[Ballot]:
-        """Each voter's latest vote state strictly before `cutoff`, without `exclude`."""
+    def votes_at(self, index: int, cutoff: datetime) -> list[Ballot]:
+        """Each voter's latest vote state strictly before `cutoff`. A participant's
+        cutoff is their own first vote, so their row is never among them."""
         latest: dict[str, Ballot] = {}
         for b in sorted(self.events.get(index, []), key=lambda b: (b.at, b.user.lower(), b.choice)):
-            if b.at < cutoff and b.user.lower() not in exclude:
+            if b.at < cutoff:
                 latest[b.user.lower()] = b
         return sorted(latest.values(), key=lambda b: b.user.lower())
 
@@ -341,10 +323,10 @@ class WikiPage:
             return rev, "voting"
         return None
 
-    def rewind(self, cutoff: datetime, exclude: set[str]) -> Rewound | None:
-        """The page and its known history as of `cutoff`, never showing a vote
-        by anyone in `exclude`. Each revision's vote tables hold the votes cast
-        before it was replaced, or before the cutoff for the last one."""
+    def rewind(self, cutoff: datetime) -> Rewound | None:
+        """The page and its known history as of `cutoff`. Each revision's vote
+        tables hold the votes cast before it was replaced, or before the cutoff
+        for the last one."""
         got = self.revision_at(cutoff)
         if got is None:
             return None
@@ -354,12 +336,19 @@ class WikiPage:
         votes_shown = 0
         for i, r in enumerate(shown):
             until = shown[i + 1].at if i + 1 < len(shown) else cutoff
-            md, n = self.render(r, min(until, cutoff), exclude)
+            md, n = self.render(r, min(until, cutoff))
             history.append((r, md))
             votes_shown = n
-        return Rewound(revision=rev, history=history, markdown=history[-1][1], exact=exact, votes_shown=votes_shown)
+        return Rewound(
+            revision=rev,
+            history=history,
+            markdown=history[-1][1],
+            cutoff=cutoff,
+            exact=exact,
+            votes_shown=votes_shown,
+        )
 
-    def render(self, rev: Revision, cutoff: datetime, exclude: set[str]) -> tuple[str, int]:
+    def render(self, rev: Revision, cutoff: datetime) -> tuple[str, int]:
         """A revision as Markdown with its vote tables rebuilt as of `cutoff`."""
         body = rev.html
         body = re.sub(r'<div id="dw__toc".*?</div>\s*</div>\s*</div>', "", body, flags=re.DOTALL)
@@ -371,9 +360,9 @@ class WikiPage:
             p = parse_poll(m.group(0))
             idx = self._match_poll(p, len(tables))
             fields = p.fields or (self.polls[idx].fields if idx is not None else [])
-            votes = self.votes_at(idx, cutoff, exclude) if idx is not None else []
+            votes = self.votes_at(idx, cutoff) if idx is not None else []
             shown += len(votes)
-            tables.append(_poll_markdown(p.caption, fields, votes))
+            tables.append(poll_markdown(p.caption, fields, votes))
             return f"<p>SIMUSERPOLL{len(tables) - 1}</p>"
 
         body = _FORM.sub(table, body)
@@ -393,7 +382,7 @@ class WikiPage:
         return position if position < len(self.polls) else None
 
 
-def _poll_markdown(caption: str, fields: list[str], votes: list[Ballot]) -> str:
+def poll_markdown(caption: str, fields: list[str], votes: list[Ballot]) -> str:
     head = "| Real name | " + " | ".join(fields) + " |"
     sep = "| --- |" + " --- |" * len(fields)
     rows = []
@@ -464,7 +453,6 @@ class PhpWiki:
             return self.fetch(slug)
         current = (d / "current.html").read_text(errors="replace")
         polls = polls_in(current)
-        final = {(p.key, b.user.lower()): b for p in polls for b in p.votes}
         events: dict[int, set[Ballot]] = {i: set(p.votes) for i, p in enumerate(polls)}
         revisions: dict[datetime, Revision] = {}
         for ts in json.loads((d / "captures.json").read_text()):
@@ -480,8 +468,7 @@ class PhpWiki:
             except WikiError:
                 continue
             captured = wayback_time(ts)
-            shown = [(b, (cp.key, b.user.lower())) for cp in polls_in(html) for b in cp.votes]
-            local = capture_is_local(captured, shown, final)
+            local = capture_is_local(captured)
             if local is None:
                 continue
             at, editor = foot
@@ -489,17 +476,16 @@ class PhpWiki:
                 at = to_utc(at, local)
             rev = revisions.setdefault(at, Revision(at=at, editor=editor, html=body))
             rev.captured.append(captured)
-            for b, (key, _) in shown:
+            for cp in polls_in(html):
                 for i, p in enumerate(polls):
-                    if p.key == key:
-                        events[i].add(Ballot(user=b.user, choice=b.choice, at=to_utc(b.at, local)))
+                    if p.key == cp.key:
+                        events[i] |= {Ballot(user=b.user, choice=b.choice, at=to_utc(b.at, local)) for b in cp.votes}
         page = WikiPage(
             slug=slug,
             title=title_of(current),
             polls=polls,
             revisions=sorted(revisions.values(), key=lambda r: r.at),
             events={i: sorted(v, key=lambda b: (b.at, b.user.lower())) for i, v in events.items()},
-            current_revision=footer(current),
         )
         self._pages[slug] = page
         return page
