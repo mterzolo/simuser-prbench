@@ -322,7 +322,10 @@ already true, since `data/raw` is not committed.
   the page, its revisions with editors and dates, and its content through
   `/api/v1/repos/php/php-src/wiki/...`. The image build checks the page.
 - **Oracle.** Three Short Closures participant tasks and both distribution
-  tasks (staging): reward 1.0, 0 exceptions. On the 15 RFCs: TBD.
+  tasks (staging): reward 1.0, 0 exceptions. From the 15 RFCs, a sample of
+  fsync-function (derick), friend-classes (ashnazg), parameter-doccomments
+  (alexandredaubois) and json-encode-indentation top-down: reward 1.0,
+  0 exceptions. The other tasks: TBD.
 - **Unit tests** (`tests/test_php_wiki.py`): both doodle markups, the
   closed-poll caption, footers, a changed vote refused, a recast keeping its
   first time, captures across a daylight-saving change, the rewind showing
@@ -365,8 +368,9 @@ captures read.
 
 ## Rollout and migration
 
-New tasks only, from 15 new specs (`specs/php-*.toml`), into `silver/` at
-task version 0.9.2. GitHub tasks see no change: the shared `build_forge.sh`
+New tasks only, from 15 new specs (`specs/php-*.toml`), at task version
+0.9.2. Only the specs are committed; their tasks build locally into `silver/`
+("Silver tasks are built locally"). GitHub tasks see no change: the shared `build_forge.sh`
 gains the wiki step, which runs only for a wiki seed, so their environments
 are rebuilt but unchanged. Adds the `markdownify` dependency.
 
