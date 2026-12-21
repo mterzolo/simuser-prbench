@@ -1,7 +1,7 @@
 # 0007: Gold and silver labels
 
 - **Created:** 2026-12-18
-- **Related:** [0000](0000-initial-setup.md) ("Curation"), [0004](0004-seed-spec-clc-110.md) (the first spec, silver until its labels are reviewed). 0006 is reserved by an unmerged PHP proposal.
+- **Related:** [0000](0000-initial-setup.md) ("Curation"), [0004](0004-seed-spec-clc-110.md) (the first spec, silver until its labels are reviewed). 0006 is reserved by an unmerged PHP proposal. Heavy-tier refusal and the selection: superseded in part by [0008](0008-heavy-tier-as-a-ranking-signal.md).
 
 ## Summary
 
