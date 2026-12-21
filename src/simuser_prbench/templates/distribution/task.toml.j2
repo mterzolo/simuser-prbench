@@ -27,6 +27,8 @@ participants = {{ participant_ids | tojson }}
 cutoff = "{{ cutoff_iso }}"
 scrub_arm = "{{ 'on' if scrub else 'off' }}"
 quality = "{{ quality }}"
+issue_types = {{ issue_types | tojson }}
+issues = [{% for i in issues %}{ type = "{{ i.type }}", check = "{{ i.check }}"{% if i.participant %}, participant = "{{ i.participant }}"{% endif %} }{% if not loop.last %}, {% endif %}{% endfor %}]
 proposition = {{ proposition | tojson }}
 commit_sha = "{{ commit_sha }}"
 checkouts = [{% for c in checkouts %}"{{ c.repo }}@{{ c.sha }}"{% if not loop.last %}, {% endif %}{% endfor %}]

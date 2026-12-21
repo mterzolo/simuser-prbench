@@ -1,7 +1,7 @@
 # 0008: Heavy tier as a ranking signal, not a build refusal
 
 - **Created:** 2026-12-20
-- **Related:** [0000](0000-initial-setup.md) ("Deliberation tiers" and "Leak check", superseded in part), [0003](0003-distribution-tasks-top-down-and-bottom-up.md) (a heavy participant blocked the distribution build; superseded in part), [0007](0007-gold-and-silver-labels.md) ("First silver set": the candidates and build filters this selection starts from)
+- **Related:** [0000](0000-initial-setup.md) ("Deliberation tiers" and "Leak check", superseded in part), [0003](0003-distribution-tasks-top-down-and-bottom-up.md) (a heavy participant blocked the distribution build; superseded in part), [0007](0007-gold-and-silver-labels.md) ("First silver set": the candidates and build filters this selection starts from); leak-check rejections: superseded by [0009](0009-log-task-issues-instead-of-dropping-tasks.md) (logged on the task instead)
 
 ## Summary
 

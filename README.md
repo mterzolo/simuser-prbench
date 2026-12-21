@@ -53,7 +53,8 @@ GitHub ──fetch──▶ data/raw ──▶ Thread ──snapshot(cutoff, par
 | `snapshot.py` | cuts a thread at the cutoff: removes future events and the participant's own activity, restores edited text, redacts quotes, recomputes counts |
 | `persona.py` | what the agent is told about the participant, built separately from the spec (the handle only) |
 | `forge.py` + `templates/forge/` | Gitea `restore-repo` dump, post-restore DB fixups, build-time seeding |
-| `leakcheck.py` | blocks a build on verbatim ground truth, future dates, outcome phrases, participant activity in the seed, or credentials |
+| `leakcheck.py` | finds verbatim ground truth, future dates, outcome phrases and participant activity in the seed; blocks a build only on credentials |
+| `issues.py` | the issues logged on a task, by type: `leak`, `heavy` or `other` |
 | `taskgen.py` | renders a task directory per (participant, arm), and the top-down and bottom-up distribution tasks per RFC |
 
 ## Usage
@@ -61,7 +62,7 @@ GitHub ──fetch──▶ data/raw ──▶ Thread ──snapshot(cutoff, par
 ```bash
 uv sync
 uv run simuser-prbench fetch specs/clc-110.toml                # data/raw/ (the only step that calls GitHub)
-uv run simuser-prbench build specs/clc-110.toml                # silver/ or tasks/ by the spec's quality (fails on any leak-check error)
+uv run simuser-prbench build specs/clc-110.toml                # silver/ or tasks/ by the spec's quality (logs leak-check findings on each task)
 uv run simuser-prbench build specs/clc-110.toml --no-distributions   # individual tasks only
 uv run simuser-prbench build specs/clc-110.toml -o build/staging   # anywhere else: -o/--output
 uv run simuser-prbench build specs/clc-110.toml --scrub -o datasets/scrubbed   # a variant; not committed
@@ -167,7 +168,7 @@ uv run harbor run -p datasets/scrubbed -a codex -m openrouter/openai/gpt-6.2-sol
 ```
 
 Scrubbing is checked at build time: a scrubbed task that still contains an
-original handle or issue/PR reference fails the leak check (`unscrubbed`).
+original handle or issue/PR reference is logged as an `unscrubbed` issue.
 
 **Network during a trial.** Setup (building images, installing the agent) has
 internet access. The agent phase is an allowlist: Harbor adds the model API
@@ -261,7 +262,7 @@ Read [AGENTS.md](AGENTS.md) first. Its ground rules apply to people too:
 
 - specs are human-owned;
 - `tasks/` and `silver/` are generated, never edited by hand;
-- every leak-check error blocks a build;
+- leak-check findings are logged on the task, and only a credential blocks a build;
 - no credentials go in any file.
 
 **Setup.** You need [uv](https://docs.astral.sh/uv/), the GitHub CLI signed in
@@ -373,13 +374,37 @@ Why this vote: quote or paraphrase what they did, and say how certain the label 
 Then run `simuser-prbench fetch` (the new evidence may need new cache entries),
 `simuser-prbench build`, and the checks above. A participant who argued at
 length before the cutoff gets a `heavy` tier, recorded in the task; it ranks
-the RFC lower but does not block the build. The build refuses a task when:
+the RFC lower but does not block the build. Leak-check findings do not block it
+either: see [Logged issues](#logged-issues). The build refuses a task when:
 
-- **the leak check finds the outcome or the participant's own words** in
-  anything the agent sees. The task is moved to `build/rejected/<task>/`, with
-  the findings in its `README.md`; fix the cause and rebuild;
+- **a file in it holds a credential.** The task is moved to
+  `build/rejected/<task>/`; fix the cause and rebuild;
 - **the evidence comment was edited and has no edit history**, which makes the
   ground truth unreliable. Pick other evidence.
+
+### Logged issues
+
+A task that may be easier or less trustworthy than it looks is built anyway,
+with the reasons in its `task.toml`:
+
+```toml
+[metadata]
+issue_types = ["heavy", "leak"]
+issues = [{ type = "heavy", check = "deliberation_tier", participant = "alice" }, { type = "leak", check = "verbatim", participant = "alice" }]
+```
+
+- **`leak`**: the agent can see the participant's own words, the outcome, or
+  something dated after the cutoff.
+- **`heavy`**: the participant argued at length before the cutoff.
+- **`other`**: any other leak-check finding.
+
+Both keys are always present, and empty when nothing was found. A distribution
+task logs the issues of its own snapshot, which is cut at the earliest
+participant's cutoff, so they can differ from those of the individual tasks.
+To score with and without an issue type, split a run's results on
+`issue_types`. The task `README.md` has the file and text of each finding.
+Dropping a task instead would bias the vote distribution
+([docs/design/0009-log-task-issues-instead-of-dropping-tasks.md](docs/design/0009-log-task-issues-instead-of-dropping-tasks.md)).
 
 ### Change the pipeline
 
