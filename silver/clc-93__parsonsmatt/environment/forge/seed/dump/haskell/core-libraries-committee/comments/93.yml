@@ -1,0 +1,351 @@
+- issue_index: 93
+  index: 1
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2022-12-06T20:46:20Z'
+  updated: '2022-12-06T20:46:20Z'
+  content: The proposal can use some explanation why this change is desirable.
+  reactions: []
+- issue_index: 93
+  index: 2
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-01-11T23:05:55Z'
+  updated: '2023-01-11T23:05:55Z'
+  content: '@Icelandjack @Topsii if anyone is still interested in this proposal, please flesh out some justification / motivation for the change.'
+  reactions: []
+- issue_index: 93
+  index: 3
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-01-25T23:38:04Z'
+  updated: '2023-01-25T23:38:04Z'
+  content: '@Icelandjack @Topsii unless there is some progress within two weeks, I''ll close as abandoned.'
+  reactions: []
+- issue_index: 93
+  index: 4
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-02-12T12:04:47Z'
+  updated: '2023-02-12T12:04:47Z'
+  content: Closing as abandoned, feel free to reopen when there is a renewed interest.
+  reactions: []
+- issue_index: 93
+  index: 5
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2023-03-01T18:07:10Z'
+  updated: '2023-03-01T18:07:10Z'
+  content: "For the record, if someone wants to resurrect this proposal later.\r\n\r\ncurrent `base` (`4.17.0.0`) has `Bitraversable` (and `Bifoldable`) instances for tuples up to arity 7.\r\n\r\nIf this proposal is going to be implemented, if will force addition of (controversial) `Foldable` instances to high arity tuples as well. Currently only `Solo` and `(,) a` are `Foldable`."
+  reactions: []
+- issue_index: 93
+  index: 6
+  comment_type: comment
+  poster_id: 12656465
+  poster_name: Topsii
+  poster_email: ''
+  created: '2023-06-08T15:12:33Z'
+  updated: '2023-06-08T15:12:33Z'
+  content: "> The proposal can use some explanation why this change is desirable.\r\n\r\n\r\nThe quantified superclass constraints enable us to relate Bifoldable with Foldable and Bitraversable with Traversable via unconditional Bifoldable/Bitraversable laws as opposed to Bifoldable/Bitraversable laws that only apply under the condition that the Foldable/Traversable instance exists:\r\n```\r\nbitraverse pure = traverse\r\nbifoldl const = foldl\r\nbifoldr (flip const) = foldr\r\nbifoldMap (const mempty) = foldMap\r\n```\r\nIntuitively these laws constrain the order, in which values are traversed/folded. The Bitraversal/Bifold order has to respect the Traversal/Fold order. In other words when bitraversing/bifolding a value `p a b` we interleave the visits of `a` values with the traversal/fold order of `b` values given by the Traversable/Foldable instance for `p a`. For example the following definition would be unlawful, because `bifold` and `fold` do not visit `b` values in the same order:\r\n```haskell\r\nnewtype BadBifoldable p a b = BadBifoldable (p a b)\r\n    deriving stock (Show, Eq)\r\n    deriving (Functor, Foldable) via (Reverse (p a))\r\n    deriving newtype (Bifunctor, Bifoldable)\r\n```\r\nPre-order, in-order, post-order and level-order [traversals of trees](https://hackage.haskell.org/package/base-4.18.0.0/docs/Data-Traversable.html#g:12) are another example of traversals of the same data type in different orders. Such an order difference gives rise to instances that violate the proposed laws above but satisfy all the current Bifoldable, Bitraversable, Foldable and Traversable laws.\r\n\r\n--------------------------------------------------\r\n\r\nThere is also the historical context of this proposal. In particular there is a relation to the major version 6 of the widely used bifunctors library. \r\n\r\n#### tl;dr\r\nThere is an issue, which has been discussed for Bifunctor and has supposedly been solved by adding Functor as a quantified superclass to Bifunctor. One could extrapolate that this issue also exists for Bifoldable/Bitraversable and code in bifunctors' unreleased major version 6 has already been changed accordingly. The release of this version has been pending for ~2 years. \r\n\r\n#### Lengthy Version\r\nAs far as I can tell this proposal is like https://github.com/haskell/core-libraries-committee/issues/91 motivated by Edward Kmett's [comment](https://www.reddit.com/r/haskell/comments/xjg6dz/comment/ip8mip7/)\r\n> Once we have the superclass for Bifunctor we can fix the Cayley/Tannen split, which can then become one type.\r\n> \r\n> I stalled a bit in actually doing this on my own primarily because Bifunctor moved into base and outside of my ability to unilaterally make the change. (Which means the bifunctors package is currently stuck because I can't line it up with the profunctors package HEAD until that superclass is in place.)\r\n\r\nThe larger context was the goal to add Profunctor to base, [proposed to the CLC](https://gitlab.haskell.org/ghc/ghc/-/issues/16173) in January 2019. Andrew Martin, who first [mentioned](https://www.reddit.com/r/haskell/comments/8v53cb/comment/e1o1giy/) the option to make Functor a quantified superclass of Profunctor in July 2018 [stated](https://gitlab.haskell.org/ghc/ghc/-/issues/16173#note_167718) that\r\n> If is it decided that Profunctor should use QuantifiedConstraints to get its Functor superclass, that would need to happen in library-space, not as it's moving into base. Aside from that, I don't feel particularly strongly about the superclass one way or the other.\r\n\r\nMotivated by this Dmitrii Kovanikov created a [proof of concept pull request](https://github.com/ekmett/profunctors/pull/70) in March 2019 to add the quantified superclass to make progress towards moving Profunctor to base.\r\nThe (only two?) active members of the CLC agreed to moving Profunctor to base and [stated](https://github.com/ekmett/profunctors/pull/70#issuecomment-657102633) in July 2020\r\n> As far as the pull request [adding Functor as a quantified superclass to Profunctor] is concerned, this seems to be the one everyone points to as a necessary prerequisite.\r\n\r\nTo me none of this explains why Functor should be a quantified superclass of Profunctor in the first place, only that adding this superclass retroactively after moving Profunctor to base, would be much more difficult. And none of this was about (Bi)Foldable/(Bi)Traversable yet.\r\n\r\nMoving from the larger context to the smaller context there are two types:\r\n```haskell\r\nnewtype Tannen f p a b = Tannen { runTannen :: f (p a b) }\r\nnewtype Cayley f p a b = Cayley { runCayley :: f (p a b) }\r\n```\r\nThey are the same type except that Cayley was defined in the profunctors package and Tannen was defined in the bifunctors package.\r\nThus historically they differed in their instances:\r\n```haskell\r\ninstance (Functor f, Bifunctor p) => Bifunctor (Tannen f p)\r\ninstance (Functor f, Bifunctor p) => Functor (Tannen f p a)\r\n \r\ninstance (Functor f, Profunctor p) => Profunctor (Cayley f p)\r\n```\r\n\r\nIf Functor is a superclass of Profunctor, then there has to be a Functor instance for Cayley. Matching the existing Functor instance of Tannen would yield\r\n```haskell\r\ninstance (Functor f, Profunctor p) => Functor (Cayley f p a)\r\n```\r\nHowever this would result in different Functor instances for Tannen in Cayley, when they are actually the same type with effectively the same Functor instance. The preferred option was to [use the same context for the Functor instance](https://github.com/ekmett/profunctors/pull/70#discussion_r453185626). In fact the [current plan](https://github.com/ekmett/profunctors/issues/83#issuecomment-808488199) is to only have a unique data type Tannen. This is what Edward Kmett refers to when he writes\r\n> Once we have the superclass for Bifunctor we can fix the Cayley/Tannen split. \r\n\r\nA more blatant example of the core  problem is the `Biff` data type, which was defined in the bifunctors package with a Bifunctor instance and also given a Profunctor instance in the profunctors package.\r\n```haskell\r\nnewtype Biff p f g a b = Biff { runBiff :: p (f a) (g b) }\r\n\r\ninstance (Bifunctor p, Functor f, Functor g) => Bifunctor (Biff p f g)\r\ninstance (Bifunctor p, Functor g) => Functor (Biff p f g a)\r\n\r\ninstance (Profunctor p, Functor f, Functor g) => Profunctor (Biff p f g)\r\n```\r\nHere we would have to add Bifunctor to the context of Biff's Profunctor instance.\r\n\r\nThe solution is to change the Functor instances such that neither Bifunctor nor Profunctor occurs in the context:\r\n```diff\r\n- instance (Functor f, Bifunctor p) => Functor (Tannen f p a)\r\n+ instance (Functor f, Functor (p a)) => Functor (Tannen f p a)\r\n- instance (Bifunctor p, Functor g) => Functor (Biff p f g a)\r\n+ instance (Functor (p (f a)), Functor g) => Functor (Biff p f g a)\r\n```\r\n\r\nThis change weakens the context _only if_ Functor is a quantified superclass constraint of Bifunctor.\r\n\r\nRyan Scott [asked](https://github.com/ekmett/profunctors/pull/70#issuecomment-657109007):\r\n> But what _should_ be the instance context for the `Functor (Cayley f p a)` instance? I currently see [the] options:\r\n> \r\n>     * `instance (Functor f, Functor (p a)) => Functor (Cayley f p a)`\r\n> \r\n>     * `instance (Functor f, Profunctor p) => Functor (Cayley f p a)`\r\n\r\nTo which Edward Kmett [replied](https://github.com/ekmett/profunctors/pull/70#issuecomment-657139335):\r\n> As [mentioned](https://gitlab.haskell.org/ghc/ghc/-/issues/16173#note_219207) in the ghc thread, I'm pro adding the quantified superclass constraint here on GHC versions that support `QuantifiedConstraints`.\r\n> \r\n> The main caveat is it basically takes the concept of `Profunctor` and makes it a _little_ bit harder for a newbie coming to Haskell to understand what is going on, and takes base further away from the Haskell report. They already have to get their head around the contravariance thing, but it resolves a bunch of little manufactured dilemmas like Ryan's point/question:\r\n> \r\n> ```haskell\r\n> instance (Functor f, Functor (p a)) => Functor (Cayley f p a)\r\n> ```\r\n> \r\n> now becomes clearly better than the other [option. The other unnecessarily requires something extra], assuming the forall x. Functor (p x) constraint is a superclass of BOTH Profunctor and Bifunctor, and this provides a proper lower bound. [...]\r\n> \r\n> Regardless, If the CLC pulls parts of `profunctors` into base I'm more than happy to let them decide how to change up the API, but I'd encourage this change to both `Profunctor` and `Bifunctor` at a minimum.\r\n\r\nThe reasoning generalizes from (Bi)Functor to (Bi)Foldable/(Bi)Traversable, although we would not be resolving any concrete issue in this case, as there is no Profoldable or Protraversable class.\r\n\r\nIn the unreleased major version 6 of bifunctors the context was changed for Foldable and Traversable instances:\r\n```diff\r\n- instance (Foldable f, Bifoldable p) => Foldable (Tannen f p a))\r\n- instance (Traversable f, Bitraversable p) => Traversable (Tannen f p a)\r\n+ instance (Foldable f, Foldable (p a)) => Foldable (Tannen f p a)\r\n+ instance (Traversable f, Traversable (p a)) => Traversable (Tannen f p a)\r\n- instance (Bifoldable p, Foldable g) => Foldable (Biff p f g a)\r\n- instance (Bitraversable p, Traversable g) => Traversable (Biff p f g a)\r\n+ instance (Foldable (p (f a)), Foldable g) => Foldable (Biff p f g a)\r\n+ instance (Traversable (p (f a)), Traversable g) => Traversable (Biff p f g a)\r\n```\r\n\r\nI don't quite understand what is stopping a release of the next major version of bifunctors and profunctors without Functor/Foldable/Traversable being a quantified superclass of their Bi- counterpart in base.\r\nPerhaps the idea is to have a single wave of breakage instead of two waves where the cause for the breakage is not quite the same:\r\n- A first\
+    \ wave of breakage caused by missing Functor instances due to replacing Bifunctor with Functor in the context of instances in bifunctors\r\n- A second wave of breakage caused by missing Functor instances due to adding Functor as a quantified superclass of Bifunctor\r\n\r\n~~A quantified superclass constraint for Bifoldable and Bitraversable would be consistent with quantified superclasses for Bifunctor, Profunctor (and the possible superclass constraint for Bitraversable1, ... though not Bifoldable1, because Foldable1 does not admit an Either instance; Biapplicative a)~~\r\n\r\nQuantified superclass constraints for Bifoldable and Bitraversable would be consistent with Functor as a quantified superclass for Bifunctor and Profunctor. However:\r\n- `(,)` is a counterexample for Applicative as a quantified superclass of Biapplicative\r\n- `(,)` is a counterexample for Apply as a quantified superclass of Biapply\r\n- `Either` is a counterexample for Foldable1 as a quantified superclass of Bifoldable1\r\n- `Either` is a counterexample for Traversable1 as a quantified superclass of Bitraversable1"
+  reactions: []
+- issue_index: 93
+  index: 7
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-06-08T18:02:47Z'
+  updated: '2023-06-08T18:02:47Z'
+  content: "Thanks for detailed historical explanation, @Topsii, I've always wondered what's the deal about Tannen and Cayley. CC @ekmett @RyanGlScott \r\n\r\nShall I reopen the proposal?"
+  reactions: []
+- issue_index: 93
+  index: 8
+  comment_type: comment
+  poster_id: 12656465
+  poster_name: Topsii
+  poster_email: ''
+  created: '2023-06-08T21:35:11Z'
+  updated: '2023-06-08T21:35:11Z'
+  content: "> Shall I reopen the proposal?\r\n\r\nYes.\r\n\r\nThere is a merge request for this proposal at https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9489.\r\n"
+  reactions: []
+- issue_index: 93
+  index: 9
+  comment_type: comment
+  poster_id: 2364661
+  poster_name: RyanGlScott
+  poster_email: ''
+  created: '2023-06-08T21:50:10Z'
+  updated: '2023-06-08T21:50:10Z'
+  content: "@ekmett is currently in the middle of redesigning the `bifunctors` library as part of a general library overhaul, which will substantially change the API. One of the changes that was made during this overhaul was to change the `Functor` instances for `Biff` and `Tannen` to match what is proposed in https://github.com/haskell/core-libraries-committee/issues/93#issuecomment-1582781751.\r\n\r\nIn my opinion, there is no need to wait for the library overhaul to finish before we apply these `Functor` instance changes, especially since it is unclear when the overhaul will be complete. If the `Functor` instance changes are required to make the code compile with the new quantified superclasses for `Bifoldable`/`Bitraversable`, then that's an even stronger argument for making the `Functor` instance changes now."
+  reactions: []
+- issue_index: 93
+  index: 10
+  comment_type: comment
+  poster_id: 12656465
+  poster_name: Topsii
+  poster_email: ''
+  created: '2023-06-08T22:27:32Z'
+  updated: '2023-06-08T22:27:32Z'
+  content: "> If the Functor instance changes are required to make the code compile with the new quantified superclasses for Bifoldable/Bitraversable, then that's an even stronger argument for making the Functor instance changes now.\r\n\r\nThey are not required to make the code compile. The only thing in the bifunctors package that does not compile with the new quantified superclasses for Bifoldable/Bitraversable is the [Bifoldable instance of Coyoneda](https://github.com/ekmett/bifunctors/pull/107). This is the case for both the `main` branch and the `5` branch.\r\n\r\nTo be clear failed compilation due to missing Functor instances is not the only risk when applying the Functor instance changes in the bifunctors package. The code may change what it does if the laws I proposed above are not satisfied. So far no released documentation mentions these laws. It seems wise to wait for the quantified superclass changes in base before changing the instances in bifunctors unless you are also going to mention these laws in the documentation of bifunctors."
+  reactions: []
+- issue_index: 93
+  index: 11
+  comment_type: comment
+  poster_id: 2364661
+  poster_name: RyanGlScott
+  poster_email: ''
+  created: '2023-06-09T12:48:55Z'
+  updated: '2023-06-09T12:48:55Z'
+  content: "> They are not required to make the code compile. The only thing in the bifunctors package that does not compile with the new quantified superclasses for Bifoldable/Bitraversable is the https://github.com/ekmett/bifunctors/pull/107.\r\n\r\nAh, my mistake. (Sorry for not noticing that issue sooner.)\r\n\r\n> It seems wise to wait for the quantified superclass changes in base before changing the instances in bifunctors\r\n\r\nCertainly, I am in no hurry to change anything. Once the changes land upstream in `base`, remind me and we can change `bifunctors` in corresponding ways."
+  reactions: []
+- issue_index: 93
+  index: 12
+  comment_type: comment
+  poster_id: 12656465
+  poster_name: Topsii
+  poster_email: ''
+  created: '2023-06-11T01:16:05Z'
+  updated: '2023-06-11T01:16:05Z'
+  content: "Merging the comments [1278299233](https://github.com/haskell/core-libraries-committee/issues/91#issuecomment-1278299233) and [1287859940](https://github.com/haskell/core-libraries-committee/issues/91#issuecomment-1287859940) the impact assessment for this proposal uncovered the following build errors:\r\n\r\n- `base` ([PR](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9489))\r\n  - `(,,)` to `(,,,,,,)` (no Foldable and Traversable instance) \r\n- `bifunctors` ([PR](https://github.com/ekmett/bifunctors/pull/107))\r\n  - most are already fixed in the branch of the not yet released major version 6. \r\n  - `Coyoneda` in `Data.Bifunctor.Yoneda` ((Bi-)Functor requirement for the Foldable instance is not satisfied by the context of the Bifoldable instance)\r\n- `blanks` ([already fixed](https://github.com/ejconlon/blanks/pull/1))\r\n  - `UnderScope` in `Blanks.Under` (no Foldable and Traversable instance)\r\n- `dual`([already fixed](https://github.com/strake/dual.hs/pull/1))\r\n  - `Dual` in `Control.Category.Dual` (no Functor, Foldable, Traversable instance)\r\n- `either-both` ([already fixed](https://github.com/strake/either-both.hs/blob/560b1428de0ca670c83b6783080e9abb9098cee4/Data/Either/Both.hs#L13))\r\n  - `Either'` in `Data.Either.Both` (no Functor, Foldable, Traversable instance)\r\n- `generic-functor` ([already fixed](https://gitlab.com/lysxia/generic-functor/-/commit/53f77c6a175dd9c4b35ee0113d84bcc4e81afb43))\r\n  - `GenericBifunctor` in `Generic.Functor.Internal` (no Functor, Foldable instance) \r\n- `ForestStructures` ([already fixed](https://github.com/choener/ForestStructures/pull/2))\r\n  - `SPForest` in `Data.Forest.StructuredPaired` (no Functor, Foldable, Traversable instance)\r\n- `hgeometry-combinatorial` ([already fixed](https://github.com/noinia/hgeometry/pull/210))\r\n  - `(:+)` in `Data.Ext` (no Functor, Foldable, Traversable instance)\r\n  -  `Alternating` in `Data.List.Alternating` (no Functor, Foldable, Traversable instance)\r\n  - `TreeNode` in `Data.Tree.Util`  (no Functor, Foldable, Traversable instance)\r\n- `hgeometry` ([already fixed](https://github.com/noinia/hgeometry/pull/210))\r\n  - `PolyLine` in `Data.Geometry.PolyLine` (no Foldable and Traversable instance)\r\n  - `Polygon` in `Data.Geometry.Polygon.Core` (no Foldable and Traversable instance)\r\n  - `Box` in `Data.Geometry.Box.Internal` (no Functor, Foldable, Traversable instance)\r\n  - `Tree` in `Data.Geometry.QuadTree.Tree` (no Functor, Foldable, Traversable instance)\r\n  - `Triangle` in `Data.Geometry.Triangle` (no Functor, Foldable, Traversable instance)\r\n\r\n\r\nAdditionally I noticed build errors for two packages that are not in clc-stackage\r\n- `hs-functors` ([already fixed](https://github.com/strake/hs-functors.hs/pull/2))\r\n  - `Product` in Data.Bifunctor.Product (no Functor, Foldable, Traversable instance)\r\n- `futhark` ([already fixed](https://github.com/diku-dk/futhark/pull/1955))\r\n  - `TypeBase` in Futhark.IR.Syntax.Core (no Functor, Foldable, Traversable instance)\r\n  - `RetTypeBase` in Language.Futhark.Syntax (no Functor, Foldable, Traversable instance)\r\n  - `ScalarTypeBase` in Language.Futhark.Syntax (no Functor, Foldable, Traversable instance)\r\n\r\nFrom all these I find the instances of `Coyoneda` and `GenericBifunctor` the most complex.\r\n\r\nThe impact assessment happened when clc-stackage was on `nightly-2022-06-17` (GHC 9.2).\r\n\r\nAs [mentioned](https://github.com/haskell/core-libraries-committee/issues/93#issuecomment-1582781751) the proposal includes new laws relating Foldable and Traversable with Bifoldable and Bitraversable respectively. I have not searched for existing instances that violate the new laws, because I don't know how to search for them. I am not aware of any such instances.\r\n\r\nThere is a straightforward way to add missing Foldable/Traversable instances that are lawful. I have put instructions for that in a [migration guide](https://github.com/haskell/core-libraries-committee/pull/174/files)."
+  reactions:
+  - user_id: 18196871
+    user_name: mixphix
+    content: heart
+  - user_id: 304657
+    user_name: ekmett
+    content: heart
+  - user_id: 21295306
+    user_name: alt-romes
+    content: heart
+- issue_index: 93
+  index: 13
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-06-14T19:20:54Z'
+  updated: '2023-06-14T19:20:54Z'
+  content: "I ran impact assessment against a newer Stackage `nightly-2023-04-05`. Good news are that since the previous impact assessment most of the patches were not only merged, but also released. The only exceptions are `dual` / `either-both`, (which are deprecated packages, so I would not expect any new release happening, but that's fine) and `ForestStructures` (PR still open). \r\n\r\nThere is however a new package broken, namely [`blanks`](https://hackage.haskell.org/package/blanks). @Topsii could you please patch it too?"
+  reactions: []
+- issue_index: 93
+  index: 14
+  comment_type: comment
+  poster_id: 12656465
+  poster_name: Topsii
+  poster_email: ''
+  created: '2023-06-14T20:45:42Z'
+  updated: '2023-06-14T20:45:42Z'
+  content: "My patch for `blanks` was already merged last year: https://github.com/ejconlon/blanks/pull/1\r\nThe most recent version of `blanks` on Hackage is from 2020, though."
+  reactions: []
+- issue_index: 93
+  index: 15
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-06-16T20:48:37Z'
+  updated: '2023-06-16T20:48:37Z'
+  content: "Sorry, that's me being unattentive. In the meantime `ForestStructures` has accepted the PR and made a release. Which leaves us with almost no breakage at all: all PRs have been accepted, only `blanks`, `dual` and `either-both` are pending releases (of which the two latter packages are deprecated anyway).\r\n\r\nDear CLC members, could you please share your (non-binding) opinions on the proposal? \r\n@tomjaguarpaw @chshersh @hasufell @mixphix @parsonsmatt @angerman "
+  reactions: []
+- issue_index: 93
+  index: 16
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2023-06-17T18:59:06Z'
+  updated: '2023-06-17T18:59:06Z'
+  content: Makes sense to me!
+  reactions: []
+- issue_index: 93
+  index: 17
+  comment_type: comment
+  poster_id: 4276606
+  poster_name: chshersh
+  poster_email: ''
+  created: '2023-06-19T14:15:01Z'
+  updated: '2023-06-19T14:15:01Z'
+  content: "I'm not against the proposal. It feels like a right move to me. But I'm worried that the definition of `Bitraversable` becomes too unaccessible.\r\n\r\n```haskell\r\nclass (forall a. Traversable (t a), Bifunctor t, Bifoldable t) => Bitraversable t where\r\n```\r\n\r\nI always like the fact that read `base` code without deep knowledge of Haskell. And maybe learn a few things from a couple of functions. But here, for the first time, I feel like `base` is becoming too complicated.\r\n\r\nI don't want to block the proposal. Well, if things are complicated, it's life \U0001F642 \r\n\r\nBut I'd like to request some elaborations in the discussions on the signature. At least some links to the QuantifiedConstraints feature in GHC.\r\n\r\nThis feature is still quite new in `base`, so it would be nice to help readers to understand, thy this class looks different from others."
+  reactions:
+  - user_id: 12656465
+    user_name: Topsii
+    content: '+1'
+- issue_index: 93
+  index: 18
+  comment_type: comment
+  poster_id: 12656465
+  poster_name: Topsii
+  poster_email: ''
+  created: '2023-06-20T20:18:27Z'
+  updated: '2023-06-20T20:18:27Z'
+  content: "Let me play the devil's advocate.\r\nI planned on writing something along these lines, before triggering a vote.\r\n\r\nPerhaps #91 was never properly motivated? And neither is this proposal?\r\n\r\nWith the Bifunctor proposal we may remove `second` in the future (even if only from the minimal complete set). And as an afterthought it also appealed to me to unblock a release of profunctors. Yet removing `second` was [not part of the discussion](https://github.com/haskell/core-libraries-committee/issues/91#issuecomment-1315985815). Will we ever actually remove it? Unblocking the release of a new bifunctors version was only mentioned in the opening post of the issue, but in retrospect I am not sure whether back then people understood what was meant. And the Bifunctor proposal really only unblocks a smooth migration path towards a release of profunctors where `Profunctor` has a quantified superclass, which also lacks motivation in my opinion, if there is no plan to remove `rmap`. And if the Functor/Foldable/Traversable instances in bifunctors had been defined with the weaker context intially, **would this proposal even exist?!**\r\n\r\n--------------------------------------------------\r\n\r\nTo what extent does relating Foldabe/Traversable with their Bi- variants actually motivate this proposal? The issue with the Bi- instance respecting the order (of the applicative effects) of its superclass mentioned at the beginning of [my earlier comment](https://github.com/haskell/core-libraries-committee/issues/93#issuecomment-1582781751), also applies to Applicative as a quantified superclass of Biapplicative:\r\n```haskell\r\n-- pure = bipure mempty\r\n-- liftA2 = biliftA2 (<>)\r\nclass (forall a. Monoid a => Applicative (p a), Bifunctor' p) => Biapplicative p where\r\n```\r\nJust like, as I mentioned, [`Reverse`](https://hackage.haskell.org/package/transformers-0.6.1.0/docs/Data-Functor-Reverse.html) shows for Bifoldable and Bitraversable that there is a possible lawful (under the current but not the proposed new laws) superclass implementation with an incompatible order,[ `Backwards`](https://hackage.haskell.org/package/transformers-0.6.1.0/docs/Control-Applicative-Backwards.html#t:Backwards) shows the same for Biapplicative. Yet I suppose the goal to relate Applicative with Biapplicative is not strong enough motivation to overlook the Monoid context in the quantified constraint?\r\nOr more fundamentally why don't we relate Applicative (aka MonoidalFunctor) with Monoid?\r\n```haskell\r\n-- mempty = pure mempty\r\n-- (<>) = liftA2 (<>)\r\nclass (forall a. Monoid a => Monoid (f a)) => Applicative f\r\n```\r\n--------------------------------------------------\r\n\r\nPerhaps a proper motivation for adding Traversable as a quantified superclass to Bitraversable is to reduce the minimal complete set of BItraversable from `bitraverse` to `bitraverse | traverseFirst` if #172 is accepted.\r\n\r\n--------------------------------------------------\r\n\r\nPerhaps approving #91 was a mistake that should be reverted? And neither should this proposal be approved?\r\n\r\nThe quantified superclass constraint proposals for Bi- classes make instances for` Flip` more tricky, because the quantified constraint `forall a. C (p a)`  on a type `p a b` only relates to functions that work with the second component `b` but not the first component `a`. We can only consider this retroactively for the quantified superclass of Bifunctor, unfortunately:\r\n\r\nAssuming we have:\r\n```haskell\r\nclass FlippedProfunctor p where\r\n    dimapBiflip :: (a -> c) -> (d -> b) -> p a b -> p c d\r\n```\r\nand no quantified superclass constraints:\r\n```haskell\r\nclass Bifunctor p where\r\n    bimap :: (a -> c) -> (b -> d) -> p a b -> p c d\r\n\r\nclass Profunctor p where\r\n    dimap :: (c -> a) -> (b -> d) -> p a b -> p c d\r\n```\r\nthen we can define `Flip` instances for both Bifunctor and Profunctor:\r\n```haskell\r\ninstance FlippedProfunctor p => Profunctor (Flip p) where\r\n    dimap f g = Flip . dimapBiflip g f . runFlip\r\n\r\ninstance Bifunctor p => Bifunctor (Flip p) where\r\n    bimap f g = Flip . bimap g f . runFlip\r\n```\r\nHowever if Functor is a quantified superclass of both Bifunctor and Profunctor, then we must define a (common lower bound) Functor instance.\r\n```haskell\r\nclass (forall a. Contravariant (p a)) => FlippedProfunctor p where\r\n    dimapBiflip :: (a -> c) -> (d -> b) -> p a b -> p c d\r\n\r\nclass (forall a. Functor (p a)) => Bifunctor p where\r\n    bimap :: (a -> c) -> (b -> d) -> p a b -> p c d\r\n\r\nclass (forall a. Functor (p a)) => Profunctor p where\r\n    dimap :: (c -> a) -> (b -> d) -> p a b -> p c d\r\n```\r\nIn this case I don't know how to define a sensible Functor instance for `Flip` that is not defined awkwardly via something like `FlippedFunctor` below. Although arguably `FlippedProfunctor` is already not an established type class.\r\n```haskell\r\n\r\nclass FlippedFunctor p where\r\n    fmapBiflip :: (a -> b) -> p a c -> p b c\r\n\r\ninstance (forall a. Functor (p a)) => FlippedFunctor (Flip p) where\r\n    fmapBiflip f = Flip . fmap f . runFlip\r\n    \r\ninstance FlippedFunctor p => Functor (Flip p a) where\r\n    fmap f = Flip . fmapBiflip f . runFlip\r\n\r\ninstance (Bifunctor p, FlippedProfunctor p) => Profunctor (Flip p) where\r\n    dimap f g = Flip . dimapBiflip g f . runFlip\r\n\r\ninstance Bifunctor p => Bifunctor (Flip p) where\r\n    bimap f g = Flip . bimap g f . runFlip\r\n```"
+  reactions:
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: '+1'
+- issue_index: 93
+  index: 19
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2023-06-20T22:43:01Z'
+  updated: '2023-06-20T22:43:01Z'
+  content: "If you're legitimately trying to use `Flip` as a `Bifunctor`, why are you using `Flip` to begin with?\r\n\r\nI wouldn't even be opposed to the `Monoid` superclass of `Applicative`, frankly. These sorts of structural symmetries can and should be expressed in the type system. Making it harder to do silly things that can end up as footguns seems to be a good direction in which to steer."
+  reactions: []
+- issue_index: 93
+  index: 20
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2023-06-20T23:49:15Z'
+  updated: '2023-06-20T23:49:15Z'
+  content: "> Or more fundamentally why don't we relate Applicative (aka MonoidalFunctor) with Monoid?\r\n\r\nBecause `[]`, `Maybe` and some other structures where `Applicative` structure is not the same as `Monoid` one. \r\n\r\nWe could also want `forall a. Monoid (f a) => Alternative (f a)` \r\n\r\nBut that also fails because `Maybe` and `IO`.\r\n\r\nHowever, every bifunctor is a functor by definition, and Haskell encoding doesn't change that fact, and since GHC-8.6 we have away to say that."
+  reactions:
+  - user_id: 1951567
+    user_name: tomjaguarpaw
+    content: '+1'
+  - user_id: 18196871
+    user_name: mixphix
+    content: eyes
+  - user_id: 12656465
+    user_name: Topsii
+    content: '+1'
+- issue_index: 93
+  index: 21
+  comment_type: comment
+  poster_id: 12656465
+  poster_name: Topsii
+  poster_email: ''
+  created: '2023-06-21T16:30:23Z'
+  updated: '2023-06-21T16:30:23Z'
+  content: "> If you're legitimately trying to use `Flip` as a `Bifunctor`, why are you using `Flip` to begin with?\r\n\r\nI am not sure where you are going with this, but perhaps you want to derive Bifunctor via `Flip`. To make it more concrete this would be a good fit for the [`EitherR`](https://hackage.haskell.org/package/errors-2.3.0/docs/Data-EitherR.html) type from the `errors` package.\r\n```haskell\r\nnewtype EitherR a e = MkEitherR (Either e a)\r\n    deriving Functor via Flip Either a\r\n    deriving Bifunctor via Flip Either\r\n```\r\n\r\n"
+  reactions: []
+- issue_index: 93
+  index: 22
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2023-06-21T17:25:03Z'
+  updated: '2023-06-21T17:25:03Z'
+  content: Ah, I hadn't considered `DerivingVia`. I was suspicious of any use case of `Bifunctor (Flip f)` where `Bifunctor f` would suffice, simply by replacing `first` with `second` and vice versa...
+  reactions: []
+- issue_index: 93
+  index: 23
+  comment_type: comment
+  poster_id: 304657
+  poster_name: ekmett
+  poster_email: ''
+  created: '2023-06-22T12:56:23Z'
+  updated: '2023-06-22T12:56:23Z'
+  content: ">  And if the Functor/Foldable/Traversable instances in bifunctors had been defined with the weaker context intially, would this proposal even exist?!\r\n\r\nThe problem is they _aren't_ weaker contexts.\r\n\r\nThey would be _different_ contexts, requiring us to make even more distinctions between types for purely administrative plumbing reasons. Instead of 2 `Tannen` and `Cayley` constructions, we'd have 3, most other types would have to split as well to provide the user the choice between picking up a spurious `Functor (p a)` constraint that can't be discharged off of `Bifunctor p` or `Profunctor p`.\r\n\r\nThe original point of creating these superclasses was to get to a world where we could collapse more types together and actually make it so `Functor (p a)` is legitimately a weaker constraint than `Bifunctor p`.\r\n\r\nThe mildly imperfect nature of `Flip p`'s context hangs on the lack of a 'functor in the first of two arguments' class, which I used to call `PFunctor p` in some code in the past, a moral superclass of `Bifunctor` that could exist if we wanted to push further in that direction. The only real benefit would be for types like Flip, which seems to be a significantly more marginal improvement.\r\n\r\n-----------\r\n\r\nAs for removing `first` or `second`, it is more like the 'Monad of No Return' proposal or removing `(/=)` from `Eq`. It seems like a plausible and pleasing step from a minimalist perspective, but it does seem prone to break code. There's a non-technical wibble I'd put on it is that it is a rather ugly asymmetry, but it puts the CLC in the position of forcing a style on the community for how instances are written, and for which there isn't a good answer. What do I mean?\r\n\r\nWell, `second = fmap` and `second = bimap id` are both implementations that could be made top level default definitions for `second`, but you'll find the choice of which is used to be roughly equally distributed across actual instances. The former gets to ride the coattails of the free code GHC can derive for you. The latter leans on your possibly large and hand-written Bifunctor instance that you may not want to duplicate code for. If users had been using the latter and had simply defined `fmap = second`, then changing to `second = fmap` would break their existing code introducing non-termination in a GHC release silently. If users had been using the former you just made their code less efficient and possibly changed the asymptotic behavior by building up thunks of the form `(id x)` everywhere on the left hand side of their non-strict structures for each pass. This is the reason `(>>)`'s ghost lingers on inside `Monad`. We can't remove it without risking code introducing silent bottoms in perfectly legal code that would still typecheck. Admittedly, this is why we have warnings for non-canonical implementations, so we could gain the option to make such a cutover in the future, and since Functor is derivable in practice the pain is lessened.\r\n\r\nFinally the removal of `second` prompts similar questions in `Arrow` and `Strong` from `profunctors` where such a removal is technically possible, but more similarly fraught with inefficiency and silently introduced non-termination wibbles. e.g. using Data.Tuple.swap you could define _Arrow_'s\r\n\r\n```\r\nsecond f = arr swap . Control.Arrow.first f . arr swap\r\n```\r\n\r\nand remove it from the class, but you risk the same termination issues in some user code above that had previously defined (***) in terms of `first` and `second`, and would introduce multiple walks through a structure that likely didn't need it before.\r\n\r\nThe case for _Strong_'s `second'` is\r\n \r\n```\r\nsecond' f = dimap swap swap . first'\r\n```\r\n\r\nwhere you'd risk introducing quiet (if not completely silent) non-termination on release in user code that had defined first' in terms of `second'` in similar way by only defining `second'` and using the existing MINIMAL pragma, and forces multiple passes over possibly deep structure.\r\n\r\nSo in all three cases I'd think long and hard and probably be opposed to their removal on possible silent-non-termination-introduction grounds alone."
+  reactions: []
+- issue_index: 93
+  index: 24
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2023-06-22T15:53:07Z'
+  updated: '2023-06-22T15:53:07Z'
+  content: '@ekmett could you comment on the fact that there are instances where `second` and `fmap` have different laziness properties, e.g. tuples.'
+  reactions: []
+- issue_index: 93
+  index: 25
+  comment_type: comment
+  poster_id: 12656465
+  poster_name: Topsii
+  poster_email: ''
+  created: '2023-07-22T21:53:59Z'
+  updated: '2023-07-22T21:53:59Z'
+  content: "> I'd like to request some elaborations in the discussions on the signature. At least some links to the QuantifiedConstraints feature in GHC.\r\n> \r\n> This feature is still quite new in `base`, so it would be nice to help readers to understand, thy this class looks different from others.\r\n\r\nI have added a paragraph in the documentation of Bifunctor, Bifoldable and Bitraversable that gives a simple explanation of the quantified constraint.\r\n\r\n> @ekmett could you comment on the fact that there are instances where `second` and `fmap` have different laziness properties, e.g. tuples.\r\n\r\nRight, this was [discussed](https://gitlab.haskell.org/ghc/ghc/-/issues/22568) previously. It was considered a [separate ](https://github.com/haskell/core-libraries-committee/issues/91#issuecomment-1292771230) issue and for the time being the problem is [pointed out](https://gitlab.haskell.org/ghc/ghc/-/issues/22568#note_467220) in the documentation of the `(,)` Bifunctor instance.\r\n\r\nTrying to add similar documentation for Bifoldable and Bitraversable makes me suspect that this is a lost cause. For example `traverse pure = pure` should hold as well as the proposed new law `bitraverse pure = traverse` and thus by transitivity `bitraverse pure pure = pure`. If I change the examples from the [documentation ](https://hackage.haskell.org/package/base-4.18.0.0/docs/Data-Bifunctor.html#t:Bifunctor) of the `(,)` Bifunctor instance to apply them to Bitraversable/Traversable/Applicative instead of Bifunctor/Functor we can reproduce the Bifunctor/Functor results for Bitraversable/Traversable with the Applicative instance of `Identity`:\r\n```\r\n>>> (bitraverse pure pure undefined :: Identity (Int, Word)) `seq` ()\r\n()\r\n>>> (traverse pure undefined :: Identity (Int, Word)) `seq` ()\r\n*** Exception: Prelude.undefined\r\n>>> (pure undefined :: Identity (Int, Word)) `seq` ()\r\n*** Exception: Prelude.undefined\r\n```\r\nThis suggests that the `(,)` Traversable instance satisfies its laws, but the `(,)` Bitraversable instance does not. To me this is also the explanation why the problem is only mentioned in the documentation of the Bifunctor instance, but not in the documentation of the Functor instance.\r\n\r\nHowever using the Applicative instance for `IO` yields a different result for `pure` contradicting the above:\r\n```\r\n>>> (bitraverse pure pure undefined :: IO (Int, Word)) `seq` ()\r\n()\r\n>>> (traverse pure undefined :: IO (Int, Word)) `seq` ()\r\n*** Exception: Prelude.undefined\r\n>>> (pure undefined :: IO (Int, Word)) `seq` ()\r\n()\r\n```\r\nIn additional tests `Maybe` and `Identity` defined with `data` instead of `newtype` both match the results of `IO`.\r\n\r\nTo summarize I would expect the following laws to hold\r\n```\r\nbimap id id = fmap id = id\r\nbifoldMap (const mempty) (const mempty) = foldMap (const mempty) = const mempty\r\nbitraverse pure pure = traverse pure = pure\r\n```\r\n- ``id undefined `seq` ()`` yields an error suggesting the stricter Functor instance is correct and the lazier Bifunctor instance is incorrect,\r\n- ``const mempty undefined `seq` ()`` yields `()` suggesting the stricter Foldable instance is incorrect and the lazier Bifoldable instance is correct?\r\n- ``pure undefined `seq` ()`` yields an error or `()` depending on the Applicative instance/type making me suspect it is a lost cause\r\n\r\nMake of that what you will. Feel free to add more documentation about this lazyness issue, but I am out of my depth here. \r\n- Adressing the opening post of [GHC Issue 22568](https://gitlab.haskell.org/ghc/ghc/-/issues/22568) I added `second = fmap` as an explicit law to the documentation of Bifunctor.\r\n- I have left the documentation of the `(,)` Bifunctor instance unchanged. To me it still insinuates that only the `(,)` Bifunctor instance has issues and that the `(,)` Functor instance is correct, because `fmap id = id` holds even if lazyness is exploited. By now I am second guessing whether this correctness is just a coincidence.\r\n- I have added documentation with examples to the `(,)` Bifoldable and Bitraversable instances that warns that the Bi- instances are lazier than their non-Bi- counterparts.\r\n\r\nAt this point I just want to stop fixing my merge requests.\r\nUnless the lazyness issue is deemed not a separate issue but a blocker, I would like to trigger the vote.\r\n\r\n\r\n"
+  reactions: []
+- issue_index: 93
+  index: 26
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-07-22T22:08:54Z'
+  updated: '2023-07-22T22:08:54Z'
+  content: "I'm in favor of the proposal:\r\n\r\n1. Utility. \r\n\r\nAs a heavy user of `Bifoldable` / `Bitraversable`, I often end up with stupid signatures like \r\n\r\n```haskell\r\nfoo :: (Bitraversable f, Traversable (f a), Traversable (f b), Traversable (f c)) => ...\r\n```\r\n\r\nbecause `foo` bitraverses `f a t` in the first component to `f b t` and `f c t`, and something else (often outside of my control, as it resides in other libraries) traverses the latter by `t`. Under the proposal I'll be able to write just \r\n\r\n```haskell\r\nfoo :: Bitraversable f => ...\r\n```\r\n\r\nwhich is both more ergonomic and more aestethically pleasing.\r\n\r\n2. Consistency. \r\n\r\nWe already made `forall a. Functor (f a)` a superclass of `Bifunctor f`. It's inconsistent not to do the same for `Bifoldable` and `Bitraversable`.\r\n\r\n3. Evolution.\r\n\r\nStable parts of Haskell ecosystem are slowly, but steadily making good use of quantitfied contraints. The example of `(forall a. Functor (f a)) => Bifunctor f` has been already mentioned, but we also got `(forall m. Monad m => Monad (t m)) => MonadTrans t` in `transformers-0.6` and `(forall a. Eq a => Eq (f a)) => Eq1 f` and others. Moving forward in this direction seems to be a blessed way to evolve Haskell type class hierarchy."
+  reactions: []
+- issue_index: 93
+  index: 27
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2023-07-22T22:16:14Z'
+  updated: '2023-07-22T22:16:14Z'
+  content: "Dear CLC members, let's vote on the proposal to add quantified constraints to `Bifoldable` and `Bitraverable` classes:\r\n```diff\r\n-class Bifoldable p where\r\n+class (forall a. Foldable (p a)) => Bifoldable p where\r\n\r\n-class (Bifunctor t, Bifoldable t) => Bitraversable t where\r\n+class (forall a. Traversable (t a), Bifunctor t, Bifoldable t) => Bitraversable t where\r\n```\r\nThe full set of changes is available for review at https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9489. The impact assessment is concluded by https://github.com/haskell/core-libraries-committee/issues/93#issuecomment-1595300631: all compatibility patches have been successfully merged.\r\n\r\n@tomjaguarpaw @chshersh @mixphix @hasufell @angerman @parsonsmatt \r\n\r\n----\r\n\r\n+1 from me, I'm strongly in favor for the reasons described in https://github.com/haskell/core-libraries-committee/issues/93#issuecomment-1646680736."
+  reactions: []
+- issue_index: 93
+  index: 28
+  comment_type: comment
+  poster_id: 18196871
+  poster_name: mixphix
+  poster_email: ''
+  created: '2023-07-22T23:57:07Z'
+  updated: '2023-07-22T23:57:07Z'
+  content: "+1\r\n\r\n---\r\n\r\nSince laziness is not a property that is captured by Haskell's type system, I think its behaviour ought to be considered an implementation detail in any case, and that we should not feel compelled to establish a complete description in full generality. The simplification to existing type signatures that this change will bring forth is already a drastic improvement to the current situation."
+  reactions: []
+- issue_index: 93
+  index: 29
+  comment_type: comment
+  poster_id: 40449
+  poster_name: angerman
+  poster_email: ''
+  created: '2023-07-23T07:02:23Z'
+  updated: '2023-07-23T07:02:23Z'
+  content: 'Strong -1 for me on this. With https://github.com/haskell-foundation/foundation/pull/572 being in recent memory (and that being one of the _public_ visible issues), I can not see myself supporting this.
+
+
+    This needs a clear deprecation/migration story. Maybe I missed it? This to me appears (so far), that the compiler including this change will simply reject existing code. This must stop. The compiler should *warn* about this change going to happen for _at least_ two versions (ideally with a link to the migration guide).
+
+
+    Irrespective of the content of this proposal, I can not support this due to:
+
+    - abrupt breaking change.
+
+    - no deprecation/change story.'
+  reactions:
+  - user_id: 40449
+    user_name: angerman
+    content: '+1'
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: '+1'
+- issue_index: 93
+  index: 30
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2023-07-23T07:16:58Z'
+  updated: '2023-07-23T07:16:58Z'
+  content: "I can see myself potentially supporting this, but I don't really get the motivation. \n\nTo me, adding superclass constraints is something fairly disruptive. That may still have benefits, but \"my type signature will be shorter\" is not one of those, IMO.\n\nSo I feel I can't really say whether the benefits will outweigh the potential costs, because I find them unclear.\n\n----\n\nHence I abstain. "
+  reactions: []
+- issue_index: 93
+  index: 31
+  comment_type: comment
+  poster_id: 4276606
+  poster_name: chshersh
+  poster_email: ''
+  created: '2023-07-24T13:17:17Z'
+  updated: '2023-07-24T13:17:17Z'
+  content: "+1\r\n\r\n<hr/>\r\n\r\nAlthough, I agree with @angerman's assessment about not having a proper deprecation mechanism for this proposal, I don't think it exists currently in GHC. Moving to QuantifiedConstraints sounds like a direction `base` has already taken, and I feel really weird drawing the line before `Bifoldable` and `Bitraversable`.\r\n\r\nI like the new documentation additions, and the best we can do is to write a good migration guide.\r\n\r\nApart from potential future addition of `Profunctor` to `base` with a possible `QuantifiedConstraint`, I don't see any other changes w.r.t. to QuantifiedConstraints on the horizon. So we might as well just bite the bullet here (and I want to notice that the required impact assessment and patch contribution work has already been done). \r\n\r\nNote, it is a breaking change for some but it could be a desirable breaking change. As @Bodigrim pointed out, specifying `Traversable` constraints is quite awkward.\r\n\r\nI do sympathise with issues similar to `foundation` but I agree that it's impossible to satisfy everyone. Part of the reason why the issue in the `foundation` happened in the first place is that the relationship between `Functor` and `Bifunctor` wasn't enforced by the compiler. Proceeding ahead with this proposal prevents potential points of confusion and misunderstanding how the provided API should be used in the future."
+  reactions: []

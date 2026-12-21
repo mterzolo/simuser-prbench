@@ -1,0 +1,14 @@
+{
+  "participant": "soapy1",
+  "signal": "reaction",
+  "cutoff": "2026-02-06T16:37:20Z",
+  "vote": "abstain",
+  "vote_source": "human",
+  "reasoning": null,
+  "reasoning_url": null,
+  "reactions": [
+    "eyes"
+  ],
+  "action": null,
+  "polarity": "direct"
+}

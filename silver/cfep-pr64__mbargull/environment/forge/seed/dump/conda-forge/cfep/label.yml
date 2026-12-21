@@ -1,0 +1,10 @@
+- name: gitvote
+  color: ededed
+  description: ''
+  exclusive: false
+  archived: false
+- name: gitvote/open
+  color: ededed
+  description: ''
+  exclusive: false
+  archived: false

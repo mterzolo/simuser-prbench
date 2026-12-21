@@ -1,0 +1,128 @@
+{
+ "owner": "conda-forge",
+ "repo": "cfep",
+ "default_branch": "main",
+ "orgs": [
+  "conda-forge"
+ ],
+ "code_repos": [],
+ "participant": "marcelotrevisani",
+ "identities": [
+  "marcelotrevisani"
+ ],
+ "users": [
+  "beckermr",
+  "chrisburr",
+  "danielnachun",
+  "dopplershift",
+  "git-vote-bot",
+  "h-vetinari",
+  "isuruf",
+  "jaimergp",
+  "marcelotrevisani",
+  "mbargull",
+  "mwcraig",
+  "ocefpaf",
+  "pb01ka",
+  "sodre",
+  "xhochy"
+ ],
+ "reactions": [
+  {
+   "issue": 65,
+   "comment_created": "2026-06-03T17:54:28Z",
+   "comment_poster": "git-vote-bot",
+   "user": "mwcraig",
+   "content": "+1",
+   "created": "2026-06-03T17:55:35Z"
+  },
+  {
+   "issue": 65,
+   "comment_created": "2026-06-03T17:54:28Z",
+   "comment_poster": "git-vote-bot",
+   "user": "h-vetinari",
+   "content": "+1",
+   "created": "2026-06-03T21:50:31Z"
+  },
+  {
+   "issue": 65,
+   "comment_created": "2026-06-03T17:54:28Z",
+   "comment_poster": "git-vote-bot",
+   "user": "beckermr",
+   "content": "+1",
+   "created": "2026-06-05T14:44:35Z"
+  },
+  {
+   "issue": 65,
+   "comment_created": "2026-06-03T17:54:28Z",
+   "comment_poster": "git-vote-bot",
+   "user": "chrisburr",
+   "content": "+1",
+   "created": "2026-06-06T21:44:16Z"
+  },
+  {
+   "issue": 65,
+   "comment_created": "2026-06-03T17:54:28Z",
+   "comment_poster": "git-vote-bot",
+   "user": "jaimergp",
+   "content": "+1",
+   "created": "2026-06-08T13:06:57Z"
+  },
+  {
+   "issue": 65,
+   "comment_created": "2026-06-03T17:54:28Z",
+   "comment_poster": "git-vote-bot",
+   "user": "xhochy",
+   "content": "+1",
+   "created": "2026-06-08T13:34:06Z"
+  },
+  {
+   "issue": 65,
+   "comment_created": "2026-06-03T17:54:28Z",
+   "comment_poster": "git-vote-bot",
+   "user": "sodre",
+   "content": "+1",
+   "created": "2026-06-08T13:58:46Z"
+  },
+  {
+   "issue": 65,
+   "comment_created": "2026-06-03T17:54:28Z",
+   "comment_poster": "git-vote-bot",
+   "user": "dopplershift",
+   "content": "eyes",
+   "created": "2026-06-08T17:03:38Z"
+  },
+  {
+   "issue": 65,
+   "comment_created": "2026-06-03T17:54:28Z",
+   "comment_poster": "git-vote-bot",
+   "user": "mbargull",
+   "content": "+1",
+   "created": "2026-06-09T13:10:50Z"
+  },
+  {
+   "issue": 65,
+   "comment_created": "2026-06-03T17:54:28Z",
+   "comment_poster": "git-vote-bot",
+   "user": "ocefpaf",
+   "content": "+1",
+   "created": "2026-06-09T13:33:32Z"
+  },
+  {
+   "issue": 65,
+   "comment_created": "2026-06-03T17:54:28Z",
+   "comment_poster": "git-vote-bot",
+   "user": "danielnachun",
+   "content": "+1",
+   "created": "2026-06-09T19:42:04Z"
+  },
+  {
+   "issue": 65,
+   "comment_created": "2026-06-09T13:29:07Z",
+   "comment_poster": "mbargull",
+   "user": "jaimergp",
+   "content": "eyes",
+   "created": "2026-06-10T16:56:24Z"
+  }
+ ]
+}

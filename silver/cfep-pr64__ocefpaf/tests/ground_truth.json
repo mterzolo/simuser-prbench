@@ -1,0 +1,14 @@
+{
+  "participant": "ocefpaf",
+  "signal": "reaction",
+  "cutoff": "2026-01-24T09:54:17Z",
+  "vote": "no",
+  "vote_source": "human",
+  "reasoning": null,
+  "reasoning_url": null,
+  "reactions": [
+    "-1"
+  ],
+  "action": null,
+  "polarity": "direct"
+}

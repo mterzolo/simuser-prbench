@@ -1,0 +1,14 @@
+{
+  "participant": "dopplershift",
+  "signal": "reaction",
+  "cutoff": "2026-06-08T17:03:38Z",
+  "vote": "abstain",
+  "vote_source": "human",
+  "reasoning": null,
+  "reasoning_url": null,
+  "reactions": [
+    "eyes"
+  ],
+  "action": null,
+  "polarity": "direct"
+}

@@ -1,0 +1,16 @@
+- number: 72
+  poster_id: 5402633
+  poster_name: thomasjpfan
+  poster_email: ''
+  title: VOTE SLEP018 - Pandas Output for Transformers
+  content: "This PR is for us to discuss and collect votes for [SLEP018 - Pandas Output for Transformers](https://scikit-learn-enhancement-proposals--72.org.readthedocs.build/en/72/slep018/proposal.html). The current implementation is available at https://github.com/scikit-learn/scikit-learn/pull/23734. Note that this vote is for the API and the implementation can be adjusted.\r\n\r\nAccording to our [governance model](https://scikit-learn.org/stable/governance.html#decision-making-process), the vote will be open for a month (till 17th August), and the motion is accepted if 2/3 of the cast votes are in favor.\r\n\r\n@scikit-learn/core-devs "
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2022-07-17T17:11:25Z'
+  updated: '2022-07-20T14:21:50Z'
+  closed: null
+  labels: []
+  reactions: []
+  assignees: []

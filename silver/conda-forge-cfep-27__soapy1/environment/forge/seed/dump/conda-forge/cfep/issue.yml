@@ -1,0 +1,25 @@
+- number: 65
+  poster_id: 5234427
+  poster_name: isuruf
+  poster_email: ''
+  title: 'CFEP: Unixy layout for python on windows'
+  content: "<!--\r\nThank you for your pull request.\r\nBelow are a few things we ask you kindly to self-check before getting a review. Remove checks that are not relevant.\r\n-->\r\nChecklist\r\n* [ ] Used a [personal fork of the feedstock to propose changes](https://conda-forge.org/docs/maintainer/updating_pkgs.html#forking-and-pull-requests)\r\n* [ ] Bumped the build number (if the version is unchanged)\r\n* [ ] Reset the build number to `0` (if the version changed)\r\n* [ ] [Re-rendered]( https://conda-forge.org/docs/maintainer/updating_pkgs.html#rerendering-feedstocks ) with the latest `conda-smithy` (Use the phrase <code>@<space/>conda-forge-admin, please rerender</code> in a comment in this PR for automated rerendering)\r\n* [ ] Ensured the license file is being packaged.\r\n\r\n<!--\r\nPlease note any issues this fixes using [closing keywords]( https://help.github.com/articles/closing-issues-using-keywords/ ):\r\n-->\r\n\r\n<!--\r\nPlease add any other relevant info below:\r\n-->\r\n"
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2026-05-14T17:57:50Z'
+  updated: '2026-06-15T15:33:06Z'
+  closed: null
+  labels:
+  - name: gitvote
+    color: ededed
+    description: ''
+  - name: gitvote/open
+    color: ededed
+    description: ''
+  reactions:
+  - user_id: 2397974
+    user_name: SylvainCorlay
+    content: hooray
+  assignees: []

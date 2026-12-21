@@ -1,0 +1,14 @@
+{
+  "participant": "jezdez",
+  "signal": "reaction",
+  "cutoff": "2026-06-17T14:30:20Z",
+  "vote": "yes",
+  "vote_source": "human",
+  "reasoning": null,
+  "reasoning_url": null,
+  "reactions": [
+    "+1"
+  ],
+  "action": null,
+  "polarity": "direct"
+}

@@ -1,0 +1,2632 @@
+- issue_index: 328
+  index: 1
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-04-22T15:56:56Z'
+  updated: '2025-04-22T15:56:56Z'
+  content: '> However, I argue that this is a bug, not a feature. If an implementor wishes to have a "more efficient" mappend operation than (<>), they should have a custom combination operator to do so. In any concrete implementation of Semigroup or Monoid, this sort of behaviour can be implemented directly if wanted.
+
+
+    If you use a custom combination operator, then your polymorphic code can''t benefit from it anymore. I''m not saying that''s a major concern in the ecosystem, but the proposed solution is a bit handwavy.
+
+
+    Haskell is also about discovery. There are new things being discovered every now and then, like [`Selective`](https://hackage.haskell.org/package/selective-0.7.0.1/docs/Control-Selective.html). I don''t think it''s impossible that someone discovers an abstraction where lack of access to an explicitly faster `mappend` or `(>>)` might be a bummer.
+
+
+    Although that''s a bit of a vague argument too, I feel somewhat uneasy about the fact that we''re discovering some of these intricacies just now (after 10 years of the proposal!).
+
+
+    Maybe we''re unknowingly closing a design space forever. But I guess that could be argued about lots of typeclass shidderidatch.'
+  reactions: []
+- issue_index: 328
+  index: 2
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-04-22T16:55:34Z'
+  updated: '2025-04-22T16:55:34Z'
+  content: I feel that halting this proposal on theoretical improvements that could be made or not in future is quite vague and not a concrete enough reason to stop progress here. I'll see if I can beef up that particular argument, but I hope it reads as one argument of many. As usual, thank you for your feedback.
+  reactions: []
+- issue_index: 328
+  index: 3
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-04-22T17:04:05Z'
+  updated: '2025-04-22T17:04:05Z'
+  content: '> I feel that halting this proposal on theoretical improvements that could be made or not in future is quite vague and not a concrete enough reason to stop progress here.
+
+
+    I''m not sure if it''s that vague. Maybe no one has thought of thinking of abusing Monad/Monoid to write faster `mappend`/`(>>)`, because they were simply not aware they could prior to this proposal!
+
+
+    '
+  reactions: []
+- issue_index: 328
+  index: 4
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-04-22T17:18:39Z'
+  updated: '2025-04-22T17:18:39Z'
+  content: 'In my example case another alternative solution is to just write `(<>)` and the `Semigroup` instance with `Monoid` and `Eq` constraints in a similar way to `mappend`.
+
+
+    If we do have a new abstraction, there''s no reason that it can''t have a new typeclass or similar either; in such cases, it would probably be better to have `Semigroup` and `Monoid` be a clean pair of typeclasses, so they don''t have to hack on extra bits.
+
+
+    Regardless, I can''t argue against the concept of potential improvements. If that''s the bar to be passed, then any addition, change, or removal to base, GHC, or any package becomes impossible in case it might block someone from discovering something new - in which case, nothing new could ever be added either.
+
+
+    (side note, I''d like to learn more about the discovery process of `Selective` to see how it may relate more here)'
+  reactions: []
+- issue_index: 328
+  index: 5
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-04-22T17:30:43Z'
+  updated: '2025-04-22T17:30:43Z'
+  content: '> Regardless, I can''t argue against the concept of potential improvements. If that''s the bar to be passed, then any addition, change, or removal to base, GHC, or any package becomes impossible in case it might block someone from discovering something new - in which case, nothing new could ever be added either.
+
+
+    Please don''t let my questions demotivate you. That''s not what I''m trying to say at all.
+
+
+    I''m trying to understand:
+
+
+    - is the fact that we have so few optimized non-canonical Monad/Monoid instances, because there simply aren''t many or because people didn''t know they could do that?
+
+    - if we now remove those superfluous methods, will people complain in 10 years that they have to play tricks with additional typeclasses to restore the missing methods?
+
+
+    At the moment, I don''t know myself what to think, but I find it anything but clear!'
+  reactions: []
+- issue_index: 328
+  index: 6
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-04-22T17:36:48Z'
+  updated: '2025-04-22T17:36:48Z'
+  content: 'My motivation will get this proposal in front of the CLC soon, don''t worry! Enjoying the back and forth.
+
+
+    I''ll have a closer look at the non-canonical method definitions, but the only ones I''ve seen thus far are either identical to `(<>)` (and thus can be removed easily) or use `mappend`, and the `(<>)` implementation is identical except uses (<>)`, and thus can be removed easily also.
+
+
+    In a bit I''ll go to the discourse (EDIT: this post can be found [here](https://discourse.haskell.org/t/monoid-of-no-mappend-call-for-examples/11899/10)) and ask about actual, useful non-canonical methods in the wild. As demonstrated, you can do it, but if people fail to come up with an example from the ~17000 packages on hackage thus far, I don''t think this is something we need to support into the future for now.'
+  reactions:
+  - user_id: 1241845
+    user_name: hasufell
+    content: '+1'
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: '+1'
+- issue_index: 328
+  index: 7
+  comment_type: comment
+  poster_id: 26505570
+  poster_name: Merivuokko
+  poster_email: ''
+  created: '2025-04-28T09:07:32Z'
+  updated: '2025-04-28T09:07:32Z'
+  content: 'I support this proposal.
+
+    I would also suggest adding phase 4, where a deprecation warning is added to `return` and `mappend`.
+
+
+    I understand this suggestion raises a storm of resistance, and there may well be many good arguments against this that I have not considered.
+
+
+    One argument that certainly will arise is that all good old Haskell tutorials will become even more outdated and confusing to newcomers if `return` produces a warning.
+
+    But honestly I think that those tutorials are already outdated and should be updated or marked as obsolete.
+
+    Also fixing the problem will be very easy (`s/\breturn\b/pure/g`) and the deprecation warning would be a good signal to the newcomer that they are following an outdated tutorial.
+
+    Just few pages later the tutorial might show how to write a Monad instance for a new type and that information is already out of date today.
+
+
+    I believe that if people stop using `return` and `mappend` altogether it will unify the ecosystem in a good way.
+
+    '
+  reactions: []
+- issue_index: 328
+  index: 8
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-04-28T09:54:41Z'
+  updated: '2025-04-28T09:54:41Z'
+  content: '
+
+    > I would also suggest adding phase 4, where a deprecation warning is added to `return` and `mappend`.
+
+
+    The breakage that an eventually deprecation of return would result in is nigh unimaginable. I won''t be adding that to this proposal, but if and when this proposal is ready and the CLC approves of it, you can champion that further change.'
+  reactions:
+  - user_id: 1241845
+    user_name: hasufell
+    content: '+1'
+- issue_index: 328
+  index: 9
+  comment_type: comment
+  poster_id: 3874017
+  poster_name: jappeace
+  poster_email: ''
+  created: '2025-04-28T15:50:35Z'
+  updated: '2025-04-28T15:50:35Z'
+  content: "Hi, couple of suggestions:\n\n+ Split out the mappend/return as separate proposals to make the breakage easier to digest.\n+ Rather than removing these methods from their typeclasses immediately, make the warnings into -Werror enabled warnings first.\n   + This forces maintainers to read the warnings (many ignore them), but still allows them to easily disable them \n   + also allows downstream commercial projects to easily override the warning\n\nOverall this is a good idea to complete \U0001F4AA\U0001F3FD "
+  reactions: []
+- issue_index: 328
+  index: 10
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-04-28T15:55:46Z'
+  updated: '2025-04-28T15:55:46Z'
+  content: 'Removing these methods from their classes is due to take place a number of years after the proposal is accepted/the warning for canonical methods is added, so thankfully we are in agreement there.
+
+
+    I''ll split out the proposals if we think that useful in time.'
+  reactions: []
+- issue_index: 328
+  index: 11
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-04-28T16:59:20Z'
+  updated: '2025-04-28T16:59:20Z'
+  content: 'closing this issue in favour of #330 and #331.'
+  reactions: []
+- issue_index: 328
+  index: 12
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-04-28T17:00:50Z'
+  updated: '2025-04-28T17:00:50Z'
+  content: '@L0neGamer are you sure that you want two separate votes?'
+  reactions: []
+- issue_index: 328
+  index: 13
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-04-28T17:02:38Z'
+  updated: '2025-04-28T17:02:38Z'
+  content: I was following @jappeace's recommendation. If his recommendation is ill-placed, then I'll undo this split out. I can't reopen but I'm assuming you can.
+  reactions: []
+- issue_index: 328
+  index: 14
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-04-28T17:10:55Z'
+  updated: '2025-04-28T17:10:55Z'
+  content: '@L0neGamer so far no CLC member has expressed their opinions regarding this matter.
+
+
+    It''s already hard to keep track of all the discussions. ghc-proposals, discourse and here.
+
+
+    Let''s keep everything in this thread. We can still decide ad-hoc whether we prefer to split, only vote on one propoal or both. But we can do that in this thread.
+
+
+    I assume you''re signalling that you are fine with a potential proposal split in case CLC members express that desire.
+
+
+    I''ll send a reminder with a topic summary in a couple of days to draw in more opinions from CLC.'
+  reactions:
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: '+1'
+- issue_index: 328
+  index: 15
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-04-28T17:14:30Z'
+  updated: '2025-04-28T17:14:30Z'
+  content: I am fine with a potential split. I'll draftify the other two issues and reopen this one, and unmark it as draft. @rhendric has said that he'll get to doing the GHC fork impact assessment when he's done chasing up a GHC bug, but until that is ready I think that this won't undergo further changes without outside comment.
+  reactions: []
+- issue_index: 328
+  index: 16
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2025-04-28T17:26:38Z'
+  updated: '2025-04-28T17:26:38Z'
+  content: '> Make non-canonical method definitions errors, and canonical method definitions warnings. Additionally, remove derived implementations of these methods. When: ASAP
+
+
+    Would it be possible to suppress the error?
+
+
+    I know that 10 years with a warning is a long time, but I think many maintainers won''t be aware of this change despite this (eg, because they don''t look at build logs). If we reach a point that there are a very small amount of packages that have non-canonical instances then this is less of a worry.'
+  reactions: []
+- issue_index: 328
+  index: 17
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-04-28T17:32:16Z'
+  updated: '2025-04-28T17:32:16Z'
+  content: I'll add that it shouldn't be possible to suppress the error, as we've discussed elsewhere. I'll add that discussion in now.
+  reactions: []
+- issue_index: 328
+  index: 18
+  comment_type: comment
+  poster_id: 2665074
+  poster_name: noughtmare
+  poster_email: ''
+  created: '2025-04-28T20:27:49Z'
+  updated: '2025-04-28T20:27:49Z'
+  content: "What is the purpose of having an error and not just making the change directly? \n\nIs it just to provide migration information (instead of just saying that e.g. \"mappend\" is not a method of class Monoid)? In that case, I think it would be nice if instead we could have an annotation like `{-# REMOVED mappend \"define <> on Semigroup instead\" #-}` which could give us the best of both worlds.\n\nOr is there another reason I have missed?"
+  reactions:
+  - user_id: 7284712
+    user_name: doyougnu
+    content: '+1'
+- issue_index: 328
+  index: 19
+  comment_type: comment
+  poster_id: 1570964
+  poster_name: rhendric
+  poster_email: ''
+  created: '2025-04-28T20:38:29Z'
+  updated: '2025-04-28T20:38:29Z'
+  content: 'The error to be introduced in phase 2 is for *non-canonical* implementations of `return`/`mappend`, not *all* implementations. Removing the methods, as in phase 3, will make all implementations errors.
+
+
+    (I say ‘introduced’, but really this is the promotion of an existing warning—currently enabled by default—to an error. People compiling with `-Werror` and without `-Wno-noncanonical-*-instances` already have this.)'
+  reactions:
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: '+1'
+  - user_id: 7284712
+    user_name: doyougnu
+    content: '+1'
+- issue_index: 328
+  index: 20
+  comment_type: comment
+  poster_id: 2665074
+  poster_name: noughtmare
+  poster_email: ''
+  created: '2025-04-28T21:03:13Z'
+  updated: '2025-04-28T21:03:13Z'
+  content: Ah, I see, but what is the purpose of that? Does it make it easier to be backward compatible during the transition period? I can't reason through all the consequences in my head.
+  reactions: []
+- issue_index: 328
+  index: 21
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-04-28T21:12:24Z'
+  updated: '2025-04-28T21:12:24Z'
+  content: 'We want to turn the existing warnings into errors so that maintainers can migrate definitions such as `mappend (Foo x) (Foo y) = Foo $ mappend x y` without having to worry about non-canonical definitions.
+
+    We want to enable new warnings for canonical definitions so that we can eventually remove them - simply removing them now does not give enough time to maintainers to react to such a change.'
+  reactions:
+  - user_id: 1570964
+    user_name: rhendric
+    content: '+1'
+  - user_id: 2665074
+    user_name: noughtmare
+    content: '+1'
+- issue_index: 328
+  index: 22
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2025-04-28T23:31:53Z'
+  updated: '2025-04-28T23:31:53Z'
+  content: "> ### More powerful `mappend` [#](#more-powerful-mappend)\n> \n> There are very limited cases where one could make a `mappend` that is more efficient than its corresponding `(<>)`. One such (contrived) example is below.\n> \n> ```haskell\n> data X a = S a | V [a]\n>  deriving Eq\n> \n> instance Semigroup a => Semigroup (X a) where\n>   S a  <> S b  = S $ a <> b\n>   S a  <> V bs = V $ fmap (a <>) bs\n>   V as <> S b  = V $ fmap (<> b) as\n>   V as <> V bs = V $ zipWith (<>) as bs\n> \n> instance (Monoid a, Eq a) => Monoid (X a) where\n>   mempty = S mempty\n>   mappend a b\n>     | a == mempty = b\n>     | b == mempty = b\n>     | otherwise   = a <> b\n> ```\n\nOne cannot claim that `mappend` as defined is more efficient than `(<>)`; in fact it's most likely vice versa. Yes, in an asymptotically rare case you can short circuit, but on average you end up evaluating `== mempty` twice without any gain. \n\nSecondly, this has nothing to do with `Monoid` somehow being more powerful than `Semigroup` (which is untrue). As noted at https://discourse.haskell.org/t/monoid-of-no-mappend-call-for-examples/11899/8, this purely has to deal with the fact that there is more than one way to write `instance Semigroup (X a)`:\n\n```haskell\ninstance Semigroup a => Semigroup (X a) where\n  S a  <> S b  = S $ a <> b\n  S a  <> V bs = V $ fmap (a <>) bs\n  V as <> S b  = V $ fmap (<> b) as\n  V as <> V bs = V $ zipWith (<>) as bs\n\ninstance (Monoid a, Eq a) => Semigroup (X a) where\n   a <> b = \n      | a == S mempty = a\n      | b == S mempty = b\n      | S a  <> S b  = S $ a <> b\n      | S a  <> V bs = V $ fmap (a <>) bs\n      | V as <> S b  = V $ fmap (<> b) as\n      | V as <> V bs = V $ zipWith (<>) as bs\n```\n\nWell, yes?.. Indeed the more restrictions on `a` you put, the more possibilities to write an instance arise. This is not different from, say, \n\n```haskell\ninstance Ord (X a) where \n  compare (S a) (S b) = compare a b \n  compare (V as) (V bs) = fold $ zipWith compare as bs \n  compare (S a) (V bs) = fold $ map (compare a) bs \n  compare (V as) (S b) = fold $ map (`compare` b) as \n\ninstance (Bounded a, Eq a) => Ord (X a) where \n  compare x y \n    | x == S maxBound = GT \n    | x == S minBound = LT \n    | y == S maxBound = LT \n    | y == S minBound = GT \n    | otherwise = ..."
+  reactions:
+  - user_id: 2856188
+    user_name: tbidne
+    content: heart
+- issue_index: 328
+  index: 23
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-04-29T07:16:30Z'
+  updated: '2025-04-29T07:16:30Z'
+  content: "Thanks for the comment. I'm having a hard time parsing your thesis though. Are you critiquing my use of \"powerful\"? In which case I'd appreciate an alternative adjective. \n\nI don't genuinely think that that example is a good example of an operationally different `mappend`; it's intended as a small example. The entire point of the discourse post was to try and find less contrived examples, which we've so far failed to do.\n\nI'm not arguing that this is good behaviour to have - that's why I bring it up - being able to have these two definitions is a wart imo."
+  reactions: []
+- issue_index: 328
+  index: 24
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2025-04-29T08:33:09Z'
+  updated: '2025-04-29T08:33:09Z'
+  content: Is there any case where the difference in the operational behaviour of the methods, one using a `Semigroup` constraint and one a `Monoid` constraint, or analogously, one using an `Applicative` constraint and one a `Monad` constraint, can't be handled by a `newtype`?
+  reactions: []
+- issue_index: 328
+  index: 25
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-04-29T08:58:30Z'
+  updated: '2025-04-29T08:58:30Z'
+  content: 'If I''m understanding you, I don''t think there''s any such case.
+
+
+    The only example I can think is when the implementor wants to have a different implementation of `mappend` than `(<>)` for the same type, but this seems like a poor reason to have a duplicate method.
+
+
+    If we were to implement these classes from scratch, there is no way that `mappend` would''ve been added.'
+  reactions: []
+- issue_index: 328
+  index: 26
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-04-29T09:00:38Z'
+  updated: '2025-04-29T09:00:38Z'
+  content: "> Is there any case where the difference in the operational behaviour of the methods, one using a `Semigroup` constraint and one a `Monoid` constraint, or analogously, one using an `Applicative` constraint and one a `Monad` constraint, can't be handled by a `newtype`?\n\nJust to be clear, you are talking about the case where we can have either\n\n```hs\ninstance Semigroup a => Semigroup (X a) where\n  ...\n\n-- or\ninstance (Monoid a, Eq a) => Semigroup (X a) where\n  ...\n```\n\nAnd you may want a way to pick either instance. If that's not possible via a newtype, then the only way to have access to both instances is by having the alternative implementation in `mappend`?"
+  reactions: []
+- issue_index: 328
+  index: 27
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2025-04-29T10:00:07Z'
+  updated: '2025-04-29T10:00:07Z'
+  content: Yeah, I'm talking about cases like that. As far as I understand it, cases like that are the only reason that's been proposed why we might *need* `mappend` and `(>>)` to be different from `(<>)` and `(*>)`. I'm trying to check whether `newtype`s resolve that problem.
+  reactions: []
+- issue_index: 328
+  index: 28
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-04-29T10:13:16Z'
+  updated: '2025-04-29T10:13:16Z'
+  content: '@tomjaguarpaw the original objection was more general from [here](https://github.com/ghc-proposals/ghc-proposals/pull/687#issuecomment-2796177777). But we have not been able to find a concrete case.'
+  reactions: []
+- issue_index: 328
+  index: 29
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2025-04-29T12:01:48Z'
+  updated: '2025-04-29T12:01:48Z'
+  content: "But I think even that case is resolvable by a `newtype` isn't it? For example, we could have `MyTransformerT` and `MyTransformerFromMonadT`\n\n```.hs\ninstance Applicative m => Applicative (MyTransformerT m) where\n  pure = ...\n  (<*>) = ...\n  -- *> is implemented as default\n\ninstance Monad m => Monad (MyTransformerT m) where\n  (>>=) = ... -- It's generally accepted that Monad m can be a sensible constraint in this situation\n  (>>) = (*>)\n\nnewtype MyTransformerFromMonadT m a =\n  MkMyTransformerFromMonadT (MyTransformerT m a)\n\ninstance Monad m => Applicative (MyTransformerFromMonadT m) where\n  pure = ...\n  (<*>) = ...\n  (*>) = ... -- Imagine we're using Monad m here in a clever way to achieve a more performant implementation!\n\ninstance Monad m => Monad (MyTransformerFromMonadT m) where\n  (>>=) = ... \n  (>>) = (*>)\n```\n\nhttps://github.com/ghc-proposals/ghc-proposals/pull/687#issuecomment-2796256671"
+  reactions:
+  - user_id: 7284712
+    user_name: doyougnu
+    content: '+1'
+- issue_index: 328
+  index: 30
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-04-29T12:07:10Z'
+  updated: '2025-04-29T12:07:10Z'
+  content: 'Theoretically it can be, but I''m not intending `(>>)` to be discussed here for these sorts of reasons. The real flaw with changing `(>>)` to `(*>)` is that the default implementation will be problematic.
+
+
+    Again, such discussion merely muddies the waters. The facts are that there is no definition of `mappend` we''ve seen that cannot reasonably be implemented directly in the type''s `(<>)` implemenation, or in a newtype around that type''s `Semigroup`.
+
+
+    EDIT: at risk of continuing to discuss `(>>)`... I think the divergence in problem here comes down to two differences in culture surrounding `Monad` and `Monoid`: developers are far more likely to have and accept different constraints on `Monad` instances vs their `Applicative` instances, as opposed to `Monoid` vs `Semigroup`; developers are far more likely to accept using a newtype wrapper around a `Monoid`/`Semigroup`-able value to get different behaviour than around `Monad`/`Applicative` actions. The former is likely due to the fact that `Monad` instances often _need_ the extra power a `Monad` constraint can give, and we give as little power as we can to the `Applicative` instance. The latter is likely due to the fact that it''s much easier to, say, turn every item in a list into a newtype''d value and then `fold` over it than to promote every action in a `do` block .'
+  reactions: []
+- issue_index: 328
+  index: 31
+  comment_type: comment
+  poster_id: 1951567
+  poster_name: tomjaguarpaw
+  poster_email: ''
+  created: '2025-04-29T13:22:01Z'
+  updated: '2025-04-29T13:22:01Z'
+  content: 'Sure, my original comment was primarily about `Semigroup` and `Monoid`: https://github.com/haskell/core-libraries-committee/issues/328#issuecomment-2837940281. Let''s stick to those if you prefer.
+
+
+    I''m certainly not trying to muddy the waters. I''m trying to clarify the situation, further investigated by Bodigrim, by suggesting that the difference in behaviour between different implementations of `(<>)` (one using a `Semigroup` constraint and one a `Monoid` constraint)   is in fact a mirage, since it can be accounted for by using `newtype`s, in a familiar way. So there''s no need to object to your proposal on that basis.'
+  reactions:
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: '+1'
+- issue_index: 328
+  index: 32
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-04-29T13:25:20Z'
+  updated: '2025-04-29T13:25:20Z'
+  content: "Yes, at this point I think we've done enough investigating hypothetical implementations.\n\nIn that light, I think the only thing left is weighing the potential breakage against the cleaner interface. I think it's hard to find any other argument against this proposal (well... and Haskell report adherence). So I'm mildly in favor.\n\n----\n\nBut anyway... right now I'd like us to figure out **if people are comfortable about the proposal as a whole or would prefer to vote separately on its parts**.\n\nAny non-binding opinions @angerman @parsonsmatt @velveteer @TeofilC @Daniel-Diaz @ChickenProp @noughtmare @mpscholten @doyougnu \n\nI think I'd prefer this to be one proposal and the deprecation phases be carried out in tandem.\n\n"
+  reactions:
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: heart
+- issue_index: 328
+  index: 33
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2025-04-29T13:29:22Z'
+  updated: '2025-04-29T13:29:22Z'
+  content: "My view, which I also mentioned on the GHC proposal, is that it would be good to make this error suppressible for at least 1 release. \nI understand that the warning has been in GHC for 10 years, but clearly many maintainers are still not aware of it, since not all usages have been patched. Many maintainers just don't read through the warnings.\n\nIn general, I'm in favour of the change, and the more we can minimize the fallout from the change the better (even if it takes more time).\n\nOne proposal sounds fine to me."
+  reactions: []
+- issue_index: 328
+  index: 34
+  comment_type: comment
+  poster_id: 51087
+  poster_name: phadej
+  poster_email: ''
+  created: '2025-04-29T16:35:58Z'
+  updated: '2025-04-29T16:35:58Z'
+  content: '> It clearly many maintainers are still not aware of it, since not all usages have been patched
+
+
+    I simply ignore warnings. It''s not "you are doing something weird here" kind of warning (like unused or shadowed variable).
+
+
+    IIRC that''s how facebook (as told by Simon Marlow) deals with warnings (ignore until they are a real issue).
+
+
+    And many maintainers simply add new GHC release to CI and if the run passes, then they carry on. I don''t think anyone bothers looking at warnings in CI logs.
+
+
+    So TL;DR warnings are quite bad at making people do something proactively.
+
+
+    IMO "warning steps" mostly elongate the process of introducing breaking change, increasing a risk that the work will be abandoned. Irony is not intended.'
+  reactions:
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+  - user_id: 3134804
+    user_name: velveteer
+    content: '+1'
+- issue_index: 328
+  index: 35
+  comment_type: comment
+  poster_id: 1570964
+  poster_name: rhendric
+  poster_email: ''
+  created: '2025-04-29T17:31:50Z'
+  updated: '2025-04-29T17:31:50Z'
+  content: '> EDIT: at risk of continuing to discuss `(>>)`
+
+
+    (Well... it''s going to come time to discuss `(>>)` sooner or later. I would not want to do a non-draft implementation of this proposal without concurrently implementing whatever we want to do about `(>>)`. And when it comes time to discuss `(>>)`, I have every intention of scrounging up every argument used to condemn `mappend` and quoting them when condemning `(>>)`. If that would cause anyone to belatedly change their mind about `mappend`, better to find out now.)'
+  reactions: []
+- issue_index: 328
+  index: 36
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-04-29T17:42:23Z'
+  updated: '2025-04-29T17:42:23Z'
+  content: (I'll make a separate proposal for `(>>)` then. as a result, we'll be able to implement this (as it's more likely to get approval) and also get either the go ahead for `(>>)` or for removing the warnings)
+  reactions: []
+- issue_index: 328
+  index: 37
+  comment_type: comment
+  poster_id: 2665074
+  poster_name: noughtmare
+  poster_email: ''
+  created: '2025-04-29T19:42:56Z'
+  updated: '2025-04-29T19:42:56Z'
+  content: I'm generally in favor of this change. Though, I too would prefer the `(>>)` change to happen in the same GHC release because I think that will be easier for maintainers to manage. Having one release in which two related things change is easier to deal with than having two related things change in two different releases.
+  reactions: []
+- issue_index: 328
+  index: 38
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2025-04-29T23:19:00Z'
+  updated: '2025-04-29T23:19:00Z'
+  content: "> Thanks for the comment. I'm having a hard time parsing your thesis though. Are you critiquing my use of \"powerful\"? In which case I'd appreciate an alternative adjective.\n\nMy thesis is that even the contrived example of `data X a` fails to demonstrate a superior `instance Monoid`. \n\nFirstly, because the suggested definition of `mappend` is not universally more efficient than `(<>)`. Imagine `a ~ Sum Double`: if inputs are uniformly distributed then the probability of `S a == mempty` is zero, so on average you just got more branches and comparisons without any gain. \n\nSecondly, the situation for `(<>)` vs `mappend` is different from `(>>)` whose definition could use `Monad` powers: in every case you can define `(<>)` equivalently. So the question is just a choice between two possible `instance Semigroup`. Indeed, if your data type or your use case is such that `S mempty` happens often enough to pay for additional branches and comparisons, you can define a `newtype` wrapper with alternative `instance Semigroup`."
+  reactions: []
+- issue_index: 328
+  index: 39
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-04-30T04:54:16Z'
+  updated: '2025-04-30T04:54:16Z'
+  content: '> I''m generally in favor of this change. Though, I too would prefer the `(>>)` change to happen in the same GHC release because I think that will be easier for maintainers to manage. Having one release in which two related things change is easier to deal with than having two related things change in two different releases.
+
+
+    `(>>)` has been deemed more controversial and delicate regarding deprecation.
+
+
+    My understanding is that the proposer is trying to group the least controversial changes first and limit the scope of the discussion so that we get _something_ done.
+
+
+    I''m personally not sure if I''d be in favor of `(>>)` as of now, but return and mappend are hard to reject.'
+  reactions:
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: '+1'
+- issue_index: 328
+  index: 40
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2025-04-30T22:31:37Z'
+  updated: '2025-04-30T22:31:37Z'
+  content: I'm in favor of removing `return` and `mappend`, and slightly prefer it as one proposal. On the fence about `(>>)`. (Like the others, I don't think we'd have added it if not for historical warts. But I think removing it will be more awkward.)
+  reactions: []
+- issue_index: 328
+  index: 41
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-05-01T09:06:58Z'
+  updated: '2025-05-01T09:06:58Z'
+  content: 'I have created a draft proposal for `(>>)`, #333. I ask that approval of #328 (this proposal) is not contigent on that proposal, but I do request feedback so that I can refine #333 and make it ready for the CLC.'
+  reactions: []
+- issue_index: 328
+  index: 42
+  comment_type: comment
+  poster_id: 7284712
+  poster_name: doyougnu
+  poster_email: ''
+  created: '2025-05-01T13:21:42Z'
+  updated: '2025-05-01T13:21:42Z'
+  content: "First of all @L0neGamer thank you for your proposals, ideas, and patience as we debate.\n\nI want to take some time to summarize the big picture. \n\nAs I see it, there are three points that we have been debating:\n\n### (1) Library Design: What should the design be of the canonical methods of the base type classes?\n\nThe proposals position is that the design should be **The canonical methods should be internally consistent and \"do the obvious thing\"**. That is why defining a `mappend` that acts differently (operationally or denotationally) than `(<>)` _for the same type_ is problematic. Thus the proposal suggests increasing the friction one must bear to create a `mappend` that does not comport with a `(<>)` _for the same type_; and similarly so for `return` and `pure`. Or to put it more concretely **If you want to define a non-canonical instance, you should newtype or create your own typeclass**. The typeclasses in `base` are for canonical instances as a design choice. Please correct me if I wrong @L0neGamer \n\n### (2) Implementation Plan\n\nThe next discussion is about how best to roll out this proposed change; we have the original plan (reposted from above):\n\n> (1)  Warn about non-canonical methods Completed by predecessor proposals\n> (2) Make non-canonical method definitions errors (promoting the existing warnings), and canonical method definitions warnings.  Additionally, remove derived implementations of these methods. When: ASAP\n> (3) Move the methods to the top level using their canonical definitions, and let GHC handle developers defining methods which  don't exist When: 3 years after Phase 2 implementation\n\nAnd these suggestions\n (a) Add a stage 4 with a deprecation warning\n (b) add an error but make it suppressible for at least 1 release\n (c) Don't do a warning, no one looks at these anyway.\n\nAs far as I can tell, (a) is rejected as won't do and too much breakage (I agree), (b) addresses (c)'s critique and (c) is a larger discussion in its own right, which perhaps we should have as a committee just as we have for issues like #320 . For me, (c) agrees with my experience, but I view warnings as more of a \"we told you and you didn't do it, so now you cannot/should not complain\", which is orthogonal to their stated purpose of \"accelerating adoption of a given change\". In any case, I'm +1 for (b) warnings or not. \n\n### (3) Applying the same ideas to (>>)\n\nI think this is clearly large enough to be deemed \"important, but not relevant\" to this proposal and we should tackle this one in another proposal. \n\nIf my understanding is correct, I'm +1 for this change."
+  reactions: []
+- issue_index: 328
+  index: 43
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-05-01T13:44:08Z'
+  updated: '2025-05-01T13:44:08Z'
+  content: 'I think your point 1 is accurate to my understanding.
+
+    _Previously I wrote more here, but I think it not relevant to continuing discussion; I have no further comments on @ doyougnu''s post_'
+  reactions: []
+- issue_index: 328
+  index: 44
+  comment_type: comment
+  poster_id: 1570964
+  poster_name: rhendric
+  poster_email: ''
+  created: '2025-05-01T20:56:01Z'
+  updated: '2025-05-01T20:56:01Z'
+  content: "> (b) add an error but make it suppressible for at least 1 release\n\nI would just like to restate that this suggestion is not without cost. There are libraries in the wild that are currently implementing this:\n\n```hs\ninstance Semigroup (T a) where\n  (<>) = someImpl (<>) -- where the inner (<>) comes from `Semigroup a`\ninstance Monoid (T a) where\n  mappend = someImpl mappend -- ditto\n```\n\nThey are logically unable to remove their `mappend` implementation without risk of impacting their clients until they can know with certainty that no other type in use has a `mappend` distinct from `(<>)`. This makes the error suppression viral; this library might not have used it otherwise, but they have to use it because some other library might be using it.\n\nIn summary, making the error suppressible delays the final ecosystem-wide push to migrate off of these methods for as long as it remains suppressible. It's not just a ‘libraries can move at their own pace’ thing; it's a ‘(some) libraries have to move at the pace of the slowest library’ thing. This warning has existed for a decade and been enabled by default for half that. I don't think we should enable the maintainers who choose not to look at warnings to externalize the cost of that choice to the rest of the ecosystem by delaying this process further on their behalf."
+  reactions:
+  - user_id: 7284712
+    user_name: doyougnu
+    content: '+1'
+  - user_id: 5009522
+    user_name: mmhat
+    content: '+1'
+- issue_index: 328
+  index: 45
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-05-02T04:58:53Z'
+  updated: '2025-05-02T04:58:53Z'
+  content: '> As far as I can tell, (a) is rejected as won''t do and too much breakage (I agree), (b) addresses (c)''s critique and (c) is a larger discussion in its own right, which perhaps we should have as a committee just as we have for issues like https://github.com/haskell/core-libraries-committee/issues/320 . For me, (c) agrees with my experience, but I view warnings as more of a "we told you and you didn''t do it, so now you cannot/should not complain", which is orthogonal to their stated purpose of "accelerating adoption of a given change". In any case, I''m +1 for (b) warnings or not.
+
+
+    I think we generally want a deprecation period with warnings. I don''t really care about facebook''s practices much.
+
+
+    However, I also don''t have a strong opinion on whether to extend the existing deprecation period or not. Although I prefer that a deprecation notice gives an **exact timeline or release** at which it will be turned into an error. The current one reads
+
+
+    > ‘mappend’ will eventually be removed in favour of ‘(<>)’
+
+
+    Which is a bit vague. I can''t guard with CPP (although unnecessary in this case) or raise a ticket "if we update to base-x.xx we need to migrate mappend". But the warning has lingered for so long that it''s probably not taken at face value anymore.
+
+
+    So I''m ok with hard removal in this case.'
+  reactions: []
+- issue_index: 328
+  index: 46
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2025-05-02T08:27:29Z'
+  updated: '2025-05-02T08:27:29Z'
+  content: '
+
+    > In summary, making the error suppressible delays the final ecosystem-wide push to migrate off of these methods for as long as it remains suppressible. It''s not just a ‘libraries can move at their own pace’ thing; it''s a ‘(some) libraries have to move at the pace of the slowest library’ thing. This warning has existed for a decade and been enabled by default for half that. I don''t think we should enable the maintainers who choose not to look at warnings to externalize the cost of that choice to the rest of the ecosystem by delaying this process further on their behalf.
+
+
+    Indeed there is a trade-off here. My assumption is that the amount of packages that would need to suppress the error is low, while the amount of maintainers that would benefit from the heads up is higher (and that includes private packages that we cannot submit patches to).
+
+
+    Though if we can reduce the amount of packages that still need to be patched to a low enough level then I can see this trade-off not being worth it anymore.
+
+
+    Perhaps maintainers should resolve compatibility warnings in a timely manner, but that''s not for us to enforce nor can we. All we can do is try to implement changes in a way as to minimise the ecosystem breakage.'
+  reactions: []
+- issue_index: 328
+  index: 47
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-05-02T08:34:33Z'
+  updated: '2025-05-02T08:34:33Z'
+  content: '> Perhaps maintainers should resolve compatibility warnings in a timely manner, but that''s not for us to enforce nor can we. All we can do is try to implement changes in a way as to minimise the ecosystem breakage.
+
+
+    To be clear... I don''t think it''s our responsibility to worry about ecosystem breakage if we have long enough deprecation periods. Even if none of the ecosystem had migrated, that would still be no reason to not execute a deprecation as planned.'
+  reactions:
+  - user_id: 1570964
+    user_name: rhendric
+    content: '+1'
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: '+1'
+  - user_id: 1951567
+    user_name: tomjaguarpaw
+    content: '+1'
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+  - user_id: 7284712
+    user_name: doyougnu
+    content: '+1'
+  - user_id: 2856188
+    user_name: tbidne
+    content: '+1'
+- issue_index: 328
+  index: 48
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2025-05-02T09:17:18Z'
+  updated: '2025-05-02T09:17:18Z'
+  content: '> To be clear... I don''t think it''s our responsibility to worry about ecosystem breakage if we have long enough deprecation periods. Even if none of the ecosystem had migrated, that would still be no reason to not execute a deprecation as planned
+
+
+    I think it should concern us if long deprecation periods are ineffective at stopping *widespread* ecosystem breakage (a few stragglers are unavoidable). It means our processes aren''t working, and maybe we should adjust them.
+
+
+    I agree that plans should be executed once agreed to though.
+
+
+    In any case I think we should focus on the trade-offs of the specific suggestion to have a suppressible error rather than whether maintainers should have already migrated. '
+  reactions: []
+- issue_index: 328
+  index: 49
+  comment_type: comment
+  poster_id: 2293557
+  poster_name: Bodigrim
+  poster_email: ''
+  created: '2025-05-02T21:38:09Z'
+  updated: '2025-05-02T21:38:09Z'
+  content: 'I think a suppressible error is more hassle than needed. If people never acted on a warning for like 10 years, I don''t see how kicking the can down the road for another release makes a meaningful difference.
+
+
+    There is already a simple and future-proof way to deal with the error about non-canonicity: remove your definition of `mappend` or swap it with `(<>)`. This is **simpler** than tweaking obscure GHC warning flags, increasing technical debt just to prolong the pain for another release. We should not incentivize the latter behaviour. '
+  reactions:
+  - user_id: 44230978
+    user_name: konsumlamm
+    content: '+1'
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+  - user_id: 7284712
+    user_name: doyougnu
+    content: '+1'
+- issue_index: 328
+  index: 50
+  comment_type: comment
+  poster_id: 1570964
+  poster_name: rhendric
+  poster_email: ''
+  created: '2025-05-05T09:12:58Z'
+  updated: '2025-05-05T09:12:58Z'
+  content: '> [@rhendric](https://github.com/rhendric) has said that he''ll get to doing the GHC fork impact assessment
+
+
+    I have now gotten to it.
+
+
+    I was able to build 2921 packages from https://www.stackage.org/nightly-2025-05-04 (leaving 309 that for some reason didn''t work for me with the `clc-stackage` framework). I used a patched GHC 9.10.1 that logged but did not raise the errors under discussion in this proposal. Of the 2921 packages that built, 166 packages use a non-canonical definition of `pure`, `return`, `(<>)`, or `mappend`; these packages would need to be patched before building with a phase 2 GHC. (They might of course already be patched in a later version than that used for the nightly snapshot.) 355 packages use a canonical definition of `return` or `mappend`, and these packages would need to be patched before building against a phase 3 `base`. The union of both sets is 485 packages. More details available on request.'
+  reactions:
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: rocket
+  - user_id: 635786
+    user_name: TeofilC
+    content: rocket
+- issue_index: 328
+  index: 51
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-05-06T09:10:04Z'
+  updated: '2025-05-06T09:10:04Z'
+  content: "Additional thought I'll make a separate proposal for if this one succeeds: we could have a `GenericAppMonad` like so:\n\n```hs\ninstance (Monad f, Generic1 f, Applicative (Rep1 f)) => Applicative (GenericAppMonad f) where\n  pure a = GenericAppMonad (to1 (pure a)) -- basically just `Generically1`'s implementation\n  (<*>) = ap\n  (*>) a b = a >>= const b -- especially important for the other proposal!\n```\nso one can more easily derive Applicative like\n`deriving Applicative via (GenericAppMonad f)`"
+  reactions: []
+- issue_index: 328
+  index: 52
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2025-05-06T15:14:16Z'
+  updated: '2025-05-06T15:14:16Z'
+  content: It sounds like the consensus is that we shouldn't do the suppressible error thing, so I am happy to drop that suggestion.
+  reactions:
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: '+1'
+- issue_index: 328
+  index: 53
+  comment_type: comment
+  poster_id: 7310112
+  poster_name: parsonsmatt
+  poster_email: ''
+  created: '2025-05-06T22:11:15Z'
+  updated: '2025-05-06T22:11:15Z'
+  content: I'm in favor of the proposal. Let's get it done!
+  reactions:
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: heart
+  - user_id: 1055245
+    user_name: Ericson2314
+    content: heart
+  - user_id: 3134804
+    user_name: velveteer
+    content: heart
+  - user_id: 20256537
+    user_name: zlonast
+    content: heart
+  - user_id: 7284712
+    user_name: doyougnu
+    content: heart
+- issue_index: 328
+  index: 54
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2025-05-10T12:02:38Z'
+  updated: '2025-05-10T12:02:38Z'
+  content: Are we waiting on anything here, or could this proceed to a vote?
+  reactions: []
+- issue_index: 328
+  index: 55
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-05-10T12:15:07Z'
+  updated: '2025-05-10T12:15:07Z'
+  content: '> Are we waiting on anything here, or could this proceed to a vote?
+
+
+    There haven''t been any responses wrt the impact assessment yet, so I want to make sure there''s some time to digest that information. '
+  reactions:
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: '+1'
+- issue_index: 328
+  index: 56
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-05-10T19:15:00Z'
+  updated: '2025-05-10T19:15:00Z'
+  content: 'One last question for this proposal and the other: is "3 years" or "3 major GHC releases" a better deadline for the next phase?'
+  reactions: []
+- issue_index: 328
+  index: 57
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2025-05-11T09:55:01Z'
+  updated: '2025-05-11T09:55:01Z'
+  content: '> Move the methods to the top level using their canonical definitions, and let GHC handle developers defining methods which don''t exist When: 3 years after Phase 2 implementation
+
+
+    This sounds like GHC will still accept canonical definitions of these methods but they will be ignored. If so, then this isn''t a breaking change right?
+
+
+    Or is it saying GHC should emit a nice custom error.
+
+
+    > One last question for this proposal and the other: is "3 years" or "3 major GHC releases" a better deadline for the next phase?
+
+
+    I think 3 major releases should be enough. That should correspond to roughly 1.5 years, but perhaps slightly longer cause things often delay releases.
+
+    In general, I think talking in terms of GHC releases is better than talking in terms of time, since GHC releases and Stackage adoption are what drive ecosystem changes in my experience. And also maintainers tend to support X versions of GHC rather than X years of GHC releases'
+  reactions: []
+- issue_index: 328
+  index: 58
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-05-11T10:04:21Z'
+  updated: '2025-05-11T10:04:21Z'
+  content: My intent was to "let ghc handle excess methods" IE tell the user that this method does not exist on this class. I can adjust for clarity.
+  reactions:
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+- issue_index: 328
+  index: 59
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-05-11T10:07:49Z'
+  updated: '2025-05-11T10:07:49Z'
+  content: '> In general, I think talking in terms of GHC releases is better than talking in terms of time, since GHC releases and Stackage adoption are what drive ecosystem changes in my experience.
+
+
+    In my opinion the important metrics are the **complexity** and the **quantity** of the breakage.
+
+
+    The complexity is fairly low: migration isn''t hard.
+
+
+    The quantity seems to amount to something around 5% for phase 2. That sounds small, but I''d say is fairly large for a breaking change. And yet, I feel 3 years is a bit excessive. 3-4 GHC releases sounds fine to me if I were to vote in favor.'
+  reactions:
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: '+1'
+- issue_index: 328
+  index: 60
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2025-05-12T15:13:45Z'
+  updated: '2025-05-12T15:13:45Z'
+  content: 'In my mind the biggest argument against this change is the fact that all `Monoid` and `Monad` instances will ultimately need to be touched. No matter how much notice we give to users, this will be a significant amount of effort for some. Past experience has shown that users are never happy to be given more work, especially when the benefits are as minor as those given here. A powerful tool for addressing this concern is tooling. I would strongly encourage the proposer to explore our options in this area. For instance, perhaps [`retrie`](https://github.com/facebookincubator/retrie) can be used here to good effect.
+
+
+    Incidentally, it seems to me that this is two largely orthogonal proposals folded into one. I do wonder whether this wouldn''t be better served by two distinct proposals where we can independently assess their benefits and costs.'
+  reactions: []
+- issue_index: 328
+  index: 61
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-05-12T16:39:44Z'
+  updated: '2025-05-12T16:39:44Z'
+  content: '@ bgamari, only instances that have defined either of these methods would need to be touched. those that defined non-canonical ones have ignored warnings for 4-10 years, and those that defined canonical definitions will get a warning for the next ~3 releases to fix their code.
+
+
+    @rhendric would you be able to gather a list of the packages that emit these messages? It would be useful for me to check when they were last updated, how popular they are, etc.'
+  reactions:
+  - user_id: 40720523
+    user_name: MangoIV
+    content: heart
+- issue_index: 328
+  index: 62
+  comment_type: comment
+  poster_id: 40720523
+  poster_name: MangoIV
+  poster_email: ''
+  created: '2025-05-12T16:40:18Z'
+  updated: '2025-05-12T16:40:18Z'
+  content: "I would be really interested in seeing how many of the 166 packages that would require the update were updated in the last 5 and 10 years, respectively and how many of those 166 packages are \"actively used\" by some measure. \n\nI am a bit worried that almost any proposal is being shut down because it may cause any churn because people still feel the burns from the DeepSubsumption changes and the cryptonite incident. \n\nWhile I agree that it is not a good idea to accept churn for no particular reason, I feel like that even with a breakage of 166 packages and no additional tooling to help with migration, that should be an amount of churn that has to be acceptable, to be able to move `base` forward if this proposal is something that is considered to do so (which of course needs to be discussed separately).\n\nTo put this into perspective, I will even volunteer to fix 10 or w/e out of the 166 packages. (if 16 more people do that, we're already done, even if no maintainer steps up)  \n\nFinally I kind of see this proposal (just like the `todo` proposal btw) as a benchmark of whether the Haskell ecosystem is able to get done any useful change. For that matter, it might even be a good exercise for the ecosystem to see how reasonably well prepared breakage, maybe even with some tooling support, e.g. with retrie or a search and replace script is handled by the ecosystem."
+  reactions:
+  - user_id: 7284712
+    user_name: doyougnu
+    content: heart
+  - user_id: 5009522
+    user_name: mmhat
+    content: heart
+  - user_id: 13716304
+    user_name: meooow25
+    content: heart
+- issue_index: 328
+  index: 63
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2025-05-12T17:33:12Z'
+  updated: '2025-05-12T17:33:12Z'
+  content: '> I am a bit worried that almost any proposal is being shut down because it may cause any churn
+
+
+    I agree with you that that would not be good. I''m quite keen on this change even though it will lead to some churn. I want to minimize this sort of work, but I think realistically we aren''t in a situation right now where we can eliminate it.
+
+
+    > To put this into perspective, I will even volunteer to fix 10 or w/e out of the 166 packages. (if 16 more people do that, we''re already done, even if no maintainer steps up)
+
+
+    This is great to hear! The more people who are willing to volunteer like this the smoother this will go.'
+  reactions: []
+- issue_index: 328
+  index: 64
+  comment_type: comment
+  poster_id: 1010174
+  poster_name: bgamari
+  poster_email: ''
+  created: '2025-05-12T17:42:49Z'
+  updated: '2025-05-12T17:42:49Z'
+  content: '> @bgamari, only instances that have defined either of these methods would need to be touched. those that defined non-canonical ones have ignored warnings for 4-10 years, and those that defined canonical definitions will get a warning for the next ~3 releases to fix their code.
+
+
+    Yes, I realize this. However, it is nevertheless work for the user regardless of whether they have been warned.
+
+
+    For what it''s worth, I have in the past argued in favor of precisely the sorts of clean-ups advocated here. Haskell''s ability to keep a clean house is one of the things that makes the language so attractive. However, I think it is important that we keep in mind that significant amounts of Haskell is not found on Hackage. There are companies with literally tens of millions of lines of Haskell in internal codebases; these companies are often slow the upgrade, in part because of the perception that upgrades are require work due to breakage.
+
+
+    For this reason it is important that we do what we can to ease these migrations to the extent that we can. Our tooling story is considerably better than it was in the Semigroup-Monoid/Applicative-Monad/Foldable-Traversable days. We should take advantage of this; I sincerely believe that this will allow us to have our cake and eat it too: evolve the language while not leaving large commercial users behind.'
+  reactions:
+  - user_id: 40720523
+    user_name: MangoIV
+    content: heart
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+  - user_id: 3134804
+    user_name: velveteer
+    content: heart
+- issue_index: 328
+  index: 65
+  comment_type: comment
+  poster_id: 2665074
+  poster_name: noughtmare
+  poster_email: ''
+  created: '2025-05-12T20:08:11Z'
+  updated: '2025-05-12T20:08:11Z'
+  content: '> For instance, perhaps [retrie](https://github.com/facebookincubator/retrie) can be used here to good effect.
+
+
+    IIRC, retrie can only rewrite expressions (Edit: and, according to their readme, types and patterns). It can''t remove method definitions from instances.'
+  reactions: []
+- issue_index: 328
+  index: 66
+  comment_type: comment
+  poster_id: 1570964
+  poster_name: rhendric
+  poster_email: ''
+  created: '2025-05-12T21:16:41Z'
+  updated: '2025-05-12T21:16:41Z'
+  content: '<details>
+
+    <summary>Here are the packages impacted in phase 2 (i.e., having non-canonical definitions).</summary>
+
+    <pre>acid-state-0.16.1.3
+
+    alex-meta-0.3.0.13
+
+    algebra-4.3.1
+
+    asn1-encoding-0.9.6
+
+    asn1-parse-0.9.5
+
+    audacity-0.0.2.2
+
+    aws-0.24.4
+
+    backprop-0.2.6.5
+
+    backtracking-0.1.0
+
+    bencode-0.6.1.1
+
+    binary-search-2.0.0
+
+    blaze-markup-0.8.3.0
+
+    BNFC-meta-0.6.1
+
+    board-games-0.4
+
+    boundingboxes-0.2.3
+
+    c2hs-0.28.8-e-c2hs
+
+    case-insensitive-1.2.1.0
+
+    cgi-3001.5.1.0
+
+    comfort-graph-0.0.4
+
+    compensated-0.8.3
+
+    constrained-categories-0.4.2.0
+
+    control-monad-free-0.6.2
+
+    copilot-theorem-4.3
+
+    csp-1.4.0
+
+    data-diverse-4.7.1.0
+
+    data-inttrie-0.1.4
+
+    data-msgpack-types-0.0.3
+
+    debian-4.0.5
+
+    dependent-map-0.4.0.0
+
+    djinn-lib-0.0.1.4
+
+    dockerfile-0.2.0
+
+    dotgen-0.4.3
+
+    drifter-0.3.0
+
+    Earley-0.13.0.1
+
+    effectful-core-2.5.1.0
+
+    elerea-2.9.0
+
+    enumset-0.1
+
+    errors-2.3.0
+
+    essence-of-live-coding-0.2.8
+
+    exact-pi-0.5.0.2
+
+    expiring-cache-map-0.0.6.1
+
+    explicit-exception-0.2
+
+    fakedata-1.0.5
+
+    fmlist-0.9.4
+
+    generic-data-1.1.0.2
+
+    generic-lens-core-2.2.1.0
+
+    ghc-events-0.20.0.0
+
+    ghcjs-perch-0.3.3.3
+
+    gitlib-3.1.3
+
+    gloss-rendering-1.13.2.1
+
+    graphite-0.10.0.1
+
+    graphviz-2999.20.2.1
+
+    happstack-server-7.9.2.1
+
+    happy-meta-0.2.1.0
+
+    haskell-src-exts-1.23.1
+
+    HCodecs-0.5.2
+
+    heap-1.0.4
+
+    heist-1.1.1.2
+
+    hformat-0.3.3.1
+
+    hint-0.9.0.8
+
+    histogram-fill-0.9.1.0
+
+    hmatrix-0.20.2
+
+    hourglass-0.2.12
+
+    HPDF-1.7
+
+    HTF-0.15.0.2
+
+    hxt-tagsoup-9.1.4
+
+    iconv-0.4.1.3
+
+    invertible-0.2.0.8
+
+    io-streams-1.5.2.2
+
+    jmacro-0.6.18
+
+    json-0.11
+
+    lambdabot-core-5.3.1.2
+
+    lattices-2.2.1
+
+    lazyio-0.1.0.4
+
+    lens-family-core-2.1.3
+
+    libmpd-0.10.0.1
+
+    List-0.6.2
+
+    lucid2-0.0.20250303
+
+    lucid-2.11.20250303
+
+    mandrill-0.5.8.0
+
+    matrix-static-0.3
+
+    MemoTrie-0.6.11
+
+    midi-0.2.2.4
+
+    minisat-solver-0.1
+
+    monad-chronicle-1.1
+
+    MonadPrompt-1.0.0.5
+
+    monad-resumption-0.1.4.0
+
+    monoid-transformer-0.0.4
+
+    multiset-0.3.4.3
+
+    netwire-5.0.3
+
+    nondeterminism-1.5
+
+    non-empty-0.3.5
+
+    non-empty-sequence-0.2.0.4
+
+    non-negative-0.1.2
+
+    one-liner-instances-0.1.3.0
+
+    OpenGL-3.0.3.0
+
+    operational-0.2.4.2
+
+    optional-args-1.0.2
+
+    ordered-containers-0.2.4
+
+    partial-handler-1.0.3
+
+    pathtype-0.8.1.3
+
+    persistable-record-0.6.0.6
+
+    pipes-concurrency-2.0.14
+
+    pipes-fluid-0.6.0.1
+
+    plaid-0.1.0.4
+
+    plot-0.2.3.12
+
+    pooled-io-0.0.2.3
+
+    postgresql-typed-0.6.2.5
+
+    probability-0.2.8
+
+    process-extras-0.7.4
+
+    profunctors-5.6.2
+
+    promises-0.3
+
+    quickcheck-classes-base-0.6.2.0
+
+    quickcheck-transformer-0.3.1.2
+
+    ral-0.2.2
+
+    random-fu-0.3.0.1
+
+    range-0.3.0.2
+
+    range-set-list-0.1.4
+
+    reactive-midyim-0.4.1.1
+
+    RefSerialize-0.4.0
+
+    rest-rewrite-0.4.4
+
+    rio-0.1.22.0
+
+    safe-decimal-0.2.1.0
+
+    scanner-0.3.1
+
+    semialign-1.3.1
+
+    servant-0.20.2
+
+    servant-docs-0.13.1
+
+    set-cover-0.1.1.1
+
+    shakespeare-2.1.0.1
+
+    shell-conduit-5.0.0
+
+    snap-1.1.3.3
+
+    socks-0.6.1
+
+    sqlite-simple-0.4.19.0
+
+    step-function-0.2.1
+
+    storablevector-0.2.13.2
+
+    Stream-0.4.7.2
+
+    strict-0.5.1
+
+    stringbuilder-0.5.1
+
+    synthesizer-core-0.8.4
+
+    synthesizer-dimensional-0.8.1.1
+
+    system-filepath-0.4.14.1
+
+    tardis-0.5.0
+
+    tdigest-0.3.1
+
+    text-latin1-0.3.1
+
+    text-printer-0.5.0.2
+
+    timespan-0.4.0.0
+
+    turtle-1.6.2
+
+    unagi-chan-0.4.1.4
+
+    unexceptionalio-0.5.1
+
+    unicode-0.0.1.1
+
+    union-find-array-0.1.0.4
+
+    unique-logic-tf-0.5.1
+
+    varying-0.8.1.0
+
+    vault-0.3.1.5
+
+    vec-0.5.1
+
+    vinyl-0.14.3
+
+    web-routes-0.27.16
+
+    wl-pprint-annotated-0.1.0.1
+
+    wl-pprint-text-1.2.0.2
+
+    xlsx-1.1.4
+
+    xml-hamlet-0.5.0.2
+
+    xml-picklers-0.3.6
+
+    yesod-core-1.6.27.0
+
+    yesod-form-1.7.9
+
+    yi-core-0.19.4
+
+    yi-rope-0.11
+
+    </pre>
+
+    </details>
+
+
+    <details>
+
+    <summary>Here are the <em>additional</em> packages (i.e., excluding the previous) impacted in phase 3.</summary>
+
+    <pre>active-0.2.1
+
+    ad-4.5.6
+
+    adjunctions-4.4.3
+
+    aeson-2.2.3.0
+
+    aeson-combinators-0.1.2.1
+
+    aeson-value-parser-0.19.7.2
+
+    Agda-2.7.0.1
+
+    agreeing-0.2.2.0
+
+    alex-3.5.3.0-e-alex
+
+    alex-tools-0.6.1
+
+    algebraic-graphs-0.7
+
+    apecs-gloss-0.2.4
+
+    appar-0.1.8
+
+    appendmap-0.1.5
+
+    approximate-0.3.5
+
+    async-2.2.5
+
+    async-pool-0.9.2
+
+    attoparsec-0.14.4
+
+    attoparsec-0.14.4-l-attoparsec-internal
+
+    avro-0.6.2.1
+
+    barbies-2.1.1.0
+
+    base16-1.0
+
+    base64-1.0
+
+    basement-0.0.16
+
+    beam-core-0.10.3.1
+
+    bencoding-0.4.5.6
+
+    bits-0.6
+
+    blaze-colonnade-1.2.3.0
+
+    bloodhound-0.23.0.1
+
+    BNFC-2.9.5
+
+    boltzmann-samplers-0.1.1.0
+
+    bound-2.0.7
+
+    bowtie-0.7.0
+
+    box-0.9.3.2
+
+    brick-2.8.3
+
+    bzlib-0.5.2.0
+
+    cacophony-0.11.0
+
+    cassava-0.5.3.2
+
+    cborg-0.2.10.0
+
+    cdar-mBound-0.1.0.4
+
+    cereal-0.5.8.3
+
+    Chart-1.9.5
+
+    citeproc-0.8.1.3
+
+    clash-prelude-1.8.2
+
+    clay-0.15.0
+
+    cmdargs-0.10.22
+
+    co-log-core-0.3.2.5
+
+    colonnade-1.2.0.2
+
+    colorful-monoids-0.2.1.3
+
+    comfort-array-0.5.5
+
+    commonmark-0.2.6.1
+
+    comonad-5.0.9
+
+    componentm-0.0.0.2
+
+    concurrency-1.11.0.3
+
+    conduit-1.3.6.1
+
+    config-value-0.8.3
+
+    contravariant-extras-0.3.5.4
+
+    control-monad-omega-0.3.3
+
+    core-data-0.3.9.1
+
+    core-text-0.3.8.1
+
+    country-0.2.5.0
+
+    cql-4.0.4
+
+    cron-0.7.2
+
+    crypton-1.0.4
+
+    cryptonite-0.30
+
+    data-interval-2.1.2
+
+    data-textual-0.3.0.3
+
+    deferred-folds-0.9.18.7
+
+    dejafu-2.4.0.7
+
+    dependent-sum-template-0.2.0.2
+
+    deque-0.4.4.2
+
+    diagrams-contrib-1.4.6
+
+    diagrams-core-1.5.1.1
+
+    diagrams-lib-1.4.7
+
+    digraph-0.3.2
+
+    dimensional-1.6.1
+
+    djot-0.1.2.2
+
+    dlist-1.0
+
+    doclayout-0.5
+
+    doctemplates-0.11.0.1
+
+    doctest-exitcode-stdio-0.0
+
+    dual-tree-0.2.3.1
+
+    dunai-0.14.1
+
+    ede-0.3.4.0
+
+    emojis-0.1.4.1
+
+    encoding-0.10.2
+
+    equational-reasoning-0.7.1.0
+
+    error-or-0.3.0
+
+    esqueleto-3.6.0.0
+
+    event-list-0.1.3
+
+    exception-transformers-0.4.0.12
+
+    exp-pairs-0.2.1.1
+
+    falsify-0.2.0
+
+    fast-builder-0.1.5.0
+
+    fgl-5.8.3.0
+
+    filepattern-0.1.3
+
+    fixed-vector-1.2.3.0
+
+    fixed-vector-hetero-0.6.2.0
+
+    flat-0.6
+
+    flatparse-0.5.2.1
+
+    flexible-defaults-0.0.3
+
+    focus-1.0.3.2
+
+    foldl-1.4.18
+
+    folds-0.7.8
+
+    foundation-0.0.30
+
+    free-5.2
+
+    frisby-0.2.5
+
+    function-builder-0.3.0.1
+
+    fused-effects-1.1.2.5
+
+    geodetics-1.1.0
+
+    getopt-generics-0.13.1.0
+
+    ghc-lib-9.10.1.20250421
+
+    ghc-lib-parser-9.10.1.20250421
+
+    ginger-0.10.5.2
+
+    github-0.29
+
+    Glob-0.10.2
+
+    gnuplot-0.5.7
+
+    graphs-0.7.3
+
+    greskell-2.0.3.3
+
+    greskell-core-1.0.0.4
+
+    grisette-0.12.0.0
+
+    gtk2hs-buildtools-0.13.12.0
+
+    hakyll-4.16.6.0
+
+    hashmap-1.3.3
+
+    haskell-src-1.0.4.1
+
+    HaTeX-3.23.0.1
+
+    haxl-2.5.1.1
+
+    HaXml-1.25.14
+
+    headed-megaparsec-0.2.1.3
+
+    hedgehog-1.5
+
+    hedis-0.15.2
+
+    hedn-0.3.0.4
+
+    hie-bios-0.15.0
+
+    hledger-lib-1.42.1
+
+    hpack-0.38.1
+
+    hpp-0.6.5
+
+    hpqtypes-1.12.0.0
+
+    hsc2hs-0.68.10-e-hsc2hs
+
+    hspec-core-2.11.12
+
+    hspec-meta-2.11.12
+
+    HStringTemplate-0.8.8
+
+    HsYAML-0.2.1.5
+
+    hxt-9.3.1.22
+
+    hyperloglog-0.5
+
+    identicon-0.2.3
+
+    incremental-0.3.1
+
+    indexed-transformers-0.1.0.4
+
+    indexed-traversable-0.1.4
+
+    ini-0.4.2
+
+    IntervalMap-0.6.2.1
+
+    intervals-0.9.3
+
+    invertible-grammar-0.1.3.5
+
+    ip-1.7.8
+
+    iproute-1.7.15
+
+    json-stream-0.4.6.0
+
+    kan-extensions-5.2.6
+
+    katip-0.8.8.2
+
+    language-bash-0.11.1
+
+    language-c-quote-0.13.0.2
+
+    language-javascript-0.7.1.0
+
+    lens-5.3.4
+
+    libBF-0.6.8
+
+    lifted-async-0.10.2.7
+
+    linear-1.23.1
+
+    linear-geo-0.1.0.0
+
+    ListLike-4.7.8.3
+
+    list-t-1.0.5.7
+
+    list-transformer-1.1.1
+
+    log-base-0.12.0.1
+
+    log-domain-0.13.2
+
+    logict-0.8.2.0
+
+    lumberjack-1.0.3.0
+
+    machines-0.7.4
+
+    manifolds-core-0.6.1.1
+
+    math-functions-0.3.4.4
+
+    matrix-0.3.6.4
+
+    mealy-0.5.0.0
+
+    med-module-0.1.3
+
+    megaparsec-9.7.0
+
+    memory-0.18.0
+
+    microspec-0.2.1.3
+
+    miso-1.8.7.0
+
+    MissingH-1.6.0.2
+
+    mmark-0.0.8.0
+
+    modern-uri-0.3.6.1
+
+    monad-coroutine-0.9.2
+
+    monadology-0.4
+
+    monad-par-0.3.6
+
+    monoid-extras-0.6.5
+
+    monoid-map-0.2.0.1
+
+    monoid-subclasses-1.2.6
+
+    morpheus-graphql-app-0.28.1
+
+    morpheus-graphql-core-0.28.1
+
+    mwc-probability-2.3.1
+
+    nanospec-0.2.2
+
+    natural-transformation-0.4.1
+
+    netlib-ffi-0.1.2
+
+    nonempty-containers-0.3.4.5
+
+    nsis-0.3.3
+
+    numeric-prelude-0.4.4
+
+    numhask-space-0.13.0.0
+
+    o-clock-1.4.0.1
+
+    optics-core-0.4.1.1
+
+    optics-extra-0.4.2.1
+
+    optparse-applicative-0.18.1.0
+
+    pandoc-3.6.4
+
+    pandoc-types-1.23.1
+
+    park-bench-0.1.1.0
+
+    partialord-0.0.2
+
+    patch-0.0.8.4
+
+    pdf-toolbox-content-0.1.2
+
+    persistent-pagination-0.1.1.2
+
+    pinch-0.5.2.0
+
+    pipes-4.3.16
+
+    polyparse-1.13
+
+    pontarius-xmpp-0.5.7.2
+
+    port-utils-0.2.1.0
+
+    prettyprinter-1.7.1
+
+    prettyprinter-ansi-terminal-1.1.3
+
+    prettyprinter-combinators-0.1.3
+
+    primitive-0.9.1.0
+
+    protobuf-0.2.1.3
+
+    ptr-0.16.8.7
+
+    QuickCheck-2.15.0.1
+
+    Rasterific-0.7.5.4
+
+    rasterific-svg-0.3.3.2
+
+    rattle-0.2
+
+    reactive-banana-1.3.2.0
+
+    redis-resp-1.0.0
+
+    reflex-0.9.3.3
+
+    reflex-dom-core-0.8.1.3
+
+    regex-1.1.0.2
+
+    regex-tdfa-1.3.2.3
+
+    req-3.13.4
+
+    reroute-0.7.0.0
+
+    resourcet-1.3.0
+
+    result-0.2.6.0
+
+    retry-0.9.3.1
+
+    rope-utf16-splay-0.4.0.0
+
+    rzk-0.7.5
+
+    sayable-1.2.5.0
+
+    scheduler-2.0.1.0
+
+    selections-0.3.0.0
+
+    semirings-0.7
+
+    servant-server-0.20.2
+
+    sexp-grammar-2.3.4.2
+
+    shake-0.19.8
+
+    ShellCheck-0.10.0
+
+    shelly-1.12.1
+
+    simple-2.0.0
+
+    skylighting-core-0.14.6
+
+    slist-0.2.1.0
+
+    smallcheck-1.2.1.1
+
+    snap-core-1.0.5.1
+
+    socket-0.8.3.0
+
+    some-1.0.6
+
+    sorted-list-0.2.3.1
+
+    sox-0.2.3.2
+
+    sql-words-0.1.6.5
+
+    stateWriter-0.4.0
+
+    stitch-0.6.0.0
+
+    STMonadTrans-0.4.8
+
+    storable-record-0.0.7
+
+    store-core-0.4.4.7
+
+    streaming-0.2.4.0
+
+    streaming-bytestring-0.3.4
+
+    streamly-0.10.1
+
+    streamly-core-0.2.3
+
+    streams-3.3.3
+
+    strict-list-0.1.7.6
+
+    strict-tuple-0.1.5.4
+
+    string-class-0.1.7.2
+
+    subcategories-0.2.1.1
+
+    svg-tree-0.6.2.4
+
+    synthesizer-midi-0.6.1.2
+
+    tagged-0.8.9
+
+    tasty-bench-0.4.1
+
+    tasty-html-0.4.2.2
+
+    tasty-lua-1.1.1
+
+    tasty-silver-3.3.2
+
+    terminal-progress-bar-0.4.2
+
+    test-framework-0.8.2.2
+
+    testing-feat-1.1.1.1
+
+    text-rope-0.3
+
+    these-1.2.1
+
+    these-skinny-0.7.6
+
+    th-printf-0.8
+
+    threepenny-gui-0.9.4.2
+
+    tidal-1.9.5
+
+    tidal-core-1.9.6
+
+    tomland-1.3.3.3
+
+    transaction-0.1.1.4
+
+    trie-simple-0.4.4
+
+    trifecta-2.1.4
+
+    tuples-homogenous-h98-0.1.1.0
+
+    typst-0.7
+
+    unbound-generics-0.4.4
+
+    unboxing-vector-0.2.0.0
+
+    unicode-collation-0.1.3.6
+
+    unique-logic-0.4.0.1
+
+    unjson-0.15.4
+
+    unliftio-0.2.25.1
+
+    unordered-containers-0.2.20
+
+    validation-selective-0.2.0.0
+
+    validity-0.12.1.0
+
+    vector-0.13.2.0
+
+    vector-builder-0.3.8.6
+
+    vector-stream-0.1.0.1
+
+    wai-middleware-static-0.9.3
+
+    web-rep-0.13.0.0
+
+    what4-1.6.3
+
+    wild-bind-0.1.2.11
+
+    wl-pprint-1.2.1
+
+    xml-basic-0.1.3.3
+
+    xmlbf-0.7
+
+    xml-parser-0.1.1.2
+
+    yaml-0.11.11.2
+
+    Yampa-0.15
+
+    zip-stream-0.2.2.0
+
+    </pre>
+
+    </details>'
+  reactions:
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: heart
+  - user_id: 5009522
+    user_name: mmhat
+    content: heart
+- issue_index: 328
+  index: 67
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-05-12T21:19:34Z'
+  updated: '2025-05-12T21:19:34Z'
+  content: 'I appreciate the sentiment with cleanup tools.
+
+
+    I''m open to hearing about the tools we have available, because I''m not well versed in these sorts of mass-refactor tools. Please educate me/point me to somewhere I can learn more!
+
+
+    However, in this case I think that trying to use extended tooling to solve this is going to be more trouble than it''s worth. If we do some back of the napkin maths, and assume that there are 20 haskell companies that each define 10 custom Monads, and 10 custom Monoids, that''s 400 LoC change for the entire commercial industry of haskell, consisting entirely of removing lines that, if they''ve had -Wall or -Werror on for any appreciable time, they''ll have had a lot of forewarning for.
+
+
+    Without any further assistance from us: 400 LoC across the whole industry
+
+    If we provide a tool: we have to make sure this tool is ready for use, that it will work in every environment, and each of these twenty companies will have to make sure the tool is suitable for their usecase, and after that setup, they run it, and it will likely... remove ~20 lines of code from their code base.
+
+
+    From a look at the relatively young codebase I have at work (consisting of ~1000 modules), there are two custom Monoids, and one custom Monad, and none of them have any definition for `return` or `mappend`. I know I''ve defined Monads and Monoids in previous projects but I don''t know how often I''ve bothered defining these methods.
+
+
+    I genuinely think that instead of creating custom tooling or using existing tooling it would be easier, simpler, and more ergonomic for users if the warnings and errors guided them to removing the methods, as we already intended.
+
+
+    We could put out a call for industry to tell us how much breakage would occur... but we''ve already given a decade''s warning, and we''ll be giving another year and a half''s for the next steps; and I find it unlikely that something as inoffensive as "remove this code, it is redundant" will drive people away from haskell, considering how we''ve had many other breaking changes far worse with far less warning.'
+  reactions:
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+  - user_id: 40720523
+    user_name: MangoIV
+    content: '+1'
+  - user_id: 2856188
+    user_name: tbidne
+    content: '+1'
+- issue_index: 328
+  index: 68
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-05-13T08:46:16Z'
+  updated: '2025-05-13T08:46:16Z'
+  content: '> We could put out a call for industry to tell us how much breakage would occur
+
+
+    That''s an interesting idea, but I do not want to impose any such requirement on the proposer.
+
+
+    It''s already hard enough to get a proposal with breaking changes approved. Our requirements are far more rigorous than those of other committees I think.
+
+
+    Companies like SCB, FB, Google etc. should have the resources to monitor this repository and weigh in on matters that could affect them.'
+  reactions:
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: '+1'
+  - user_id: 2665074
+    user_name: noughtmare
+    content: '+1'
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+- issue_index: 328
+  index: 69
+  comment_type: comment
+  poster_id: 1336440
+  poster_name: Daniel-Diaz
+  poster_email: ''
+  created: '2025-05-14T12:59:10Z'
+  updated: '2025-05-14T12:59:10Z'
+  content: 'At the company I work with, the largest repo has 800k+ lines of Haskell. The proposed change would not affect it at all, most likely due to the policy of compiling with `-Werror`. And, after a quick grep, none of the instances I saw had `mappend` or `return` explicitly defined. I''m guessing we dealt with this before when it became a warning. I say guessing because my faulty memory can''t remember such event. It is also probable that, having `mappend` and `return` default definitions, they were left blank from the start. Last time I wrote them explicitly was ages ago. But that''s just my experience.
+
+
+    I''m also happy to help any open source project that needs to be updated, were this proposal to move forward.'
+  reactions:
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+  - user_id: 2665074
+    user_name: noughtmare
+    content: '+1'
+  - user_id: 2856188
+    user_name: tbidne
+    content: '+1'
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: '+1'
+  - user_id: 3874017
+    user_name: jappeace
+    content: '+1'
+  - user_id: 334257
+    user_name: emberdart
+    content: '+1'
+  - user_id: 13716304
+    user_name: meooow25
+    content: '+1'
+- issue_index: 328
+  index: 70
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-05-21T06:25:10Z'
+  updated: '2025-05-21T06:25:10Z'
+  content: 'I find the motivation still a bit thin. It''s a breaking change, it will cause churn for years, even if it''s not heavy churn (Semigroup-Monoid wasn''t a big change either, but it had rippling effects). We''re doing this exactly why? Do we have evidence that **non-canonical methods actually cause problems in the wild**?
+
+
+    It''s a good idea to design classes in a way that doesn''t allow inconsistencies, but the reality is that there always can be bad instances (e.g. unlawful) and that we have mechanisms to deal with such cases via:
+
+
+    - compiler warnings in case of non-canonical methods (these should stay, even if we were to reject the proposal, imo)
+
+    - property tests for laws
+
+    - rigorous process for changing classes in base
+
+
+    The question to me is: is that not enough already? There is no doubt we would design the classes differently if we were to start Haskell from scratch. But we aren''t.'
+  reactions: []
+- issue_index: 328
+  index: 71
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-05-21T15:12:36Z'
+  updated: '2025-05-21T15:12:36Z'
+  content: 'The derived methods case is a part that makes the most sense in the context of removing redundant canonical methods. as per https://github.com/haskell/core-libraries-committee/issues/324, we currently generate all the methods for a derived class. as part of this PR, we''d remove that generation, since we should prefer the canonical implementation, with the aim to eventually remove the ability to generate these redundant methods because they''re no longer methods. if we''re not removing the redundant methods, then this change is a change in behavior with little justification.
+
+
+    We agree that we want to dissuade non-canonical implementations, but without the gurantees that removing `mappend` as a method would give, we force users to have to consider it, like in #324''s case.
+
+
+    '
+  reactions: []
+- issue_index: 328
+  index: 72
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2025-05-22T15:43:50Z'
+  updated: '2025-05-22T15:43:50Z'
+  content: If we're worried about breaking, could we simply ignore all definitions of `mappend` and `return`? We could still warn about them, possibly with a stronger warning for noncanonical definitions. But every instance would define `mappend = (<>)`, no matter what's written (or derived).
+  reactions:
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: '+1'
+- issue_index: 328
+  index: 73
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2025-05-23T14:49:04Z'
+  updated: '2025-05-23T14:49:04Z'
+  content: "I realized today that the problem #324 is trying to fix is also exposed by `deriving newtype`. I almost wrote this:\n\n```haskell\nimport Data.Map.Strict qualified as Map\n\nnewtype AppendMap k v = AppendMap (Map.Map k v)\n  deriving stock Show\n  deriving newtype Monoid\n\ninstance (Ord k, Semigroup v) => Semigroup (AppendMap k v) where\n  AppendMap m1 <> AppendMap m2 = AppendMap $ Map.unionWith (<>) m1 m2\n```\n\nmy goal with `deriving newtype Monoid` is just to have `mempty = AppendMap mempty`. But then we also have\n\n```\nghci> let m1 = AppendMap (Map.singleton True [True])\nghci> let m2 = AppendMap (Map.singleton True [False])\nghci> m1 <> m2\nAppendMap (fromList [(True,[True,False])])\nghci> m1 `mappend` m2\nAppendMap (fromList [(True,[True])])\n```\n\nIf I hadn't seen #324, would I have noticed the problem? I don't know.\n\nDoes it show up in the wild? I'm not aware of any way to easily check, but I'd be mildly surprised if not.\n\nIs this a reason to remove `mappend`? I thought so when I first started writing this comment, but maybe not \U0001F605. Unless I'm missing something, `mconcat` would still have the same problem, so only if we can also remove that, which I assume we can't.\n\n(Aside: I wonder if `mconcat`'s default definition should be\n\n```haskell\nmconcat = \\case\n  [] -> mempty\n  (x : xs) -> sconcat (x :| xs)\n```\n\ninstead of `foldr mappend mempty` like it is currently? That would sometimes be better, I don't know if it would also sometimes be worse.)"
+  reactions:
+  - user_id: 1241845
+    user_name: hasufell
+    content: eyes
+  - user_id: 13716304
+    user_name: meooow25
+    content: eyes
+- issue_index: 328
+  index: 74
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-05-23T14:52:39Z'
+  updated: '2025-05-23T14:52:39Z'
+  content: 'Removing mappend from derivation would solve this issue, since it''ll just use the defined <> which is required. This proposal suggests this in part two of the implementation plan for this reason.
+
+
+    Now you mention it, mconcat being defined is a pain, because it''ll use the derived from type''s mconcat by default... Which is wrong of course.'
+  reactions: []
+- issue_index: 328
+  index: 75
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-05-23T15:40:56Z'
+  updated: '2025-05-23T15:40:56Z'
+  content: '> Now you mention it, mconcat being defined is a pain, because it''ll use the derived from type''s mconcat by default... Which is wrong of course.
+
+
+    So basically, deriving-via remains a footgun either way when mixed with hand-written instances.'
+  reactions: []
+- issue_index: 328
+  index: 76
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-05-23T15:52:37Z'
+  updated: '2025-05-23T15:52:37Z'
+  content: 'From my understanding, yes, but after this proposal it''ll be less so because mappend won''t be a potential culprit. '
+  reactions: []
+- issue_index: 328
+  index: 77
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2025-05-23T16:10:34Z'
+  updated: '2025-05-23T16:10:34Z'
+  content: '> Now you mention it, mconcat being defined is a pain, because it''ll use the derived from type''s mconcat by default... Which is wrong of course.
+
+
+    Yeah. I wonder if there are any cases at all where currently `mappend` is broken but `mconcat` is fine. Feels unlikely to me, but I haven''t tried to prove it.
+
+
+    Going from two broken methods to one is an improvement, and I still lean towards making the change. But I think it''s much less of an improvement than going from one to zero.'
+  reactions:
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: '+1'
+  - user_id: 13716304
+    user_name: meooow25
+    content: '+1'
+- issue_index: 328
+  index: 78
+  comment_type: comment
+  poster_id: 13716304
+  poster_name: meooow25
+  poster_email: ''
+  created: '2025-05-23T16:18:17Z'
+  updated: '2025-05-23T16:18:17Z'
+  content: "> (Aside: I wonder if `mconcat`'s default definition should be\n> \n> mconcat = \\case\n>   [] -> mempty\n>   (x : xs) -> sconcat (x :| xs)\n> \n> instead of `foldr mappend mempty` like it is currently?\n\nNo, because this makes it more strict than it needs to be.\n\n```hs\n> mconcat (Any True : undefined)\nAny {getAny = True}\n> sconcat (Any True :| undefined)\nAny {getAny = *** Exception: Prelude.undefined\n```"
+  reactions:
+  - user_id: 57271
+    user_name: ChickenProp
+    content: '+1'
+- issue_index: 328
+  index: 79
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-05-24T04:49:59Z'
+  updated: '2025-05-24T04:49:59Z'
+  content: I want to get this to a vote soon, so unless there are new inquiries, I believe we have enough information to proceed to a vote by the end of next week.
+  reactions:
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: '+1'
+  - user_id: 1336440
+    user_name: Daniel-Diaz
+    content: '+1'
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+  - user_id: 57271
+    user_name: ChickenProp
+    content: '+1'
+  - user_id: 7284712
+    user_name: doyougnu
+    content: '+1'
+- issue_index: 328
+  index: 80
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2025-05-24T15:15:49Z'
+  updated: '2025-05-24T15:15:49Z'
+  content: 'Happy to vote.
+
+
+    I suggested this above:
+
+
+    > If we''re worried about breaking, could we simply ignore all definitions of `mappend` and `return`? We could still warn about them, possibly with a stronger warning for noncanonical definitions. But every instance would define `mappend = (<>)`, no matter what''s written (or derived).
+
+
+    But here''s a downside I just noticed. Suppose a package currently has a non-canonical return, plus `pure = return`. With current phase 2, the package would stop compiling. If we ignore the non-canonical return, the package continues to compile, it just breaks at runtime.'
+  reactions: []
+- issue_index: 328
+  index: 81
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-06-01T05:11:40Z'
+  updated: '2025-06-01T05:11:40Z'
+  content: 'Dear CLC members, let''s vote on the proposal to remove `return` from Monad and `mappend` from Monoid.
+
+
+    Please double check:
+
+
+    * impact assessment: https://github.com/haskell/core-libraries-committee/issues/328#impact-assessment
+
+    * the implementation steps: https://github.com/haskell/core-libraries-committee/issues/328#implementation-guide
+
+
+    @angerman @parsonsmatt @velveteer @TeofilC @Daniel-Diaz @ChickenProp @noughtmare @mpscholten @doyougnu'
+  reactions: []
+- issue_index: 328
+  index: 82
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2025-06-01T10:43:54Z'
+  updated: '2025-06-01T10:43:54Z'
+  content: '+1 from me. I want to explain my reasoning slightly since this is a tricky case.
+
+
+    I think this proposal causes more breaking changes than I would normally be happy with.
+
+
+    On the other hand, this is an amendment to an already accepted proposal, and it''s important that people feel that CLC decisions have certainty. The initial attempt to implement this has also led to a very long deprecation period.
+
+
+    The fact that folks haven''t heeded the warning for 10 years is quite concerning and suggests that we need to improve the way we do deprecations, but that is orthogonal to this specific proposal.
+
+
+    The fact that many people are willing to put in the effort to submit patches makes me confident that all packages on Hackage will have patches submitted before the version of GHC that ships this change is released. This will make the change a lot less painful.
+
+
+    I am not particularly concerned about private codebases since they have had 10 years to complain and seemingly haven''t done so, and as people have pointed out in the thread, they are unlikely to have problematic instances'
+  reactions:
+  - user_id: 40720523
+    user_name: MangoIV
+    content: heart
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: heart
+  - user_id: 1570964
+    user_name: rhendric
+    content: heart
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: heart
+  - user_id: 5009522
+    user_name: mmhat
+    content: heart
+- issue_index: 328
+  index: 83
+  comment_type: comment
+  poster_id: 7284712
+  poster_name: doyougnu
+  poster_email: ''
+  created: '2025-06-01T11:22:40Z'
+  updated: '2025-06-01T11:22:40Z'
+  content: +1 @TeofilC  has perfectly represented my position and thoughts on this one.
+  reactions:
+  - user_id: 635786
+    user_name: TeofilC
+    content: heart
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: heart
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: heart
+- issue_index: 328
+  index: 84
+  comment_type: comment
+  poster_id: 57271
+  poster_name: ChickenProp
+  poster_email: ''
+  created: '2025-06-01T14:01:35Z'
+  updated: '2025-06-01T14:01:35Z'
+  content: '+1'
+  reactions:
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: heart
+- issue_index: 328
+  index: 85
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-06-01T14:02:00Z'
+  updated: '2025-06-01T14:02:00Z'
+  content: "+1 with great reluctance. \n\nI just can't come up with a good enough reasoning to reject this proposal.\n\nYes, it's not a major milestone and we can live without it. But compared to other class changes, this is relatively low cost for fixing a design quirk.\n\nI feel at this point we need a better reason to reject it than merely the migration cost."
+  reactions:
+  - user_id: 40720523
+    user_name: MangoIV
+    content: heart
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: heart
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: heart
+- issue_index: 328
+  index: 86
+  comment_type: comment
+  poster_id: 2665074
+  poster_name: noughtmare
+  poster_email: ''
+  created: '2025-06-01T19:14:03Z'
+  updated: '2025-06-01T19:14:03Z'
+  content: +1 I agree the breakage is substantial, but this was already an accepted proposal, there has been a very long warning phase already, and there are no other objections to this change.
+  reactions:
+  - user_id: 40720523
+    user_name: MangoIV
+    content: heart
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: heart
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: heart
+- issue_index: 328
+  index: 87
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-06-01T21:16:48Z'
+  updated: '2025-06-01T21:16:48Z'
+  content: '> this was already an accepted proposal
+
+
+    I''m honestly confused to hear this.
+
+
+    There was enough time to speak up against the idea of another vote here: https://github.com/haskell/core-libraries-committee/issues/325
+
+
+    But no one did.'
+  reactions: []
+- issue_index: 328
+  index: 88
+  comment_type: comment
+  poster_id: 2072185
+  poster_name: mpscholten
+  poster_email: ''
+  created: '2025-06-02T10:28:36Z'
+  updated: '2025-06-02T10:28:36Z'
+  content: '+1 '
+  reactions:
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: heart
+- issue_index: 328
+  index: 89
+  comment_type: comment
+  poster_id: 2665074
+  poster_name: noughtmare
+  poster_email: ''
+  created: '2025-06-02T11:07:56Z'
+  updated: '2025-06-02T11:07:56Z'
+  content: "> > this was already an accepted proposal\n> \n> I'm honestly confused to hear this.\n\nI don't think redoing this vote is bad, but the fact that this was already accepted in the past means I should have a strong reason to vote against it now (which I don't). So, I just highlighted this as one factor in my decision process."
+  reactions:
+  - user_id: 635786
+    user_name: TeofilC
+    content: '+1'
+- issue_index: 328
+  index: 90
+  comment_type: comment
+  poster_id: 7310112
+  poster_name: parsonsmatt
+  poster_email: ''
+  created: '2025-06-02T14:15:55Z'
+  updated: '2025-06-02T14:15:55Z'
+  content: +1 - sometimes you gotta break things that are broken.
+  reactions:
+  - user_id: 10566848
+    user_name: L0neGamer
+    content: heart
+  - user_id: 3134804
+    user_name: velveteer
+    content: heart
+  - user_id: 5009522
+    user_name: mmhat
+    content: heart
+- issue_index: 328
+  index: 91
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-06-04T01:39:49Z'
+  updated: '2025-06-04T01:39:49Z'
+  content: That's enough to approve with 7 out of 10.
+  reactions:
+  - user_id: 1570964
+    user_name: rhendric
+    content: hooray
+  - user_id: 13716304
+    user_name: meooow25
+    content: hooray
+  - user_id: 5009522
+    user_name: mmhat
+    content: hooray
+- issue_index: 328
+  index: 92
+  comment_type: comment
+  poster_id: 10566848
+  poster_name: L0neGamer
+  poster_email: ''
+  created: '2025-06-04T06:08:23Z'
+  updated: '2025-06-04T06:08:23Z'
+  content: 'Thank you all for approving and engaging with me here (and elsewhere), especially hasufell for giving guidance and resistance and rhendric for doing the required code grunt work.
+
+
+    Now, off to polish round two.'
+  reactions:
+  - user_id: 40720523
+    user_name: MangoIV
+    content: hooray
+  - user_id: 40720523
+    user_name: MangoIV
+    content: heart
+  - user_id: 40720523
+    user_name: MangoIV
+    content: rocket
+  - user_id: 40720523
+    user_name: MangoIV
+    content: '+1'
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: '+1'
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: hooray
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: rocket
+  - user_id: 29253044
+    user_name: Kleidukos
+    content: heart
+  - user_id: 7284712
+    user_name: doyougnu
+    content: heart
+  - user_id: 3134804
+    user_name: velveteer
+    content: heart
+  - user_id: 2665074
+    user_name: noughtmare
+    content: heart
+  - user_id: 635786
+    user_name: TeofilC
+    content: heart
+  - user_id: 635786
+    user_name: TeofilC
+    content: rocket
+  - user_id: 635786
+    user_name: TeofilC
+    content: hooray
+  - user_id: 5009522
+    user_name: mmhat
+    content: rocket
+- issue_index: 328
+  index: 93
+  comment_type: comment
+  poster_id: 1241845
+  poster_name: hasufell
+  poster_email: ''
+  created: '2025-06-04T17:22:16Z'
+  updated: '2025-06-04T17:22:16Z'
+  content: "> On the other hand, this is an amendment to an already accepted proposal, and it's important that people feel that CLC decisions have certainty. \n\nI just want to make sure that we all agree that this was **not a symbolic vote**. Because such would not only waste the proposers time, but undermine the CLC process more than anything else.\n\nI wasn't sure how to interpret the above. "
+  reactions: []
+- issue_index: 328
+  index: 94
+  comment_type: comment
+  poster_id: 635786
+  poster_name: TeofilC
+  poster_email: ''
+  created: '2025-06-04T17:32:15Z'
+  updated: '2025-06-04T17:32:15Z'
+  content: "> I just want to make sure that we all agree that this was not a symbolic vote. \n> I wasn't sure how to interpret the above.\n\nYes I definitely agree that it was a proper vote.\n\nThe history of the proposal is just one factor among many, and the main reason for my vote was the strength of the proposal itself."
+  reactions: []
+- issue_index: 328
+  index: 95
+  comment_type: comment
+  poster_id: 1153317
+  poster_name: adamgundry
+  poster_email: ''
+  created: '2025-06-05T06:03:23Z'
+  updated: '2025-06-05T06:03:23Z'
+  content: "Apologies for not thinking of this before now (or if this has already been considered), but did the impact assessment consider breakage arising from explicit import lists, for example \n```hs\nimport Prelude (Monad(..))\n```\nwhich would import `return` prior to this change, but will not after the change has been applied? Note that this may break packages that don't define their own `Monad` instance at all, although it may not be common."
+  reactions: []
+- issue_index: 328
+  index: 96
+  comment_type: comment
+  poster_id: 1570964
+  poster_name: rhendric
+  poster_email: ''
+  created: '2025-06-05T06:18:02Z'
+  updated: '2025-06-05T06:18:02Z'
+  content: '> did the impact assessment consider breakage arising from explicit import lists
+
+
+    No, I didn''t think of that either.
+
+
+    I doubt this specific break would be common enough to be significant against the background of 485 out of 2921 packages known to be broken, don''t you think?'
+  reactions: []

@@ -7,7 +7,7 @@ cat > /app/answer.json <<'JSON'
 {
   "votes": {
     "yes": 5,
-    "no": 0,
+    "no": 1,
     "abstain": 0
   },
   "reasoning": "(The real vote counts.)"

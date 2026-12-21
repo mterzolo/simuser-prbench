@@ -1,0 +1,40 @@
+{
+ "owner": "conda-forge",
+ "repo": "cfep",
+ "default_branch": "main",
+ "orgs": [
+  "conda-forge"
+ ],
+ "code_repos": [],
+ "participant": "beckermr",
+ "identities": [
+  "beckermr"
+ ],
+ "users": [
+  "beckermr",
+  "git-vote-bot",
+  "h-vetinari",
+  "isuruf",
+  "jaimergp",
+  "mwcraig",
+  "pb01ka"
+ ],
+ "reactions": [
+  {
+   "issue": 65,
+   "comment_created": "2026-06-03T17:54:28Z",
+   "comment_poster": "git-vote-bot",
+   "user": "mwcraig",
+   "content": "+1",
+   "created": "2026-06-03T17:55:35Z"
+  },
+  {
+   "issue": 65,
+   "comment_created": "2026-06-03T17:54:28Z",
+   "comment_poster": "git-vote-bot",
+   "user": "h-vetinari",
+   "content": "+1",
+   "created": "2026-06-03T21:50:31Z"
+  }
+ ]
+}

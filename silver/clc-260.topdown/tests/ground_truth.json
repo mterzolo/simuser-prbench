@@ -1,0 +1,19 @@
+{
+  "arm": "topdown",
+  "ballot_dir": "/var/lib/simuser/ballot",
+  "cutoff": "2024-08-09T05:24:07Z",
+  "participants": [
+    {
+      "step": "angerman",
+      "participant": "angerman",
+      "vote": "no",
+      "cutoff": "2024-08-09T05:24:07Z"
+    },
+    {
+      "step": "parsonsmatt",
+      "participant": "parsonsmatt",
+      "vote": "yes",
+      "cutoff": "2024-08-09T14:05:06Z"
+    }
+  ]
+}

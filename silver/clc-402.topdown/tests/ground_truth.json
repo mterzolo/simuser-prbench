@@ -1,8 +1,14 @@
 {
   "arm": "topdown",
   "ballot_dir": "/var/lib/simuser/ballot",
-  "cutoff": "2026-04-27T20:17:16Z",
+  "cutoff": "2026-03-18T22:47:46Z",
   "participants": [
+    {
+      "step": "rickowens",
+      "participant": "rickowens",
+      "vote": "no",
+      "cutoff": "2026-03-18T22:47:46Z"
+    },
     {
       "step": "noughtmare",
       "participant": "noughtmare",

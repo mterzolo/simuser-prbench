@@ -1,0 +1,241 @@
+{
+ "owner": "conda-forge",
+ "repo": "cfep",
+ "default_branch": "main",
+ "orgs": [
+  "conda-forge"
+ ],
+ "code_repos": [],
+ "participant": "soapy1",
+ "identities": [
+  "soapy1"
+ ],
+ "users": [
+  "baszalmstra",
+  "beckermr",
+  "carterbox",
+  "chenghlee",
+  "chrisburr",
+  "dopplershift",
+  "flferretti",
+  "forman",
+  "git-vote-bot",
+  "h-vetinari",
+  "isuruf",
+  "jaimergp",
+  "jezdez",
+  "kkraus14",
+  "loriab",
+  "mariusvniekerk",
+  "mbargull",
+  "minrk",
+  "mwcraig",
+  "ocefpaf",
+  "p-vdp",
+  "soapy1",
+  "wolfv",
+  "xhochy"
+ ],
+ "reactions": [
+  {
+   "issue": 64,
+   "comment_created": "2025-11-04T22:50:43Z",
+   "comment_poster": "h-vetinari",
+   "user": "p-vdp",
+   "content": "+1",
+   "created": "2025-11-04T23:05:54Z"
+  },
+  {
+   "issue": 64,
+   "comment_created": "2025-11-04T22:50:43Z",
+   "comment_poster": "h-vetinari",
+   "user": "forman",
+   "content": "+1",
+   "created": "2025-11-05T10:29:48Z"
+  },
+  {
+   "issue": 64,
+   "comment_created": "2025-11-04T22:56:47Z",
+   "comment_poster": "beckermr",
+   "user": "h-vetinari",
+   "content": "+1",
+   "created": "2025-11-05T00:08:06Z"
+  },
+  {
+   "issue": 64,
+   "comment_created": "2025-11-04T22:56:47Z",
+   "comment_poster": "beckermr",
+   "user": "forman",
+   "content": "+1",
+   "created": "2025-11-05T10:29:47Z"
+  },
+  {
+   "issue": 64,
+   "comment_created": "2025-11-07T11:16:24Z",
+   "comment_poster": "jaimergp",
+   "user": "h-vetinari",
+   "content": "+1",
+   "created": "2025-11-10T09:39:04Z"
+  },
+  {
+   "issue": 64,
+   "comment_created": "2025-11-10T09:21:52Z",
+   "comment_poster": "jaimergp",
+   "user": "beckermr",
+   "content": "+1",
+   "created": "2025-11-10T11:08:36Z"
+  },
+  {
+   "issue": 64,
+   "comment_created": "2026-01-22T17:24:44Z",
+   "comment_poster": "carterbox",
+   "user": "beckermr",
+   "content": "+1",
+   "created": "2026-01-22T19:07:16Z"
+  },
+  {
+   "issue": 64,
+   "comment_created": "2026-01-23T17:23:47Z",
+   "comment_poster": "git-vote-bot",
+   "user": "beckermr",
+   "content": "+1",
+   "created": "2026-01-23T17:24:00Z"
+  },
+  {
+   "issue": 64,
+   "comment_created": "2026-01-23T17:23:47Z",
+   "comment_poster": "git-vote-bot",
+   "user": "baszalmstra",
+   "content": "+1",
+   "created": "2026-01-23T17:26:56Z"
+  },
+  {
+   "issue": 64,
+   "comment_created": "2026-01-23T17:23:47Z",
+   "comment_poster": "git-vote-bot",
+   "user": "isuruf",
+   "content": "-1",
+   "created": "2026-01-23T17:38:44Z"
+  },
+  {
+   "issue": 64,
+   "comment_created": "2026-01-23T17:23:47Z",
+   "comment_poster": "git-vote-bot",
+   "user": "minrk",
+   "content": "+1",
+   "created": "2026-01-23T17:45:20Z"
+  },
+  {
+   "issue": 64,
+   "comment_created": "2026-01-23T17:23:47Z",
+   "comment_poster": "git-vote-bot",
+   "user": "mwcraig",
+   "content": "+1",
+   "created": "2026-01-23T18:23:54Z"
+  },
+  {
+   "issue": 64,
+   "comment_created": "2026-01-23T17:23:47Z",
+   "comment_poster": "git-vote-bot",
+   "user": "dopplershift",
+   "content": "+1",
+   "created": "2026-01-23T19:08:44Z"
+  },
+  {
+   "issue": 64,
+   "comment_created": "2026-01-23T17:23:47Z",
+   "comment_poster": "git-vote-bot",
+   "user": "xhochy",
+   "content": "+1",
+   "created": "2026-01-23T19:49:24Z"
+  },
+  {
+   "issue": 64,
+   "comment_created": "2026-01-23T17:23:47Z",
+   "comment_poster": "git-vote-bot",
+   "user": "h-vetinari",
+   "content": "+1",
+   "created": "2026-01-23T23:52:47Z"
+  },
+  {
+   "issue": 64,
+   "comment_created": "2026-01-23T17:23:47Z",
+   "comment_poster": "git-vote-bot",
+   "user": "ocefpaf",
+   "content": "-1",
+   "created": "2026-01-24T09:54:17Z"
+  },
+  {
+   "issue": 64,
+   "comment_created": "2026-01-23T17:23:47Z",
+   "comment_poster": "git-vote-bot",
+   "user": "chrisburr",
+   "content": "+1",
+   "created": "2026-01-24T23:39:25Z"
+  },
+  {
+   "issue": 64,
+   "comment_created": "2026-01-23T17:23:47Z",
+   "comment_poster": "git-vote-bot",
+   "user": "jezdez",
+   "content": "+1",
+   "created": "2026-01-26T09:00:59Z"
+  },
+  {
+   "issue": 64,
+   "comment_created": "2026-01-23T17:23:47Z",
+   "comment_poster": "git-vote-bot",
+   "user": "jaimergp",
+   "content": "+1",
+   "created": "2026-01-26T12:46:53Z"
+  },
+  {
+   "issue": 64,
+   "comment_created": "2026-01-23T17:23:47Z",
+   "comment_poster": "git-vote-bot",
+   "user": "wolfv",
+   "content": "+1",
+   "created": "2026-02-01T21:47:35Z"
+  },
+  {
+   "issue": 64,
+   "comment_created": "2026-01-23T17:23:47Z",
+   "comment_poster": "git-vote-bot",
+   "user": "mariusvniekerk",
+   "content": "+1",
+   "created": "2026-02-04T13:45:12Z"
+  },
+  {
+   "issue": 64,
+   "comment_created": "2026-01-23T17:23:47Z",
+   "comment_poster": "git-vote-bot",
+   "user": "chenghlee",
+   "content": "+1",
+   "created": "2026-02-04T15:57:36Z"
+  },
+  {
+   "issue": 64,
+   "comment_created": "2026-01-23T17:23:47Z",
+   "comment_poster": "git-vote-bot",
+   "user": "loriab",
+   "content": "+1",
+   "created": "2026-02-04T21:39:20Z"
+  },
+  {
+   "issue": 64,
+   "comment_created": "2026-01-23T17:23:47Z",
+   "comment_poster": "git-vote-bot",
+   "user": "mbargull",
+   "content": "eyes",
+   "created": "2026-02-05T22:13:45Z"
+  },
+  {
+   "issue": 64,
+   "comment_created": "2026-01-23T17:23:47Z",
+   "comment_poster": "git-vote-bot",
+   "user": "kkraus14",
+   "content": "+1",
+   "created": "2026-02-06T13:29:00Z"
+  }
+ ]
+}
