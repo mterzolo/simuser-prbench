@@ -132,13 +132,36 @@ About the losses:
   date even though it was known at the cutoff (Open questions).
 - **No votes:** 13 of the 28 no votes are in heavy or leaking tasks.
 
-The first silver set is the **139 RFCs** with at least one task that builds,
-each spec listing only those participants. Each spec records its dropped
-participants and why in a comment. 138 RFCs also build both distribution
-tasks; clc-289 has a single task. Two RFCs build nothing: clc-86 (all six
-voters heavy) and conda CEP-13 (heavy authors and the future-date failures).
-The shared review sheet tracks every RFC's status, so the search is not
-repeated.
+**139 RFCs** have at least one task that builds. Each spec lists only those
+participants and records its dropped participants and why in a comment. Two
+RFCs build nothing: clc-86 (all six voters heavy) and conda CEP-13 (heavy
+authors and the future-date failures).
+
+### Selection: the first silver set
+
+The first silver set is **50** of the 139: 291 participant tasks (271 yes,
+15 no, 5 abstain) and 100 distribution tasks. Every filter above passes all
+139, so the selection ranks on what still varies:
+
+1. **Pinned (14):** clc-110, and every RFC with a `no` vote or a declined
+   decision (pandas PDEP-12; clc-9, 34, 88, 126, 132, 158, 172, 177, 245,
+   306, 402, 413). Ranking alone would keep only one of them, because
+   dissenting threads deliberate more and lose more participants to the
+   heavy tier. Pinning keeps all 15 `no` tasks that build. It adds RFCs and
+   excludes none, so the class balance is still not a filter.
+2. **Ranked (36):** the rest, ordered by
+   - projects other than Haskell CLC first (scikit-learn SLEP-7);
+   - participant tasks built, descending;
+   - build rate (tasks built ÷ votes), descending;
+   - rule-based extraction before agent-read;
+   - fewer leak drops.
+
+   The 36th pick, clc-201, ties clc-55 on every key; sheet order breaks the
+   tie.
+
+The other 89 RFCs keep their specs out of the repository and are marked
+deferred in the shared review sheet, which tracks every RFC's status and
+batch-1 rank so the search is not repeated.
 
 ## Alternatives considered
 

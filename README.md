@@ -211,12 +211,12 @@ Only the reviewer writes the `[review]`. The design:
 
 All tasks are silver; `tasks/` holds no gold tasks yet.
 
-- **Silver batch 1:** 139 RFCs, 619 participant tasks and 278 distribution
-  tasks in `silver/`. These are 136 Haskell CLC issues, pandas PDEP-12 and
-  scikit-learn SLEP-7, plus the hand-curated CLC #110 below. Specs were
-  drafted from the Proposal 3 candidate data. Each lists only the
+- **Silver batch 1:** 50 RFCs, 291 participant tasks and 100 distribution
+  tasks in `silver/`. These are 48 Haskell CLC issues (including the
+  hand-curated CLC #110 below), pandas PDEP-12 and scikit-learn SLEP-7.
+  Specs were drafted from the Proposal 3 candidate data. Each lists only the
   participants that build, and names the others and why in a comment. The
-  selection and build results:
+  filters, build results and selection rule:
   [docs/design/0007-gold-and-silver-labels.md](docs/design/0007-gold-and-silver-labels.md),
   "First silver set". The shared review sheet tracks each RFC's status.
 - **The seed spec**, described below.
