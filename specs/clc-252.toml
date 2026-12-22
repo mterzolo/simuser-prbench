@@ -10,8 +10,11 @@ quality = "silver"
 repo = "ghc/ghc"
 note = "the Glasgow Haskell Compiler (mirror of gitlab.haskell.org/ghc/ghc); the `base` library is in `libraries/base`"
 
-# Not a task: Bodigrim (yes, comment:2179553659): heavy deliberation (6 prior comments, 1587 chars); a re-cut needs review.
-# Not a task: mixphix (yes, comment:2181002389): heavy deliberation (3 prior comments, 1073 chars); a re-cut needs review.
+[[tasks]]
+participant = "Bodigrim"
+evidence = "comment:2179553659"
+vote = "yes"
+notes = "Silver (rule-based): dataset: An earlier opponent voted Yes in the formal window. MR linked before the vote call."
 
 [[tasks]]
 participant = "tomjaguarpaw"
@@ -22,6 +25,12 @@ notes = "Silver (rule-based): dataset: An earlier opponent voted Yes in the form
 [[tasks]]
 participant = "velveteer"
 evidence = "comment:2180861707"
+vote = "yes"
+notes = "Silver (rule-based): dataset: An earlier opponent voted Yes in the formal window. MR linked before the vote call."
+
+[[tasks]]
+participant = "mixphix"
+evidence = "comment:2181002389"
 vote = "yes"
 notes = "Silver (rule-based): dataset: An earlier opponent voted Yes in the formal window. MR linked before the vote call."
 

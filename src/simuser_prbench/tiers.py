@@ -6,20 +6,24 @@ Tiers (docs/design/0000-initial-setup.md, "Candidates and deliberation tiers"):
 * light  - a little activity, no long back-and-forth
 * heavy  - long or repeated argument before acting; the answer is on the page
 
-A heavy task is refused at build time, with a suggested re-cut at the
-participant's first comment, which turns it into "predict their initial
-reaction".
+The build records the tier and does not refuse heavy tasks
+(docs/design/0008-heavy-tier-as-a-ranking-signal.md): curation ranks on it.
+`recut_cutoff` is the participant's first comment, for a reviewer who wants
+"predict their initial reaction" instead.
 """
 
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
 from pydantic import BaseModel, Field
 
 from .models import Thread
 from .snapshot import mentions
+
+if TYPE_CHECKING:
+    from .phpwiki import WikiPage
 
 Tier = Literal["clean", "light", "heavy"]
 
@@ -74,4 +78,20 @@ def deliberation_tier(thread: Thread, participant: str, cutoff: datetime) -> Tie
         prior_reactions=len(prior_reactions),
         reasons=reasons,
         recut_cutoff=own[0].created_at if own else None,
+    )
+
+
+def wiki_tier(page: WikiPage, participant: str, cutoff: datetime) -> TierResult:
+    """A wiki RFC's discussion is on the mailing list, which is not mirrored, so
+    the page is the only record: a participant who edited it before the cutoff
+    is an author and `heavy`, anyone else `clean`
+    (docs/design/0010-php-rfcs-and-the-wiki-asset.md)."""
+    edits = sum(1 for e in page.editors_before(cutoff) if e.lower() == participant.lower())
+    reasons = [f"participant edited the RFC page {edits}x before the cutoff"] if edits else []
+    return TierResult(
+        tier="heavy" if edits else "clean",
+        own_comments=0,
+        own_chars=0,
+        mentioned_by_others=0,
+        reasons=reasons,
     )

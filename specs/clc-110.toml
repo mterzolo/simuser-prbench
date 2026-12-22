@@ -14,9 +14,13 @@ url = "https://github.com/haskell/core-libraries-committee/issues/110"
 proposition = "base should add the total list indexing operator `(!?) :: [a] -> Int -> Maybe a` to Data.List, as this issue proposes."
 related = []
 
-# Silver until a maintainer reviews the labels and adds [review]; see
-# docs/design/0007-gold-and-silver-labels.md.
-quality = "silver"
+# Gold: the labels were reviewed (docs/design/0007-gold-and-silver-labels.md).
+quality = "gold"
+
+[review]
+by = "mterzolo"
+date = 2026-12-21
+notes = ""
 
 # The proposal changes GHC's `base`, which lives in the GHC repository on
 # gitlab.haskell.org; its official GitHub mirror is checked out beside the CLC

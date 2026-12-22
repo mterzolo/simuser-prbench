@@ -6,11 +6,15 @@ related = []
 
 quality = "silver"
 
-# Not a task: glemaitre (yes, comment:951985467): heavy deliberation (opened the thread); a re-cut needs review.
-
 [[tasks]]
 participant = "agramfort"
 evidence = "comment:951841150"
+vote = "yes"
+notes = "Silver (rule-based): dataset: Seven distinct explicit +1 statements. One qualified a minor adjustment. The close confirmed consensus on November 29 without a numeric tally. Verify eligibility and deadline."
+
+[[tasks]]
+participant = "glemaitre"
+evidence = "comment:951985467"
 vote = "yes"
 notes = "Silver (rule-based): dataset: Seven distinct explicit +1 statements. One qualified a minor adjustment. The close confirmed consensus on November 29 without a numeric tally. Verify eligibility and deadline."
 

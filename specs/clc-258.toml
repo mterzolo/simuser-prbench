@@ -10,8 +10,13 @@ quality = "silver"
 repo = "ghc/ghc"
 note = "the Glasgow Haskell Compiler (mirror of gitlab.haskell.org/ghc/ghc); the `base` library is in `libraries/base`"
 
-# Not a task: Bodigrim (yes, comment:1973998540): heavy deliberation (opened the thread); a re-cut needs review.
-# Not a task: tomjaguarpaw (yes, comment:1974008854): heavy deliberation (2 prior comments, 909 chars); a re-cut needs review.
+# Not a task: Bodigrim (yes, comment:1973998540): leak check: verbatim: 32 shared 8-grams; verbatim: 18 shared 8-grams.
+
+[[tasks]]
+participant = "tomjaguarpaw"
+evidence = "comment:1974008854"
+vote = "yes"
+notes = "Silver (rule-based): dataset: MR cited in the vote call."
 
 [[tasks]]
 participant = "velveteer"

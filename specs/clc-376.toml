@@ -10,9 +10,11 @@ quality = "silver"
 repo = "ghc/ghc"
 note = "the Glasgow Haskell Compiler (mirror of gitlab.haskell.org/ghc/ghc); the `base` library is in `libraries/base`"
 
-# Not a task: hasufell (yes, comment:3759375220): heavy deliberation (2 prior comments, 663 chars); a re-cut needs review.
-# Not a task: ChickenProp (yes, comment:3759476695): heavy deliberation (1 prior comments, 841 chars); a re-cut needs review.
-# Not a task: TeofilC (yes, comment:3759505406): heavy deliberation (3 prior comments, 536 chars); a re-cut needs review.
+[[tasks]]
+participant = "hasufell"
+evidence = "comment:3759375220"
+vote = "yes"
+notes = "Silver (rule-based): dataset: MR linked before the vote call."
 
 [[tasks]]
 participant = "noughtmare"
@@ -23,5 +25,17 @@ notes = "Silver (rule-based): dataset: MR linked before the vote call."
 [[tasks]]
 participant = "mpscholten"
 evidence = "comment:3759397263"
+vote = "yes"
+notes = "Silver (rule-based): dataset: MR linked before the vote call."
+
+[[tasks]]
+participant = "ChickenProp"
+evidence = "comment:3759476695"
+vote = "yes"
+notes = "Silver (rule-based): dataset: MR linked before the vote call."
+
+[[tasks]]
+participant = "TeofilC"
+evidence = "comment:3759505406"
 vote = "yes"
 notes = "Silver (rule-based): dataset: MR linked before the vote call."

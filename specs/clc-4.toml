@@ -10,8 +10,6 @@ quality = "silver"
 repo = "ghc/ghc"
 note = "the Glasgow Haskell Compiler (mirror of gitlab.haskell.org/ghc/ghc); the `base` library is in `libraries/base`"
 
-# Not a task: Bodigrim (yes, comment:962211985): heavy deliberation (9 prior comments, 6011 chars); a re-cut needs review.
-
 [[tasks]]
 participant = "mixphix"
 evidence = "comment:957037198"
@@ -27,6 +25,12 @@ notes = "Silver (rule-based): dataset: One last Yes between interim 4-vote tally
 [[tasks]]
 participant = "emilypi"
 evidence = "comment:962193173"
+vote = "yes"
+notes = "Silver (rule-based): dataset: One last Yes between interim 4-vote tally and final approval. MR linked before the vote call."
+
+[[tasks]]
+participant = "Bodigrim"
+evidence = "comment:962211985"
 vote = "yes"
 notes = "Silver (rule-based): dataset: One last Yes between interim 4-vote tally and final approval. MR linked before the vote call."
 

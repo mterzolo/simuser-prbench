@@ -5,6 +5,7 @@ description = "Simulated-user benchmark: predict how a real open-source particip
 requires-python = ">=3.12"
 dependencies = [
     "jinja2>=3.1.6",
+    "markdownify>=1.2",
     "pydantic>=2.14.4",
     "pyyaml>=6.0.5",
     "typer>=0.29.4",

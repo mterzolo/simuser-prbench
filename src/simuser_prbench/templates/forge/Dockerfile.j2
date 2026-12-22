@@ -21,7 +21,7 @@ RUN {% if scrub %}--mount=type=bind,source=scrub-build,target=/tmp/scrub-build \
 # steps only, so it is in no image layer.
 {%- endif %}
 COPY app.ini /data/gitea/conf/app.ini
-COPY fixup.py build_forge.sh start.sh /opt/forge/
+COPY fixup.py build_forge.sh start.sh{% if wiki_page %} build_wiki.py{% endif %} /opt/forge/
 COPY seed /seed
 
 ENV RFC_NUMBER={{ rfc_number }}

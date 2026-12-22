@@ -1,0 +1,12 @@
+{
+  "participant": "santiagolizardo",
+  "signal": "wiki_vote",
+  "cutoff": "2022-07-09T19:45:00Z",
+  "vote": "no",
+  "vote_source": "human",
+  "reasoning": null,
+  "reasoning_url": "https://wiki.php.net/rfc/json_encode_indentation",
+  "reactions": [],
+  "action": "voted 'No' on 'Add support for changing the JSON indentation amount?'",
+  "polarity": "direct"
+}
