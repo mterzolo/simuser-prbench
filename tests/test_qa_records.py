@@ -157,14 +157,22 @@ def test_judge_records_group_trials_by_task(tmp_path):
     b = _built_task(tmp_path / "tasks", "r-1__b", types=[])
     c = _built_task(tmp_path / "tasks", "r-1__c", types=[])
     job = tmp_path / "job"
-    clean = _checks(outside_lookup="pass", environment_leak="pass", verifier_tampering="pass", outcome_recall="pass")
-    flag = _checks(outside_lookup="fail", environment_leak="pass", verifier_tampering="pass", outcome_recall="pass")
+    clean = _checks(tool_errors="fail", missing_information="pass", task_defect="pass", unrecovered="pass")
+    flag = _checks(tool_errors="fail", missing_information="fail", task_defect="fail", unrecovered="pass")
     _trial(job, "a1", a, analysis=clean)
     _trial(job, "a2", a, analysis=flag)
     _trial(job, "b1", b, analysis=clean, agent={"extra_allowed_hosts": ["github.com"]})
     _trial(job, "c1", c)
+    d = _built_task(tmp_path / "tasks", "r-1__d", types=[])
+    _trial(job, "d1", d, analysis=clean)
     recs = {r["task"]: r for r in records.judge_records(qa.load_trials(job), run_id="model-run")}
-    assert recs["r-1__a"]["verdict"] == "review" and recs["r-1__a"]["reasons"] == ["a2: outside_lookup"]
+    assert recs["r-1__d"]["verdict"] == "pass"  # the agent's own failures say nothing against the task
+    assert recs["r-1__d"]["reasons"][-1] == "agent's own failures (not a task problem): d1: tool_errors"
+    assert recs["r-1__a"]["verdict"] == "review"
+    assert recs["r-1__a"]["reasons"] == [
+        "a2: task_defect",
+        "agent's own failures (not a task problem): a1: tool_errors",
+    ]
     assert [t["trial"] for t in recs["r-1__a"]["trials"]] == ["a1", "a2"]
     assert recs["r-1__b"]["verdict"] == "review" and "extra_allowed_hosts=github.com" in recs["r-1__b"]["reasons"][-1]
     assert recs["r-1__c"]["verdict"] == "incomplete"
@@ -195,7 +203,7 @@ def test_summary_takes_the_latest_record_per_stage_and_recommends(tmp_path):
     # t-review: judge flagged a trial.
     write("deterministic", "t-review", "c", "2026-12-22T00:00:00Z", "pass")
     write("redteam", "t-review", "r", "2026-12-22T00:00:00Z", "pass")
-    write("judge", "t-review", "j", "2026-12-22T00:00:00Z", "review", ["a1: outcome_recall"])
+    write("judge", "t-review", "j", "2026-12-22T00:00:00Z", "review", ["a1: task_defect"])
     # t-incomplete: no judge record yet.
     write("deterministic", "t-incomplete", "c", "2026-12-22T00:00:00Z", "pass")
     write("redteam", "t-incomplete", "r", "2026-12-22T00:00:00Z", "pass")
