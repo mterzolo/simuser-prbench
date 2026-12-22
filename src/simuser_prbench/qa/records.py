@@ -298,11 +298,6 @@ def read_records(stage_dir: Path) -> list[dict[str, Any]]:
     return [json.loads(p.read_text()) for p in sorted(stage_dir.glob("*.json"))]
 
 
-def latest_record(stage_dir: Path) -> dict[str, Any] | None:
-    """The most recent record in one task's stage directory, if any."""
-    return _latest(read_records(stage_dir))
-
-
 def _latest(records: list[dict[str, Any]]) -> dict[str, Any] | None:
     return max(records, key=lambda r: (str(r.get("created") or ""), str(r.get("run_id")))) if records else None
 
