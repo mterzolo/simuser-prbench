@@ -18,7 +18,7 @@ import re
 import subprocess
 import tempfile
 import time
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 
 from .models import (
@@ -56,6 +56,8 @@ class GitHub:
     def __init__(self, cache_dir: Path, offline: bool = False):
         self.cache_dir = Path(cache_dir)
         self.offline = offline
+        # (repo, branch) pairs whose commits-only clone this client has brought up to date.
+        self._fetched_history: set[tuple[str, str]] = set()
 
     # ------------------------------------------------------------------ transport
     def _cache_path(self, key: str) -> Path:
@@ -143,6 +145,24 @@ class GitHub:
             for n in nodes
         ]
         return sorted(edits, key=lambda e: e.edited_at)
+
+    def issue_exists(self, repo: str, number: int) -> bool:
+        """Whether `repo` has an issue or pull request `number`. A 404 or 410 is cached as missing, so
+        an offline build gives the same answer."""
+        missing = self._cache_path(f"missing-v1/repos/{repo}/issues/{number}")
+        if missing.exists():
+            return False
+        try:
+            self.get(f"repos/{repo}/issues/{number}")
+            return True
+        except CacheMiss:
+            raise
+        except GitHubError as e:
+            if not re.search(r"HTTP 40[4]|HTTP 410|Not Found|was deleted", str(e)):
+                raise
+            missing.parent.mkdir(parents=True, exist_ok=True)
+            missing.write_text(json.dumps({"missing": True}))
+            return False
 
     def fetch_thread(self, repo: str, number: int, with_reactions: bool = True) -> Thread:
         issue = self.get(f"repos/{repo}/issues/{number}")
@@ -310,22 +330,63 @@ class GitHub:
         return patch
 
     def commit_before(self, repo: str, before: datetime, branch: str | None = None) -> dict:
-        """Last commit on the default branch strictly before `before`."""
+        """Last commit on the branch's first-parent line strictly before `before`.
+
+        The branch's own line, not its whole history: GitHub's `commits?until=` filters every
+        reachable commit by date, so it can return a commit from a history merged in later (GHC
+        absorbed Haddock's) or from a branch that was only merged after `before`
+        (docs/design/0013-checkouts-and-linked-threads.md). Resolved with git on a commits-only clone,
+        and cached per repository, branch and time.
+        """
         if branch is None:
             branch = self.get(f"repos/{repo}")["default_branch"]
-        # `until` is inclusive; subtract a second to keep the comparison strict.
+        # Subtract a second to keep the comparison strict.
         until = before.timestamp() - 1
-        until_iso = datetime.fromtimestamp(until, tz=before.tzinfo).strftime("%Y-%m-%dT%H:%M:%SZ")
-        commits = self.get(f"repos/{repo}/commits?sha={branch}&until={until_iso}&per_page=1")
-        if not commits:
+        until_iso = datetime.fromtimestamp(until, tz=UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+        path = self._cache_path(f"first-parent-v1/{repo}/{branch}/{until_iso}")
+        if path.exists():
+            return json.loads(path.read_text())
+        if self.offline:
+            raise CacheMiss(f"not in the raw cache (run `simuser-prbench fetch`): {repo}@{branch} before {until_iso}")
+        git = self._history(repo, branch)
+        sha = subprocess.check_output(
+            [*git, "rev-list", "--first-parent", "-1", f"--before={until_iso}", f"refs/heads/{branch}"], text=True
+        ).strip()
+        if not sha:
             raise GitHubError(f"no commit on {repo}@{branch} before {before}")
-        c = commits[0]
-        return {
-            "sha": c["sha"],
+        date, message = subprocess.check_output([*git, "log", "-1", "--format=%ct%n%s", sha], text=True).split("\n", 1)
+        out = {
+            "sha": sha,
             "branch": branch,
-            "date": c["commit"]["committer"]["date"],
-            "message": c["commit"]["message"].splitlines()[0],
+            "date": datetime.fromtimestamp(int(date), tz=UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "message": message.strip(),
         }
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(out, indent=1, sort_keys=True))
+        return out
+
+    def _history(self, repo: str, branch: str) -> list[str]:
+        """A `git -C` prefix for a commits-only clone of `repo`'s `branch`, fetched once per client."""
+        bare = self.cache_dir / "git" / f"{repo.replace('/', '__')}.git"
+        git = ["git", "-C", str(bare)]
+        if (repo, branch) not in self._fetched_history:
+            if not bare.exists():
+                bare.parent.mkdir(parents=True, exist_ok=True)
+                subprocess.run(["git", "init", "--quiet", "--bare", str(bare)], check=True)
+            subprocess.run(
+                [
+                    *git,
+                    "fetch",
+                    "--quiet",
+                    "--no-tags",
+                    "--filter=tree:0",
+                    f"https://github.com/{repo}.git",
+                    f"+refs/heads/{branch}:refs/heads/{branch}",
+                ],
+                check=True,
+            )
+            self._fetched_history.add((repo, branch))
+        return git
 
 
 def _run_with_backoff(args: list[str], attempts: int = 4) -> subprocess.CompletedProcess:

@@ -52,8 +52,11 @@ def test_versioned_family(tmp_path, thread, monkeypatch):
         def get(self, path):
             return {"color": "abcdef"}
 
-        def fetch_thread(self, repo, number):
+        def fetch_thread(self, repo, number, with_reactions=True):
             return thread
+
+        def issue_exists(self, repo, number):
+            return False
 
         def commit_before(self, repo, cutoff, branch):
             return {"branch": "main", "sha": "c" * 40, "date": "2023-12-31T00:00:00Z"}

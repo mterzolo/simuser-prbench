@@ -58,8 +58,11 @@ def test_collective_cli_and_score(tmp_path, monkeypatch, thread, outcome):
     thread.title = "Outcome in edited title"
 
     class Source:
-        def fetch_thread(self, repo, number):
+        def fetch_thread(self, repo, number, with_reactions=True):
             return {7: thread, 3: other, 8: later}[number]
+
+        def issue_exists(self, repo, number):
+            return False
 
         def get(self, path):
             return {"description": "Modern repository description"}

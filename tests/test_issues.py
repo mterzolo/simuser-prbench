@@ -44,8 +44,11 @@ class FakeGitHub:
     def __init__(self, thread):
         self.thread = thread
 
-    def fetch_thread(self, repo, number):
+    def fetch_thread(self, repo, number, with_reactions=True):
         return self.thread
+
+    def issue_exists(self, repo, number):
+        return False
 
     def commit_before(self, repo, before, branch=None):
         return {"sha": "a" * 40, "date": "2023-12-31T00:00:00Z", "branch": "main"}
