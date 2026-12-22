@@ -15,3 +15,4 @@ write one, the process, and the template.
 | 0007 | [Gold and silver labels](0007-gold-and-silver-labels.md) |
 | 0008 | [Heavy tier as a ranking signal, not a build refusal](0008-heavy-tier-as-a-ranking-signal.md) |
 | 0009 | [Product decisions on specific PR revisions](0009-versioned-product-decisions.md) |
+| 0010 | [PHP RFCs, and wiki.php.net as a rewound data asset](0010-php-rfcs-and-the-wiki-asset.md) |

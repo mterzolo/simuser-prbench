@@ -1,0 +1,14 @@
+name: php-src
+owner: php
+description: The PHP Interpreter
+website: ''
+original_url: ''
+is_private: false
+default_branch: master
+issues: true
+labels: true
+comments: true
+milestones: false
+releases: false
+pulls: false
+wiki: false
