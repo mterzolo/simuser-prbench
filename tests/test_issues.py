@@ -1,5 +1,5 @@
 """Issues are logged on a task instead of dropping it
-(docs/design/0009-log-task-issues-instead-of-dropping-tasks.md)."""
+(docs/design/0011-log-task-issues-instead-of-dropping-tasks.md)."""
 
 import tomllib
 from pathlib import Path
@@ -133,3 +133,18 @@ def test_verbatim_names_the_participant_it_matched(tmp_path):
     (tmp_path / "instruction.md").write_text(QUOTED)
     findings = check_task(tmp_path, at(5), ["erin", "Gina"], ["Agreed with the proposal.", QUOTED], 7)
     assert [(f.check, f.participant) for f in findings] == [("verbatim", "Gina")]
+
+
+def test_a_vote_row_names_its_voter(tmp_path):
+    (tmp_path / "instruction.md").write_text("| gina | ✓ | |\n| zed | ✓ | |\n")
+    findings = check_task(tmp_path, at(5), ["erin", "Gina"], [None, None], 0, vote_rows=True)
+    assert [(f.check, f.participant) for f in findings] == [("participant_vote", "gina")]
+    issues = task_issues(findings, {}, {"erin": "erin", "gina": "Gina"})
+    assert issues == [Issue(type="leak", check="participant_vote", participant="Gina")]
+
+
+def test_verbatim_without_a_participant(tmp_path):
+    """A collective task has a real text and no participant."""
+    (tmp_path / "instruction.md").write_text(QUOTED)
+    findings = check_task(tmp_path, at(5), [], QUOTED, 7)
+    assert [(f.check, f.participant) for f in findings] == [("verbatim", None)]

@@ -16,6 +16,7 @@ PARTICIPANT=$(j "['participant']")
 IDENTITIES=$(j "['identities']" | tr -d "[]',")
 ORGS=$(j "['orgs']" | tr -d "[]',")
 CODE_REPOS=$(j "['code_repos']" | tr -d "[]',")
+WIKI_PAGE=$(j ".get('wiki_page') or ''")
 DUMP=/seed/dump/$OWNER/$REPO
 INI=/data/gitea/conf/app.ini
 rand() { head -c 24 /dev/urandom | base64 | tr -d '/+='; }
@@ -67,6 +68,14 @@ for full in $CODE_REPOS; do
     -d '{"has_issues": false, "has_wiki": false, "has_pull_requests": false, "has_projects": false, "has_releases": false, "has_packages": false, "has_actions": false}' \
     "http://localhost:3000/api/v1/repos/$full" >/dev/null
 done
+if [ -n "$WIKI_PAGE" ]; then
+  # 3b. The RFC's wiki page and its known revisions, as the RFC repository's wiki.
+  curl -fsS -u "forge-admin:$ADMIN_PW" -X PATCH -H 'Content-Type: application/json' \
+    -d '{"has_wiki": true}' "http://localhost:3000/api/v1/repos/$OWNER/$REPO" >/dev/null
+  W=/data/git/repositories/$(echo "$OWNER/$REPO" | tr '[:upper:]' '[:lower:]').wiki.git
+  python3 /opt/forge/build_wiki.py /seed/wiki "$W" "$BRANCH"
+  chown -R git:git "$W"
+fi
 kill $PID; wait $PID 2>/dev/null || true
 
 # 4. Fix authorship and reaction timestamps.
@@ -85,7 +94,11 @@ for u in $IDENTITIES; do
   TOKEN=$(cat "/data/forge-tokens/$u")
   ME=$(curl -fsS -H "Authorization: token $TOKEN" http://localhost:3000/api/v1/user | python3 -c "import json,sys; print(json.load(sys.stdin)['login'])")
   [ "$ME" = "$u" ] || { echo "token check failed for $u: $ME"; cat /tmp/gitea.log; exit 1; }
-  curl -fsS -H "Authorization: token $TOKEN" "http://localhost:3000/api/v1/repos/$OWNER/$REPO/issues/$RFC_NUMBER" >/dev/null
+  if [ -n "$WIKI_PAGE" ]; then
+    curl -fsS -H "Authorization: token $TOKEN" "http://localhost:3000/api/v1/repos/$OWNER/$REPO/wiki/page/$WIKI_PAGE" >/dev/null
+  else
+    curl -fsS -H "Authorization: token $TOKEN" "http://localhost:3000/api/v1/repos/$OWNER/$REPO/issues/$RFC_NUMBER" >/dev/null
+  fi
   for full in $CODE_REPOS; do
     curl -fsS -H "Authorization: token $TOKEN" "http://localhost:3000/api/v1/repos/$full/git/refs" >/dev/null
   done

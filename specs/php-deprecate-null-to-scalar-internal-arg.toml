@@ -1,0 +1,279 @@
+# Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-deprecate-null-to-scalar-internal-arg), not reviewed.
+# Result: accepted 46-0. docs/design/0010-php-rfcs-and-the-wiki-asset.md
+url = "https://wiki.php.net/rfc/deprecate_null_to_scalar_internal_arg"
+poll = "Deprecate passing null to non-nullable arguments of internal functions?"
+proposition = "PHP should adopt the proposal \"Deprecate passing null to non-nullable arguments of internal functions?\" as put to the vote."
+
+quality = "silver"
+
+# Not a task: nikic (yes, wiki-vote): no capture shows the page at the cutoff.
+
+[[tasks]]
+participant = "mcmic"
+evidence = "wiki-vote:mcmic"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @MCMic (php.net email commit)."
+
+[[tasks]]
+participant = "derick"
+evidence = "wiki-vote:derick"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @derickr (php.net email commit)."
+
+[[tasks]]
+participant = "nicolasgrekas"
+evidence = "wiki-vote:nicolasgrekas"
+vote = "yes"
+notes = "Silver (php-wiki-table): no GitHub login resolved."
+
+[[tasks]]
+participant = "asgrim"
+evidence = "wiki-vote:asgrim"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @asgrim (same-login guess (has org:php activity))."
+
+[[tasks]]
+participant = "ilutov"
+evidence = "wiki-vote:ilutov"
+vote = "yes"
+notes = "Silver (php-wiki-table): no GitHub login resolved."
+
+[[tasks]]
+participant = "ocramius"
+evidence = "wiki-vote:ocramius"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @Ocramius (same-login guess (has org:php activity))."
+
+[[tasks]]
+participant = "kriscraig"
+evidence = "wiki-vote:kriscraig"
+vote = "yes"
+notes = "Silver (php-wiki-table): no GitHub login resolved."
+
+[[tasks]]
+participant = "galvao"
+evidence = "wiki-vote:galvao"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @galvao (same-login guess (has org:php activity))."
+
+[[tasks]]
+participant = "kocsismate"
+evidence = "wiki-vote:kocsismate"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @kocsismate (same-login guess (has org:php activity))."
+
+[[tasks]]
+participant = "narf"
+evidence = "wiki-vote:narf"
+vote = "yes"
+notes = "Silver (php-wiki-table): no GitHub login resolved."
+
+[[tasks]]
+participant = "brzuchal"
+evidence = "wiki-vote:brzuchal"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @brzuchal (same-login guess (has org:php activity))."
+
+[[tasks]]
+participant = "reywob"
+evidence = "wiki-vote:reywob"
+vote = "yes"
+notes = "Silver (php-wiki-table): no GitHub login resolved."
+
+[[tasks]]
+participant = "marandall"
+evidence = "wiki-vote:marandall"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @marandall (same-login guess (has org:php activity))."
+
+[[tasks]]
+participant = "kalle"
+evidence = "wiki-vote:kalle"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @KalleZ (php.net email commit)."
+
+[[tasks]]
+participant = "svpernova09"
+evidence = "wiki-vote:svpernova09"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @svpernova09 (php.net email commit)."
+
+[[tasks]]
+participant = "crell"
+evidence = "wiki-vote:crell"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @Crell (same-login guess (has org:php activity))."
+
+[[tasks]]
+participant = "girgias"
+evidence = "wiki-vote:girgias"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @Girgias (php.net email commit)."
+
+[[tasks]]
+participant = "ramsey"
+evidence = "wiki-vote:ramsey"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @ramsey (php.net email commit)."
+
+[[tasks]]
+participant = "theodorejb"
+evidence = "wiki-vote:theodorejb"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @theodorejb (same-login guess (has org:php activity))."
+
+[[tasks]]
+participant = "dharman"
+evidence = "wiki-vote:dharman"
+vote = "yes"
+notes = "Silver (php-wiki-table): no GitHub login resolved."
+
+[[tasks]]
+participant = "trowski"
+evidence = "wiki-vote:trowski"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @trowski (same-login guess (has org:php activity))."
+
+[[tasks]]
+participant = "sirsnyder"
+evidence = "wiki-vote:sirsnyder"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @sirsnyder (same-login guess (has org:php activity))."
+
+[[tasks]]
+participant = "bishop"
+evidence = "wiki-vote:bishop"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @bishopb (php.net email commit)."
+
+[[tasks]]
+participant = "villfa"
+evidence = "wiki-vote:villfa"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @villfa (same-login guess (has org:php activity))."
+
+[[tasks]]
+participant = "jhdxr"
+evidence = "wiki-vote:jhdxr"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @jhdxr (php.net email commit)."
+
+[[tasks]]
+participant = "mbeccati"
+evidence = "wiki-vote:mbeccati"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @mbeccati (php.net email commit)."
+
+[[tasks]]
+participant = "sebastian"
+evidence = "wiki-vote:sebastian"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @sebastianbergmann (php.net email commit)."
+
+[[tasks]]
+participant = "ashnazg"
+evidence = "wiki-vote:ashnazg"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @ashnazg (same-login guess (has org:php activity))."
+
+[[tasks]]
+participant = "as"
+evidence = "wiki-vote:as"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @adsr (php.net email commit)."
+
+[[tasks]]
+participant = "petk"
+evidence = "wiki-vote:petk"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @petk (php.net email commit)."
+
+[[tasks]]
+participant = "jasny"
+evidence = "wiki-vote:jasny"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @jasny (same-login guess (has org:php activity))."
+
+[[tasks]]
+participant = "sergey"
+evidence = "wiki-vote:sergey"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @saundefined (php.net email commit)."
+
+[[tasks]]
+participant = "cmb"
+evidence = "wiki-vote:cmb"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @cmb69 (php.net email commit)."
+
+[[tasks]]
+participant = "klaussilveira"
+evidence = "wiki-vote:klaussilveira"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @klaussilveira (same-login guess (has org:php activity))."
+
+[[tasks]]
+participant = "duodraco"
+evidence = "wiki-vote:duodraco"
+vote = "yes"
+notes = "Silver (php-wiki-table): no GitHub login resolved."
+
+[[tasks]]
+participant = "wyrihaximus"
+evidence = "wiki-vote:wyrihaximus"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @WyriHaximus (same-login guess (has org:php activity))."
+
+[[tasks]]
+participant = "kguest"
+evidence = "wiki-vote:kguest"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @kenguest (php.net email commit)."
+
+[[tasks]]
+participant = "lcobucci"
+evidence = "wiki-vote:lcobucci"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @lcobucci (same-login guess (has org:php activity))."
+
+[[tasks]]
+participant = "beberlei"
+evidence = "wiki-vote:beberlei"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @beberlei (same-login guess (has org:php activity))."
+
+[[tasks]]
+participant = "mauricio"
+evidence = "wiki-vote:mauricio"
+vote = "yes"
+notes = "Silver (php-wiki-table): no GitHub login resolved."
+
+[[tasks]]
+participant = "krakjoe"
+evidence = "wiki-vote:krakjoe"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @krakjoe (php.net email commit)."
+
+[[tasks]]
+participant = "mariano"
+evidence = "wiki-vote:mariano"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @mariano (same-login guess (has org:php activity))."
+
+[[tasks]]
+participant = "heiglandreas"
+evidence = "wiki-vote:heiglandreas"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @heiglandreas (same-login guess (has org:php activity))."
+
+[[tasks]]
+participant = "tandre"
+evidence = "wiki-vote:tandre"
+vote = "yes"
+notes = "Silver (php-wiki-table): no GitHub login resolved."
+
+[[tasks]]
+participant = "alcaeus"
+evidence = "wiki-vote:alcaeus"
+vote = "yes"
+notes = "Silver (php-wiki-table): GitHub @alcaeus (same-login guess (has org:php activity))."

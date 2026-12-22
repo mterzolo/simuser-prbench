@@ -16,6 +16,7 @@ import hashlib
 import json
 import re
 import subprocess
+import tempfile
 import time
 from datetime import datetime
 from pathlib import Path
@@ -185,6 +186,7 @@ class GitHub:
                         body=(f"[review: {r.get('state')}]\n\n" + (r.get("body") or "")).strip(),
                         url=r.get("html_url"),
                         kind="review",
+                        reviewed_sha=r.get("commit_id"),
                     )
                 )
             for rc in self.get(f"repos/{repo}/pulls/{number}/comments", paginate=True) or []:
@@ -221,6 +223,7 @@ class GitHub:
             timeline.append(
                 TimelineEvent(
                     event=ev,
+                    previous_title=(e.get("rename") or {}).get("from"),
                     actor=(e.get("actor") or {}).get("login"),
                     created_at=parse_ts(ts),
                     label=(e.get("label") or {}).get("name"),
@@ -265,6 +268,47 @@ class GitHub:
         )
 
     # ------------------------------------------------------------------ repo state
+    def revision_diff(self, repo: str, number: int, base: str, head: str, cutoff: datetime) -> str:
+        """Cache the complete Git tree diff between a verified fork point and PR revision."""
+        commits = self.get(f"repos/{repo}/pulls/{number}/commits", paginate=True)
+        version = next((c for c in commits if c["sha"] == head), None)
+        if version is None or parse_ts(version["commit"]["committer"]["date"]) > cutoff:
+            raise ValueError(f"{head} is not a verifiable PR revision at the observation time")
+        comparison = self.get(f"repos/{repo}/compare/{base}...{head}")
+        if comparison["merge_base_commit"]["sha"] != base or base == head:
+            raise ValueError("base_sha must be the historical diff base, an ancestor of head_sha")
+        path = self._cache_path(f"git-diff-v1/{repo}/{base}/{head}")
+        if path.exists():
+            return json.loads(path.read_text())
+        if self.offline:
+            raise CacheMiss(f"Missing revision diff for {head}; run fetch")
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run(["git", "init", "--quiet", "--bare", tmp], check=True)
+            git = ["git", "-C", tmp]
+            subprocess.run(
+                [*git, "fetch", "--quiet", "--no-tags", "--depth=1", f"https://github.com/{repo}.git", base, head],
+                check=True,
+            )
+            patch = subprocess.check_output(
+                [
+                    *git,
+                    "diff",
+                    "--no-color",
+                    "--no-ext-diff",
+                    "--no-textconv",
+                    "--no-renames",
+                    "--binary",
+                    "--full-index",
+                    base,
+                    head,
+                    "--",
+                ]
+            ).decode("utf-8")
+        if not patch:
+            raise ValueError(f"Empty diff for {head}")
+        path.write_text(json.dumps(patch))
+        return patch
+
     def commit_before(self, repo: str, before: datetime, branch: str | None = None) -> dict:
         """Last commit on the default branch strictly before `before`."""
         if branch is None:

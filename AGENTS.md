@@ -17,9 +17,12 @@ Read `README.md` and the design docs in `docs/design/` (start with
   vote counts. Do not add LLM graders unless asked.
 - **`tasks/` (gold) and `silver/` are generated.** Change templates or pipeline code, then run
   `uv run simuser-prbench build specs/<rfc>.toml`. Never hand-edit a task.
+  Only `tasks/` is committed; `silver/` is gitignored and built locally
+  (docs/design/0010-php-rfcs-and-the-wiki-asset.md, "Silver tasks are built locally"). Commit silver specs,
+  never silver tasks.
 - **Leak-check findings are logged, not used to drop tasks.** They go in the
   task's `issues` metadata by type
-  (docs/design/0009-log-task-issues-instead-of-dropping-tasks.md). If a finding
+  (docs/design/0011-log-task-issues-instead-of-dropping-tasks.md). If a finding
   comes from a bug in the snapshot, persona or template, fix the bug. Only a
   credential blocks: that task is moved to `build/rejected/`.
 - **No credentials in task directories.** Anything secret is generated inside
@@ -86,9 +89,13 @@ Don't invent results: mark unknowns `TBD`. Reference the doc in commit messages.
 ```bash
 uv run ruff check src tests && uv run ruff format --check src tests
 uv run pytest
-uv run simuser-prbench build specs/clc-110.toml
+uv run simuser-prbench build $(grep -l '^quality = "gold"' specs/*.toml)   # regenerate the committed gold tasks
 find tasks silver -name task.toml -exec dirname {} + | xargs uv run harbor lint --select ALL
 ```
+
+Commit any change this makes under `tasks/`. Silver tasks are not committed:
+to check a change against them, build the affected specs locally
+(`simuser-prbench build specs/*.toml` builds every candidate).
 
 If a change alters what the agent sees in a task, bump that task's major
 version; for verifier-only changes, bump the minor version (`TASK_VERSION`
