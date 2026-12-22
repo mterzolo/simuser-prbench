@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-pdo-escape-placeholders), not reviewed.
-# Result: accepted 27-2. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 27-2. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/pdo_escape_placeholders"
 poll = "Add ?? as a way to escape ? in PDO parametrised queries?"
 proposition = "PHP should adopt the proposal \"Add ?? as a way to escape ? in PDO parametrised queries?\" as put to the vote."

@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-final-class-const), not reviewed.
-# Result: accepted 29-4. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 29-4. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/final_class_const"
 poll = "Add support for final class constants?"
 proposition = "PHP should adopt the proposal \"Add support for final class constants?\" as put to the vote."

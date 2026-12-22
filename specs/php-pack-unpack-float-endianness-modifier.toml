@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-pack-unpack-float-endianness-modifier), not reviewed.
-# Result: accepted 11-0-5. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 11-0-5. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/pack-unpack-float-endianness-modifier"
 poll = "Add endianness modifiers to pack()/unpack() for floating-point numbers?"
 proposition = "PHP should adopt the proposal \"Add endianness modifiers to pack()/unpack() for floating-point numbers?\" as put to the vote."

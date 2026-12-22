@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-pure-intersection-types), not reviewed.
-# Result: accepted 30-3. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 30-3. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/pure-intersection-types"
 poll = "Add pure intersection types to PHP"
 proposition = "PHP should adopt the proposal \"Add pure intersection types to PHP\" as put to the vote."

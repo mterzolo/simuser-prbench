@@ -1,5 +1,5 @@
 """PHP RFCs from wiki.php.net, rewound to a cutoff
-(docs/design/0006-php-rfcs-and-the-wiki-asset.md).
+(docs/design/0010-php-rfcs-and-the-wiki-asset.md).
 
 A PHP RFC is a DokuWiki page whose vote is a table on the same page (the
 doodle plugin). Old revisions need a wiki login, so the page's history comes

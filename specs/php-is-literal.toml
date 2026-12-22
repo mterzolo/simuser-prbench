@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-is-literal), not reviewed.
-# Result: declined 10-23. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: declined 10-23. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/is_literal"
 poll = "is_literal"
 proposition = "PHP should adopt the proposal \"is_literal\" as put to the vote."

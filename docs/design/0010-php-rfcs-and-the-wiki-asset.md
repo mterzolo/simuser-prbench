@@ -1,4 +1,4 @@
-# 0006: PHP RFCs, and wiki.php.net as a rewound data asset
+# 0010: PHP RFCs, and wiki.php.net as a rewound data asset
 
 - **Created:** 2026-12-18
 - **Related:** [0000](0000-initial-setup.md) ("Snapshot", "Environment", "Leak check"), [0004](0004-seed-spec-clc-110.md) (seed RFCs; PHP was ruled out as non-GitHub), [0005](0005-multiple-code-repositories.md) (extra repositories, reused for `php/php-src`)

@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-auto-capture-closure), not reviewed.
-# Result: declined 27-16. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: declined 27-16. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/auto-capture-closure"
 poll = "Add Short Closures as described in PHP 8.2?"
 proposition = "PHP should adopt the proposal \"Add Short Closures as described in PHP 8.2?\" as put to the vote."

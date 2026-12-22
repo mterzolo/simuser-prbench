@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-static-variable-inheritance), not reviewed.
-# Result: accepted 38-0. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 38-0. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/static_variable_inheritance"
 poll = "Change static variable inheritance as proposed?"
 proposition = "PHP should adopt the proposal \"Change static variable inheritance as proposed?\" as put to the vote."

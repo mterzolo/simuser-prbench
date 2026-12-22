@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-timing-attack), not reviewed.
-# Result: accepted 22-1. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 22-1. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/timing_attack"
 poll = "Timing attack safe string comparison function"
 proposition = "PHP should adopt the proposal \"Timing attack safe string comparison function\" as put to the vote."

@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-abstract-trait-method-validation), not reviewed.
-# Result: accepted 52-0. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 52-0. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/abstract_trait_method_validation"
 poll = "Validate abstract trait methods?"
 proposition = "PHP should adopt the proposal \"Validate abstract trait methods?\" as put to the vote."

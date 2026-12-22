@@ -1,5 +1,5 @@
 """The wiki.php.net source: parsing, rewinding and building
-(docs/design/0006-php-rfcs-and-the-wiki-asset.md)."""
+(docs/design/0010-php-rfcs-and-the-wiki-asset.md)."""
 
 import json
 from datetime import UTC, datetime

@@ -123,7 +123,7 @@ def write_forge_seed(
     gets a token (the default included), for tasks whose steps sign in as
     different people. `code_repos` are restored beside `repo` with their code
     only: no issues, labels or comments. `wiki` becomes `repo`'s wiki, one
-    commit per revision (docs/design/0006-php-rfcs-and-the-wiki-asset.md).
+    commit per revision (docs/design/0010-php-rfcs-and-the-wiki-asset.md).
     """
     owner, name = repo.split("/")
     dump = out_dir / "seed" / "dump" / owner / name

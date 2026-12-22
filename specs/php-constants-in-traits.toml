@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-constants-in-traits), not reviewed.
-# Result: accepted 28-12. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 28-12. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/constants_in_traits"
 poll = "Allow constants in traits as proposed?"
 proposition = "PHP should adopt the proposal \"Allow constants in traits as proposed?\" as put to the vote."

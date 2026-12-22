@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-fibers), not reviewed.
-# Result: accepted 50-14. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 50-14. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/fibers"
 poll = "Add Fibers to PHP?"
 proposition = "PHP should adopt the proposal \"Add Fibers to PHP?\" as put to the vote."

@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-stringable), not reviewed.
-# Result: accepted 29-9. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 29-9. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/stringable"
 poll = "Adopt the Stringable interface as proposed in this RFC?"
 proposition = "PHP should adopt the proposal \"Adopt the Stringable interface as proposed in this RFC?\" as put to the vote."

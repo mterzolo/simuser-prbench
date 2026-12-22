@@ -228,7 +228,7 @@ def test_build_routes_by_quality_and_accepts_a_path(tmp_path, monkeypatch):
 
 
 def test_build_takes_several_specs(tmp_path, monkeypatch):
-    """`build specs/*.toml` builds each spec in turn (docs/design/0006-php-rfcs-and-the-wiki-asset.md)."""
+    """`build specs/*.toml` builds each spec in turn (docs/design/0010-php-rfcs-and-the-wiki-asset.md)."""
     from typer.testing import CliRunner
 
     from simuser_prbench.cli import app

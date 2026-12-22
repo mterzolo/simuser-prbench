@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-xml-option-parse-huge), not reviewed.
-# Result: accepted 11-0. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 11-0. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/xml_option_parse_huge"
 poll = "Add XML_OPTION_PARSE_HUGE parsing option"
 proposition = "PHP should adopt the proposal \"Add XML_OPTION_PARSE_HUGE parsing option\" as put to the vote."

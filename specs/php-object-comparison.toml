@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-object-comparison), not reviewed.
-# Result: declined 5-12. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: declined 5-12. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/object-comparison"
 poll = "Support user-defined object comparison?"
 proposition = "PHP should adopt the proposal \"Support user-defined object comparison?\" as put to the vote."

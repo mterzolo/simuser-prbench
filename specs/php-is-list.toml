@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-is-list), not reviewed.
-# Result: accepted 41-1. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 41-1. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/is_list"
 poll = "Add the function array_is_list(array $array): bool to PHP?"
 proposition = "PHP should adopt the proposal \"Add the function array_is_list(array $array): bool to PHP?\" as put to the vote."

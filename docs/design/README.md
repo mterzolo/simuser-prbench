@@ -11,6 +11,8 @@ write one, the process, and the template.
 | 0003 | [Distribution tasks: top-down and bottom-up from one spec](0003-distribution-tasks-top-down-and-bottom-up.md) |
 | 0004 | [Seed spec: haskell/core-libraries-committee#110 replaces scikit-learn#16705](0004-seed-spec-clc-110.md) |
 | 0005 | [Multiple code repositories per task](0005-multiple-code-repositories.md) |
-| 0006 | [PHP RFCs, and wiki.php.net as a rewound data asset](0006-php-rfcs-and-the-wiki-asset.md) |
+| 0006 | [Collective product decisions](0006-collective-product-decisions.md) |
 | 0007 | [Gold and silver labels](0007-gold-and-silver-labels.md) |
 | 0008 | [Heavy tier as a ranking signal, not a build refusal](0008-heavy-tier-as-a-ranking-signal.md) |
+| 0009 | [Product decisions on specific PR revisions](0009-versioned-product-decisions.md) |
+| 0010 | [PHP RFCs, and wiki.php.net as a rewound data asset](0010-php-rfcs-and-the-wiki-asset.md) |

@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-mb-trim), not reviewed.
-# Result: accepted 15-0. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 15-0. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/mb_trim"
 poll = "Multibyte for trim function mb_trim, mb_ltrim and mb_rtrim"
 proposition = "PHP should adopt the proposal \"Multibyte for trim function mb_trim, mb_ltrim and mb_rtrim\" as put to the vote."

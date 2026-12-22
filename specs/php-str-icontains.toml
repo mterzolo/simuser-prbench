@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-str-icontains), not reviewed.
-# Result: declined 6-11. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: declined 6-11. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/str_icontains"
 poll = "str_icontains"
 proposition = "PHP should adopt the proposal \"str_icontains\" as put to the vote."

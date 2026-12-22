@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-direct-execution-opcode), not reviewed.
-# Result: declined 0-35. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: declined 0-35. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/direct-execution-opcode"
 poll = "Add OPCache direct execution opcode without source file"
 proposition = "PHP should adopt the proposal \"Add OPCache direct execution opcode without source file\" as put to the vote."

@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-sort-direction-enum), not reviewed.
-# Result: accepted 22-2-2. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 22-2-2. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/sort_direction_enum"
 poll = "Implement the SortDirection enum as outlined in the RFC?"
 proposition = "PHP should adopt the proposal \"Implement the SortDirection enum as outlined in the RFC?\" as put to the vote."

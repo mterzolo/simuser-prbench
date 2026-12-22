@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-dom-additions-84), not reviewed.
-# Result: accepted 25-0. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 25-0. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/dom_additions_84"
 poll = "Accept PHP 8.4 DOM additions RFC?"
 proposition = "PHP should adopt the proposal \"Accept PHP 8.4 DOM additions RFC?\" as put to the vote."

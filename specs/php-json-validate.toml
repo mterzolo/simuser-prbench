@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-json-validate), not reviewed.
-# Result: accepted 18-1. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 18-1. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/json_validate"
 poll = "json_validate"
 proposition = "PHP should adopt the proposal \"json_validate\" as put to the vote."

@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-readline-interactive-shell-result-function), not reviewed.
-# Result: declined 11-6. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: declined 11-6. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/readline_interactive_shell_result_function"
 poll = "Dump results of expressions in `php -a` as described in this RFC"
 proposition = "PHP should adopt the proposal \"Dump results of expressions in `php -a` as described in this RFC\" as put to the vote."

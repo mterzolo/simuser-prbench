@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-friend-classes), not reviewed.
-# Result: declined 6-27. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: declined 6-27. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/friend-classes"
 poll = "Support Class Friendship?"
 proposition = "PHP should adopt the proposal \"Support Class Friendship?\" as put to the vote."

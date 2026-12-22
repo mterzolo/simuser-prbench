@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-mysqli-support-for-libmysql), not reviewed.
-# Result: accepted 30-0. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 30-0. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/mysqli_support_for_libmysql"
 poll = "Remove support for libmysql from mysqli"
 proposition = "PHP should adopt the proposal \"Remove support for libmysql from mysqli\" as put to the vote."

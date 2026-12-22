@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-clamp-v2), not reviewed.
-# Result: accepted 23-3-6. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 23-3-6. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/clamp_v2"
 poll = "Add a clamp() function?"
 proposition = "PHP should adopt the proposal \"Add a clamp() function?\" as put to the vote."

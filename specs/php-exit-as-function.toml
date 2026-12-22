@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-exit-as-function), not reviewed.
-# Result: accepted 24-12. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 24-12. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/exit-as-function"
 poll = "Accept Transform exit() from a language construct into a standard function RFC?"
 proposition = "PHP should adopt the proposal \"Accept Transform exit() from a language construct into a standard function RFC?\" as put to the vote."

@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-limit-maximum-number-of-filter-chains), not reviewed.
-# Result: accepted 30-0-2. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 30-0-2. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/limit-maximum-number-of-filter-chains"
 poll = "Implement a limit on the maximum number of filters as outlined in the RFC?"
 proposition = "PHP should adopt the proposal \"Implement a limit on the maximum number of filters as outlined in the RFC?\" as put to the vote."

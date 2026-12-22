@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-array-only-except), not reviewed.
-# Result: declined 2-9-9. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: declined 2-9-9. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/array_only_except"
 poll = "Add array_only_keys() and array_except_keys()"
 proposition = "PHP should adopt the proposal \"Add array_only_keys() and array_except_keys()\" as put to the vote."

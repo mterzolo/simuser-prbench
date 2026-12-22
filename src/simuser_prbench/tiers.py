@@ -85,7 +85,7 @@ def wiki_tier(page: WikiPage, participant: str, cutoff: datetime) -> TierResult:
     """A wiki RFC's discussion is on the mailing list, which is not mirrored, so
     the page is the only record: a participant who edited it before the cutoff
     is an author and `heavy`, anyone else `clean`
-    (docs/design/0006-php-rfcs-and-the-wiki-asset.md)."""
+    (docs/design/0010-php-rfcs-and-the-wiki-asset.md)."""
     edits = sum(1 for e in page.editors_before(cutoff) if e.lower() == participant.lower())
     reasons = [f"participant edited the RFC page {edits}x before the cutoff"] if edits else []
     return TierResult(

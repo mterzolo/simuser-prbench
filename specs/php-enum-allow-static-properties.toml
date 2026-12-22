@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-enum-allow-static-properties), not reviewed.
-# Result: declined 8-17. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: declined 8-17. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/enum_allow_static_properties"
 poll = "Allow static properties in enums"
 proposition = "PHP should adopt the proposal \"Allow static properties in enums\" as put to the vote."

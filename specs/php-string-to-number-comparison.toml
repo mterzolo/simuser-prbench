@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-string-to-number-comparison), not reviewed.
-# Result: accepted 44-1. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 44-1. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/string_to_number_comparison"
 poll = "Change string to number comparison semantics as proposed?"
 proposition = "PHP should adopt the proposal \"Change string to number comparison semantics as proposed?\" as put to the vote."

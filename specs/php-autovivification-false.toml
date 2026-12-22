@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-autovivification-false), not reviewed.
-# Result: accepted 34-2. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 34-2. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/autovivification_false"
 poll = "Deprecate autovivification from false?"
 proposition = "PHP should adopt the proposal \"Deprecate autovivification from false?\" as put to the vote."

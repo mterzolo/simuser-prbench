@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-remove-utf8-decode-and-utf8-encode), not reviewed.
-# Result: accepted 33-2. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 33-2. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/remove_utf8_decode_and_utf8_encode"
 poll = "Should utf8_encode and utf8_decode be deprecated in 8.2 and removed in 9.0?"
 proposition = "PHP should adopt the proposal \"Should utf8_encode and utf8_decode be deprecated in 8.2 and removed in 9.0?\" as put to the vote."

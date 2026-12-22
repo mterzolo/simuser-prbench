@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-tempnam-suffix-v2), not reviewed.
-# Result: declined 0-11. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: declined 0-11. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/tempnam-suffix-v2"
 poll = "Support optional suffix parameter in tempnam"
 proposition = "PHP should adopt the proposal \"Support optional suffix parameter in tempnam\" as put to the vote."

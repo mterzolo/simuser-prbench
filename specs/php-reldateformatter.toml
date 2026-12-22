@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-reldateformatter), not reviewed.
-# Result: accepted 25-0. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 25-0. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/reldateformatter"
 poll = "Add IntlRelativeDateTimeFormatter as described to ext/intl?"
 proposition = "PHP should adopt the proposal \"Add IntlRelativeDateTimeFormatter as described to ext/intl?\" as put to the vote."

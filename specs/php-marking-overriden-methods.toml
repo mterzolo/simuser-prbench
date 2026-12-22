@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-marking-overriden-methods), not reviewed.
-# Result: accepted 22-1. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 22-1. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/marking_overriden_methods"
 poll = "Implement the #[\\Override] attribute as described?"
 proposition = "PHP should adopt the proposal \"Implement the #[\\Override] attribute as described?\" as put to the vote."

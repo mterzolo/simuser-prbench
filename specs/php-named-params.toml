@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-named-params), not reviewed.
-# Result: accepted 57-18. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 57-18. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/named_params"
 poll = "Add named argument support?"
 proposition = "PHP should adopt the proposal \"Add named argument support?\" as put to the vote."

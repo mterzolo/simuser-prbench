@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-fsync-function), not reviewed.
-# Result: accepted 30-1. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 30-1. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/fsync_function"
 poll = "fsync Function"
 proposition = "PHP should adopt the proposal \"fsync Function\" as put to the vote."

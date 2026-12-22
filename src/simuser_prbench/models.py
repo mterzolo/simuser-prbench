@@ -35,6 +35,7 @@ class Edit(BaseModel):
 
 
 class Comment(BaseModel):
+    reviewed_sha: str | None = None
     id: int
     author: str
     author_id: int | None = None
@@ -54,6 +55,7 @@ class Comment(BaseModel):
 
 
 class TimelineEvent(BaseModel):
+    previous_title: str | None = None
     event: str  # labeled, unlabeled, closed, reopened, cross-referenced, mentioned, ...
     actor: str | None = None
     created_at: datetime

@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-static-class), not reviewed.
-# Result: declined 11-20. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: declined 11-20. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/static_class"
 poll = "Implement static classes as described?"
 proposition = "PHP should adopt the proposal \"Implement static classes as described?\" as put to the vote."

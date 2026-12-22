@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-pdo-driver-specific-parsers), not reviewed.
-# Result: accepted 27-0. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 27-0. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/pdo_driver_specific_parsers"
 poll = "Implement PDO Driver specific SQL parsers?"
 proposition = "PHP should adopt the proposal \"Implement PDO Driver specific SQL parsers?\" as put to the vote."

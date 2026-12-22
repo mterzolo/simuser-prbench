@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-rename-double-colon-token), not reviewed.
-# Result: declined 44-30. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: declined 44-30. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/rename-double-colon-token"
 poll = "Rename T_PAAMAYIM_NEKUDOTAYIM to T_DOUBLE_COLON?"
 proposition = "PHP should adopt the proposal \"Rename T_PAAMAYIM_NEKUDOTAYIM to T_DOUBLE_COLON?\" as put to the vote."

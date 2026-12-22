@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-match-expression-v2), not reviewed.
-# Result: accepted 43-2. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 43-2. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/match_expression_v2"
 poll = "Add match expressions to the language?"
 proposition = "PHP should adopt the proposal \"Add match expressions to the language?\" as put to the vote."

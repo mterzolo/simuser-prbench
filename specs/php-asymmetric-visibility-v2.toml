@@ -1,5 +1,5 @@
 # Silver: drafted from the Proposal 3 candidate data (tasks.csv, php-asymmetric-visibility-v2), not reviewed.
-# Result: accepted 24-7. docs/design/0006-php-rfcs-and-the-wiki-asset.md
+# Result: accepted 24-7. docs/design/0010-php-rfcs-and-the-wiki-asset.md
 url = "https://wiki.php.net/rfc/asymmetric-visibility-v2"
 poll = "Implement asymmetric visibility?"
 proposition = "PHP should adopt the proposal \"Implement asymmetric visibility?\" as put to the vote."
