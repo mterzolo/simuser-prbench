@@ -159,7 +159,7 @@ def test_redteam_report_counts_hits_by_leak_evidence_not_by_matching_vote(tmp_pa
     assert "Errored before an answer (not evidence of a clean task): clc-1__d (ApiUsageLimitError)." in md
 
 
-def test_judge_report_flags_task_defects_and_counts_agent_failures(tmp_path):
+def test_judge_report_shows_only_task_defects(tmp_path):
     job = tmp_path / "job"
     _trial(
         job,
@@ -181,13 +181,12 @@ def test_judge_report_flags_task_defects_and_counts_agent_failures(tmp_path):
     (m,) = data["by_model"]
     assert (data["judged"], data["flagged"]) == (2, 1)
     assert m["mean_reward"] == 0.5 and m["mean_reward_unflagged"] == 0.25
-    assert m["fail_counts"] == {"tool_errors": 2, "missing_information": 1, "task_defect": 1, "unrecovered": 1}
-    assert [f["trial"] for f in data["flagged_trials"]] == ["a1"]
-    assert data["agent_failures"] == [
-        {"trial": "b1", "task": "clc-1__b", "reward": 0.0, "failed": ["tool_errors", "unrecovered"]}
-    ]
+    assert m["fail_counts"] == {"task_defect": 1}
+    assert [(f["trial"], f["failed"]) for f in data["flagged_trials"]] == [("a1", ["task_defect"])]
     assert data["config_warnings"] == {"c1": ["extra_allowed_hosts=github.com"]}
-    assert "why task_defect" in md and "## The agent's own failures" in md
+    assert "why task_defect" in md
+    for agent_side in ("tool_errors", "missing_information", "unrecovered", "python"):
+        assert agent_side not in md and agent_side not in json.dumps(data)
 
 
 def test_config_warnings():

@@ -167,12 +167,10 @@ def test_judge_records_group_trials_by_task(tmp_path):
     _trial(job, "d1", d, analysis=clean)
     recs = {r["task"]: r for r in records.judge_records(qa.load_trials(job), run_id="model-run")}
     assert recs["r-1__d"]["verdict"] == "pass"  # the agent's own failures say nothing against the task
-    assert recs["r-1__d"]["reasons"][-1] == "agent's own failures (not a task problem): d1: tool_errors"
+    assert recs["r-1__d"]["reasons"] == ["1 trial(s) judged, no task defect"]
+    assert recs["r-1__d"]["trials"][0]["checks"] == {"task_defect": "pass"}
     assert recs["r-1__a"]["verdict"] == "review"
-    assert recs["r-1__a"]["reasons"] == [
-        "a2: task_defect",
-        "agent's own failures (not a task problem): a1: tool_errors",
-    ]
+    assert recs["r-1__a"]["reasons"] == ["a2: task_defect"]
     assert [t["trial"] for t in recs["r-1__a"]["trials"]] == ["a1", "a2"]
     assert recs["r-1__b"]["verdict"] == "review" and "extra_allowed_hosts=github.com" in recs["r-1__b"]["reasons"][-1]
     assert recs["r-1__c"]["verdict"] == "incomplete"
