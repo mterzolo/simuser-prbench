@@ -21,6 +21,7 @@ from typing import Annotated
 import typer
 
 from .github import GitHub
+from .issues import Issue, issue_types
 from .phpwiki import PhpWiki
 from .spec import Spec
 from .taskgen import DISTRIBUTION_ARMS, Arms, Builder, LeakError, write_dataset_toml
@@ -28,8 +29,9 @@ from .timeutil import iso
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 
-# A task that fails the leak check is moved here (gitignored) for inspection,
-# so it never stays in tasks/ or a dataset.toml.
+# A task holding a credential, or a collective task with a leak-check error, is
+# moved here (gitignored) for inspection, so it never stays in tasks/ or a
+# dataset.toml. Every other finding is logged on the task.
 REJECTED_DIR = Path("build") / "rejected"
 
 DataDir = Annotated[
@@ -60,6 +62,10 @@ def _remove_collective_family(root: Path, spec_id: str) -> None:
     for old in root.iterdir():
         if old.is_dir() and pattern.fullmatch(old.name):
             shutil.rmtree(old)
+
+
+def _types(issues: list[Issue]) -> str:
+    return ",".join(issue_types(issues)) or "none"
 
 
 def _gh(data_dir: Path, offline: bool = True) -> GitHub:
@@ -137,7 +143,9 @@ def build(
     ] = True,
     data_dir: DataDir = Path("data"),
 ):
-    """Render Harbor tasks from the raw cache and leak-check each one. Never calls GitHub."""
+    """Render Harbor tasks from the raw cache and leak-check each one. Never calls GitHub.
+
+    Findings are logged on the task and do not drop it; only a credential in a task fails the build."""
     arms = Arms(scrub=scrub)
     failed = 0
     for spec_path in spec_paths:
@@ -212,7 +220,7 @@ def _build_spec(
         warn = sum(f.level == "warning" for f in res.findings)
         err = sum(f.level == "error" for f in res.findings)
         typer.echo(
-            f"{res.task_dir}  vote={res.ground_truth.vote} tier={res.tier.tier} leak_errors={err} warnings={warn}"
+            f"{res.task_dir}  vote={res.ground_truth.vote} tier={res.tier.tier} leak_errors={err} warnings={warn} issues={_types(res.issues)}"
         )
     if distributions and not only and not spec.decision:
         for arm in DISTRIBUTION_ARMS:
@@ -223,8 +231,9 @@ def _build_spec(
                 reject(e)
                 continue
             warn = sum(f.level == "warning" for f in dist.findings)
+            err = sum(f.level == "error" for f in dist.findings)
             counts = " ".join(f"{k}={v}" for k, v in dist.real.items())
-            typer.echo(f"{dist.task_dir}  {counts} leak_errors=0 warnings={warn}")
+            typer.echo(f"{dist.task_dir}  {counts} leak_errors={err} warnings={warn} issues={_types(dist.issues)}")
     _write_dataset(out_root, arms)
     return failed
 

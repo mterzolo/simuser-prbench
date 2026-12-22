@@ -25,6 +25,8 @@ polarity = "{{ polarity }}"
 deliberation_tier = "{{ tier }}"
 scrub_arm = "{{ 'on' if scrub else 'off' }}"
 quality = "{{ quality }}"
+issue_types = {{ issue_types | tojson }}
+issues = [{% for i in issues %}{ type = "{{ i.type }}", check = "{{ i.check }}"{% if i.participant %}, participant = "{{ i.participant }}"{% endif %} }{% if not loop.last %}, {% endif %}{% endfor %}]
 has_reasoning_ground_truth = {{ 'true' if has_reasoning else 'false' }}
 proposition = {{ proposition | tojson }}
 commit_sha = "{{ commit_sha }}"

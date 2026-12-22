@@ -129,7 +129,7 @@ def test_build_fails_on_cache_miss_instead_of_calling_github(tmp_path):
         b.thread()
 
 
-def test_build_moves_leaky_task_out_of_tasks(tmp_path, monkeypatch):
+def test_build_moves_a_task_with_a_credential_out_of_tasks(tmp_path, monkeypatch):
     from typer.testing import CliRunner
 
     from simuser_prbench import leakcheck, taskgen
@@ -137,7 +137,7 @@ def test_build_moves_leaky_task_out_of_tasks(tmp_path, monkeypatch):
 
     def fake_check(task_dir, **kw):
         bad = "vnmabus" in task_dir.name
-        return [leakcheck.Finding(level="error", check="verbatim", file="instruction.md", detail="x")] if bad else []
+        return [leakcheck.Finding(level="error", check="secret", file="instruction.md", detail="x")] if bad else []
 
     monkeypatch.setattr(taskgen.leakcheck, "check_task", fake_check)
     monkeypatch.chdir(tmp_path)
