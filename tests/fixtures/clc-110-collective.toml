@@ -1,0 +1,10 @@
+# Smoke-test fixture drawn from the existing CLC seed (design 0004).
+url = "https://github.com/haskell/core-libraries-committee/issues/110"
+proposition = "Add a total list indexing operator to Data.List."
+related = []
+
+[decision]
+type = "product_taste"
+outcome = "support"
+evidence = "comment:1464661892"
+notes = "The closing comment confirms inclusion in base-4.19."

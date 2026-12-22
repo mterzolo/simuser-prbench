@@ -1,0 +1,10 @@
+# Synthetic CLI fixture, not a benchmark case.
+url = "https://github.com/org/proj/issues/7"
+proposition = "Add widgets to the core library."
+related = []
+
+[decision]
+type = "product_taste"
+outcome = "decline"
+evidence = "comment:5"
+notes = "Reserved for curator review."
