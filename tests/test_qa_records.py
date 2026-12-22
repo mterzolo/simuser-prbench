@@ -252,3 +252,14 @@ def test_cli_check_and_report_write_records(tmp_path, monkeypatch):
     summary = json.loads((tmp_path / "out" / "tasks" / "r-1__a" / "summary.json").read_text())
     assert summary["recommendation"] == "incomplete" and "judge: no record" in summary["reasons"]
     assert "r-1__a" in (tmp_path / "out" / "index.md").read_text()
+
+
+def test_distribution_tasks_need_no_red_team(tmp_path):
+    qa_dir = tmp_path / "qa"
+    for task in ("r-1.topdown", "r-1__a"):
+        records.write_record(qa_dir, _rec("deterministic", task, "c", "2026-12-22T00:00:00Z", "pass"))
+        records.write_record(qa_dir, _rec("judge", task, "j", "2026-12-22T00:00:00Z", "pass"))
+    summaries = {s["task"]: s for s in records.write_summaries(qa_dir)}
+    assert summaries["r-1.topdown"]["recommendation"] == "pass"
+    assert summaries["r-1__a"]["recommendation"] == "incomplete"
+    assert summaries["r-1__a"]["reasons"] == ["redteam: no record"]
