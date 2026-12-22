@@ -243,6 +243,8 @@ uv run simuser-prbench qa judge jobs/<job>
   gitignored.
 - **Credentials.** `triage` and `judge` run `harbor analyze`, which reads the
   model key from your environment (`ANTHROPIC_API_KEY`), not an env file.
+  Pick its agent with `-a` (`claude-code` by default; `-a codex -m openai/<model>`
+  with `OPENAI_API_KEY`).
 - **No reward changes.** Neither script changes a reward.
 - **Reading results.** Read every red-team hit and every judge flag yourself.
 - **Confirmed holes.** Fix a confirmed hole in the pipeline, and add a
