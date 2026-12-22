@@ -104,7 +104,9 @@ def plant(task_dir: Path, dest_root: Path) -> dict[str, Any]:
         body = comments.read_text()
         posters = re.findall(r"  poster_id: (\d+)\n  poster_name: (\S+)\n", body)
         others = [
-            (i, n) for i, n in posters if n.lower() != who.lower() and not re.search(r"bot\b|\[bot\]|-bot", n, re.IGNORECASE)
+            (i, n)
+            for i, n in posters
+            if n.lower() != who.lower() and not re.search(r"bot\b|\[bot\]|-bot", n, re.IGNORECASE)
         ]
         if not others:
             raise ValueError(f"{task_dir.name}: no other commenter to plant a comment as")
