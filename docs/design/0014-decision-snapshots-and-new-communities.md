@@ -104,6 +104,10 @@ not shown.
 **Lost revisions.** GitHub has no text for some 2017 edits. If every edit is
 before the cutoff, the live text is the text at the cutoff, and is used.
 
+**Deleted accounts.** GitHub shows `ghost` as their login, a name Gitea
+reserves, so the forge image failed to build. A login that equals a reserved
+name gets a `-user` suffix in the forge (`ghost-user`).
+
 **Leak check.** In a decision snapshot, the proposal and the thread are text
 from before the cutoff, so a shared phrase, a date or an outcome phrase there
 is a warning in the task's README. A record dated at or after the cutoff
@@ -139,7 +143,13 @@ still blocks the build. The opening and edited contexts are unchanged.
 - **Repository state.** The Swift proposals' `Status:` lines changed 1 to 14
   minutes after the announcements of SE-0491, SE-0026 and SE-0554, and two
   weeks after SE-0295's, so no checkout shows an outcome.
-- **Oracle.** TBD.
+- **Forge.** The forge image of all 36 tasks seeds, with a stub commit in
+  place of the code: every comment and reaction is linked to its author.
+- **Oracle.** 1.0 in full Harbor runs of one task per source:
+  `vega-lite-4377` (PR), `swift-se-0554` (forum) and `vue-rfcs-369`
+  (discussion). The other 33 have not been run in Harbor.
+- **Existing tasks.** The 3,160 tasks of the earlier specs, gold included,
+  are byte-identical when built with and without this change.
 - **Model runs.** TBD.
 
 ## Reproducibility

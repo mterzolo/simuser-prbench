@@ -13,6 +13,7 @@ from typer.testing import CliRunner
 
 from simuser_prbench import cli, leakcheck
 from simuser_prbench.discourse import Discourse, DiscourseCacheMiss, markdown
+from simuser_prbench.forge import gitea_username
 from simuser_prbench.github import GitHub
 from simuser_prbench.models import Comment, Edit, TimelineEvent
 from simuser_prbench.snapshot import collective_snapshot, text_at
@@ -313,3 +314,8 @@ def test_quotes_become_markdown():
     text = markdown(raw)
     assert "[quote" not in text and "[/quote]" not in text
     assert text.startswith("> ") and "new" in text and text.endswith("My reply.")
+
+
+def test_reserved_forge_names_are_renamed():
+    assert gitea_username("ghost") == "ghost-user" and gitea_username("API") == "API-user"
+    assert gitea_username("ghostwriter") == "ghostwriter"

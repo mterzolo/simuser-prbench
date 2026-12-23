@@ -47,8 +47,44 @@ class WikiSeed:
     revisions: list[tuple[datetime, str, str]]
 
 
+# Names Gitea refuses for an account (models/user/user.go) that a login can equal. GitHub shows
+# `ghost` as the author of everything a deleted account wrote.
+GITEA_RESERVED = frozenset(
+    [
+        "api",
+        "metrics",
+        "v2",
+        "assets",
+        "attachments",
+        "avatar",
+        "avatars",
+        "repo-avatars",
+        "captcha",
+        "login",
+        "org",
+        "repo",
+        "user",
+        "explore",
+        "issues",
+        "pulls",
+        "milestones",
+        "notifications",
+        "favicon.ico",
+        "manifest.json",
+        "robots.txt",
+        "sitemap.xml",
+        "ssh_info",
+        "swagger.v1.json",
+        "openapi3.v1.json",
+        "ghost",
+        "gitea-actions",
+    ]
+)
+
+
 def gitea_username(login: str) -> str:
-    return GITEA_USERNAME.sub("-", login).strip("-.") or "ghost"
+    name = GITEA_USERNAME.sub("-", login).strip("-.") or "ghost"
+    return f"{name}-user" if name.lower() in GITEA_RESERVED else name
 
 
 def _reactions(rs: list[Reaction]) -> list[dict]:
