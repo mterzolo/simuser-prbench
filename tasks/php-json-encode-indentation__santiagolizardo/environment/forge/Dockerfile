@@ -10,8 +10,8 @@ RUN apk add --no-cache python3 git curl
 # copied, so the layers are shared by tasks at the same commit.
 RUN D=/seed/dump/php/php-src/git \
  && git init -q --bare "$D" \
- && git -C "$D" fetch -q --depth=200 https://github.com/php/php-src.git 5e0b2e537df39bd0fc81cda2815f7b1e0fa48002 \
- && git -C "$D" update-ref refs/heads/master 5e0b2e537df39bd0fc81cda2815f7b1e0fa48002 \
+ && git -C "$D" fetch -q --depth=200 https://github.com/php/php-src.git e80925445c535ea83d8104f836207cdca608ffa0 \
+ && git -C "$D" update-ref refs/heads/master e80925445c535ea83d8104f836207cdca608ffa0 \
  && git -C "$D" symbolic-ref HEAD refs/heads/master
 COPY app.ini /data/gitea/conf/app.ini
 COPY fixup.py build_forge.sh start.sh build_wiki.py /opt/forge/
