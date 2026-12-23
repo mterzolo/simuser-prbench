@@ -19,3 +19,4 @@ write one, the process, and the template.
 | 0011 | [Log task issues instead of dropping tasks](0011-log-task-issues-instead-of-dropping-tasks.md) |
 | 0012 | [Task QA: a red-team agent and a trajectory judge](0012-reward-hacking-check.md) |
 | 0013 | [Checkouts on the branch's own line, and the threads an RFC links to](0013-checkouts-and-linked-threads.md) |
+| 0014 | [Decision snapshots, and product decisions from more communities](0014-decision-snapshots-and-new-communities.md) |

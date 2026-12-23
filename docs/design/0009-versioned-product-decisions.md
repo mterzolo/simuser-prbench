@@ -1,6 +1,6 @@
 # 0009 · Product decisions on specific PR revisions
 
-Created 2026-12-21. Related: 0006 (opening task), 0007 (quality).
+Created 2026-12-21. Related: 0006 (opening task), 0007 (quality). Mandatory opening snapshot: superseded by [0014](0014-decision-snapshots-and-new-communities.md).
 
 ## Summary
 One YAML file groups one mandatory opening snapshot and zero or more ordered

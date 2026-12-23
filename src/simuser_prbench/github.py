@@ -52,6 +52,27 @@ def _iter_json_docs(text: str):
         yield obj
 
 
+_GRAPHQL_REACTIONS = {
+    "THUMBS_UP": "+1",
+    "THUMBS_DOWN": "-1",
+    "LAUGH": "laugh",
+    "HOORAY": "hooray",
+    "CONFUSED": "confused",
+    "HEART": "heart",
+    "ROCKET": "rocket",
+    "EYES": "eyes",
+}
+
+
+def _edit_list(nodes: list[dict]) -> list[Edit]:
+    """GraphQL `userContentEdits` nodes as revisions, oldest first."""
+    edits = [
+        Edit(edited_at=parse_ts(n["editedAt"]), editor=(n.get("editor") or {}).get("login"), body=n.get("diff"))
+        for n in nodes
+    ]
+    return sorted(edits, key=lambda e: e.edited_at)
+
+
 class GitHub:
     def __init__(self, cache_dir: Path, offline: bool = False):
         self.cache_dir = Path(cache_dir)
@@ -132,19 +153,160 @@ class GitHub:
       }
     }"""
 
-    def _edits(self, node_id: str) -> list[Edit]:
-        data = self.graphql(self._EDITS_QUERY, id=node_id)
+    def _edits(self, node_id: str, query: str = _EDITS_QUERY) -> list[Edit]:
+        data = self.graphql(query, id=node_id)
         node = (data.get("data") or {}).get("node") or {}
-        nodes = ((node.get("userContentEdits") or {}).get("nodes")) or []
-        edits = [
-            Edit(
-                edited_at=parse_ts(n["editedAt"]),
-                editor=(n.get("editor") or {}).get("login"),
-                body=n.get("diff"),
+        return _edit_list(((node.get("userContentEdits") or {}).get("nodes")) or [])
+
+    _REVIEW_EDITS_QUERY = """
+    query($owner: String!, $name: String!, $number: Int!, $after: String) {
+      repository(owner: $owner, name: $name) { pullRequest(number: $number) {
+        reviews(first: 50, after: $after) {
+          pageInfo { hasNextPage endCursor }
+          nodes { id databaseId lastEditedAt comments(first: 100) { nodes { id databaseId lastEditedAt } } }
+        }
+      } }
+    }"""
+
+    _REVIEW_NODE_EDITS_QUERY = """
+    query($id: ID!) {
+      node(id: $id) {
+        ... on PullRequestReview { userContentEdits(first: 100) { nodes { editedAt editor { login } diff } } }
+        ... on PullRequestReviewComment { userContentEdits(first: 100) { nodes { editedAt editor { login } diff } } }
+      }
+    }"""
+
+    def with_review_edits(self, repo: str, number: int, thread: Thread) -> Thread:
+        """`thread` with the edit history of its reviews and inline review comments.
+
+        The REST API gives a review no edit time, so an edit made after a cutoff would
+        otherwise show as the original text."""
+        owner, name = repo.split("/")
+        edited: dict[tuple[str, int], str] = {}
+        after: dict[str, str] = {}
+        while True:
+            data = self.graphql(self._REVIEW_EDITS_QUERY, owner=owner, name=name, number=number, **after)
+            page = data["data"]["repository"]["pullRequest"]["reviews"]
+            for review in page["nodes"]:
+                if review["lastEditedAt"]:
+                    edited["review", review["databaseId"]] = review["id"]
+                for c in review["comments"]["nodes"]:
+                    if c["lastEditedAt"]:
+                        edited["review_comment", c["databaseId"]] = c["id"]
+            if not page["pageInfo"]["hasNextPage"]:
+                break
+            after = {"after": page["pageInfo"]["endCursor"]}
+        comments = []
+        for c in thread.comments:
+            if c.kind != "comment":
+                node = edited.get((c.kind, c.id))
+                # `updated_at` also moves for reasons other than an edit; only `lastEditedAt` marks one.
+                update: dict = {"updated_at": c.created_at}
+                if node:
+                    edits = self._edits(node, self._REVIEW_NODE_EDITS_QUERY)
+                    prefix = c.body.partition("\n\n")[0] + "\n\n" if c.kind == "review" else ""
+                    edits = [e.model_copy(update={"body": prefix + e.body}) if e.body is not None else e for e in edits]
+                    update = {"edits": edits, "updated_at": max([c.created_at, *(e.edited_at for e in edits)])}
+                c = c.model_copy(update=update)
+            comments.append(c)
+        return thread.model_copy(update={"comments": comments})
+
+    _DISCUSSION_QUERY = """
+    query($owner: String!, $name: String!, $number: Int!, $after: String) {
+      repository(owner: $owner, name: $name) { discussion(number: $number) {
+        title url createdAt lastEditedAt closedAt body
+        author { login ... on User { databaseId } }
+        labels(first: 50) { nodes { name } }
+        userContentEdits(first: 100) { nodes { editedAt editor { login } diff } }
+        reactions(first: 100) { nodes { content createdAt user { login databaseId } } }
+        comments(first: 25, after: $after) {
+          pageInfo { hasNextPage endCursor }
+          nodes {
+            databaseId url createdAt lastEditedAt body
+            author { login ... on User { databaseId } }
+            userContentEdits(first: 20) { nodes { editedAt editor { login } diff } }
+            reactions(first: 100) { nodes { content createdAt user { login databaseId } } }
+            replies(first: 100) {
+              totalCount
+              nodes {
+                databaseId url createdAt lastEditedAt body
+                author { login ... on User { databaseId } }
+                userContentEdits(first: 20) { nodes { editedAt editor { login } diff } }
+              }
+            }
+          }
+        }
+      } }
+    }"""
+
+    def fetch_discussion(self, repo: str, number: int) -> Thread:
+        """A GitHub Discussion as a thread, its replies among the comments in time order.
+
+        Its title is the live one, and its labels have no dates."""
+        owner, name = repo.split("/")
+        nodes: list[dict] = []
+        after: dict[str, str] = {}
+        while True:
+            data = self.graphql(self._DISCUSSION_QUERY, owner=owner, name=name, number=number, **after)
+            d = data["data"]["repository"]["discussion"]
+            for c in d["comments"]["nodes"]:
+                if c["replies"]["totalCount"] > len(c["replies"]["nodes"]):
+                    raise GitHubError(f"{c['url']}: more replies than one page")
+                nodes += [c, *c["replies"]["nodes"]]
+            if not d["comments"]["pageInfo"]["hasNextPage"]:
+                break
+            after = {"after": d["comments"]["pageInfo"]["endCursor"]}
+
+        def edits(n: dict) -> list[Edit]:
+            if not n["lastEditedAt"]:
+                return []
+            return _edit_list(n["userContentEdits"]["nodes"])
+
+        def reactions(n: dict) -> list[Reaction]:
+            return [
+                Reaction(
+                    user=(r.get("user") or {}).get("login", "ghost"),
+                    user_id=(r.get("user") or {}).get("databaseId"),
+                    content=_GRAPHQL_REACTIONS[r["content"]],
+                    created_at=parse_ts(r["createdAt"]),
+                )
+                for r in (n.get("reactions") or {}).get("nodes", [])
+            ]
+
+        comments = [
+            Comment(
+                id=n["databaseId"],
+                author=(n["author"] or {}).get("login", "ghost"),
+                author_id=(n["author"] or {}).get("databaseId"),
+                created_at=parse_ts(n["createdAt"]),
+                updated_at=parse_ts(n["lastEditedAt"] or n["createdAt"]),
+                body=n["body"],
+                url=n["url"],
+                reactions=reactions(n),
+                edits=edits(n),
             )
             for n in nodes
         ]
-        return sorted(edits, key=lambda e: e.edited_at)
+        closed_at = parse_ts(d["closedAt"]) if d["closedAt"] else None
+        return Thread(
+            source="github_discussion",
+            repo=repo,
+            number=number,
+            kind="issue",
+            url=d["url"],
+            title=d["title"],
+            author=(d["author"] or {}).get("login", "ghost"),
+            author_id=(d["author"] or {}).get("databaseId"),
+            created_at=parse_ts(d["createdAt"]),
+            body=d["body"],
+            body_edits=edits(d),
+            body_reactions=reactions(d),
+            comments=sorted(comments, key=lambda c: (c.created_at, c.id)),
+            timeline=[TimelineEvent(event="closed", created_at=closed_at)] if closed_at else [],
+            final_state="closed" if closed_at else "open",
+            final_labels=[lb["name"] for lb in d["labels"]["nodes"]],
+            closed_at=closed_at,
+        )
 
     def issue_exists(self, repo: str, number: int) -> bool:
         """Whether `repo` has an issue or pull request `number`. A 404 or 410 is cached as missing, so
@@ -288,11 +450,22 @@ class GitHub:
         )
 
     # ------------------------------------------------------------------ repo state
+    def _force_pushed(self, repo: str, number: int, head: str, cutoff: datetime) -> bool:
+        return any(
+            e.get("event") == "head_ref_force_pushed"
+            and e.get("commit_id") == head
+            and parse_ts(e["created_at"]) < cutoff
+            for e in self.get(f"repos/{repo}/issues/{number}/timeline", paginate=True) or []
+        )
+
     def revision_diff(self, repo: str, number: int, base: str, head: str, cutoff: datetime) -> str:
-        """Cache the complete Git tree diff between a verified fork point and PR revision."""
+        """Cache the complete Git tree diff between a verified fork point and PR revision.
+
+        The revision is one of the PR's commits dated by the cutoff, or the head a force-push
+        before the cutoff left on the PR."""
         commits = self.get(f"repos/{repo}/pulls/{number}/commits", paginate=True)
-        version = next((c for c in commits if c["sha"] == head), None)
-        if version is None or parse_ts(version["commit"]["committer"]["date"]) > cutoff:
+        listed = any(c["sha"] == head and parse_ts(c["commit"]["committer"]["date"]) <= cutoff for c in commits)
+        if not listed and not self._force_pushed(repo, number, head, cutoff):
             raise ValueError(f"{head} is not a verifiable PR revision at the observation time")
         comparison = self.get(f"repos/{repo}/compare/{base}...{head}")
         if comparison["merge_base_commit"]["sha"] != base or base == head:

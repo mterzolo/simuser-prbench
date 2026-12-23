@@ -55,6 +55,9 @@ def test_versioned_family(tmp_path, thread, monkeypatch):
         def fetch_thread(self, repo, number, with_reactions=True):
             return thread
 
+        def with_review_edits(self, repo, number, thread):
+            return thread
+
         def issue_exists(self, repo, number):
             return False
 

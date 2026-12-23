@@ -66,6 +66,9 @@ def text_at(body: str, edits: list[Edit], cutoff: datetime) -> tuple[str, str | 
     before = [e for e in edits if e.edited_at < cutoff and e.body is not None]
     if before:
         return before[-1].body or "", None
+    if all(e.edited_at < cutoff for e in edits):
+        # GitHub has no text for some old revisions, but the live text is the last one's.
+        return body, None
     return body, "edit_history_starts_after_cutoff"
 
 
@@ -263,6 +266,10 @@ def collective_snapshot(thread: Thread, cutoff: datetime, *, opening: bool) -> S
                 raise ValueError(f"{thread.ref}: unavailable historical title")
             title = event.previous_title
     thread = thread.model_copy(update={"title": title})
+    # An edit at the cutoff is after it, except that an opening's cutoff is the creation time itself.
+    edited = thread.body_updated_at
+    if edited and not thread.body_edits and edited != thread.created_at and edited >= cutoff:
+        raise ValueError(f"{thread.ref}: opening post edited at {edited.isoformat()} with no public edit history")
     if opening:
         if thread.created_at != cutoff:
             raise ValueError("Opening snapshot requires the creation timestamp")

@@ -69,9 +69,9 @@ class TimelineEvent(BaseModel):
 
 
 class Thread(BaseModel):
-    """A discussion thread: an issue, PR, RFC page, or mailing-list thread."""
+    """A discussion thread: an issue, PR, GitHub Discussion, forum topic, or RFC page."""
 
-    source: str  # github, php_wiki, php_internals, ...
+    source: str  # github, github_discussion, discourse, php_wiki
     repo: str  # owner/name
     number: int
     kind: Literal["issue", "pull"]
@@ -83,6 +83,7 @@ class Thread(BaseModel):
     created_at: datetime
     body: str
     body_edits: list[Edit] = Field(default_factory=list)
+    body_updated_at: datetime | None = None  # last edit, from a source that keeps no public edit history
     body_reactions: list[Reaction] = Field(default_factory=list)
     comments: list[Comment] = Field(default_factory=list)
     timeline: list[TimelineEvent] = Field(default_factory=list)
@@ -98,6 +99,8 @@ class Thread(BaseModel):
     def ref(self) -> str:
         if self.source == "php_wiki":  # a wiki page has no number; its address is its name
             return self.url.removeprefix("https://")
+        if self.source == "discourse":
+            return f"{self.url.split('/')[2]}#{self.number}"
         return f"{self.repo}#{self.number}"
 
     def comment(self, comment_id: int) -> Comment:

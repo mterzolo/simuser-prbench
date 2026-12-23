@@ -20,6 +20,7 @@ from typing import Annotated
 
 import typer
 
+from .discourse import Discourse
 from .github import GitHub
 from .issues import Issue, issue_types
 from .phpwiki import PhpWiki
@@ -35,7 +36,8 @@ app = typer.Typer(no_args_is_help=True, add_completion=False)
 REJECTED_DIR = Path("build") / "rejected"
 
 DataDir = Annotated[
-    Path, typer.Option(help="Root of the raw cache (data/raw/github and data/raw/phpwiki live under it)")
+    Path,
+    typer.Option(help="Root of the raw cache (data/raw/github, data/raw/phpwiki and data/raw/discourse live under it)"),
 ]
 
 
@@ -58,7 +60,9 @@ def _write_dataset(root: Path, arms: Arms) -> None:
 
 
 def _remove_collective_family(root: Path, spec_id: str) -> None:
-    pattern = re.compile(re.escape(spec_id) + r"\.(?:(?:opening_snapshot|edited_version_[0-9]+)\.)?collective")
+    pattern = re.compile(
+        re.escape(spec_id) + r"\.(?:(?:opening_snapshot|edited_version_[0-9]+|decision_snapshot)\.)?collective"
+    )
     for old in root.iterdir():
         if old.is_dir() and pattern.fullmatch(old.name):
             shutil.rmtree(old)
@@ -76,22 +80,26 @@ def _wiki(data_dir: Path, offline: bool = True) -> PhpWiki:
     return PhpWiki(data_dir / "raw" / "phpwiki", offline=offline)
 
 
+def _forum(data_dir: Path, offline: bool = True) -> Discourse:
+    return Discourse(data_dir / "raw" / "discourse", offline=offline)
+
+
 @app.command()
 def fetch(spec_path: Path, data_dir: DataDir = Path("data")):
-    """Populate the raw cache with everything `build` reads. The only command that calls GitHub or wiki.php.net."""
+    """Populate the raw cache with everything `build` reads. The only command that goes online (GitHub, wiki.php.net, forums)."""
     spec = Spec.load(spec_path)
     gh = _gh(data_dir, offline=False)
     wiki = _wiki(data_dir, offline=False)
+    builder = Builder(spec, gh, wiki, _forum(data_dir, offline=False))
     if spec.rfc.source == "php_wiki":
         page = wiki.fetch(spec.rfc.slug)
         typer.echo(f"{page.url}: {len(page.revisions)} known revisions, {len(page.polls)} vote table(s)")
     else:
-        thread = gh.fetch_thread(spec.rfc.repo, spec.rfc.number)
+        thread = builder.thread()
         typer.echo(f"{thread.ref}: {len(thread.comments)} comments, {len(thread.timeline)} timeline events")
     for n in spec.rfc.related:
         t = gh.fetch_thread(spec.rfc.repo, n)
         typer.echo(f"  related {t.ref}: {t.title} ({len(t.comments)} comments)")
-    builder = Builder(spec, gh, wiki)
     for task in spec.tasks:
         gt = builder.ground_truth(task)
         commits = ", ".join(f"{c.repo}@{c.sha[:10]}" for c in builder.checkouts(gt.cutoff))
@@ -189,7 +197,7 @@ def _build_spec(
     else:
         out_root = out
     out_root.mkdir(parents=True, exist_ok=True)
-    builder = Builder(spec, _gh(data_dir), _wiki(data_dir))
+    builder = Builder(spec, _gh(data_dir), _wiki(data_dir), _forum(data_dir))
     failed = 0
 
     def reject(e: LeakError) -> None:
@@ -254,6 +262,7 @@ def leakcheck(task_dir: Path):
         # A distribution task lists every participant; its real texts are not in ground_truth.json.
         participant=meta.get("participants") or meta.get("participant_id", []),
         proposal_opening=meta.get("context_stage") in {"proposal_opening", "opening_snapshot"},
+        decision_snapshot=meta.get("context_stage") == "decision_snapshot",
         ground_truth_text=gt.get("reasoning"),
         rfc_issue_number=int(meta["rfc_ref"].rsplit("#", 1)[1]) if "#" in meta["rfc_ref"] else 0,
     )

@@ -18,9 +18,10 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Annotated, Literal
 
 import yaml
-from pydantic import BaseModel, Field, PrivateAttr, field_validator
+from pydantic import BaseModel, Field, PrivateAttr, field_validator, model_validator
 
-from .models import Reaction, Thread, Vote
+from .discourse import FORUM_REPOS, TOPIC_URL
+from .models import Reaction, Thread, TimelineEvent, Vote
 from .phpwiki import WIKI_URL, choice_kind
 
 if TYPE_CHECKING:
@@ -36,8 +37,20 @@ NEUTRAL = {"laugh", "eyes"}
 class ProductDecision(BaseModel, extra="forbid"):
     type: Literal["product_taste"]
     outcome: Literal["support", "major_revision", "defer", "decline"]
-    evidence: str = Field(pattern=r"^comment:[1-9][0-9]*$")
+    # "topic:<id>" is the first post of another topic on the RFC's forum, such as a decision announcement.
+    evidence: str = Field(pattern=r"^(comment|topic):[1-9][0-9]*$")
     notes: str = ""
+    # What the agent sees (docs/design/0014-decision-snapshots-and-new-communities.md): the opening
+    # post alone, or the thread up to the decision.
+    context: Literal["proposal_opening", "decision_snapshot"] = "proposal_opening"
+    # End a decision snapshot just before this earlier comment, when the outcome shows before the evidence.
+    cut_before: str | None = Field(default=None, pattern=r"^comment:[1-9][0-9]*$")
+
+    @model_validator(mode="after")
+    def _cut_needs_decision_snapshot(self):
+        if self.cut_before and self.context != "decision_snapshot":
+            raise ValueError("cut_before applies to a decision_snapshot only")
+        return self
 
 
 class TaskSpec(BaseModel):
@@ -63,11 +76,33 @@ class Revision(ProductDecision):
     notes: str = Field(min_length=1)
 
 
+class DecisionRevision(Revision):
+    """The PR version a decision answers, with the discussion before the decision."""
+
+    context: Literal["decision_snapshot"] = "decision_snapshot"
+
+
 class VersionSet(BaseModel, extra="forbid"):
-    opening_snapshot: Revision
+    """One PR: its opening version and any edited ones, or the decided version alone."""
+
+    opening_snapshot: Revision | None = None
     edited_versions: list[Revision] = Field(default_factory=list)
+    decision_snapshot: DecisionRevision | None = None
+
+    @model_validator(mode="after")
+    def _one_layout(self):
+        if (self.opening_snapshot is None) == (self.decision_snapshot is None):
+            raise ValueError("Give exactly one of opening_snapshot and decision_snapshot")
+        if self.decision_snapshot and self.edited_versions:
+            raise ValueError("edited_versions follow an opening_snapshot")
+        if any(r.context != "proposal_opening" for r in [self.opening_snapshot, *self.edited_versions] if r):
+            raise ValueError("Only decision_snapshot has a decision context")
+        return self
 
     def entries(self):
+        if self.decision_snapshot:
+            yield "decision_snapshot", self.decision_snapshot
+            return
         yield "opening_snapshot", self.opening_snapshot
         for index, case in enumerate(self.edited_versions, start=1):
             yield f"edited_version_{index}", case
@@ -114,7 +149,7 @@ class ReviewSpec(BaseModel, extra="forbid"):
     notes: str = ""
 
 
-_GITHUB_URL = re.compile(r"https://github\.com/([^/]+/[^/]+)/(?:issues|pull)/(\d+)/?$")
+_GITHUB_URL = re.compile(r"https://github\.com/([^/]+/[^/]+)/(issues|pull|discussions)/(\d+)/?$")
 # The code repository whose forge holds a wiki RFC's page (docs/design/0010-php-rfcs-and-the-wiki-asset.md).
 WIKI_REPO = "php/php-src"
 
@@ -124,6 +159,8 @@ class RfcSpec(BaseModel):
     proposition: str
     related: list[int] = Field(default_factory=list)
     poll: str = ""  # a wiki RFC's vote table, by its caption: the question every vote answers
+    # A GitHub Discussion's title as of the cutoff. GitHub records no rename history for discussions.
+    title: str = ""
     _id: str = PrivateAttr(default="")
 
     def _match(self) -> re.Match:
@@ -133,9 +170,16 @@ class RfcSpec(BaseModel):
             if self.related:
                 raise ValueError(f"{self.url}: `related` lists GitHub threads; a wiki RFC has none")
             return WIKI_URL.match(self.url)  # type: ignore[return-value]
+        if (self.source == "github_discussion") != bool(self.title):
+            raise ValueError(f"{self.url}: `title` is required for a GitHub Discussion, and only there")
+        if self.source == "discourse":
+            m = TOPIC_URL.match(self.url)
+            if m.group("host") not in FORUM_REPOS:  # type: ignore[union-attr]
+                raise ValueError(f"{self.url}: no proposal repository is known for this forum")
+            return m  # type: ignore[return-value]
         m = _GITHUB_URL.match(self.url)
         if not m:
-            raise ValueError(f"not a GitHub issue/PR URL or wiki.php.net RFC: {self.url}")
+            raise ValueError(f"not a GitHub issue/PR/discussion, forum topic or wiki.php.net RFC: {self.url}")
         return m
 
     @property
@@ -145,7 +189,17 @@ class RfcSpec(BaseModel):
 
     @property
     def source(self) -> str:
-        return "php_wiki" if WIKI_URL.match(self.url) else "github"
+        if WIKI_URL.match(self.url):
+            return "php_wiki"
+        if TOPIC_URL.match(self.url):
+            return "discourse"
+        m = _GITHUB_URL.match(self.url)
+        return "github_discussion" if m and m.group(2) == "discussions" else "github"
+
+    @property
+    def forum(self) -> str:
+        """The host of a forum RFC's topic."""
+        return self._match().group("host")
 
     @property
     def slug(self) -> str:
@@ -154,12 +208,19 @@ class RfcSpec(BaseModel):
 
     @property
     def repo(self) -> str:
-        return WIKI_REPO if self.source == "php_wiki" else self._match().group(1)
+        if self.source == "php_wiki":
+            return WIKI_REPO
+        if self.source == "discourse":
+            return FORUM_REPOS[self._match().group("host")]
+        return self._match().group(1)
 
     @property
     def number(self) -> int:
-        """The RFC's issue or PR number; 0 for a wiki RFC, which has none."""
-        return 0 if self.source == "php_wiki" else int(self._match().group(2))
+        """The RFC's issue, PR, discussion or forum topic number; 0 for a wiki RFC, which has none."""
+        if self.source == "php_wiki":
+            return 0
+        m = self._match()
+        return int(m.group("id") if self.source == "discourse" else m.group(3))
 
 
 class Spec(BaseModel):
@@ -186,10 +247,11 @@ class Spec(BaseModel):
                 "review",
                 "opening_snapshot",
                 "edited_versions",
+                "decision_snapshot",
             }:
                 raise ValueError("Expected one versioned PR YAML")
             versions = VersionSet.model_validate(
-                {k: data.pop(k) for k in ("opening_snapshot", "edited_versions") if k in data}
+                {k: data.pop(k) for k in ("opening_snapshot", "edited_versions", "decision_snapshot") if k in data}
             )
             cases = [c for _, c in versions.entries()]
             if len({c.evidence for c in cases}) != len(cases) or len({c.head_sha for c in cases}) != len(cases):
@@ -200,7 +262,7 @@ class Spec(BaseModel):
         quality = data.pop("quality", "silver")
         review = data.pop("review", None)
         if decision is not None:
-            extra = data.keys() - {"url", "proposition", "related", "repos"}
+            extra = data.keys() - {"url", "proposition", "related", "repos", "title"}
             if extra:
                 raise ValueError(f"Unexpected collective spec fields: {sorted(extra)}")
         tasks = data.pop("tasks", [])
@@ -220,13 +282,22 @@ class Spec(BaseModel):
         spec.rfc._match()
         is_pr = spec.rfc.url.rstrip("/").split("/")[-2] == "pull"
         if (versions and not is_pr) or (is_pr and decision):
-            raise ValueError("Versioned product decisions require a PR URL and YAML opening_snapshot")
+            raise ValueError("A PR's product decision needs YAML with an opening_snapshot or decision_snapshot")
+        if spec.rfc.source in ("discourse", "github_discussion") and not decision:
+            raise ValueError(f"{path}: a {spec.rfc.source} thread supports a [decision] only")
+        if any(d.evidence.startswith("topic:") for d in spec.decisions()) and spec.rfc.source != "discourse":
+            raise ValueError(f"{path}: topic evidence needs a forum topic URL")
         names = [spec.rfc.repo.lower(), *(r.repo.lower() for r in spec.repos)]
         if len(set(names)) != len(names):
             raise ValueError(f"{path}: a repository is listed twice (the RFC's own is always included)")
         spec.rfc._id = Path(path).stem
         spec.path = Path(path)
         return spec
+
+    def decisions(self) -> list[ProductDecision]:
+        if self.versions:
+            return [r for _, r in self.versions.entries()]
+        return [self.decision] if self.decision else []
 
     def _check_quality(self, path: Path) -> None:
         if self.quality == "silver" and self.review is not None:
@@ -281,6 +352,19 @@ def flip(v: Vote) -> Vote:
 DECISION_EVENTS = ("closed", "reopened", "merged", "labeled")
 DECISION_WINDOW_SEC = 300
 
+
+def acted_at(thread: Thread, actor: str, at: datetime) -> tuple[datetime, TimelineEvent | None]:
+    """When `actor`, who commented at `at`, first acted: the comment, or their earliest decision event
+    within the window around it. Also returns the last such event."""
+    first, last = at, None
+    for ev in thread.timeline:
+        same_actor = ev.actor and ev.actor.lower() == actor.lower()
+        near = abs((ev.created_at - at).total_seconds()) <= DECISION_WINDOW_SEC
+        if same_actor and ev.event in DECISION_EVENTS and near:
+            first, last = min(first, ev.created_at), ev
+    return first, last
+
+
 # Outcome wording implied by how the thread ended; the leak check looks for it.
 OUTCOME_PHRASES_BY_STATE_REASON = {"not_planned": ["not_planned", "not planned"]}
 
@@ -312,13 +396,8 @@ def resolve_ground_truth(task: TaskSpec, thread: Thread, wiki: WikiPage | None =
             raise ValueError(f"evidence comment {ref} is by {c.author}, not {task.participant}")
         if c.edited_after_creation and not c.edits:
             raise ValueError(f"evidence comment {ref} was edited and has no history; ground truth unreliable")
-        cutoff, action = c.created_at, None
-        for ev in thread.timeline:
-            same_actor = ev.actor and ev.actor.lower() == who
-            near = abs((ev.created_at - c.created_at).total_seconds()) <= DECISION_WINDOW_SEC
-            if same_actor and ev.event in DECISION_EVENTS and near:
-                action = ev.event + (f" ({ev.state_reason})" if ev.state_reason else "")
-                cutoff = min(cutoff, ev.created_at)
+        cutoff, ev = acted_at(thread, who, c.created_at)
+        action = ev.event + (f" ({ev.state_reason})" if ev.state_reason else "") if ev else None
         return GroundTruth(
             participant=task.participant,
             signal="decision" if action else "comment",
