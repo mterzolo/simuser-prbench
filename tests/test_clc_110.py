@@ -66,7 +66,9 @@ def test_lone_no_sees_the_vote_so_far_but_not_his_own(built):
         / "core-libraries-committee"
     )
     issues = yaml.safe_load((dump / "issue.yml").read_text())
-    assert [i["state"] for i in issues] == ["open"]
+    # The RFC is open; the thread it links to (closed before the cutoff) is mirrored beside it
+    # (docs/design/0013-checkouts-and-linked-threads.md).
+    assert {i["number"]: i["state"] for i in issues} == {110: "open", 22: "closed"}
     comments = yaml.safe_load((dump / "comments" / "110.yml").read_text())
     assert [c["poster_name"] for c in comments[-3:]] == ["Bodigrim", "chessai", "emilypi"]  # vote call, +1, +1
     assert all(c["poster_name"] != "tomjaguarpaw" for c in comments)
