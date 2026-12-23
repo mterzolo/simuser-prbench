@@ -1,0 +1,20 @@
+# SE-0295, second review: Codable synthesis for enums with associated values.
+url = "https://forums.swift.org/t/se-0295-codable-synthesis-for-enums-with-associated-values-second-review/44036"
+proposition = "Swift should accept SE-0295 as revised for its second review, which synthesizes Codable conformance for enums with associated values."
+related = []
+
+[decision]
+type = "product_taste"
+outcome = "major_revision"
+evidence = "topic:44653"
+context = "decision_snapshot"
+notes = """
+The Core Team wanted automatic Codable support for enums with associated values and returned the
+design for revision. It asked for broader coverage of enum shapes, including overloaded cases.
+Second review. The team kept default synthesis in scope and left general serialization customization
+to separate work.
+"""
+
+[[repos]]
+repo = "swiftlang/swift"
+note = "The Swift compiler and standard library."

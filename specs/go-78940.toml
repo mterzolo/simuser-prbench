@@ -1,0 +1,15 @@
+# Go #78940: conditional expressions.
+url = "https://github.com/golang/go/issues/78940"
+proposition = "Go should add conditional expressions of the form `(if cond then x else y)`."
+related = []
+
+[decision]
+type = "product_taste"
+outcome = "decline"
+evidence = "comment:4860539188"
+context = "decision_snapshot"
+notes = """
+The review group says it's syntactic sugar that doesn't add a new capability, so the benefit doesn't
+outweigh the cost. One reason given: with LLMs writing code, saving keystrokes isn't a priority
+anymore.
+"""

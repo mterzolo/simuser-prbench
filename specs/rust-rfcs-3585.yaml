@@ -1,0 +1,17 @@
+# Rust RFC 3585: `cargo install` respecting lockfiles by default.
+url: https://github.com/rust-lang/rfcs/pull/3585
+proposition: "`cargo install` should respect a package's lockfile by default."
+repos:
+  - repo: rust-lang/cargo
+    note: "Cargo, which the RFC would change."
+decision_snapshot:
+  base_sha: 31c56145ef896bb401b18ee7fc7d6c117e74d138
+  head_sha: 2855e36bee6123006320762e524cbaeff4e4683c
+  maintainer: epage
+  evidence: comment:2122857001
+  outcome: defer
+  notes: >-
+    The Cargo team postpones. The behavior may deserve rethinking, but fundamental design work is
+    needed, nobody has time to drive it, and it may not even need an RFC. The disposition says
+    "postpone", but the comment says "I propose we close this in favor of design work continuing on
+    the Issue": label and words disagree slightly.

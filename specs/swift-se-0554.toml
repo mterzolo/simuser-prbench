@@ -1,0 +1,20 @@
+# SE-0554: deployment target conditional compilation.
+url = "https://forums.swift.org/t/se-0554-deployment-target-conditional-compilation/89822"
+proposition = "Swift should accept SE-0554, which adds compile-time conditionals based on the deployment target."
+related = []
+
+[decision]
+type = "product_taste"
+outcome = "decline"
+evidence = "topic:90589"
+context = "decision_snapshot"
+notes = """
+The Language Steering Group rejected it. It preferred improving runtime availability and
+back-deployment because those approaches would address many of the same use cases. The group
+acknowledged a real gap and some cases where the proposed mechanism might help, but judged those
+cases too narrow for a language feature.
+"""
+
+[[repos]]
+repo = "swiftlang/swift"
+note = "The Swift compiler and standard library."

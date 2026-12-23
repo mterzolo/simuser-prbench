@@ -1,0 +1,20 @@
+# Go #53757: errgroup propagating panics through Wait.
+url = "https://github.com/golang/go/issues/53757"
+proposition = "errgroup should propagate panics and Goexits from its goroutines through Wait."
+related = []
+
+[decision]
+type = "product_taste"
+outcome = "support"
+evidence = "comment:1197126671"
+context = "decision_snapshot"
+notes = """
+The review group initially favored it. Russ Cox was willing to try the behavior change because it
+was easier to roll back in x/sync if it broke existing programs. The group reopened discussion,
+accepted it in September 2022, then reversed course in 2025 after delayed panic propagation caused
+problems. The label captures the July 2022 decision.
+"""
+
+[[repos]]
+repo = "golang/sync"
+note = "golang.org/x/sync, which holds errgroup."

@@ -1,0 +1,17 @@
+# Go #77441: `Server.HandleRequest` in net/http.
+url = "https://github.com/golang/go/issues/77441"
+proposition = "net/http should add a public `Server.HandleRequest` method that passes a request through the server's usual handling path."
+related = []
+
+[decision]
+type = "product_taste"
+outcome = "support"
+evidence = "comment:6049373594"
+context = "decision_snapshot"
+notes = """
+The review group signaled support, so protocol implementations and tests can use the server's usual
+handling path. The public review weighed the small audience against demonstrated use of the internal
+equivalent. The Sept 16 and 30 review notes explain the use cases and the cost of a new public API.
+This is the first formal positive decision, before the Oct 14 acceptance. The opening post proposed
+the method as `ServeHTTP`; the decided version is a later comment, which the snapshot shows.
+"""

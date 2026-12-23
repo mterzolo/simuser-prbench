@@ -1,0 +1,15 @@
+# Rust RFC 3923: a minimum publish age for Cargo dependencies.
+url: https://github.com/rust-lang/rfcs/pull/3923
+proposition: "Cargo should support a minimum publish age for dependencies, as this RFC proposes."
+repos:
+  - repo: rust-lang/cargo
+    note: "Cargo, which the RFC would change."
+decision_snapshot:
+  base_sha: f669bda6c7477e327a4177000b6d243a900891e5
+  head_sha: f1244873dce8ced408286231d87bcbaa7cb98cc9
+  maintainer: epage
+  evidence: comment:4346452173
+  outcome: support
+  notes: >-
+    The Cargo team moves to merge. They think it's ready now that it uses `deny` to block an attack
+    using yanked versions. Go put the same idea on hold (golang/go#76485).

@@ -1,0 +1,16 @@
+# scikit-learn #16705: supporting typing. The individual ballots on this thread are a pipeline
+# fixture (tests/fixtures/sklearn-16705.toml).
+url = "https://github.com/scikit-learn/scikit-learn/issues/16705"
+proposition = "scikit-learn should add type hints across its public API."
+related = []
+
+[decision]
+type = "product_taste"
+outcome = "decline"
+evidence = "comment:2421887710"
+context = "decision_snapshot"
+notes = """
+The maintainers decide not to add type hints across scikit-learn. Input validation already does the
+checking, and the outside stubs aren't theirs to maintain. Many Python libraries chose to go the
+other way. The response sums up four years of discussion, so this is a decision snapshot.
+"""

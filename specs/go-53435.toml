@@ -1,0 +1,16 @@
+# Go #53435: wrapping multiple errors.
+url = "https://github.com/golang/go/issues/53435"
+proposition = "The errors package should support errors that wrap several errors, as the current version of this proposal describes."
+related = []
+
+[decision]
+type = "product_taste"
+outcome = "support"
+evidence = "comment:1239665487"
+context = "decision_snapshot"
+notes = """
+Russ Cox moved multi-error wrapping toward acceptance. The revised design makes errors.Is and
+errors.As understand wrapped error trees across implementations and provides a standard errors.Join.
+An earlier multi-error proposal was declined. The revised design dropped errors.Split after public
+discussion of usage data and reached formal acceptance on Sept 21.
+"""

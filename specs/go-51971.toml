@@ -1,0 +1,16 @@
+# Go #51971: net/http functions that take an fs.FS.
+url = "https://github.com/golang/go/issues/51971"
+proposition = "net/http should add ServeFileFS, FileServerFS and NewFileTransportFS, which accept an fs.FS directly."
+related = []
+
+[decision]
+type = "product_taste"
+outcome = "support"
+evidence = "comment:1309241468"
+context = "decision_snapshot"
+notes = """
+The review group favored adding the three entry points. The discussion favored a consistent set
+across file serving and transport, using the FS suffix already established by APIs such as os.DirFS.
+Russ Cox initially raised objections to a different API in this thread. The Nov 9 decision applies
+to the revised three-function design. Formal acceptance followed Nov 16.
+"""
