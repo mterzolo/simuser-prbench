@@ -20,6 +20,7 @@ from typing import Annotated
 
 import typer
 
+from .comparisons import app as comparisons_app
 from .github import GitHub
 from .issues import Issue, issue_types
 from .phpwiki import PhpWiki
@@ -28,6 +29,7 @@ from .taskgen import DISTRIBUTION_ARMS, Arms, Builder, LeakError, write_dataset_
 from .timeutil import iso
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
+app.add_typer(comparisons_app, name="comparison")
 
 # A task holding a credential, or a collective task with a leak-check error, is
 # moved here (gitignored) for inspection, so it never stays in tasks/ or a
