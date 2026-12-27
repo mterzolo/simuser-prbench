@@ -261,3 +261,25 @@ def test_distribution_tasks_need_no_red_team(tmp_path):
     assert summaries["r-1.topdown"]["recommendation"] == "pass"
     assert summaries["r-1__a"]["recommendation"] == "incomplete"
     assert summaries["r-1__a"]["reasons"] == ["redteam: no record"]
+
+
+def test_collective_requires_date_for_every_checkout_and_skips_ballot_redteam(tmp_path):
+    task = _built_task(tmp_path, "example.edited_version_1.collective", types=[])
+    config = task / "task.toml"
+    cutoff = "2025-01-01T00:00:00Z"
+    base = config.read_text().replace("[metadata]", f'[metadata]\ncutoff = "{cutoff}"\ncheckouts = ["org/repo@sha"]')
+    for date, expected in [(None, "fail"), (cutoff, "fail"), ("2024-12-31T23:59:59Z", "pass")]:
+        config.write_text(
+            base
+            if date is None
+            else base.replace("[metadata]", f'[metadata]\ncheckout_dates = {{ "org/repo@sha" = "{date}" }}')
+        )
+        rec = records.deterministic_record(task, "audit", cutoff)
+        assert rec["verdict"] == expected
+    qa_dir = tmp_path / "qa"
+    records.write_record(qa_dir, rec)
+    (summary,) = records.write_summaries(qa_dir)
+    assert summary["stages"]["redteam"]["verdict"] == "skipped"
+    assert summary["recommendation"] == "incomplete"
+    res = CliRunner().invoke(app, ["qa", "redteam", str(task), "--dry-run"])
+    assert res.exit_code == 0 and "Skipped collective" in res.output

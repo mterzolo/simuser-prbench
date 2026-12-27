@@ -479,14 +479,6 @@ class Builder:
             proposition=rfc.proposition,
             **ctx,
         )
-        self._write(
-            dest / "task.toml",
-            "collective/task.toml.j2",
-            context_stage=stage,
-            rfc_ref=thread.ref,
-            quality=self.spec.quality,
-            **ctx,
-        )
         tests = dest / "tests"
         self._write(tests / "Dockerfile", "tests/Dockerfile.j2", base_image=PYTHON_IMAGE)
         shutil.copy(Path(__file__).parent / "templates/collective/test.sh", tests / "test.sh")
@@ -500,7 +492,24 @@ class Builder:
             answer_json=json.dumps({"decision": decision.outcome, "reasoning": "Reference answer."}),
         )
         (dest / "solution/solve.sh").chmod(0o755)
+
+        def write_metadata(issues: list[Issue]) -> None:
+            self._write(
+                dest / "task.toml",
+                "collective/task.toml.j2",
+                issues=issues,
+                issue_types=issue_types(issues),
+                context_stage=stage,
+                rfc_ref=thread.ref,
+                quality=self.spec.quality,
+                **ctx,
+            )
+
+        # Include the rendered metadata in the credential scan.
+        write_metadata([])
         findings = leakcheck.check_task(dest, cutoff, [], reasoning, thread.number, proposal_opening=opening)
+        if findings:
+            write_metadata(task_issues(findings, {}, {}))
         self._write(
             dest / "README.md",
             "collective/README.md.j2",
