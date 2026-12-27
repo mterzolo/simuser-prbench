@@ -85,6 +85,12 @@ def select_tasks(
         candidates = [path]
     else:
         candidates = sorted(d for d in path.iterdir() if (d / "task.toml").exists())
+        if not participant_only:
+            # Comparison tasks are grouped one directory below comparisons/<group>.
+            nested = (
+                path.glob("*/*/task.toml") if path.name == "comparisons" else path.glob("comparisons/*/*/task.toml")
+            )
+            candidates.extend(sorted(config.parent for config in nested))
     wanted = set(issue_types or [])
     out = []
     for d in candidates:
