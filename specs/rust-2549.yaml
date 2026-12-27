@@ -1,5 +1,5 @@
 url: https://github.com/rust-lang/rfcs/pull/2549
-proposition: Make cargo new create an .editorconfig file by default, as this RFC proposes.
+proposition: "Have `cargo new` generate a `.editorconfig` file with Rust's recommended formatting defaults, with a command-line option to disable its creation."
 opening_snapshot:
   base_sha: 153188bc173900e4680e295490c7483a3b261a06
   head_sha: e8256bfd4b9eb40d5e57b0510bc2a1d2cc2d9118
