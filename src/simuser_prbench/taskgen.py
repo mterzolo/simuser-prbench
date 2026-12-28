@@ -476,6 +476,7 @@ class Builder:
             dest / "instruction.md",
             "collective/instruction.md.j2",
             proposal=snap.thread,
+            related_threads=[snapshot.thread for snapshot, _ in related],
             proposition=rfc.proposition,
             **ctx,
         )
