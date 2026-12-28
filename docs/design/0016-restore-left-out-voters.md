@@ -7,7 +7,8 @@
 
 35 Haskell CLC specs omit voters whose tasks tripped the leak check or were
 heavy tier. This adds those 47 voters back, so each spec's votes match the
-public result.
+public result. It also adds 14 voters to cfep-pr64 and corrects one piece of
+evidence in clc-126.
 
 ## Context and problem
 
@@ -16,15 +17,19 @@ The builder logs leak and heavy findings instead of dropping tasks (0008,
 The distribution tasks grade against the spec's voters, so they grade a
 partial vote: clc-260 is 1-1 in its spec and 2-4 in public.
 
+cfep-pr64 has a different cause: its yes voters were left out by hand, for
+class balance, giving 1-2-2 against a public 15-2-2.
+
 ## Goals
 
-- Each of the 35 specs lists every committee member who voted.
+- Each of the 35 specs, and cfep-pr64, lists every member who voted.
 - Every restored label is read from the voter's own comment.
 
 ## Non-goals
 
-- Other specs with `# Not a task:` entries.
-- Changing the evidence of voters already in a spec, including re-cuts.
+- Other specs with `# Not a task:` entries, except cfep-pr64.
+- Changing the evidence of voters already in a spec, including re-cuts, except
+  in clc-126, where it was not the vote.
 - Promoting any spec.
 
 ## Proposed design
@@ -42,6 +47,12 @@ partial vote: clc-260 is 1-1 in its spec and 2-4 in public.
 - **clc-110 is silver.** It gains emilypi's `+1`, which its reviewer has not
   seen, so its `[review]` does not cover the spec. Its tasks leave `tasks/`
   until a person reviews it.
+
+- **cfep-pr64** gains the 14 missing yes voters. The roster is the reactions on
+  comment 3791382408, which match git-vote's closing table (15-2-2). Real
+  voters are never left out for balance; that belongs in scoring.
+- **clc-126**: Bodigrim's evidence is the `+1` in the vote call (comment
+  1542696936), not a later question (1546964990). The label stays yes.
 
 ## Alternatives considered
 
