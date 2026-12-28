@@ -1,4 +1,5 @@
 import json
+import re
 import tomllib
 from pathlib import Path
 
@@ -35,6 +36,7 @@ def test_opening_is_required_and_unique(tmp_path):
 
 def test_versioned_family(tmp_path, thread, monkeypatch):
     data = yaml.safe_load(EXAMPLE.read_text())
+    data["related"] = [8, 9]
     thread.kind = "pull"
     data["url"] = "https://github.com/org/proj/pull/7"
     first, edited = data["opening_snapshot"], data["edited_versions"][0]
@@ -54,7 +56,12 @@ def test_versioned_family(tmp_path, thread, monkeypatch):
             return {"color": "abcdef"}
 
         def fetch_thread(self, repo, number, with_reactions=True):
-            return thread
+            if number == 7:
+                return thread
+            created = thread.comment(2).created_at if number == 8 else response.created_at
+            return thread.model_copy(
+                update={"number": number, "kind": "issue", "created_at": created, "comments": [], "timeline": []}
+            )
 
         def issue_exists(self, repo, number):
             return False
@@ -84,6 +91,11 @@ def test_versioned_family(tmp_path, thread, monkeypatch):
         assert json.loads((task / "tests/ground_truth.json").read_text())["decision"] == truth
         assert tomllib.loads((task / "task.toml").read_text())["metadata"]["context_stage"] == name
         assert runner.invoke(cli.app, ["leakcheck", str(task)]).exit_code == 0
+        seed = task / "environment/forge/seed/dump/org/proj/issue.yml"
+        numbers = [item["number"] for item in yaml.safe_load(seed.read_text())]
+        prompt = (task / "instruction.md").read_text()
+        listed = [int(n) for n in re.findall(r"^- .*?/org/proj/issues/(\d+)$", prompt, re.MULTILINE)]
+        assert listed == numbers == ([7] if name == "opening_snapshot" else [7, 8])
         discussion = task / "environment/forge/seed/dump/org/proj/comments/7.yml"
         if name == "opening_snapshot":
             assert not discussion.exists()
