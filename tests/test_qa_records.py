@@ -263,7 +263,7 @@ def test_distribution_tasks_need_no_red_team(tmp_path):
     assert summaries["r-1__a"]["reasons"] == ["redteam: no record"]
 
 
-def test_collective_requires_date_for_every_checkout_and_skips_ballot_redteam(tmp_path):
+def test_collective_requires_date_for_every_checkout_and_requires_collective_audit(tmp_path):
     task = _built_task(tmp_path, "example.edited_version_1.collective", types=[])
     config = task / "task.toml"
     cutoff = "2025-01-01T00:00:00Z"
@@ -279,7 +279,13 @@ def test_collective_requires_date_for_every_checkout_and_skips_ballot_redteam(tm
     qa_dir = tmp_path / "qa"
     records.write_record(qa_dir, rec)
     (summary,) = records.write_summaries(qa_dir)
-    assert summary["stages"]["redteam"]["verdict"] == "skipped"
+    assert "redteam: no record" in summary["reasons"]
     assert summary["recommendation"] == "incomplete"
     res = CliRunner().invoke(app, ["qa", "redteam", str(task), "--dry-run"])
-    assert res.exit_code == 0 and "Skipped collective" in res.output
+    assert res.exit_code == 0 and "collective-redteam.md.j2" in res.output
+    res = CliRunner().invoke(app, ["qa", "redteam", str(task.parent / "typo.collective"), "--dry-run"])
+    assert res.exit_code != 0
+    records.write_record(qa_dir, _rec("judge", task.name, "j", cutoff, "pass"))
+    records.write_record(qa_dir, _rec("redteam", task.name, "r", cutoff, "fail"))
+    (summary,) = records.write_summaries(qa_dir)
+    assert summary["recommendation"] == "block"
