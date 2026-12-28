@@ -39,10 +39,11 @@ def test_individual_tasks_build_clean(built):
         "chessai": "yes",
         "mixphix": "yes",
         "Bodigrim": "yes",
+        "emilypi": "yes",
     }
-    for r in tasks.values():
+    for p, r in tasks.items():
         assert r.ok, r.findings
-        assert r.tier.tier == "light"
+        assert r.tier.tier == ("heavy" if p == "emilypi" else "light")
         assert r.ground_truth.signal == "comment"
 
 
@@ -50,7 +51,7 @@ def test_distribution_tasks_build_clean(built):
     _, _, _, dists = built
     for res in dists.values():
         assert res.ok, res.findings
-        assert res.real == {"yes": 3, "no": 1, "abstain": 0}
+        assert res.real == {"yes": 4, "no": 1, "abstain": 0}
 
 
 def test_lone_no_sees_the_vote_so_far_but_not_his_own(built):
@@ -77,8 +78,8 @@ def test_lone_no_sees_the_vote_so_far_but_not_his_own(built):
 def test_emilypi_recut_is_rejected_by_the_verbatim_check(built, tmp_path, monkeypatch):
     """Her first comment opens with a quote of phadej, whose comment is visible (docs/design/0004-seed-spec-clc-110.md).
 
-    She is not in the spec, so `fetch` caches no commits at her cutoff; the
-    checkouts at Bodigrim's cutoff, two hours earlier, stand in.
+    The spec uses the formal vote instead, so `fetch` caches no commits at this
+    cutoff; the checkouts at Bodigrim's cutoff, two hours earlier, stand in.
     """
     _, b, _, _ = built
     bodigrim = b.checkouts(b.thread().comment(1356819090).created_at)
