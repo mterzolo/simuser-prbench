@@ -22,6 +22,7 @@ Neither stage changes a reward. Results are read back from Harbor's files:
 from __future__ import annotations
 
 import json
+import os
 import tomllib
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -84,11 +85,18 @@ def select_tasks(
     else:
         candidates = sorted(d for d in path.iterdir() if (d / "task.toml").exists())
         if not participant_only:
-            # Comparison tasks are grouped one directory below comparisons/<group>.
-            nested = (
-                path.glob("*/*/task.toml") if path.name == "comparisons" else path.glob("comparisons/*/*/task.toml")
-            )
-            candidates.extend(sorted(config.parent for config in nested))
+            direct = set(candidates)
+            for root, dirs, files in os.walk(path):
+                directory = Path(root)
+                if "task.toml" in files:
+                    dirs.clear()
+                    if directory not in direct:
+                        with (directory / "task.toml").open("rb") as stream:
+                            if "comparison" in tomllib.load(stream).get("metadata", {}):
+                                candidates.append(directory)
+                else:
+                    dirs[:] = sorted(name for name in dirs if not name.startswith("."))
+    seen = {}
     wanted = set(issue_types or [])
     out = []
     for d in candidates:
@@ -102,6 +110,9 @@ def select_tasks(
             continue
         if include and not any(fnmatch(d.name, p) for p in include):
             continue
+        if d.name in seen:
+            raise ValueError(f"Duplicate task {d.name}: {seen[d.name]} and {d}. Select one build directory.")
+        seen[d.name] = d
         if wanted and not wanted & set(issue_buckets(task_issue_types(d))):
             continue
         out.append(d)
