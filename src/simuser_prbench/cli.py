@@ -250,9 +250,23 @@ def leakcheck(task_dir: Path):
 
     meta = tomllib.loads((task_dir / "task.toml").read_text())["metadata"]
     gt = json.loads((task_dir / "tests" / "ground_truth.json").read_text())
+    cutoff = parse_ts(meta["cutoff"])
+    verified_files = frozenset()
+    if "comparison" in meta:
+        from datetime import UTC
+
+        from .comparison_history import history_digest
+
+        cutoff = cutoff.astimezone(UTC)
+
+        history = task_dir / "environment/history"
+        if history_digest(history) != meta["comparison"]["history_sha256"]:
+            raise typer.BadParameter("Comparison history differs from its recorded digest")
+        verified_files = frozenset(history.iterdir())
     findings = lc.check_task(
         task_dir,
-        cutoff=parse_ts(meta["cutoff"]),
+        cutoff=cutoff,
+        historical_files=verified_files,
         # A distribution task lists every participant; its real texts are not in ground_truth.json.
         participant=meta.get("participants") or meta.get("participant_id", []),
         proposal_opening=meta.get("context_stage") in {"proposal_opening", "opening_snapshot"},
@@ -507,7 +521,10 @@ def check(
     from . import qa
     from .qa import records
 
-    tasks = qa.select_tasks(path, include, issue_type, participant_only=False)
+    try:
+        tasks = qa.select_tasks(path, include, issue_type, participant_only=False)
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
     if not tasks:
         typer.secho(f"no task under {path} matches", fg="yellow")
         raise typer.Exit(1)

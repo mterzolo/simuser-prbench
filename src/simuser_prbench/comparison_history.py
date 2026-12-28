@@ -14,6 +14,19 @@ FIELDS = "id url createdAt lastEditedAt body author { login }"
 PAGE = "pageInfo { hasNextPage endCursor }"
 
 
+def history_digest(directory: Path) -> str:
+    """Hash the numbered archive files in source order (design 0015)."""
+    files = list(directory.iterdir())
+    if not files or {f.name for f in files} != {f"{i:02}.md" for i in range(1, len(files) + 1)}:
+        raise ValueError("expected a contiguous numbered history archive")
+    digest = hashlib.sha256()
+    for path in sorted(files, key=lambda p: int(p.stem)):
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f"invalid history file: {path.name}")
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
 def posts(gh: GitHub, url: str):
     match = THREAD.fullmatch(url)
     if not match:
