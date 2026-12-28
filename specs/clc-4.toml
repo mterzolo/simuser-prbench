@@ -30,9 +30,9 @@ notes = "Silver (rule-based): dataset: One last Yes between interim 4-vote tally
 
 [[tasks]]
 participant = "Bodigrim"
-evidence = "comment:962211985"
+evidence = "comment:959931307"
 vote = "yes"
-notes = "Silver (rule-based): dataset: One last Yes between interim 4-vote tally and final approval. MR linked before the vote call."
+notes = "Silver (agent-read): \"+1\" at the end of a benchmark comment, after the vote call."
 
 [[tasks]]
 participant = "gwils"
