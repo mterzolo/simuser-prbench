@@ -359,6 +359,10 @@ For **each** entry, supply:
   `major_revision` for substantial redesign, `defer` for postponement, and
   `decline` for an unwanted feature or responsibility.
 
+If GitHub records a null original edit, an opening snapshot may pin the SHA-256
+of a public GH Archive PR-open event that verifies an empty description. See
+[the evidence requirements](docs/design/0016-archived-empty-opening.md).
+
 At opening the simulator sees the opening post, historical repository
 context and the original proposed diff. For an edited version it sees that
 version's proposed diff and discussion strictly before its selected

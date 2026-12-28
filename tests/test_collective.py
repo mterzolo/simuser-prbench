@@ -1,3 +1,4 @@
+import hashlib
 import json
 import subprocess
 import tomllib
@@ -8,6 +9,7 @@ import yaml
 from typer.testing import CliRunner
 
 from simuser_prbench import cli, leakcheck
+from simuser_prbench.github import GitHub
 from simuser_prbench.models import Edit, TimelineEvent
 from simuser_prbench.snapshot import collective_snapshot
 from simuser_prbench.spec import Spec
@@ -36,6 +38,43 @@ def test_unrecoverable_opening(thread):
     thread.body_edits = [Edit(edited_at=thread.comments[-1].created_at, body="later text")]
     with pytest.raises(ValueError, match="original proposal"):
         collective_snapshot(thread, thread.created_at, opening=True)
+
+
+@pytest.mark.parametrize(
+    "variant", ["empty", "missing", "nonempty", "wrong_revision", "later", "wrong_action", "tampered"]
+)
+def test_archived_empty_body(tmp_path, thread, variant):
+    pr = {
+        "number": thread.number,
+        "html_url": thread.url,
+        "created_at": "2024-01-01T00:00:00Z",
+        "updated_at": "2024-01-01T00:00:00Z",
+        "base": {"sha": "a" * 40},
+        "head": {"sha": "b" * 40},
+        "body": None,
+    }
+    if variant == "missing":
+        del pr["body"]
+    if variant == "nonempty":
+        pr["body"] = "present at opening"
+    if variant == "wrong_revision":
+        pr["head"]["sha"] = "c" * 40
+    if variant == "later":
+        pr["updated_at"] = "2024-01-01T00:00:01Z"
+    payload = {
+        "number": thread.number,
+        "action": "edited" if variant == "wrong_action" else "opened",
+        "pull_request": pr,
+    }
+    line = json.dumps({"type": "PullRequestEvent", "repo": {"name": thread.repo}, "payload": payload}).encode()
+    digest = hashlib.sha256(line).hexdigest()
+    gh = GitHub(tmp_path, offline=True)
+    gh._cache_path(f"gharchive-opening/{digest}").write_bytes(line + (b" " if variant == "tampered" else b""))
+    if variant == "empty":
+        gh.verify_empty_opening(thread, "a" * 40, "b" * 40, digest)
+    else:
+        with pytest.raises(ValueError, match="digest mismatch|does not verify"):
+            gh.verify_empty_opening(thread, "a" * 40, "b" * 40, digest)
 
 
 @pytest.mark.parametrize("outcome", LABELS)

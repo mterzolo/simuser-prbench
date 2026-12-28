@@ -63,8 +63,12 @@ class Revision(ProductDecision):
     notes: str = Field(min_length=1)
 
 
+class OpeningRevision(Revision):
+    empty_body_event_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+
+
 class VersionSet(BaseModel, extra="forbid"):
-    opening_snapshot: Revision
+    opening_snapshot: OpeningRevision
     edited_versions: list[Revision] = Field(default_factory=list)
 
     def entries(self):

@@ -32,7 +32,7 @@ from .phpwiki import PhpWiki, Rewound, WikiPage, poll_markdown
 from .render import thread_header
 from .scrub import Scrubber
 from .snapshot import Snapshot, build_snapshot, collective_cutoff, collective_snapshot
-from .spec import GroundTruth, Revision, Spec, TaskSpec, outcome_phrases, resolve_ground_truth
+from .spec import GroundTruth, OpeningRevision, Revision, Spec, TaskSpec, outcome_phrases, resolve_ground_truth
 from .tiers import TierResult, deliberation_tier, wiki_tier
 from .timeutil import human, iso
 
@@ -433,6 +433,13 @@ class Builder:
             if not reasoning:
                 raise ValueError("Evidence needs a written maintainer position")
             patch = self.gh.revision_diff(rfc.repo, rfc.number, revision.base_sha, revision.head_sha, cutoff)
+        if opening and isinstance(revision, OpeningRevision) and revision.empty_body_event_sha256:
+            originals = [e for e in thread.body_edits if e.edited_at == cutoff]
+            if len(originals) != 1 or originals[0].body is not None:
+                raise ValueError("Archive evidence requires a unique missing opening body")
+            self.gh.verify_empty_opening(thread, revision.base_sha, revision.head_sha, revision.empty_body_event_sha256)
+            edits = [e.model_copy(update={"body": ""}) if e is originals[0] else e for e in thread.body_edits]
+            thread = thread.model_copy(update={"body_edits": edits})
         snap = collective_snapshot(thread, cutoff, opening=opening)
         related = []
         for number in rfc.related:

@@ -12,6 +12,7 @@ out of this codebase.
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import re
@@ -28,7 +29,7 @@ from .models import (
     Thread,
     TimelineEvent,
 )
-from .timeutil import parse_ts
+from .timeutil import iso, parse_ts
 
 
 class GitHubError(RuntimeError):
@@ -288,6 +289,55 @@ class GitHub:
         )
 
     # ------------------------------------------------------------------ repo state
+    def verify_empty_opening(self, thread: Thread, base: str, head: str, digest: str) -> None:
+        """Corroborate a missing opening description with the pinned public PR-open event."""
+        cache = self._cache_path(f"gharchive-opening/{digest}")
+        if cache.exists():
+            line = cache.read_bytes()
+        else:
+            if self.offline:
+                raise CacheMiss(f"Missing opening event for {thread.ref}; run fetch")
+            opened = thread.created_at.astimezone(UTC)
+            url = f"https://data.gharchive.org/{opened:%Y-%m-%d}-{opened.hour}.json.gz"
+            with tempfile.TemporaryFile() as archive:
+                subprocess.run(
+                    ["curl", "--fail", "--silent", "--show-error", "--retry", "2", url],
+                    stdout=archive,
+                    check=True,
+                    timeout=300,
+                )
+                archive.seek(0)
+                with gzip.GzipFile(fileobj=archive) as records:
+                    for record in records:
+                        line = record.rstrip(b"\n")
+                        if hashlib.sha256(line).hexdigest() == digest:
+                            break
+                    else:
+                        raise ValueError(f"No matching archive record for {thread.ref}")
+        if hashlib.sha256(line).hexdigest() != digest:
+            raise ValueError("Opening event digest mismatch")
+        event = json.loads(line)
+        payload = event["payload"]
+        pr = payload["pull_request"]
+        if not (
+            event["type"] == "PullRequestEvent"
+            and payload["action"] == "opened"
+            and event["repo"]["name"] == thread.repo
+            and payload["number"] == pr["number"] == thread.number
+            and pr["html_url"] == thread.url
+            and pr["created_at"] == pr["updated_at"] == iso(thread.created_at)
+            and pr["base"]["sha"] == base
+            and pr["head"]["sha"] == head
+            and "body" in pr
+            and pr["body"] in (None, "")
+        ):
+            raise ValueError(f"Archive record does not verify an empty opening for {thread.ref}")
+        if not cache.exists():
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(dir=cache.parent, delete=False) as tmp:
+                tmp.write(line)
+            Path(tmp.name).replace(cache)
+
     def revision_diff(self, repo: str, number: int, base: str, head: str, cutoff: datetime) -> str:
         """Cache the complete Git tree diff between a verified fork point and PR revision."""
         commits = self.get(f"repos/{repo}/pulls/{number}/commits", paginate=True)
