@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from simuser_prbench import leakcheck
-from simuser_prbench.phpwiki import PhpWiki, footer, polls_in
+from simuser_prbench import dokuwiki, leakcheck, phpwiki
+from simuser_prbench.phpwiki import PhpWiki, WikiCacheMiss, footer, polls_in
 from simuser_prbench.spec import Spec, TaskSpec, resolve_ground_truth
 from simuser_prbench.tiers import wiki_tier
 
@@ -182,3 +182,106 @@ def test_leak_check_vote_rows_and_announced_dates(tmp_path: Path):
         for f in leakcheck.check_task(task, cutoff, "bob", None, 0, vote_rows=True, allowed_dates={"2024-03-15"})
     }
     assert found == {"participant_vote"}
+
+
+def _source(status: str, voting: bool) -> str:
+    poll = (
+        '<doodle title="Add widgets?" auth="alice" voteType="single">\n   * Yes\n   * No\n</doodle>\n' if voting else ""
+    )
+    return f"====== PHP RFC: Widgets ======\n  * Status: {status}\n\nUse ''%%__toString()%%''.\n\n{poll}"
+
+
+@pytest.fixture
+def history_wiki(wiki: PhpWiki, monkeypatch: pytest.MonkeyPatch) -> PhpWiki:
+    """`widgets` with every edit known, two of which no capture shows."""
+    monkeypatch.setattr(phpwiki, "HISTORY_UNTIL", at("2024/03/02 12:00"))
+    edits = [
+        ("2024-02-09T10:00:05+00:00", "alice", _source("Draft", False)),
+        ("2024-02-28T18:00:41+00:00", "alice", _source("Voting", True)),
+        ("2024-03-01T10:00:30+00:00", "bob", _source("Voting (typo fixed)", True)),
+    ]
+    path = wiki.cache_dir / "widgets" / "history.json"
+    path.write_text(json.dumps([{"at": a, "editor": e, "source": s} for a, e, s in edits]))
+    return wiki
+
+
+def test_history_gives_the_page_a_capture_misses(history_wiki: PhpWiki):
+    page = history_wiki.page("widgets", history=True)
+    rw = page.rewind(at("2024/03/02 09:00"))
+    assert rw is not None and rw.exact == "history"
+    assert (rw.revision.at, rw.revision.editor) == (at("2024/03/01 10:00"), "bob")
+    assert "* Status: Voting (typo fixed)" in rw.markdown and "`__toString()`" in rw.markdown
+    assert "| alice | ✓ 2024/03/01 10:00 |  |" in rw.markdown and "| bob" not in rw.markdown
+    assert "| **Count:** | 1 | 1 |" in rw.markdown  # carol's first vote, seen in a capture
+    assert len(rw.history) == 3
+    # The same page read from its captures keeps their revisions.
+    assert history_wiki.page("widgets").rewind(at("2024/03/02 09:00")).exact == "voting"
+
+
+def test_history_refuses_a_same_minute_edit_and_a_cutoff_past_its_end(history_wiki: PhpWiki):
+    page = history_wiki.page("widgets", history=True)
+    assert page.rewind(at("2024/03/01 10:00")) is None  # alice voted in the minute of bob's edit
+    assert page.rewind(at("2024/03/02 12:00")) is None  # later edits are not in the history
+    assert page.rewind(at("2024/02/09 10:00")) is None  # nothing before the first edit
+
+
+def test_history_must_be_fetched(wiki: PhpWiki):
+    with pytest.raises(WikiCacheMiss, match="edit history"):
+        wiki.page("widgets", history=True)
+
+
+def test_source_is_the_one_that_shows_more_voters(wiki: PhpWiki, monkeypatch: pytest.MonkeyPatch):
+    # Every listed voter has a capture: the history is not read, so it need not be cached.
+    assert not wiki.page_for("widgets", "Add widgets?", ["Alice", "bob"]).complete
+    captures = wiki.cache_dir / "widgets" / "captures.json"
+    captures.write_text(json.dumps(["20240210000000"]))  # only the draft was captured
+    wiki._pages.clear()
+    monkeypatch.setattr(phpwiki, "HISTORY_UNTIL", at("2024/03/10 00:00"))
+    with pytest.raises(WikiCacheMiss, match="edit history"):
+        wiki.page_for("widgets", "Add widgets?", ["bob"])
+    edits = [{"at": "2024-02-28T18:00:41+00:00", "editor": "alice", "source": _source("Voting", True)}]
+    history = wiki.cache_dir / "widgets" / "history.json"
+    history.write_text(json.dumps(edits))
+    assert wiki.page_for("widgets", "Add widgets?", ["bob"]).complete
+    # A page the history does not have, or a vote after it ends, stays with the captures.
+    history.write_text("[]")
+    wiki._pages.clear()
+    assert not wiki.page_for("widgets", "Add widgets?", ["bob"]).complete
+    history.unlink()
+    wiki._pages.clear()
+    monkeypatch.setattr(phpwiki, "HISTORY_UNTIL", at("2021/11/10 00:00"))
+    assert not wiki.page_for("widgets", "Add widgets?", ["bob"]).complete
+
+
+def test_editor_logins():
+    assert phpwiki._editor("Nikita Popov", "nikic@php.net") == "nikic"
+    assert phpwiki._editor("realityking", "") == "realityking"
+    assert phpwiki._editor("(external edit)", "") == ""
+
+
+def test_dokuwiki_to_markdown():
+    source = """====== Title ======
+  * one **bold**
+    * nested //slanted//
+  - first
+
+See [[https://a.b/c//d|a link]], [[rfc:other|that RFC]] and https://a.b//x.
+<code php>
+$a = [[1]]; // ''kept''
+</code>
+^ Name ^ Value ^
+| x | ''a|b'' |
+<doodle title="Q?" voteType="single">
+   * Yes
+   * No
+</doodle>
+~~NOTOC~~
+"""
+    md = dokuwiki.to_markdown(source, lambda caption, options: f"POLL {caption} {options}")
+    assert md == (
+        "# Title\n\n* one **bold**\n   * nested *slanted*\n1. first\n\n"
+        "See [a link](https://a.b/c//d), [that RFC](https://wiki.php.net/rfc/other) and https://a.b//x.\n\n"
+        "```php\n$a = [[1]]; // ''kept''\n```\n\n"
+        "| Name | Value |\n| --- | --- |\n| x | `a|b` |\n\n"
+        "POLL Q? ['Yes', 'No']\n"
+    )

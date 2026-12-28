@@ -8,6 +8,11 @@ by <editor>") names the revision it shows. Votes come from the current page,
 whose vote table stores each vote's time; captures taken during voting add
 the earlier state of any vote that was changed.
 
+Captures miss edits. When they do not show the page at the vote of every voter
+a spec lists, the page comes from github.com/ramsey/php-rfcs if that shows it
+for more of them: a copy of the wiki's own edit history that ends in November
+2021 (docs/design/0017-php-page-history.md, `PhpWiki.page_for`).
+
 Like `github.py`, every response is cached under ``data/raw/phpwiki/`` by
 `simuser-prbench fetch`, and builds read the cache alone. A page's
 ``captures.json`` lists the captures that were fetched, so a build reads the
@@ -25,6 +30,8 @@ from __future__ import annotations
 import html as htmllib
 import json
 import re
+import subprocess
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -34,6 +41,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from markdownify import markdownify
+
+from . import dokuwiki
 
 WIKI = "https://wiki.php.net"
 WAYBACK = "https://web.archive.org"
@@ -48,6 +57,12 @@ CAPTURE_HORIZON = timedelta(days=60)
 LOCAL_TIME_UNTIL = datetime(2017, 7, 18, tzinfo=UTC)
 UTC_FROM = datetime(2017, 10, 28, tzinfo=UTC)
 LOCAL_TZ = ZoneInfo("Europe/Berlin")
+
+# The wiki's edit history up to its last import, one commit per edit
+# (docs/design/0017-php-page-history.md).
+HISTORY_REPO = "https://github.com/ramsey/php-rfcs"
+HISTORY_COMMIT = "1e30b39233d1dcbddd39101ea0403f1cfd2c713d"
+HISTORY_UNTIL = datetime(2021, 11, 10, tzinfo=UTC)
 
 WIKI_URL = re.compile(r"^https://wiki\.php\.net/rfc/([A-Za-z0-9_.:-]+)/?$")
 _FOOTER = re.compile(
@@ -220,6 +235,7 @@ class Revision:
     editor: str
     html: str  # the article element of the first capture that shows it
     captured: list[datetime] = field(default_factory=list)  # when captures showing it were taken
+    source: str | None = None  # DokuWiki source, for a revision read from the edit history
 
 
 @dataclass
@@ -230,7 +246,9 @@ class Rewound:
     history: list[tuple[Revision, str]]  # (revision, Markdown), oldest first; the last is `revision`
     markdown: str
     cutoff: datetime
-    exact: str  # "proven": captured at or after the cutoff; "voting": captured during voting, before it
+    # "history": from the edit history; "proven": captured at or after the cutoff;
+    # "voting": captured during voting, before it
+    exact: str
     votes_shown: int
 
 
@@ -241,6 +259,7 @@ class WikiPage:
     polls: list[Poll]  # from the current page: every final vote with its time
     revisions: list[Revision]  # known revisions, oldest first
     events: dict[int, list[Ballot]]  # per poll index: every vote state seen, final and in captures
+    complete: bool = False  # `revisions` is every edit up to HISTORY_UNTIL, not only the captured ones
 
     @property
     def url(self) -> str:
@@ -310,9 +329,16 @@ class WikiPage:
         * proven: a capture taken at or after the cutoff shows it;
         * voting: a capture taken during voting (at or after the first vote) and
           before the cutoff shows it, and no later revision is known before the
-          cutoff. An edit between that capture and the cutoff would be missed.
+          cutoff. An edit between that capture and the cutoff would be missed;
+        * history: the revisions are every edit up to HISTORY_UNTIL. A cutoff in
+          the same minute as an edit has no page: vote times carry no seconds, so
+          which of the two came first is unknown.
         """
         before = [r for r in self.revisions if r.at < cutoff]
+        if self.complete:
+            if not before or cutoff >= HISTORY_UNTIL or any(r.at == cutoff for r in self.revisions):
+                return None
+            return before[-1], "history"
         if not before:
             return None
         rev = before[-1]
@@ -350,6 +376,8 @@ class WikiPage:
 
     def render(self, rev: Revision, cutoff: datetime) -> tuple[str, int]:
         """A revision as Markdown with its vote tables rebuilt as of `cutoff`."""
+        if rev.source is not None:
+            return self._render_source(rev.source, cutoff)
         body = rev.html
         body = re.sub(r'<div id="dw__toc".*?</div>\s*</div>\s*</div>', "", body, flags=re.DOTALL)
         tables: list[str] = []
@@ -374,6 +402,19 @@ class WikiPage:
         for i, t in enumerate(tables):
             md = md.replace(f"SIMUSERPOLL{i}", t)
         return md + "\n", shown
+
+    def _render_source(self, source: str, cutoff: datetime) -> tuple[str, int]:
+        shown = position = 0
+
+        def table(caption: str, fields: list[str]) -> str:
+            nonlocal shown, position
+            idx = self._match_poll(Poll(caption=caption, fields=fields, votes=[]), position)
+            position += 1
+            votes = self.votes_at(idx, cutoff) if idx is not None else []
+            shown += len(votes)
+            return poll_markdown(caption, fields, votes)
+
+        return dokuwiki.to_markdown(source, table), shown
 
     def _match_poll(self, p: Poll, position: int) -> int | None:
         for i, q in enumerate(self.polls):
@@ -403,7 +444,7 @@ class PhpWiki:
         self.cache_dir = Path(cache_dir)
         self.offline = offline
         self.delay = delay
-        self._pages: dict[str, WikiPage] = {}
+        self._pages: dict[tuple[str, bool], WikiPage] = {}
 
     def _dir(self, slug: str) -> Path:
         return self.cache_dir / re.sub(r"[^A-Za-z0-9_.-]+", "_", slug)
@@ -419,9 +460,10 @@ class PhpWiki:
         path.write_text(text)
         return text
 
-    def fetch(self, slug: str) -> WikiPage:
+    def fetch(self, slug: str, history: bool = False) -> WikiPage:
         """Fetch the current page, the capture listing and every capture up to
-        `CAPTURE_HORIZON` after the last vote, and record which were used."""
+        `CAPTURE_HORIZON` after the last vote, and record which were used; with
+        `history`, the page's edit history too."""
         d = self._dir(slug)
         manifest = d / "captures.json"
         if not manifest.exists():
@@ -441,16 +483,36 @@ class PhpWiki:
             for ts in stamps:
                 self._get(f"{WAYBACK}/web/{ts}id_/{WIKI}/rfc/{slug}", d / f"wb_{ts}.html")
             manifest.write_text(json.dumps(stamps, indent=1) + "\n")
-        return self.page(slug)
-
-    def page(self, slug: str) -> WikiPage:
-        if slug in self._pages:
-            return self._pages[slug]
-        d = self._dir(slug)
-        if not (d / "captures.json").exists():
+        if history and not (d / "history.json").exists():
             if self.offline:
-                raise WikiCacheMiss(f"not in the raw cache (run `simuser-prbench fetch`): {slug}")
-            return self.fetch(slug)
+                raise WikiCacheMiss(f"not in the raw cache (run `simuser-prbench fetch`): {slug} edit history")
+            edits = _edit_history(slug)
+            (d / "history.json").write_text(json.dumps(edits, indent=1, ensure_ascii=False) + "\n")
+        return self.page(slug, history)
+
+    def page_for(self, slug: str, poll: str, voters: list[str]) -> WikiPage:
+        """The page from the source that shows it at the vote of more `voters`:
+        its captures, or its edit history. Captures win a tie, and the history
+        is read only when a vote it could cover has no capture."""
+        captured = self.page(slug)
+        listed = {v.lower() for v in voters}
+        cutoffs = [
+            captured.cast_at(poll, u) for u in {b.user.lower() for b in captured.poll(poll)[1].votes} if u in listed
+        ]
+        missed = [c for c in cutoffs if captured.revision_at(c) is None]
+        if not any(c < HISTORY_UNTIL for c in missed):
+            return captured
+        edited = self.page(slug, history=True)
+        shown = sum(edited.revision_at(c) is not None for c in cutoffs)
+        return edited if shown > len(cutoffs) - len(missed) else captured
+
+    def page(self, slug: str, history: bool = False) -> WikiPage:
+        """The page with the revisions its captures show, or with `history`, every edit in its edit history."""
+        if (slug, history) in self._pages:
+            return self._pages[slug, history]
+        d = self._dir(slug)
+        if not (d / "captures.json").exists() or (history and not (d / "history.json").exists()):
+            return self.fetch(slug, history)
         current = (d / "current.html").read_text(errors="replace")
         polls = polls_in(current)
         events: dict[int, set[Ballot]] = {i: set(p.votes) for i, p in enumerate(polls)}
@@ -480,15 +542,63 @@ class PhpWiki:
                 for i, p in enumerate(polls):
                     if p.key == cp.key:
                         events[i] |= {Ballot(user=b.user, choice=b.choice, at=to_utc(b.at, local)) for b in cp.votes}
+        known = sorted(revisions.values(), key=lambda r: r.at)
+        if history:
+            known = [
+                Revision(
+                    at=datetime.fromisoformat(e["at"]).replace(second=0),  # to the minute, like the votes
+                    editor=e["editor"],
+                    html="",
+                    source=e["source"],
+                )
+                for e in json.loads((d / "history.json").read_text())
+            ]
         page = WikiPage(
             slug=slug,
             title=title_of(current),
             polls=polls,
-            revisions=sorted(revisions.values(), key=lambda r: r.at),
+            revisions=known,
+            complete=history,
             events={i: sorted(v, key=lambda b: (b.at, b.user.lower())) for i, v in events.items()},
         )
-        self._pages[slug] = page
+        self._pages[slug, history] = page
         return page
+
+
+def _edit_history(slug: str) -> list[dict[str, str]]:
+    """Every edit of a page in HISTORY_REPO, oldest first: its time, editor and
+    DokuWiki source. Empty for a page that is not there."""
+    path = f"resources/imported-rfcs/{slug.replace(':', '/')}.txt"
+    with tempfile.TemporaryDirectory() as tmp:
+
+        def git(*args: str) -> str:
+            cmd = ["git", "-C", tmp, *args]
+            return subprocess.run(cmd, check=True, capture_output=True, encoding="utf-8", errors="replace").stdout
+
+        git("init", "--quiet", "--bare")
+        git("fetch", "--quiet", HISTORY_REPO, HISTORY_COMMIT)
+        trailer = "%(trailers:key=X-Dokuwiki-Revision,valueonly,separator=)"
+        log = git("log", "--reverse", f"--format=%H%x09%an%x09%ae%x09{trailer}", HISTORY_COMMIT, "--", path)
+        edits = []
+        for line in log.splitlines():
+            sha, name, email, stamp = line.split("\t")
+            if not stamp.strip():
+                continue  # a commit to the history repository itself, not a wiki edit
+            edits.append(
+                {
+                    "at": datetime.fromtimestamp(int(stamp), UTC).isoformat(),
+                    "editor": _editor(name, email),
+                    "source": git("show", f"{sha}:{path}"),
+                }
+            )
+    return sorted(edits, key=lambda e: e["at"])
+
+
+def _editor(name: str, email: str) -> str:
+    """An edit's wiki login: a php.net address's local part, or the name of an account with no address."""
+    if email.endswith("@php.net"):
+        return email.removesuffix("@php.net")
+    return "" if name == "(external edit)" else name
 
 
 def _http(url: str, attempts: int = 5) -> str:
