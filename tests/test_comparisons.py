@@ -29,6 +29,7 @@ def unpinned(path):
 def mock_records(monkeypatch):
     # Offline, source-shaped records with known boundary cases.
     records = {}
+    forum_posts = {}
     for path in SPECS.glob("*.toml"):
         spec = tomllib.loads(path.read_text())
         for t in spec["targets"]:
@@ -47,20 +48,23 @@ def mock_records(monkeypatch):
                     ],
                 )
             ev = t["evidence"]
-            records[sources[0]].append(
-                {
-                    "url": ev["url"],
-                    "author": {"login": ev["author"]},
-                    "body": f"Held out {t['id']}",
-                    "createdAt": ev["at"].isoformat(),
-                    "lastEditedAt": None,
-                }
-            )
+            post = {
+                "url": ev["url"],
+                "author": {"login": ev["author"]},
+                "body": f"Held out {t['id']}",
+                "createdAt": ev["at"].isoformat(),
+                "lastEditedAt": None,
+            }
+            if "forum_sha256" in ev:
+                forum_posts[ev["url"]] = post
+            else:
+                records[sources[0]].append(post)
+    monkeypatch.setattr("simuser_prbench.comparisons.read_post", lambda url, digest, cache, offline: forum_posts[url])
     monkeypatch.setattr("simuser_prbench.comparisons.posts", lambda gh, url: records[url])
     return records
 
 
-@pytest.mark.parametrize("name", ["clc-93-disagreement", "sixel"])
+@pytest.mark.parametrize("name", ["clc-93-disagreement", "sixel", "pep724-disagreement"])
 def test_contributor_workflow(tmp_path, name, mock_records):
     # Contribute a new group by copying a pilot and assigning a new id.
     source = SPECS / f"{name}.toml"
@@ -86,7 +90,7 @@ def test_contributor_workflow(tmp_path, name, mock_records):
         metadata = tomllib.loads((task / "task.toml").read_text())["metadata"]
         assert metadata["comparison"]["checks_flagged"] == []
         shutil.copyfile(task / "solution/answer.json", answers / f"{target['id']}.json")
-    if name == "clc-93-disagreement":
+    if group["kind"] == "maintainer_disagreement":
         assert len(set(archives)) == 1
     assert json.loads(run("score", spec, answers))["all_correct"]
     first, second = group["targets"][:2]
@@ -259,17 +263,20 @@ def test_nested_comparison_qa(tmp_path, monkeypatch, mock_records):
         Finding(level="error", check="verbatim", file="history/02.md", detail="overlap"),
     ]
     monkeypatch.setattr("simuser_prbench.comparisons.check_task", lambda *args, **kwargs: findings)
+    expected_names = set()
     for source in SPECS.glob("*.toml"):
+        group = tomllib.loads(source.read_text())
+        expected_names.update(f"{group['id']}__{target['id']}" for target in group["targets"])
         spec = tmp_path / source.name
         spec.write_text(unpinned(source))
         run("build", spec, "--out", silver / "comparisons-v2")
     targets = select_tasks(silver, participant_only=False)
-    assert len(targets) == 5
+    assert {task.name for task in targets} == expected_names
     assert select_tasks(silver) == []
     task = targets[0]
     args = ["qa", "check", str(silver), "--qa-dir", str(qa)]
     result = runner.invoke(app, args)
-    assert "5 review" in result.output
+    assert f"{len(expected_names)} review" in result.output
     root = qa / "tasks" / task.name
     rec = json.loads(next((root / "deterministic").glob("*.json")).read_text())
     assert rec["leak"]["warnings"] == rec["leak"]["errors"] == 1

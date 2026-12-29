@@ -20,3 +20,4 @@ write one, the process, and the template.
 | 0012 | [Task QA: a red-team agent and a trajectory judge](0012-reward-hacking-check.md) |
 | 0013 | [Checkouts on the branch's own line, and the threads an RFC links to](0013-checkouts-and-linked-threads.md) |
 | 0015 | [Maintainer disagreement and shared challenges](0015-comparison-groups.md) |
+| 0016 | [Held-out Python forum posts](0016-held-out-python-forum-posts.md) |
