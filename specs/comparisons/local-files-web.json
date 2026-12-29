@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/WebKit/standards-positions/issues/28",
+    "author": "BenjaminAster",
+    "created_at": "2022-07-06T15:18:45Z",
+    "last_edited_at": null,
+    "body": "I'm not talking about the Origin Private File System part of the File System Access API that has already been implemented in WebKit, but about the part that allows for direct access to local files."
+  },
+  {
+    "url": "https://github.com/WebKit/standards-positions/issues/28#issuecomment-1422985182",
+    "author": "annevk",
+    "created_at": "2023-02-08T17:27:32Z",
+    "last_edited_at": null,
+    "body": "Based on that I suggest we label this as \"position: oppose\" 7 days from now."
+  }
+]

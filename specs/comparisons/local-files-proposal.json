@@ -1,0 +1,9 @@
+[
+  {
+    "url": "https://github.com/WICG/file-system-access/blob/988c9ca5606b430415d22c3f018a398d0ade2ce1/EXPLAINER.md",
+    "author": "Chase Phillips",
+    "created_at": "2018-08-30T18:21:08Z",
+    "last_edited_at": null,
+    "body": "# Interface\nThe exact interfaces involved here are yet to be decided. But at a high level\nwhat we're providing is several bits:\n\n1. A modernized version of the existing (but not really standardized)\n   [`Entry`](https://www.w3.org/TR/2012/WD-file-system-api-20120417/#idl-def-Entry)\n   API in the form of new (names TBD) `FileSystemFileHandle` and\n   `FileSystemDirectoryHandle` interfaces.\n2. A modernized version of the existing (and also not really standardized)\n   [`FileWriter`](https://dev.w3.org/2009/dap/file-system/file-writer.html#the-filewriter-interface)\n   interface.\n3. Various entry points to get a handle representing a limited view of the\n   native file system. I.e. either via a file picker, or to get access to\n   certain well known directories, or even to get access to the whole native\n   file system. Mimicing things such as chrome's\n   [`chrome.fileSystem.chooseEntry`](https://developer.chrome.com/apps/fileSystem#method-chooseEntry) API."
+  }
+]
