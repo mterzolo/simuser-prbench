@@ -1,0 +1,9 @@
+[
+  {
+    "url": "https://github.com/jakartaee/platform/issues/125",
+    "author": "ivargrimstad",
+    "created_at": "2019-11-01T17:08:40Z",
+    "last_edited_at": null,
+    "body": "Describe the steps needed in order to transform a specification from the `javax.*` namespace to `jakarta.*`. This document will be used as input to the specification projects as well as for estimations needed in order to produce the Jakarta EE 9 Delivery Plan."
+  }
+]
