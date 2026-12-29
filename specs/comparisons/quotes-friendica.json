@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/friendica/friendica/blob/ed74b70290928d5b56fbd6f3f9bdcaaf97b9a062/README.md",
+    "author": "web-flow",
+    "created_at": "2025-08-11T21:18:42Z",
+    "last_edited_at": null,
+    "body": "You can control the privacy scope of your content."
+  },
+  {
+    "url": "https://github.com/friendica/friendica/blob/e96af505e68d593ce0793381d1a2e5652c2f1d1d/src/Protocol/ActivityPub/Processor.php",
+    "author": "tobiasd",
+    "created_at": "2026-01-27T07:54:59Z",
+    "last_edited_at": null,
+    "body": "public static function processQuoteRequest(array $activity)\n\t{\n\t\tif (!($post = Post::selectFirst(['author-link', 'uid'], ['uri' => $activity['object_id'], 'origin' => true, 'private' => [Item::PUBLIC, Item::UNLISTED]]))) {\n\t\t\tDI::logger()->info('Quoted post not found locally or it is not public', ['uri' => $activity['object_id']]);\n\t\t\tQueue::remove($activity);\n\t\t\treturn;\n\t\t}\n\t\tif (!($contact = Contact::getByURL($activity['actor'], null, ['url']))) {\n\t\t\tDI::logger()->info('Actor is not a known contact', ['actor' => $activity['actor']]);\n\t\t\treturn;\n\t\t}\n\n\t\t$owner = User::getOwnerDataById($post['uid']);\n\t\tif (!DBA::isResult($owner)) {\n\t\t\treturn;\n\t\t}\n\n\t\t$quote = Post::selectFirst(['guid'], ['uri' => $activity['target_id']]);\n\t\tif (!isset($quote['guid'])) {\n\t\t\tif (Processor::fetchMissingActivity($activity['target_id'], $activity, '', Receiver::COMPLETION_ANNOUNCE)) {\n\t\t\t\t$quote = Post::selectFirst(['guid'], ['uri' => $activity['target_id']]);\n\t\t\t}\n\t\t}\n\t\tif (!isset($quote['guid'])) {\n\t\t\tDI::logger()->debug('Remote quote was not found', ['uri' => $activity['target_id']]);\n\t\t\treturn;\n\t\t}\n\n\t\tActivityPub\\Transmitter::acceptQuoteRequest($contact['url'], $activity['target_id'], $quote['guid'], $post['author-link'], $activity['object_id'], $activity['id'], $owner);\n\t\tQueue::remove($activity);\n\t}\n\n\t/**\n\t * Transmit pending events to the new follower\n\t *\n\t * @param integer $cid Contact id"
+  }
+]
