@@ -1,0 +1,9 @@
+[
+  {
+    "url": "https://github.com/elastic/elasticsearch/commit/a92a647b9f17d1bddf5c707490a19482c273eda3",
+    "author": "Mark Vieira",
+    "created_at": "2021-02-03T00:10:53Z",
+    "last_edited_at": null,
+    "body": "As per the new licensing change for Elasticsearch and Kibana this commit\nmoves existing Apache 2.0 licensed source code to the new dual license\nSSPL+Elastic license 2.0. In addition, existing x-pack code now uses\nthe new version 2.0 of the Elastic license."
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/wikimedia/mediawiki-extensions-CirrusSearch/blob/6db41eaf791ff1c151656aae896e498a252db4a7/README",
+    "author": "Reedy",
+    "created_at": "2020-05-04T19:02:15Z",
+    "last_edited_at": null,
+    "body": "Get Elasticsearch up and running somewhere. Elasticsearch v6.x is only supported but 6.5.4 or higher is\nrecommended."
+  },
+  {
+    "url": "https://www.mediawiki.org/w/index.php?oldid=6701586",
+    "author": "ABaso (WMF)",
+    "created_at": "2024-08-15T21:43:07Z",
+    "last_edited_at": null,
+    "body": "Search Platform plans to migrate from Elasticsearch 7.10 to OpenSearch v2 (possibly OpenSearch v3 depending on release timing and compatibility in case of an OpenSearch v3 release)."
+  }
+]

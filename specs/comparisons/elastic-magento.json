@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/magento/devdocs/blob/f03cdc4c5168cdb43bc346ecffcafd2d0cbf7d10/src/guides/v2.4/install-gde/prereq/elasticsearch.md",
+    "author": "magedocs",
+    "created_at": "2021-01-28T22:03:35Z",
+    "last_edited_at": null,
+    "body": "As of Magento 2.4, all installations must be configured to use [Elasticsearch][] as the [catalog](https://glossary.magento.com/catalog) search solution. Elasticsearch provides the following benefits:"
+  },
+  {
+    "url": "https://github.com/magento/devdocs/blob/c6f688ba6c96323c338db0c37f2f7c97dc67851f/src/guides/v2.4/release-notes/open-source-2-4-4.md",
+    "author": "jfrontain",
+    "created_at": "2022-04-12T15:46:04Z",
+    "last_edited_at": null,
+    "body": "*  {{ site.data.var.ce }} 2.4.4 provides support for Elasticsearch 7.16 and OpenSearch 1.2. {{ site.data.var.ce }} merchants with deployments hosted on-premises can use either solution. However, OpenSearch is now the default search engine for {{ site.data.var.ce }} 2.4.4 deployments hosted in the cloud. All customers with cloud deployments who upgrade to version 2.4.4 must use OpenSearch."
+  }
+]
