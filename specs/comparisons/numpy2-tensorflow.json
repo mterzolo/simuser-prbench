@@ -1,0 +1,23 @@
+[
+  {
+    "url": "https://github.com/tensorflow/tensorflow/commit/5f15b050d2c6367509aa3d10b9c1dc0d4cd8f3b9",
+    "author": "Mihai Maruseac",
+    "created_at": "2022-08-16T21:20:06Z",
+    "last_edited_at": null,
+    "body": "Merge pull request #57187 from tensorflow/r2.10-c1f68309986\n\nr2.10 cherry-pick: c1f68309986 \"[NumPy] Fix NumPy 1.23 compatibility problems in TensorFlow.\""
+  },
+  {
+    "url": "https://github.com/tensorflow/tensorflow/blob/67d5c561981edc45daf3f9d73ddd1a77963733ca/tensorflow/tools/pip_package/setup.py",
+    "author": "A. Unique TensorFlower",
+    "created_at": "2023-05-27T03:44:43Z",
+    "last_edited_at": null,
+    "body": "'numpy >= 1.22',"
+  },
+  {
+    "url": "https://github.com/tensorflow/tensorflow/blob/6550e4bd80223cdb8be6c3afd1f81e86a4d433c3/RELEASE.md",
+    "author": "learning-to-play",
+    "created_at": "2024-10-21T23:10:20Z",
+    "last_edited_at": null,
+    "body": "* TensorFlow now supports and is compiled with NumPy 2.0 by default. Please see the [NumPy 2 release notes](https://numpy.org/doc/stable/release/2.0.0-notes.html) and the [NumPy 2 migration guide](https://numpy.org/devdocs/numpy_2_0_migration_guide.html#numpy-2-migration-guide).\n   * Tensorflow will continue to support NumPy 1.26 until 2025, aligning with community standard deprecation timeline [here](https://scientific-python.org/specs/spec-0000/)."
+  }
+]

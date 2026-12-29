@@ -1,0 +1,9 @@
+[
+  {
+    "url": "https://github.com/numpy/numpy/blob/f26a0b8057275d9d1e086fa66142517b38f3ba99/doc/neps/nep-0053-c-abi-evolution.rst",
+    "author": "Sebastian Berg",
+    "created_at": "2023-06-05T11:39:43Z",
+    "last_edited_at": null,
+    "body": "A NumPy 2.0 release allows to *partially* break this promise:\nWe can accept that a SciPy version compiled with NumPy 1.17 (e.g. SciPy 1.10)\nwill *not* work with NumPy 2.0.\nHowever, it must still be easy to create a single SciPy binary that is\ncompatible with both NumPy 1.x and NumPy 2.0."
+  }
+]
