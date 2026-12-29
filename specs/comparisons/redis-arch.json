@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/archlinux/svntogit-community/blob/576d411302ef72c463a6aff5e12b94a1da45d8cc/trunk/PKGBUILD",
+    "author": "freswa",
+    "created_at": "2023-03-20T18:57:31Z",
+    "last_edited_at": null,
+    "body": "backup=('etc/redis/redis.conf'\n        'etc/redis/sentinel.conf')"
+  },
+  {
+    "url": "https://lists.archlinux.org/archives/list/arch-announce@lists.archlinux.org/message/3XYVFXCBFJPEMLAOAGPRUPLJX7UQ3QB4/",
+    "author": "Arch Linux: Recent news updates: Andrew Crerar",
+    "created_at": "2025-04-17T13:16:29Z",
+    "last_edited_at": null,
+    "body": "Valkey, a high-performance key/value datastore, will be replacing redis in the [extra] repository. This change is due to Redis modifying its license from BSD-3-Clause to RSALv2 and SSPLv1 on March 20th, 2024[0].\n\nArch Linux Package Maintainers intend to support the availability of the redis package for roughly 14 days from the day of this post, to enable a smooth transition to valkey. After the 14 day transition period has ended, the redis package will be moved to the AUR. Also, from this point forward, the redis package will not receive any additional updates and should be considered deprecated until it is removed.\n\nUsers are recommended to begin transitioning their use of Redis to Valkey as soon as possible to avoid possible complications after the 14 day transition window closes."
+  }
+]
