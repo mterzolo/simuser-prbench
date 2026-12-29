@@ -13,6 +13,7 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, HttpUrl, Strin
 
 from .comparison_history import THREAD, Archive, historical_text, history_digest, posts
 from .comparison_reward import matches
+from .forum_evidence import read_post
 from .github import GitHub
 from .images import base_dockerfile
 from .issues import issue_types, task_issues
@@ -30,6 +31,7 @@ class Record(BaseModel):
 
 
 class Evidence(Record):
+    forum_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
     author: Text
     at: AwareDatetime
     url: HttpUrl
@@ -119,7 +121,14 @@ def read_threads(group: Comparison, cache: Path, directory: Path, offline: bool)
     gh = GitHub(cache / "raw/github", offline=offline)
     urls = dict.fromkeys(url for t in group.targets for url in group.context + t.context)
     archives = {str(a.url): a for a in group.archives}
-    return {url: archives[url].read(directory) if url in archives else list(posts(gh, url)) for url in urls}
+    threads = {url: archives[url].read(directory) if url in archives else list(posts(gh, url)) for url in urls}
+    for t in group.targets:
+        if t.evidence.forum_sha256:
+            url = str(t.evidence.url)
+            if url in urls:
+                raise ValueError("held-out forum evidence cannot be a context source")
+            threads[url] = [read_post(url, t.evidence.forum_sha256, cache, offline)]
+    return threads
 
 
 @app.command()
@@ -128,13 +137,14 @@ def fetch(spec: Path, data_dir: Path = Path("data")):
     group = load(spec)
     threads = read_threads(group, data_dir, spec.parent, offline=False)
     for t in group.targets:
-        decision_post(t, threads[(group.context if group.kind == "maintainer_disagreement" else t.context)[0]])
-    typer.echo(f"Cached {len(threads)} threads")
+        decision_post(t, group, threads)
+    typer.echo(f"Cached {len(threads)} sources")
 
 
-def decision_post(t: Target, primary):
+def decision_post(t: Target, group: Comparison, threads):
     link = str(t.evidence.url)
-    for row in primary:
+    primary = (group.context if group.kind == "maintainer_disagreement" else t.context)[0]
+    for row in threads[link if t.evidence.forum_sha256 else primary]:
         if row["url"] == link:
             if (row["author"] or {}).get("login", "").casefold() != t.evidence.author.casefold():
                 raise ValueError(f"{t.id}: decision author mismatch")
@@ -169,7 +179,7 @@ def render(group: Comparison, t: Target, root: Path, threads):
             f"\nparticipant_id = {json.dumps(t.subject)}",
         )
     )
-    evidence = decision_post(t, threads[(group.context if group.kind == "maintainer_disagreement" else t.context)[0]])
+    evidence = decision_post(t, group, threads)
     history = environment / "history"
     history.mkdir()
     for i, url in enumerate(group.context + t.context, start=1):
