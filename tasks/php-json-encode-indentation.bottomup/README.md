@@ -18,7 +18,7 @@ See `steps/*/instruction.md` for what the agent sees and [task.toml](task.toml) 
 
 ## Change Log
 
-- `0.10.0` Initial distribution task.
+- `0.12.0` Initial distribution task.
 
 ## Proposition
 

@@ -85,8 +85,10 @@ def fetch(spec_path: Path, data_dir: DataDir = Path("data")):
     gh = _gh(data_dir, offline=False)
     wiki = _wiki(data_dir, offline=False)
     if spec.rfc.source == "php_wiki":
-        page = wiki.fetch(spec.rfc.slug)
-        typer.echo(f"{page.url}: {len(page.revisions)} known revisions, {len(page.polls)} vote table(s)")
+        wiki.fetch(spec.rfc.slug)
+        page = Builder(spec, gh, wiki).page()
+        source = "edit history" if page.complete else "captures"
+        typer.echo(f"{page.url}: {len(page.revisions)} revisions from {source}, {len(page.polls)} vote table(s)")
     else:
         thread = gh.fetch_thread(spec.rfc.repo, spec.rfc.number)
         typer.echo(f"{thread.ref}: {len(thread.comments)} comments, {len(thread.timeline)} timeline events")
