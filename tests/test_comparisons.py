@@ -259,17 +259,20 @@ def test_nested_comparison_qa(tmp_path, monkeypatch, mock_records):
         Finding(level="error", check="verbatim", file="history/02.md", detail="overlap"),
     ]
     monkeypatch.setattr("simuser_prbench.comparisons.check_task", lambda *args, **kwargs: findings)
+    expected_names = set()
     for source in SPECS.glob("*.toml"):
+        group = tomllib.loads(source.read_text())
+        expected_names.update(f"{group['id']}__{target['id']}" for target in group["targets"])
         spec = tmp_path / source.name
         spec.write_text(unpinned(source))
         run("build", spec, "--out", silver / "comparisons-v2")
     targets = select_tasks(silver, participant_only=False)
-    assert len(targets) == 5
+    assert {task.name for task in targets} == expected_names
     assert select_tasks(silver) == []
     task = targets[0]
     args = ["qa", "check", str(silver), "--qa-dir", str(qa)]
     result = runner.invoke(app, args)
-    assert "5 review" in result.output
+    assert f"{len(expected_names)} review" in result.output
     root = qa / "tasks" / task.name
     rec = json.loads(next((root / "deterministic").glob("*.json")).read_text())
     assert rec["leak"]["warnings"] == rec["leak"]["errors"] == 1
