@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/hyOzd/serialplot/blob/1f2d07ee9ff0d04c0cc72a385a3c9472fa5517cc/README.md",
+    "author": "Hasan Yavuz ÖZDERYA",
+    "created_at": "2016-10-15T14:22:08Z",
+    "last_edited_at": null,
+    "body": "You can use Mercurial to download SerialPlot source code. Or you can\ndownload it from here:\nhttps://bitbucket.org/hyOzd/serialplot/downloads\n\n    hg clone https://hyOzd@bitbucket.org/hyOzd/serialplot"
+  },
+  {
+    "url": "https://github.com/hyOzd/serialplot/blob/d9e874f9079ce6c54bca7c3605d1260ba201c74e/README.md",
+    "author": "Hasan Yavuz ÖZDERYA",
+    "created_at": "2020-09-14T10:11:44Z",
+    "last_edited_at": null,
+    "body": "hg clone https://hg.sr.ht/~hyozd/serialplot/"
+  }
+]
