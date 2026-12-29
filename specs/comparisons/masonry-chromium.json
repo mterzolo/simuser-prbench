@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/chromium/chromium/commit/bfb85a97be576d143459750740c6cce112a011ef",
+    "author": "Manuel Rego Casasnovas",
+    "created_at": "2019-05-10T23:40:26Z",
+    "last_edited_at": null,
+    "body": "[css-grid] Use max size to compute auto repeat tracks\n\nWhen available size is indefinite we should use max size to compute\nthe number of auto repeat tracks."
+  },
+  {
+    "url": "https://github.com/w3c/csswg-drafts/issues/9041#issuecomment-2075210820",
+    "author": "tabatkins",
+    "created_at": "2024-04-24T15:24:22Z",
+    "last_edited_at": null,
+    "body": "tldr: We think the performance characteristics of the current Grid-based Masonry spec are unshippable, and more or less unfixable while the two layout modes are entwined. But we think we can get a lot closer to agreement on the feature set than it appears the editors currently believe, if we can agree to make this a separate display type."
+  }
+]
