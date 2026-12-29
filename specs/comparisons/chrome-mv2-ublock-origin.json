@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/gorhill/uBlock/wiki/Overview-of-uBlock's-network-filtering-engine/56ff745a213e4927417c40c38cd40bcefc0eb1fb",
+    "author": "Raymond Hill",
+    "created_at": "2015-05-21T14:27:20-04:00",
+    "last_edited_at": null,
+    "body": "![Overview](https://cdn.rawgit.com/gorhill/uBlock/284b4f62d17a0c3ebf3675a0a67be36396faaf3e/doc/img/filtering-overview-plain.svg)"
+  },
+  {
+    "url": "https://github.com/gorhill/uBlock/wiki/About-Google-Chrome's-%22This-extension-may-soon-no-longer-be-supported%22/ccc0c74dfe849212a9ed2195402eed184107c5ce",
+    "author": "Raymond Hill",
+    "created_at": "2024-08-02T11:49:51-04:00",
+    "last_edited_at": null,
+    "body": "Manifest v2 uBO will not be automatically replaced by Manifest v3 uBOL."
+  }
+]
