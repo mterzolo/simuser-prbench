@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/react/react/blob/1d85bb3ce13401644a5e345f8bc84522c59a951c/.circleci/config.yml",
+    "author": "web-flow",
+    "created_at": "2020-05-29T22:32:38Z",
+    "last_edited_at": null,
+    "body": "          # Fuzz tests run hourly\n          cron: \"0 * * * *\"\n          filters:\n            branches:\n              only:\n                - master\n    jobs:\n      - setup"
+  },
+  {
+    "url": "https://github.com/react/react/issues/21767",
+    "author": "bvaughn",
+    "created_at": "2021-06-29T17:19:34Z",
+    "last_edited_at": null,
+    "body": "As a part of a broad effort to avoid problematic terminology in our software, we are renaming our default branch from `master` to `main`. We recognize that this is only a small step, but it is an opportunity to make our project and community more welcoming to historically marginalized communities."
+  }
+]
