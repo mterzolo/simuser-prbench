@@ -1,0 +1,9 @@
+[
+  {
+    "url": "https://github.com/pnpm/pnpm/blob/a3c1498403a8ed5f1eaf6476c36e879b7df6ce78/pnpm/CHANGELOG.md",
+    "author": "Zoltan Kochan",
+    "created_at": "2025-09-12T12:24:30Z",
+    "last_edited_at": null,
+    "body": "The new setting is called `minimumReleaseAge`. It specifies the number of minutes that must pass after a version is published before pnpm will install it."
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "url": "https://github.com/rust-lang/rfcs/commit/3c3e079efa644866dad1af8e700f8d8e9f6ddf5d",
+    "author": "tmccombs",
+    "created_at": "2026-02-23T07:29:46Z",
+    "last_edited_at": null,
+    "body": "Cargo RFC for min publish age\n\nThis RFC proposes adding options to Cargo that allow specifying\na minimum age for published versions to use."
+  },
+  {
+    "url": "https://github.com/rust-lang/rfcs/pull/3923#issuecomment-4346452173",
+    "author": "epage",
+    "created_at": "2026-04-29T18:30:42Z",
+    "last_edited_at": null,
+    "body": "@rfcbot fcp merge cargo\r\n\r\nThis looks good enough to me for us to be moving forward, particularly covering the switch to `deny` to counteract an attack leveraging yanked-status as called out by @est31 at https://github.com/rust-lang/rfcs/pull/3923#discussion_r3017984280 and discussed by the Cargo team on 2026-04-07.\r\n\r\nThanks @tmccombs and @weihanglo for your work on this RFC!"
+  },
+  {
+    "url": "https://github.com/rust-lang/rfcs/blob/36463eefe8d1cd0ada0a19350939a22d3d731656/text/3923-cargo-min-publish-age.md",
+    "author": "Eric Huss",
+    "created_at": "2026-05-18T20:40:24Z",
+    "last_edited_at": null,
+    "body": "#### `registry.global-min-publish-age`\n\n* Type: String\n* Default: `\"0\"`\n* Environment: `CARGO_REGISTRY_GLOBAL_MIN_PUBLISH_AGE`\n\n Specifies the global minimum timespan since a version's `pubtime` that it may be considered for `resolver.incompatible-publish-age` for packages. If `min-publish-age` is not set for a specific registry using `registries.<name>.min-publish-age`, Cargo will use this minimum publish age."
+  }
+]
