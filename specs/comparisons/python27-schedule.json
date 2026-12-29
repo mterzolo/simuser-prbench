@@ -1,0 +1,9 @@
+[
+  {
+    "url": "https://github.com/python/peps/blob/3e781ca99a6c282d481b6d9a71d5b7e3a1aef314/pep-0373.txt",
+    "author": "Benjamin Peterson",
+    "created_at": "2018-03-12T06:22:11Z",
+    "last_edited_at": null,
+    "body": "Being the last of the 2.x series, 2.7 will have an extended period of\nmaintenance. Specifically, 2.7 will receive bugfix support until\nJanuary 1, 2020. All 2.7 development work will cease in 2020."
+  }
+]

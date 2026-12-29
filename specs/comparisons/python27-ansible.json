@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/ansible/ansible/blob/373b1dcf5961f57702e9070bcedf6577bda996f4/docs/docsite/rst/installation_guide/intro_installation.rst",
+    "author": "scottb",
+    "created_at": "2018-02-13T15:23:55Z",
+    "last_edited_at": null,
+    "body": "Currently Ansible can be run from any machine with Python 2 (versions 2.6 or 2.7) or Python 3 (versions 3.5 and higher) installed (Windows isn't supported for the control machine).\n\nOn the managed nodes, you need a way to communicate, which is normally ssh. By\ndefault this uses sftp. If that's not available, you can switch to scp in\n:file:`ansible.cfg`.  You also need Python 2.6 or later."
+  },
+  {
+    "url": "https://github.com/ansible/ansible/blob/cb779ee9bb0909dc87dc339da102f98936c1c178/docs/docsite/rst/installation_guide/intro_installation.rst",
+    "author": "Dimitri Savineau",
+    "created_at": "2021-11-08T14:55:20Z",
+    "last_edited_at": null,
+    "body": "For your control node (the machine that runs Ansible), you can use any machine with Python 3.8 or newer installed.\n\nFor any machine or device that can run Python, you also need Python 2 (version 2.6 or later) or Python 3 (version 3.5 or later)."
+  }
+]
