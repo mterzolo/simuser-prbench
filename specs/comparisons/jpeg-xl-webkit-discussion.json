@@ -1,0 +1,9 @@
+[
+  {
+    "url": "https://bugs.webkit.org/show_bug.cgi?id=208235#c4",
+    "author": "gsnedders",
+    "created_at": "2021-05-06T15:17:55Z",
+    "last_edited_at": null,
+    "body": "See also the thread at https://lists.webkit.org/pipermail/webkit-dev/2021-May/031844.html\n\nAs noted there, for the Apple WebKit ports, image format support depends on OS library support, and those libraries do not currently support JPEG XL."
+  }
+]

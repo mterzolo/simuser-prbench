@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/mozilla/standards-positions/blob/a62817ee84453acfe722fe0c0e485a569962b755/README.md",
+    "author": "dbaron",
+    "created_at": "2020-01-16T04:26:52Z",
+    "last_edited_at": null,
+    "body": "Implementation status (or even intention) isn't tracked here; see [Firefox Platform Status](https://platform-status.mozilla.org)."
+  },
+  {
+    "url": "https://github.com/mozilla/standards-positions/commit/5ea070530d9443b29feeed08a34e85332c665b99",
+    "author": "martinthomson",
+    "created_at": "2023-02-03T02:21:27Z",
+    "last_edited_at": null,
+    "body": "Add JPEG-XL (neutral) (#741)"
+  }
+]

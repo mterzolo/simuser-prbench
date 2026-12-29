@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/WebKit/WebKit/commit/2009faf02f013c6b3cd436231eb8e96879b5570a",
+    "author": "shallawa",
+    "created_at": "2020-02-13T05:53:32Z",
+    "last_edited_at": null,
+    "body": "WebP image format is not supported\nhttps://bugs.webkit.org/show_bug.cgi?id=192672\n\nPatch by Said Abou-Hallawa <sabouhallawa@apple.com> on 2020-02-12\nReviewed by Youenn Fablet.\n\nSource/WebCore:\n\nAdd the mime type and the UTI of the WebP to the list of the allowed image\nformats. WebP should be enabled only on macOS and iOS post Catalina."
+  },
+  {
+    "url": "https://github.com/WebKit/WebKit/commit/932073284e4c73ce9884d0c6e15fe86fe99685c5",
+    "author": "litherum",
+    "created_at": "2023-06-07T22:17:09Z",
+    "last_edited_at": null,
+    "body": "[Cocoa] Enable JPEG XL on 2023-aligned OSes\nhttps://bugs.webkit.org/show_bug.cgi?id=257762\nrdar://110345663\n\nReviewed by Said Abou-Hallawa.\n\nSimply upstream the enablement flag."
+  }
+]
