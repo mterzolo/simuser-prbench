@@ -1,0 +1,9 @@
+[
+  {
+    "url": "https://github.com/python/peps/blob/92634ee01f547698d833e86356acc27d30097b3a/peps/pep-0751.rst",
+    "author": "web-flow",
+    "created_at": "2024-07-24T23:13:38Z",
+    "last_edited_at": null,
+    "body": "This PEP proposes a new file format for dependency specification\nto enable reproducible installation in a Python environment. The format is\ndesigned to be human-readable and machine-generated. Installers consuming the\nfile should be able to evaluate each package in question in isolation, with no\nneed for dependency resolution at install-time."
+  }
+]

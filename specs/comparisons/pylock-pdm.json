@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/pdm-project/pdm/blob/c76e982e46c6e77a54a0fca4d4417eabb70cc85d/CHANGELOG.md",
+    "author": "frostming",
+    "created_at": "2024-07-19T08:32:59Z",
+    "last_edited_at": null,
+    "body": "- Support locking for specific target, which is a combination of (python, platform, implementation) triple. Bump lock file version to `4.5.0`."
+  },
+  {
+    "url": "https://github.com/pdm-project/pdm/blob/cf16d440cda00216dd0765660ce105dcf26147bf/CHANGELOG.md",
+    "author": "frostming",
+    "created_at": "2025-06-13T03:35:23Z",
+    "last_edited_at": null,
+    "body": "- Support pylock as alternative lock format and make it opt-in by config. ([#3481](https://github.com/pdm-project/pdm/issues/3481))"
+  }
+]

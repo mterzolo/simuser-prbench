@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/python-poetry/poetry-plugin-export/blob/8c83d26603ca94f2e203bfded7b6d7f530960e06/CHANGELOG.md",
+    "author": "radoering",
+    "created_at": "2024-05-11T16:08:15Z",
+    "last_edited_at": null,
+    "body": "- Improve warning when the lock file is not consistent with pyproject.toml ([#215](https://github.com/python-poetry/poetry-plugin-export/pull/215))."
+  },
+  {
+    "url": "https://github.com/python-poetry/poetry-plugin-export/blob/ac66c08a6fcfd140b23c0133f4886999479cc0b9/CHANGELOG.md",
+    "author": "radoering",
+    "created_at": "2026-01-18T14:42:09Z",
+    "last_edited_at": null,
+    "body": "- Add support for exporting `pylock.toml` files ([#357](https://github.com/python-poetry/poetry-plugin-export/pull/357))."
+  }
+]
