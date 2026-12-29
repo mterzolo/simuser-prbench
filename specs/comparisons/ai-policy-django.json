@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/django/django/blob/c6290bae9da94234091673fa57ea20411325a9e8/docs/internals/contributing/writing-code/submitting-patches.txt",
+    "author": "Ramil Yanbulatov",
+    "created_at": "2022-08-09T12:44:51Z",
+    "last_edited_at": null,
+    "body": "When you think your work is ready to be reviewed, send :doc:`a GitHub pull\nrequest <working-with-git>`. Please review the patch yourself using our\n:ref:`patch review checklist <patch-review-checklist>` first."
+  },
+  {
+    "url": "https://github.com/django/django/blob/8703fbdf10b0c97dc35ddeb5d8662d66ca0a0a81/docs/internals/contributing/writing-code/submitting-patches.txt",
+    "author": "Natalia",
+    "created_at": "2026-01-08T15:01:53Z",
+    "last_edited_at": null,
+    "body": "If you use AI tools while preparing a contribution, you must:\n\n* **Disclose** which AI tools were used and what they were used for (e.g.,\n  generating code, drafting commit messages, writing documentation).\n\n* **Review and verify** all AI-generated output. Ensure the code aligns with\n  Django's architecture, includes appropriate tests and documentation, and\n  passes the full test suite and relevant checks."
+  }
+]

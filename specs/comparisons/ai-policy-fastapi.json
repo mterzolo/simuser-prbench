@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/fastapi/fastapi/blob/22524a1610be93e7fc75ac9a5dc959a536ffa499/docs/en/docs/contributing.md",
+    "author": "zhangbo",
+    "created_at": "2022-10-31T16:46:37Z",
+    "last_edited_at": null,
+    "body": "* Add a single pull request per page translated. That will make it much easier for others to review it."
+  },
+  {
+    "url": "https://github.com/fastapi/fastapi/blob/1be80f48851845d9e0a6ce8ee6a8b871cd9ff5ce/docs/en/docs/contributing.md",
+    "author": "Sebastián Ramírez",
+    "created_at": "2026-01-11T22:22:58Z",
+    "last_edited_at": null,
+    "body": "You are encouraged to use all the tools you want to do your work and contribute as efficiently as possible, this includes AI (LLM) tools, etc. Nevertheless, contributions should have meaningful human intervention, judgement, context, etc.\n\nIf the **human effort** put in a PR, e.g. writing LLM prompts, is **less** than the **effort we would need to put** to **review it**, please **don't** submit the PR.\n\nThink of it this way: we can already write LLM prompts or run automated tools ourselves, and that would be faster than reviewing external PRs.\n\n### Closing Automated and AI PRs\n\nIf we see PRs that seem AI generated or automated in similar ways, we'll flag them and close them."
+  }
+]
