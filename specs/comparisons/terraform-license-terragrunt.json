@@ -1,0 +1,16 @@
+[
+  {
+    "author": "Oreoluwa Agunbiade",
+    "url": "https://github.com/gruntwork-io/terragrunt/blob/73ba0881169c238de835d8db6baeff2f9d439962/README.md",
+    "created_at": "2022-07-27T18:35:27Z",
+    "last_edited_at": null,
+    "body": "Terragrunt is a thin wrapper for [Terraform](https://www.terraform.io/) that provides extra tools for keeping your\nTerraform configurations [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself),\nworking with multiple Terraform modules, and managing remote state."
+  },
+  {
+    "author": "Levko Burburas",
+    "url": "https://github.com/gruntwork-io/terragrunt/blob/db752bfa12fce6b14fc776026dc98e53942d54cf/options/options.go",
+    "created_at": "2024-08-27T16:58:54Z",
+    "last_edited_at": null,
+    "body": "func identifyDefaultWrappedExecutable() string {\n\tif util.IsCommandExecutable(TofuDefaultPath, \"-version\") {\n\t\treturn TofuDefaultPath\n\t}\n\t// fallback to Terraform if tofu is not available\n\treturn TerraformDefaultPath\n}"
+  }
+]
