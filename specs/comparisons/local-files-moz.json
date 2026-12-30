@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/mozilla/standards-positions/issues/154",
+    "author": "mconca",
+    "created_at": "2019-04-25T17:36:35Z",
+    "last_edited_at": null,
+    "body": "Based on activity in this [Chromium bug](https://bugs.chromium.org/p/chromium/issues/detail?id=853326), Google seems to be actively working towards implementing this [draft spec](https://wicg.github.io/native-file-system/).\r\n\r\nThis spec is a follow-on to the Writable Files proposal, which Mozilla initially classified as *defer*, but the last comment in the position [issue](https://github.com/mozilla/standards-positions/issues/110) suggested a new issue be opened if there is \"new information such that reassessment is warranted\"."
+  },
+  {
+    "url": "https://github.com/mozilla/standards-positions/issues/154#issuecomment-668923566",
+    "author": "martinthomson",
+    "created_at": "2020-08-05T01:42:52Z",
+    "last_edited_at": null,
+    "body": "Happy to reopen this if you think that it is done.  The README on the repo suggests that the spec is \"very early\" though.  But my initial assessment is that the protections described in the spec are inadequate and I am of the opinion that this should be marked *harmful*."
+  }
+]
