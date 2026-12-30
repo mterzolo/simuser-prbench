@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/pallets/flask/blob/2381044d04cdb058a526c0e27163b4d891d851ed/CONTRIBUTING.rst",
+    "author": "David Lord",
+    "created_at": "2022-05-10T16:28:43Z",
+    "last_edited_at": null,
+    "body": "-   Include tests that cover any code changes you make. Make sure the\n    test fails without your patch. Run the tests as described below."
+  },
+  {
+    "url": "https://github.com/pallets/.github/blob/f5f5c66c7bc984f60d9df2d5690506a70c6103b3/CONTRIBUTING.md",
+    "author": "Kevin Deldycke",
+    "created_at": "2026-04-13T07:59:58Z",
+    "last_edited_at": null,
+    "body": "AI-generated PRs and issues are closed on sight, without review or discussion.\nThis applies regardless of code quality or correctness. AI-generated\ncontributions must not be reopened, cleaned up, or used as a base for further\nwork."
+  }
+]
