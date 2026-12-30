@@ -288,11 +288,37 @@ class GitHub:
         )
 
     # ------------------------------------------------------------------ repo state
+    _FORCE_PUSH_QUERY = """
+    query($owner: String!, $name: String!, $number: Int!) {
+      repository(owner: $owner, name: $name) {
+        pullRequest(number: $number) {
+          timelineItems(first: 100, itemTypes: [HEAD_REF_FORCE_PUSHED_EVENT]) {
+            nodes { ... on HeadRefForcePushedEvent { createdAt beforeCommit { oid committedDate } } }
+          }
+        }
+      }
+    }"""
+
+    def _displaced_head(self, repo: str, number: int, head: str, cutoff: datetime) -> bool:
+        """Check PR membership. Curators verify push time separately (design 0014)."""
+        owner, name = repo.split("/")
+        result = self.graphql(self._FORCE_PUSH_QUERY, owner=owner, name=name, number=number)
+        events = result["data"]["repository"]["pullRequest"]["timelineItems"]["nodes"]
+        for event in events:
+            if parse_ts(event["createdAt"]) > cutoff:
+                prior = event["beforeCommit"] or {}
+                return prior.get("oid") == head and parse_ts(prior["committedDate"]) <= cutoff
+        return False
+
     def revision_diff(self, repo: str, number: int, base: str, head: str, cutoff: datetime) -> str:
         """Cache the complete Git tree diff between a verified fork point and PR revision."""
         commits = self.get(f"repos/{repo}/pulls/{number}/commits", paginate=True)
         version = next((c for c in commits if c["sha"] == head), None)
-        if version is None or parse_ts(version["commit"]["committer"]["date"]) > cutoff:
+        if version is None:
+            valid = self._displaced_head(repo, number, head, cutoff)
+        else:
+            valid = parse_ts(version["commit"]["committer"]["date"]) <= cutoff
+        if not valid:
             raise ValueError(f"{head} is not a verifiable PR revision at the observation time")
         comparison = self.get(f"repos/{repo}/compare/{base}...{head}")
         if comparison["merge_base_commit"]["sha"] != base or base == head:
