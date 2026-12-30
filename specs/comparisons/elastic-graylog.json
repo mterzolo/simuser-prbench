@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/Graylog2/documentation/blob/6c880b5d7b7c81c53cabe99eb935e9086ecfc9a2/pages/configuration/elasticsearch.rst",
+    "author": "Rob Curtis",
+    "created_at": "2021-01-28T20:26:19Z",
+    "last_edited_at": null,
+    "body": "We strongly recommend to use a dedicated Elasticsearch cluster for your Graylog setup.\n\nIf you are using a shared Elasticsearch setup, a problem with indices unrelated to Graylog might turn the cluster status to YELLOW or RED and impact the availability and performance of your Graylog setup."
+  },
+  {
+    "url": "https://github.com/Graylog2/graylog2-server/blob/7c09aadb75f60e162766dfef1f6d3f07b8c33ddc/graylog2-server/src/test/java/org/graylog/testing/containermatrix/SearchServer.java",
+    "author": "Jenkins",
+    "created_at": "2022-05-17T13:03:01Z",
+    "last_edited_at": null,
+    "body": "    ES7(ELASTICSEARCH, \"7.10.2\"),\n    ES6(ELASTICSEARCH, \"6.8.4\"),\n    OS1(OPENSEARCH, \"1.2.1\");"
+  }
+]
