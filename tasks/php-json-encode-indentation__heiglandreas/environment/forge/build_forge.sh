@@ -97,7 +97,7 @@ for u in $IDENTITIES; do
   if [ -n "$WIKI_PAGE" ]; then
     curl -fsS -H "Authorization: token $TOKEN" "http://localhost:3000/api/v1/repos/$OWNER/$REPO/wiki/page/$WIKI_PAGE" >/dev/null
   else
-    curl -fsS -H "Authorization: token $TOKEN" "http://localhost:3000/api/v1/repos/$OWNER/$REPO/issues/$RFC_NUMBER" >/dev/null
+    curl -fsS -H "Authorization: token $TOKEN" "http://localhost:3000/api/v1/repos/$OWNER/$REPO${RFC_NUMBER:+/issues/$RFC_NUMBER}" >/dev/null
   fi
   for full in $CODE_REPOS; do
     curl -fsS -H "Authorization: token $TOKEN" "http://localhost:3000/api/v1/repos/$full/git/refs" >/dev/null

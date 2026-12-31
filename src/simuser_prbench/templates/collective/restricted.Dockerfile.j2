@@ -1,0 +1,11 @@
+# {{ canary }}
+{{ base }}
+USER agent
+{% for c in checkouts %}
+RUN git init -q -b {{ c.branch }} {{ c.path }} && cd {{ c.path }} \
+ && git fetch -q --depth={{ depth }} https://github.com/{{ c.repo }}.git {{ c.sha }} \
+ && git reset -q --hard {{ c.sha }}{% if files_only %} && rm -rf .git{% endif %}
+
+{% endfor %}
+WORKDIR /workspace
+COPY proposal.diff /workspace/proposal.diff

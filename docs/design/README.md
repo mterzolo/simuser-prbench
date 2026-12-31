@@ -22,3 +22,5 @@ write one, the process, and the template.
 | 0014 | [Historical heads before a force push](0014-force-pushed-heads.md) |
 | 0015 | [Maintainer disagreement and shared challenges](0015-comparison-groups.md) |
 | 0016 | [Held-out Python forum posts](0016-held-out-python-forum-posts.md) |
+
+[0017 · Collective fidelity in Harbor](0017-collective-fidelity.md)

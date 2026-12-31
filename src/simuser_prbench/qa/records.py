@@ -154,6 +154,24 @@ def static_checks(task_dir: Path) -> list[dict[str, Any]]:
         if task_dir.name.endswith(".collective")
         else checkouts_after_cutoff(task_dir, meta.get("cutoff"))
     )
+    if meta.get("opening_condition") == "B" and meta.get("checkouts") == [] and meta.get("checkout_dates") == {}:
+        # B has no repository. Verify its complete build context before treating the empty list as valid.
+        from ..images import base_dockerfile
+        from ..taskgen import CANARY, _env
+
+        env = task_dir / "environment"
+        recipe = (
+            _env()
+            .get_template("collective/restricted.Dockerfile.j2")
+            .render(canary=CANARY, base=base_dockerfile("workspace"), checkouts=[])
+        )
+        if (
+            env.is_dir()
+            and {p.name for p in env.iterdir()} == {"Dockerfile", "proposal.diff", "tea"}
+            and (env / "Dockerfile").is_file()
+            and (env / "Dockerfile").read_text() == recipe
+        ):
+            late = []
     checks = [
         ("task_toml_parses", bool(toml), "task.toml missing or invalid"),
         (

@@ -322,6 +322,7 @@ class Builder:
         record_head: bool = False,
         wiki: WikiSeed | None = None,
         historical_only: bool = False,
+        include_focal: bool = True,
     ) -> None:
         """Write environment/: the workspace image with every checkout, and the forge
         seeded with the snapshots and every repository.
@@ -339,7 +340,9 @@ class Builder:
                 shutil.copy(Path(__file__).parent / "scrubtext.py", d / "scrubtext.py")
                 shutil.copy(Path(__file__).parent / "templates" / "scrub" / "scrub_git.py", d / "scrub_git.py")
         # A wiki RFC's tracker is empty: the RFC is the wiki page.
-        issues = [] if wiki else [(shown, False), *shown_related]
+        issues = [] if wiki else list(shown_related)
+        if include_focal and not wiki:
+            issues.insert(0, (shown, False))
         all_labels = {lb for s, _ in issues for lb in s.thread.final_labels}
         write_forge_seed(
             env_dir / "forge",
@@ -361,7 +364,7 @@ class Builder:
             env_dir / "forge" / "Dockerfile",
             "forge/Dockerfile.j2",
             base=base_dockerfile("forge"),
-            rfc_number=shown.thread.number,
+            rfc_number=shown.thread.number if include_focal else "",
             **common,
         )
         self._write(

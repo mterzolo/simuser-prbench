@@ -33,9 +33,12 @@ NEGATIVE = {"-1", "confused"}
 NEUTRAL = {"laugh", "eyes"}
 
 
+Action = Literal["support", "major_revision", "defer", "decline"]
+
+
 class ProductDecision(BaseModel, extra="forbid"):
     type: Literal["product_taste"]
-    outcome: Literal["support", "major_revision", "defer", "decline"]
+    outcome: Action
     evidence: str = Field(pattern=r"^comment:[1-9][0-9]*$")
     notes: str = ""
 
