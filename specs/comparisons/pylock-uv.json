@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/astral-sh/uv/blob/35b6726df51b95beb2aea70eaa2f437c9eb3a1d0/CHANGELOG.md",
+    "author": "web-flow",
+    "created_at": "2024-07-24T22:23:34Z",
+    "last_edited_at": null,
+    "body": "- Use consistent order for extra groups in lockfile ([#4275](https://github.com/astral-sh/uv/pull/4275))"
+  },
+  {
+    "url": "https://github.com/astral-sh/uv/blob/e2f400adbea40d08c0d31a73b2297010ed468f60/CHANGELOG.md",
+    "author": "web-flow",
+    "created_at": "2025-04-22T00:03:33Z",
+    "last_edited_at": null,
+    "body": "- To export a `uv.lock` to the `pylock.toml` format, run: `uv export -o pylock.toml`\n- To generate a `pylock.toml` file from a set of requirements, run: `uv pip compile -o pylock.toml -r requirements.in`\n- To install from a `pylock.toml` file, run: `uv pip sync pylock.toml` or `uv pip install -r pylock.toml`"
+  }
+]
