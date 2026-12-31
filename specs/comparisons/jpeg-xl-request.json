@@ -1,0 +1,9 @@
+[
+  {
+    "url": "https://github.com/mozilla/standards-positions/issues/522",
+    "author": "saschanaz",
+    "created_at": "2021-05-07T06:53:22Z",
+    "last_edited_at": null,
+    "body": "## Request for Mozilla Position on an Emerging Web Specification\r\n\r\n* Specification Title: JPEG XL Image Coding System\r\n* Specification or proposal URL:\r\n  * ISO standards: \r\n    * Part 1: https://www.iso.org/standard/77977.html\r\n    * Part 2: https://www.iso.org/standard/80617.html\r\n    * Part 3: https://www.iso.org/standard/80618.html\r\n    * Part 4: https://www.iso.org/standard/80619.html\r\n  * Project page: https://gitlab.com/wg1/jpeg-xl\r\n* Caniuse.com URL (optional): https://caniuse.com/jpegxl\r\n* Bugzilla URL (optional): https://bugzil.la/jpeg-xl\r\n* Mozillians who can provide input (optional): \r\n\r\n### Other information\r\n\r\n[This is included in Nightly 90](https://bugzilla.mozilla.org/show_bug.cgi?id=1707590) but there hasn't been an active discussion about whether this is the right way to go."
+  }
+]

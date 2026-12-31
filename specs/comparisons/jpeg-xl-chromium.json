@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/chromium/chromium/commit/043d32542213b601bf5852f6cd5950c949f411fa",
+    "author": "mo271",
+    "created_at": "2021-04-07T14:20:59Z",
+    "last_edited_at": null,
+    "body": "Implement image/jxl decoding behind a flag.\n\nAdds support for decoding JPEG XL image format.\n\nWe implement JPEG XL image decoding with the following features:\n\n - decoding to RGB,\n - alpha,\n - color profiles."
+  },
+  {
+    "url": "https://github.com/chromium/chromium/commit/166a9f3c512fb7806324af7b4fdd85bee0cde149",
+    "author": "James Zern",
+    "created_at": "2022-12-09T21:15:30Z",
+    "last_edited_at": null,
+    "body": "remove JPEG XL support\n\nThis has been targeted for removal in M110."
+  }
+]
