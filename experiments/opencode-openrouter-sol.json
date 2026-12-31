@@ -1,0 +1,9 @@
+{
+  "snapshot": false,
+  "enabled_providers": ["openrouter"],
+  "small_model": "openrouter/openai/gpt-6.2-sol",
+  "agent": {"title": {"disable": true}},
+  "provider": {
+    "openrouter": {"options": {"baseURL": "https://openrouter.ai/api/v1", "timeout": 180000, "chunkTimeout": 90000}}
+  }
+}
