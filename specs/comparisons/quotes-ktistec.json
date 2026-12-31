@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/toddsundsted/ktistec/blob/951711a42997f61237250fca14051c714d0e335f/README.md",
+    "author": "toddsundsted",
+    "created_at": "2025-08-09T04:03:53Z",
+    "last_edited_at": null,
+    "body": "### Control over comment visibility\n\nKtistec promotes healthy dialog. Ktistec allows you to control which\nreplies to your posts are public and visible to anonymous users, and\nwhich are private."
+  },
+  {
+    "url": "https://github.com/toddsundsted/ktistec/blob/18542942e4fd8855d4f0e07f3059620cb0f2a1b1/src/services/inbox_activity_processor.cr",
+    "author": "toddsundsted",
+    "created_at": "2026-02-19T12:29:02Z",
+    "last_edited_at": null,
+    "body": "  private def self.process_quote_request(account, quote_request, deliver_task_class)\n    now = Time.utc\n\n    if account.manually_approve_quotes\n      reject = ActivityPub::Activity::Reject.new(\n        iri: \"#{Ktistec.host}/activities/#{Ktistec::Util.id}\",\n        actor: account.actor,\n        object: quote_request,\n        to: [quote_request.actor.iri],\n        published: now,\n      ).save\n\n      OutboxActivityProcessor.process(account, reject, deliver_task_class: deliver_task_class)\n    else\n      quoted_post = quote_request.object\n      quoting_post_iri = quote_request.instrument_iri\n\n      existing = QuoteDecision\n        .where(interaction_target_iri: quoted_post.iri, interacting_object_iri: quoting_post_iri)\n        .first?\n\n      if existing\n        authorization = existing.quote_authorization\n      else\n        decision = QuoteDecision.new(\n          interaction_target_iri: quoted_post.iri,\n          interacting_object_iri: quoting_post_iri,\n          decision: \"accept\"\n        )\n        authorization = ActivityPub::Object::QuoteAuthorization.new(\n          iri: \"#{Ktistec.host}/objects/#{Ktistec::Util.id}\",\n          quote_decision: decision,\n          attributed_to: account.actor,\n          visible: quoted_post.visible,"
+  }
+]

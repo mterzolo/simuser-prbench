@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/mastodon/mastodon/blob/72bb3e03fdf4d8c886d41f3459000b336a3a362b/README.md",
+    "author": "web-flow",
+    "created_at": "2017-08-21T20:57:34Z",
+    "last_edited_at": null,
+    "body": "Mastodon is a free, open-source social network server. A decentralized solution to commercial platforms, it avoids the risks of a single company monopolizing your communication. Anyone can run Mastodon and participate in the social network seamlessly."
+  },
+  {
+    "url": "https://github.com/mastodon/mastodon/blob/26c78392f88afccebb8a88b68bc9994a9ce12648/app/policies/quote_policy.rb",
+    "author": "web-flow",
+    "created_at": "2025-11-06T11:39:07Z",
+    "last_edited_at": null,
+    "body": "def revoke?\n    record.quoted_account_id.present? && record.quoted_account_id == current_account&.id\n  end"
+  }
+]
