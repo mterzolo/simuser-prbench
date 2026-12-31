@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/AdguardTeam/AdguardBrowserExtension/releases/tag/v2.10.14",
+    "author": "maximtop",
+    "created_at": "2018-11-21T16:22:44Z",
+    "last_edited_at": "2018-11-21T16:22:44Z",
+    "body": "* Minor release: updated filters and resources"
+  },
+  {
+    "url": "https://github.com/AdguardTeam/AdguardBrowserExtension/releases/tag/v5.0.91",
+    "author": "alexx7311",
+    "created_at": "2024-09-19T13:11:59Z",
+    "last_edited_at": "2024-09-19T13:11:59Z",
+    "body": "The time has come for a big move: the release is out and our trusty ad-blocking extension is now fully compatible with MV3. Let\u2019s take a look at what\u2019s changed."
+  }
+]

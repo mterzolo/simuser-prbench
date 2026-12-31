@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/ghostery/ghostery-extension/releases/download/v8.2.6/ghostery-chrome-v8.2.6.zip",
+    "author": "jsignanini",
+    "created_at": "2018-11-30T19:15:08Z",
+    "last_edited_at": "2018-11-30T19:15:12Z",
+    "body": "\t\"manifest_version\": 2,"
+  },
+  {
+    "url": "https://github.com/ghostery/ghostery-extension/releases/download/v10.3.8/ghostery-chrome.zip",
+    "author": "github-actions[bot]",
+    "created_at": "2024-06-14T13:18:40Z",
+    "last_edited_at": "2024-06-14T13:18:40Z",
+    "body": "  \"manifest_version\": 3,"
+  }
+]
