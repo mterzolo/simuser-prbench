@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/Docile-Alligator/Infinity-For-Reddit/releases/tag/v5.4.0",
+    "author": "Docile-Alligator",
+    "created_at": "2023-02-06T19:11:56Z",
+    "last_edited_at": "2023-02-06T20:17:04Z",
+    "body": "Swipe between posts now supports loading more posts.\r\nSwipe between gallery images in the post feed.\r\n\r\nNew options:\r\nSettings->Interface->Hide FAB in Post Feed\r\nSettings->Interface->Comment->Comment Divider Type"
+  },
+  {
+    "url": "https://github.com/Docile-Alligator/Infinity-For-Reddit/releases/tag/v6.0.6",
+    "author": "Docile-Alligator",
+    "created_at": "2023-08-27T18:34:09Z",
+    "last_edited_at": "2023-08-27T18:34:09Z",
+    "body": "Starting from August 31st, 2023, Infinity will be a subscription-only app due to Reddit API changes enforced since July 1st. The announcement from Reddit can be found here: https://www.reddit.com/r/reddit/comments/145bram/addressing_the_community_about_changes_to_our_api\r\n\r\nYou can learn more about the changes in this post: https://www.reddit.com/r/Infinity_For_Reddit/comments/147bhsg/the_future_of_infinity\r\n\r\nIt's required for you to update Infinity after August 30th so that you will get the new version with subscription options. None of the previous versions (including this one) will work after August 31st. Thank you for your understanding!"
+  }
+]
