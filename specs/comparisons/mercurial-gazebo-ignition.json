@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://bitbucket.org/osrf/gazebo",
+    "author": "chapulina",
+    "created_at": "2017-03-17T23:08:15Z",
+    "last_edited_at": null,
+    "body": "1. [Fork Gazebo](https://bitbucket.org/osrf/gazebo/fork)\n\n    This will create your own personal copy of Gazebo. All of your development\n    should take place in your fork.\n\n1. Choose a base branch\n\n    If your changes will break API or ABI, then base your new branch off of\n    `default`. If your changes don't break API/ABI and you would like them\n    to be released to an existing gazebo release with major version `N`,\n    then use branch `gazeboN` as the base."
+  },
+  {
+    "url": "https://discourse.openrobotics.org/t/important-gazebo-and-ignition-are-going-to-github/48967",
+    "author": "chapulina_gazebo",
+    "created_at": "2020-04-02T01:46:41.684Z",
+    "last_edited_at": null,
+    "body": "And the answer is yes. We're going to GitHub."
+  }
+]
