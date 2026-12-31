@@ -1,0 +1,9 @@
+[
+  {
+    "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2215299#c1",
+    "author": "jwboyer",
+    "created_at": "2023-06-21T15:46:59Z",
+    "last_edited_at": null,
+    "body": "Red Hat has decided to continue to use the Customer Portal to share source code with our partners and customers, while treating CentOS Stream as the venue for collaboration with the community. With the end of life of CentOS Linux 7 coming, we will no longer publish source code on git.centos.org.\n\nhttps://www.redhat.com/en/blog/furthering-evolution-centos-stream"
+  }
+]

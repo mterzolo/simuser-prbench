@@ -1,0 +1,23 @@
+[
+  {
+    "url": "https://github.com/rocky-linux/rockylinux.org-gatsby/blob/cca2ac126e37d17930de8e01642a4fe750a10ce9/i18n/locales/en/index.json",
+    "author": "Michael Kinder",
+    "created_at": "2021-12-15T21:59:42Z",
+    "last_edited_at": null,
+    "body": "\"description\": \"Rocky Linux is an open-source enterprise operating system designed to be 100% bug-for-bug compatible with Red Hat Enterprise Linux<0>&#174;</0>. It is under intensive development by the community.\","
+  },
+  {
+    "url": "https://github.com/rocky-linux/rockylinux.org-gatsby/blob/365276539496f573b4d432ee75921908fba02e43/src/news/2023-06-22-press-release.md",
+    "author": "Michael Kinder",
+    "created_at": "2023-06-22T20:17:46Z",
+    "last_edited_at": null,
+    "body": "Rocky Linux, a prominent community-driven open-source distribution of Enterprise Linux (EL), remains confident in its ability to continue as a bug-for-bug compatible and freely available alternative to Red Hat Enterprise Linux (RHEL), despite changes in accessibility."
+  },
+  {
+    "url": "https://github.com/rocky-linux/rockylinux.org-gatsby/blob/4a3016bf91c5908303a2a842a291b44a7eb1fd4d/src/news/keeping-open-source-open.md",
+    "author": "Michael Kinder",
+    "created_at": "2023-06-29T20:02:35Z",
+    "last_edited_at": null,
+    "body": "Previously, we obtained the source code for Rocky Linux exclusively from the CentOS Git repository [as they recommended](https://developers.redhat.com/blog/2021/02/03/a-guide-for-using-centos-project-code). However, this repository no longer hosts all of the versions corresponding to RHEL. Consequently, we now have to gather the source code from multiple sources, including CentOS Stream, pristine upstream packages, and RHEL SRPMs."
+  }
+]

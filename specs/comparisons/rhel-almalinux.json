@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/AlmaLinux/almalinux.org/blob/a011c01af23a317267f568f4d2060828daa864b3/content/blog/almalinux-os-stable-release-is-live.md",
+    "author": "benny Vasquez",
+    "created_at": "2023-03-20T12:29:02Z",
+    "last_edited_at": null,
+    "body": "So, after about 4 months since the decision to steer CentOS in a different path, you now have a 1:1 binary compatible drop-in replacement, with a very long support timeframe."
+  },
+  {
+    "url": "https://github.com/AlmaLinux/almalinux.org/blob/de9e8dda210d38bada886040ba71a1040032ff8b/content/blog/future-of-almalinux.md",
+    "author": "benny Vasquez",
+    "created_at": "2023-07-13T21:11:08Z",
+    "last_edited_at": null,
+    "body": "After much discussion, the AlmaLinux OS Foundation board today has decided to drop the aim to be 1:1 with RHEL. AlmaLinux OS will instead aim to be Application Binary Interface (ABI) compatible*."
+  }
+]
