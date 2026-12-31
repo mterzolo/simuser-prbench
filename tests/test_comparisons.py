@@ -267,6 +267,8 @@ def test_nested_comparison_qa(tmp_path, monkeypatch, mock_records):
     for source in SPECS.glob("*.toml"):
         group = tomllib.loads(source.read_text())
         expected_names.update(f"{group['id']}__{target['id']}" for target in group["targets"])
+        for archive in group.get("archives", []):
+            shutil.copyfile(source.parent / archive["file"], tmp_path / archive["file"])
         spec = tmp_path / source.name
         spec.write_text(unpinned(source))
         run("build", spec, "--out", silver / "comparisons-v2")
