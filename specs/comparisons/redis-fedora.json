@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://fedoraproject.org/w/index.php?oldid=605311",
+    "author": "Ngompa",
+    "created_at": "2021-02-17T15:20:25Z",
+    "last_edited_at": null,
+    "body": "The idea is that when installing pipewire-pulseaudio, only the pulseaudio package is removed and replaced by the pipewire-pulseaudio implementation. In the same way, installing the pulseaudio package would remove the pipewire-pulseaudio package, making it possible to switch between implementations. This will also allow for an easy rollback."
+  },
+  {
+    "url": "https://fedoraproject.org/w/index.php?oldid=721309",
+    "author": "Amoloney",
+    "created_at": "2024-10-02T16:57:30Z",
+    "last_edited_at": null,
+    "body": "When upgrading to Fedora Linux 41, systems with `redis` installed will be switched to `valkey` via the `valkey-compat` package. The change should be mostly transparent to users as the `valkey-compat` package provides config and data migration for most common configurations.  The valkey systemd units will have aliases for redis to ease the migration for users."
+  }
+]

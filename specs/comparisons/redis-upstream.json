@@ -1,0 +1,9 @@
+[
+  {
+    "url": "https://github.com/redis/redis/commit/0b34396924eca4edc524469886dc5be6c77ec4ed",
+    "author": "Pieter Cailliau",
+    "created_at": "2024-03-20T22:38:24Z",
+    "last_edited_at": null,
+    "body": "Change license from BSD-3 to dual RSALv2+SSPLv1 (#13157)"
+  }
+]
