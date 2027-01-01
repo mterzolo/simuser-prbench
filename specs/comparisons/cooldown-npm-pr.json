@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/npm/cli/pull/9173",
+    "author": "sotanengel",
+    "created_at": "2026-03-31T20:17:47Z",
+    "last_edited_at": null,
+    "body": "## Summary\n\nThis PR changes the default value of `min-release-age` from `null` (no waiting) to `3` (3 days), providing out-of-the-box protection against supply chain attacks for all npm users.\n\n## Why\n\nSupply chain attacks via malicious npm packages are a growing threat. In March 2026, several major packages were compromised:\n\n- **axios** — malicious version published and quickly removed\n- **LiteLLM** — supply chain compromise via dependency\n- **Trivy** — malicious package impersonating the tool\n\nResearch shows that **8 out of 10 recent supply chain attacks were detected and removed within 1 week of publication**. A short cooldown period before installing newly published packages is an effective mitigation strategy.\n\nReference: https://nesbitt.io/2026/03/04/package-managers-need-to-cool-down.html\n\n## Change\n\n| Config | Before | After |\n|--------|--------|-------|\n| `min-release-age` default | `null` (install any version regardless of age) | `3` (only install versions published ≥3 days ago) |\n\n## Impact\n\n- **All users are automatically protected** by default without any configuration change\n- Users who need to install packages immediately (e.g., in CI pipelines or when using very new packages) can opt out by setting `min-release-age=0` or `--min-release-age=null`\n- The 3-day window is intentionally conservative — long enough to catch most supply chain attacks, short enough to not significantly impact normal development workflows"
+  },
+  {
+    "url": "https://github.com/npm/cli/pull/9173#issuecomment-4193177689",
+    "author": "wraithgar",
+    "created_at": "2026-04-06T15:31:08Z",
+    "last_edited_at": null,
+    "body": "This would represent a breaking change and it not one we are planning on doing right now.  This flag is very new and there would need to be a lot more discussion to start implementing a default like this."
+  }
+]
