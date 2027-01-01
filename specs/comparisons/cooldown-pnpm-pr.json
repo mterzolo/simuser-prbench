@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/pnpm/pnpm/pull/11158",
+    "author": "sotanengel",
+    "created_at": "2026-03-31T20:16:58Z",
+    "last_edited_at": null,
+    "body": "## Motivation\n\nRecent supply chain attacks have demonstrated the danger of immediately installing newly published packages:\n\n- **March 2026**: axios, LiteLLM, and Trivy were all hit by supply chain attacks shortly after malicious versions were published\n- Research shows that **8 out of 10 recent supply chain attacks were detected and the malicious packages removed within 1 week of publication**\n\nBy introducing a \"cooldown\" period before a newly published package version can be installed, pnpm can automatically protect all users from this class of attack — without any configuration required.\n\n## Change\n\nSet the default value of `minimumReleaseAge` from `undefined` (no waiting) to `4320` (3 days in minutes = 3 × 24 × 60).\n\n```diff\n+ 'minimum-release-age': 3 * 24 * 60, // 3 days in minutes (supply chain attack protection)\n```\n\n## Impact\n\n- **All users** are automatically protected against freshly-published malicious packages\n- Users who need to install packages immediately after publication can opt out by setting `minimumReleaseAge=0` in their `.npmrc` / `pnpm-workspace.yaml`\n- The 3-day window is a practical balance: long enough to catch most attacks before they spread, short enough to not block legitimate rapid releases in most workflows\n\n## References\n\n- https://nesbitt.io/2026/03/04/package-managers-need-to-cool-down.html\n- https://zenn.dev/dely_jp/articles/supply-chain-kowai"
+  },
+  {
+    "url": "https://github.com/pnpm/pnpm/pull/11158#issuecomment-4197966275",
+    "author": "zkochan",
+    "created_at": "2026-04-07T09:32:05Z",
+    "last_edited_at": null,
+    "body": "This is a setting that you can change to your personal liking. The default value of the setting was decided by a vote, where the majority wanted some delay by default."
+  }
+]

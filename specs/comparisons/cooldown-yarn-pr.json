@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/yarnpkg/berry/pull/7092",
+    "author": "sotanengel",
+    "created_at": "2026-03-31T20:16:49Z",
+    "last_edited_at": null,
+    "body": "## Summary\n\nThis PR sets the default value of `npmMinimalAgeGate` from `0` (disabled) to `4320` minutes (3 days), enabling supply chain attack protection by default for all Yarn users.\n\n## Motivation\n\nRecent supply chain attacks (March 2026: axios, LiteLLM, Trivy incidents) demonstrate that malicious packages are frequently detected and removed within days of publication. Research shows that 8 of 10 recent supply chain attacks were detected and removed within 1 week.\n\nBy introducing a default 3-day cooldown period, users are protected from newly published malicious packages without needing any manual configuration.\n\nReferences:\n- https://nesbitt.io/2026/03/04/package-managers-need-to-cool-down.html\n- https://zenn.dev/dely_jp/articles/supply-chain-kowai\n\n## Change\n\n- **File**: `packages/plugin-npm/sources/index.ts`\n- **Before**: `default: `0m`` (no age gate)\n- **After**: `default: `4320m`` (3 days)\n\n## Impact\n\n- Users are protected by default against newly published packages\n- Users who want to opt out can set `npmMinimalAgeGate: 0` in their `.yarnrc.yml`\n- Users can use `npmPreapprovedPackages` to allow specific trusted packages to bypass the gate\n- The npm registry itself unpublishes packages less than 3 days old without restriction, making 3 days a natural safety threshold"
+  },
+  {
+    "url": "https://github.com/yarnpkg/berry/pull/7092#issuecomment-4165945288",
+    "author": "arcanis",
+    "created_at": "2026-03-31T22:20:23Z",
+    "last_edited_at": null,
+    "body": "It feels quite invasive and would impact people trying to patch vulnerabilities. I merged a couple of security-related features and default changes already, I think we can wait to see how effective they are before considering that."
+  }
+]
