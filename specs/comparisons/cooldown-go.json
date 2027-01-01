@@ -1,0 +1,23 @@
+[
+  {
+    "url": "https://github.com/golang/go/issues/76485",
+    "author": "dbohdan",
+    "created_at": "2025-11-27T06:21:59Z",
+    "last_edited_at": null,
+    "body": "When a cooldown is configured, commands like `go get` and `go mod tidy` would only consider dependency versions that are at least N days, weeks, or months old."
+  },
+  {
+    "url": "https://github.com/golang/go/issues/76485#issuecomment-4801713946",
+    "author": "aclements",
+    "created_at": "2026-06-25T16:14:26Z",
+    "last_edited_at": null,
+    "body": "**[Placed on hold](https://go.dev/s/proposal-status#hold)**.\n— aclements for the proposal review group"
+  },
+  {
+    "url": "https://github.com/golang/go/issues/76485#issuecomment-4801900519",
+    "author": "rolandshoemaker",
+    "created_at": "2026-06-25T16:29:44Z",
+    "last_edited_at": null,
+    "body": "For context: we're going to see what it looks like to implement this at the module proxy layer first, as a URL path prefix. Users will then be able to use the cooldown version of the proxy by setting their GOPROXY env var. If that design ends up making sense, we'll revisit what it'd look like to add simpler toolchain support."
+  }
+]

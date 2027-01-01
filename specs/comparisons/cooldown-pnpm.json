@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/pnpm/pnpm/pull/11158",
+    "author": "sotanengel",
+    "created_at": "2026-03-31T20:16:58Z",
+    "last_edited_at": null,
+    "body": "Set the default value of `minimumReleaseAge` from `undefined` (no waiting) to `4320` (3 days in minutes = 3 × 24 × 60)."
+  },
+  {
+    "url": "https://github.com/pnpm/pnpm/blob/c7203b99ad15922bb7e268f13b76d5b6fe8e4ee1/.changeset/default-minimum-release-age.md",
+    "author": "sotanengel",
+    "created_at": "2026-04-04T11:26:22Z",
+    "last_edited_at": null,
+    "body": "The default value of the `minimumReleaseAge` setting is now 1440 minutes (1 day). Newly published packages will not be resolved until they are at least 1 day old. This protects against supply chain attacks by giving the community time to detect and remove compromised versions. To opt out, set `minimumReleaseAge: 0` in `pnpm-workspace.yaml`."
+  }
+]
