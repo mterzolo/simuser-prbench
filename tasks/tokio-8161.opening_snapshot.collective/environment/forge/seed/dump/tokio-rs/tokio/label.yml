@@ -1,0 +1,15 @@
+- name: A-tokio
+  color: f7e101
+  description: ''
+  exclusive: false
+  archived: false
+- name: C-feature-request
+  color: f5f1fd
+  description: ''
+  exclusive: false
+  archived: false
+- name: M-task
+  color: f7b101
+  description: ''
+  exclusive: false
+  archived: false

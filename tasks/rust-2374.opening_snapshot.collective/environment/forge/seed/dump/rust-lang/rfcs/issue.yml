@@ -1,0 +1,16 @@
+- number: 2374
+  poster_id: 12389383
+  poster_name: ishitatsuyuki
+  poster_email: ''
+  title: Prior doc comments
+  content: '[Rendered](https://github.com/ishitatsuyuki/rfcs/blob/prior-doc-comment/text/0000-prior-doc-comment.md)'
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2018-03-27T00:36:45Z'
+  updated: '2018-03-27T00:36:45Z'
+  closed: null
+  labels: []
+  reactions: []
+  assignees: []

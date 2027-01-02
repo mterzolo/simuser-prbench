@@ -1,0 +1,35 @@
+- number: 2572
+  poster_id: 1515791
+  poster_name: ElectricCoffee
+  poster_email: ''
+  title: flat_map as an alias for and_then
+  content: "Based on this issue [[here](https://github.com/rust-lang/rfcs/issues/2569)]\r\n\r\nLink to the writeup [[here](https://github.com/ElectricCoffee/rfcs/blob/flat_map/text/0000-flat-map.md)]"
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2018-10-22T12:47:14Z'
+  updated: '2018-10-22T12:47:14Z'
+  closed: null
+  labels: []
+  reactions: []
+  assignees: []
+- number: 2569
+  poster_id: 1515791
+  poster_name: ElectricCoffee
+  poster_email: ''
+  title: 'add and_then as an alias for flat_map '
+  content: "As some of you know, `and_then` is essentially Rust's equivalent of monadic binding.\r\n\r\nIt essentially acts like a `map` that doesn't nest its results:\r\n\r\n```rust\r\nfn safe_divide(a: f32, b:f32) -> Option<f32> {\r\n  if b == 0.0 { None } else { Some(a / b) }\r\n}\r\n\r\nlet res1 = Some(2.0).map(|x| safe_divide(1.0, x)); // returns Some(Some(0.5))\r\nlet res2 = Some(2.0).and_then(|x| safe_divide(1.0, x)); // returns Some(0.5)\r\n```\r\nIt acts like a sort of flat mapping.\r\n\r\nHowever, in `Iterator`, the equivalent function is indeed called `flat_map` despite (monadically speaking) doing the same thing.\r\n\r\nIn fact, in many functional languages `and_then` and `flat_map` have the same name. (`>>=` in the case of Haskell, and `flatMap` in the case of Scala)\r\n\r\nThis RFCs proposal is simple, make one an alias for the other. \r\nAnd/or introduce a trait that encapsulates this generic behaviour\r\n\r\n## Benefits\r\n* Makes it easier to create macros that generically operate on the notion of flat mapping (think emulating Haskell's `do` notation or Scala's `for` comprehensions) by not having to make a special case for either `flat_map` or `and_then`.\r\n* Would make the standard library feel more consistent in that all monadic types would implement the same monadic functions (`map` and `flat_map`/`and_then`)\r\n* Should not introduce any breaking changes\r\n\r\n## Disadvantages\r\nIt's a function that does the same as another function. Not exactly the easiest to explain to new people why you'd need both."
+  ref: ''
+  milestone: ''
+  state: closed
+  is_locked: false
+  created: '2018-10-18T13:25:12Z'
+  updated: '2018-10-22T11:20:47Z'
+  closed: '2018-10-22T08:31:41Z'
+  labels: []
+  reactions:
+  - user_id: 6422229
+    user_name: c-solo
+    content: '+1'
+  assignees: []

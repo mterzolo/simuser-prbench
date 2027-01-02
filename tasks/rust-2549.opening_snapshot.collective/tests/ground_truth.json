@@ -1,0 +1,4 @@
+{
+  "decision": "decline",
+  "reasoning": "We discussed this in the @rust-lang/cargo meeting today.\n\nWe were quite receptive to the motivation and intention of this proposal, but we'd like to keep `cargo new` *only* creating the minimal files needed for a new Rust project. Anything beyond that should be the domain of a project template.\n\n(For the record, we also explicitly discussed that the default of `--git` doesn't necessarily fit that policy. Nonetheless, that's the existing behavior and widespread expectation.)\n\n@rfcbot fcp close"
+}

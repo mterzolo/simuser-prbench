@@ -1,0 +1,259 @@
+diff --git a/config/config.go b/config/config.go
+index 1772fd7e3639e3813d10c7ed70cfc9b9a6bd8b31..87373c82475f9c6e582f0f25d2b948b7af5d7002 100644
+--- a/config/config.go
++++ b/config/config.go
+@@ -115,6 +115,7 @@ func (r *Resource) Copy() *Resource {
+ type ResourceLifecycle struct {
+ 	CreateBeforeDestroy bool     `mapstructure:"create_before_destroy"`
+ 	PreventDestroy      bool     `mapstructure:"prevent_destroy"`
++	OnlyAdd             bool     `mapstructure:"only_add"`
+ 	IgnoreChanges       []string `mapstructure:"ignore_changes"`
+ }
+ 
+@@ -123,6 +124,7 @@ func (r *ResourceLifecycle) Copy() *ResourceLifecycle {
+ 	n := &ResourceLifecycle{
+ 		CreateBeforeDestroy: r.CreateBeforeDestroy,
+ 		PreventDestroy:      r.PreventDestroy,
++		OnlyAdd:             r.OnlyAdd,
+ 		IgnoreChanges:       make([]string, len(r.IgnoreChanges)),
+ 	}
+ 	copy(n.IgnoreChanges, r.IgnoreChanges)
+diff --git a/config/loader_hcl.go b/config/loader_hcl.go
+index 68cffe2cccf07391256965b04059427f5c752775..87b09b7c351f4c3eee676b8bb5df3814b06e1056 100644
+--- a/config/loader_hcl.go
++++ b/config/loader_hcl.go
+@@ -1012,7 +1012,7 @@ func loadManagedResourcesHcl(list *ast.ObjectList) ([]*Resource, error) {
+ 			}
+ 
+ 			// Check for invalid keys
+-			valid := []string{"create_before_destroy", "ignore_changes", "prevent_destroy"}
++			valid := []string{"create_before_destroy", "ignore_changes", "prevent_destroy", "only_add"}
+ 			if err := checkHCLKeys(o.Items[0].Val, valid); err != nil {
+ 				return nil, multierror.Prefix(err, fmt.Sprintf(
+ 					"%s[%s]:", t, k))
+diff --git a/config/loader_hcl2.go b/config/loader_hcl2.go
+index 4f9f129f2e78853cb07bdceeeb9b30a156c37ca7..0ce98c1b0dbdb69176870f65c8b33e8a256eb8a2 100644
+--- a/config/loader_hcl2.go
++++ b/config/loader_hcl2.go
+@@ -90,6 +90,7 @@ func (t *hcl2Configurable) Config() (*Config, error) {
+ 	}
+ 	type resourceLifecycle struct {
+ 		CreateBeforeDestroy *bool     `hcl:"create_before_destroy,attr"`
++		OnlyAdd             *bool     `hcl:"only_add,attr"`
+ 		PreventDestroy      *bool     `hcl:"prevent_destroy,attr"`
+ 		IgnoreChanges       *[]string `hcl:"ignore_changes,attr"`
+ 	}
+@@ -315,6 +316,9 @@ func (t *hcl2Configurable) Config() (*Config, error) {
+ 			if rawR.Lifecycle.CreateBeforeDestroy != nil {
+ 				l.CreateBeforeDestroy = *rawR.Lifecycle.CreateBeforeDestroy
+ 			}
++			if rawR.Lifecycle.OnlyAdd != nil {
++				l.OnlyAdd = *rawR.Lifecycle.OnlyAdd
++			}
+ 			if rawR.Lifecycle.PreventDestroy != nil {
+ 				l.PreventDestroy = *rawR.Lifecycle.PreventDestroy
+ 			}
+diff --git a/config/test-fixtures/only-add-string.tf b/config/test-fixtures/only-add-string.tf
+new file mode 100644
+index 0000000000000000000000000000000000000000..43f209d905c33ea27ae5f65e22c1ceb430069cef
+--- /dev/null
++++ b/config/test-fixtures/only-add-string.tf
+@@ -0,0 +1,10 @@
++resource "aws_instance" "web" {
++    ami = "foo"
++    lifecycle {
++        only_add = "true"
++    }
++}
++
++resource "aws_instance" "bar" {
++    ami = "foo"
++}
+diff --git a/configs/resource.go b/configs/resource.go
+index c310dbb54e5107157306e6a0c37fa1b2ca6da85d..bb181415806e0f4f7a5e982a47f7a65ce8ab11fd 100644
+--- a/configs/resource.go
++++ b/configs/resource.go
+@@ -25,11 +25,13 @@ type ManagedResource struct {
+ 
+ 	CreateBeforeDestroy bool
+ 	PreventDestroy      bool
++	OnlyAdd             bool
+ 	IgnoreChanges       []hcl.Traversal
+ 	IgnoreAllChanges    bool
+ 
+ 	CreateBeforeDestroySet bool
+ 	PreventDestroySet      bool
++	OnlyAddSet             bool
+ 
+ 	DeclRange hcl.Range
+ 	TypeRange hcl.Range
+@@ -112,6 +114,12 @@ func decodeResourceBlock(block *hcl.Block) (*ManagedResource, hcl.Diagnostics) {
+ 				r.CreateBeforeDestroySet = true
+ 			}
+ 
++			if attr, exists := lcContent.Attributes["only_add"]; exists {
++				valDiags := gohcl.DecodeExpression(attr.Expr, nil, &r.OnlyAdd)
++				diags = append(diags, valDiags...)
++				r.OnlyAddSet = true
++			}
++
+ 			if attr, exists := lcContent.Attributes["prevent_destroy"]; exists {
+ 				valDiags := gohcl.DecodeExpression(attr.Expr, nil, &r.PreventDestroy)
+ 				diags = append(diags, valDiags...)
+@@ -415,6 +423,9 @@ var resourceLifecycleBlockSchema = &hcl.BodySchema{
+ 		{
+ 			Name: "create_before_destroy",
+ 		},
++		{
++			Name: "only_add",
++		},
+ 		{
+ 			Name: "prevent_destroy",
+ 		},
+diff --git a/terraform/eval_check_only_add.go b/terraform/eval_check_only_add.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..99a3e173b5d3906fff3133696ec6b26828526655
+--- /dev/null
++++ b/terraform/eval_check_only_add.go
+@@ -0,0 +1,27 @@
++package terraform
++
++import (
++	"github.com/hashicorp/terraform/config"
++)
++
++// EvalOnlyAdd is an EvalNode implementation that turns off the destroy flag if it is ever set
++type EvalCheckOnlyAdd struct {
++	Resource   *config.Resource
++	ResourceId string
++	Diff       **InstanceDiff
++}
++
++func (n *EvalCheckOnlyAdd) Eval(ctx EvalContext) (interface{}, error) {
++	if n.Diff == nil || *n.Diff == nil || n.Resource == nil {
++		return nil, nil
++	}
++
++	diff := *n.Diff
++	onlyAdd := n.Resource.Lifecycle.OnlyAdd
++
++	if diff.GetDestroy() && onlyAdd {
++		diff.SetDestroy(false)
++	}
++
++	return nil, nil
++}
+diff --git a/terraform/node_resource_plan_destroy.go b/terraform/node_resource_plan_destroy.go
+index 9b02362b6f8743b7f248d5ccd49e00c8d907ceed..e556c94b315fd30131add93ca52b7a9305759880 100644
+--- a/terraform/node_resource_plan_destroy.go
++++ b/terraform/node_resource_plan_destroy.go
+@@ -40,6 +40,10 @@ func (n *NodePlanDestroyableResource) EvalTree() EvalNode {
+ 				State:  &state,
+ 				Output: &diff,
+ 			},
++			&EvalCheckOnlyAdd{
++				Resource: n.Config,
++				Diff:     &diff,
++			},
+ 			&EvalCheckPreventDestroy{
+ 				Resource: n.Config,
+ 				Diff:     &diff,
+diff --git a/terraform/node_resource_plan_instance.go b/terraform/node_resource_plan_instance.go
+index 7d9fcddb55ef8cd020380932762edd38cdaed655..35e00d4134f06543628168721403f7e82e42101a 100644
+--- a/terraform/node_resource_plan_instance.go
++++ b/terraform/node_resource_plan_instance.go
+@@ -170,6 +170,10 @@ func (n *NodePlannableResourceInstance) evalTreeManagedResource(
+ 				OutputDiff:  &diff,
+ 				OutputState: &state,
+ 			},
++			&EvalCheckOnlyAdd{
++				Resource: n.Config,
++				Diff:     &diff,
++			},
+ 			&EvalCheckPreventDestroy{
+ 				Resource: n.Config,
+ 				Diff:     &diff,
+diff --git a/terraform/node_resource_plan_orphan.go b/terraform/node_resource_plan_orphan.go
+index 73d6e41f54394335dad17774a59e695689b388fc..c1a1db396057b925050ad479bf17258c5a28e62d 100644
+--- a/terraform/node_resource_plan_orphan.go
++++ b/terraform/node_resource_plan_orphan.go
+@@ -40,6 +40,11 @@ func (n *NodePlannableResourceOrphan) EvalTree() EvalNode {
+ 				State:  &state,
+ 				Output: &diff,
+ 			},
++			&EvalCheckOnlyAdd{
++				Resource:   n.Config,
++				ResourceId: stateId,
++				Diff:       &diff,
++			},
+ 			&EvalCheckPreventDestroy{
+ 				Resource:   n.Config,
+ 				ResourceId: stateId,
+diff --git a/terraform/test-fixtures/plan-only-add-bad/main.tf b/terraform/test-fixtures/plan-only-add-bad/main.tf
+new file mode 100644
+index 0000000000000000000000000000000000000000..1a2ab3d818461b9a60e27b1b918dcdb875ad44c7
+--- /dev/null
++++ b/terraform/test-fixtures/plan-only-add-bad/main.tf
+@@ -0,0 +1,7 @@
++resource "aws_instance" "foo" {
++  require_new = "yes"
++
++  lifecycle {
++    only_add = true
++  }
++}
+diff --git a/terraform/test-fixtures/plan-only-add-count-bad/main.tf b/terraform/test-fixtures/plan-only-add-count-bad/main.tf
+new file mode 100644
+index 0000000000000000000000000000000000000000..fc388c4d83a8020c3cee801fe5c50d497b9442bc
+--- /dev/null
++++ b/terraform/test-fixtures/plan-only-add-count-bad/main.tf
+@@ -0,0 +1,8 @@
++resource "aws_instance" "foo" {
++  count = "1"
++  current = "${count.index+1}"
++
++  lifecycle {
++     only_add = true
++  }
++}
+diff --git a/terraform/test-fixtures/plan-only-add-count-good/main.tf b/terraform/test-fixtures/plan-only-add-count-good/main.tf
+new file mode 100644
+index 0000000000000000000000000000000000000000..6d240e4d9a034598441cf3081d1f65d3b620d222
+--- /dev/null
++++ b/terraform/test-fixtures/plan-only-add-count-good/main.tf
+@@ -0,0 +1,8 @@
++resource "aws_instance" "foo" {
++  count = "2"
++  current = "${count.index}"
++
++  lifecycle {
++    only_add = true
++  }
++}
+diff --git a/terraform/test-fixtures/plan-only-add-good/main.tf b/terraform/test-fixtures/plan-only-add-good/main.tf
+new file mode 100644
+index 0000000000000000000000000000000000000000..ebdbcc92aa5d75ace509d94e4005b2289bb18e54
+--- /dev/null
++++ b/terraform/test-fixtures/plan-only-add-good/main.tf
+@@ -0,0 +1,5 @@
++resource "aws_instance" "foo" {
++  lifecycle {
++     only_add = true
++  }
++}
+diff --git a/website/docs/configuration/resources.html.md b/website/docs/configuration/resources.html.md
+index c2bb21daf40f83015edf2952ee270f32916ec5c3..f05cf18d867b82a540a7c00d7f6ec713d6f2603d 100644
+--- a/website/docs/configuration/resources.html.md
++++ b/website/docs/configuration/resources.html.md
+@@ -71,6 +71,11 @@ There are **meta-parameters** available to all resources:
+     example, this can be used to create an new DNS record before removing an old
+     record.
+ 
++  - `only_add` (bool) - This flag is used to ensure that terraform will perform
++     only additions of new resources.  Resources with `only_add` will not be
++     destroyed.  Unlike `prevent_destroy`, which results in an error when resources
++     would be destroyed, `only_add` will continue with remaining resource plans.
++
+   - `prevent_destroy` (bool) - This flag provides extra protection against the
+     destruction of a given resource. When this is set to `true`, any plan that
+     includes a destroy of this resource will return an error message.
