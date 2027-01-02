@@ -1,0 +1,18 @@
+{
+ "owner": "hashicorp",
+ "repo": "terraform",
+ "default_branch": "main",
+ "orgs": [
+  "hashicorp"
+ ],
+ "code_repos": [],
+ "participant": "forge.observer",
+ "identities": [
+  "forge.observer"
+ ],
+ "users": [
+  "forge.observer",
+  "juneeighteen"
+ ],
+ "reactions": []
+}

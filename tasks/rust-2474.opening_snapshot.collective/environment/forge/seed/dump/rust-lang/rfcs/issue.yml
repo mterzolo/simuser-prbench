@@ -1,0 +1,16 @@
+- number: 2474
+  poster_id: 9063376
+  poster_name: withoutboats
+  poster_email: ''
+  title: 'New RFC: signing registry index commits'
+  content: "This RFC proposes signing the commits to the index of a registry, and for cargo to automatically verify these signatures. It additionally includes a proposed system for performing key rotations. It is intended to be a minimal, intermediate step toward improving the security of cargo registries (including crates.io) without completely replacing the existing index system.\r\n\r\nThanks to Henry de Valence, André Arko, Yehuda Katz and Tony Arcieri for providing feedback on this RFC prior to publishing."
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2018-06-14T07:52:49Z'
+  updated: '2018-06-14T07:52:49Z'
+  closed: null
+  labels: []
+  reactions: []
+  assignees: []

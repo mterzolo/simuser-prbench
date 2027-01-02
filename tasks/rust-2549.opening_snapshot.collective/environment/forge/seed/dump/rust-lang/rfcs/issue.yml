@@ -1,0 +1,16 @@
+- number: 2549
+  poster_id: 6864584
+  poster_name: Voultapher
+  poster_email: ''
+  title: 'RFC: Create Editorconfig File as Part of Cargo Project'
+  content: What do I put here?
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2018-09-23T14:25:11Z'
+  updated: '2018-09-23T14:25:11Z'
+  closed: null
+  labels: []
+  reactions: []
+  assignees: []

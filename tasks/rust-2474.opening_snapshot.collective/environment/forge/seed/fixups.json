@@ -1,0 +1,18 @@
+{
+ "owner": "rust-lang",
+ "repo": "rfcs",
+ "default_branch": "main",
+ "orgs": [
+  "rust-lang"
+ ],
+ "code_repos": [],
+ "participant": "forge.observer",
+ "identities": [
+  "forge.observer"
+ ],
+ "users": [
+  "forge.observer",
+  "withoutboats"
+ ],
+ "reactions": []
+}

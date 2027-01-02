@@ -1,0 +1,92 @@
+- number: 439
+  poster_id: 38900226
+  poster_name: marcospb19
+  poster_email: ''
+  title: display which file triggered the re-run
+  content: "A draft to address #438.\r\n\r\nWhat it looks like (at the time of writing):\r\n<img width=\"1104\" height=\"879\" alt=\"image\" src=\"https://github.com/user-attachments/assets/963c8eb1-4975-4927-9b84-00cc852b5a9e\" />\r\n\r\nTODO: \r\n- [ ] Pressing F5 wrongly shows the last triggered path instead, instead of \"computing...\""
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2026-03-18T22:39:39Z'
+  updated: '2026-03-18T22:39:39Z'
+  closed: null
+  labels: []
+  reactions: []
+  assignees: []
+- number: 438
+  poster_id: 38900226
+  poster_name: marcospb19
+  poster_email: ''
+  title: Way to debug what triggered a re-run
+  content: 'I have the following job config:
+
+
+    ```
+
+    [jobs.test]
+
+    command = ["cargo", "test"]
+
+    ignore = ["tests/snapshots"]
+
+    ```
+
+
+    And I''m running `bacon test`.
+
+
+    My tests modify the folder "tests/snapshots" ([this lib](http://docs.rs/insta)), which causes tests to trigger runs in a loop.
+
+
+    So I added the `ignore = ["tests/snapshots"]` line, the problem is, it''s not working, still running in loop.
+
+
+    `cargo-watch` has a `--why` flag that tells why it''s re-triggering, it looks like this:
+
+
+    ```
+
+    2026-03-18T18:36:39.461-03:00 - INFO Paths updated: [PathOp { path: "/home/marcospb19/ouch/tests/snapshots/ui__ui_test_err_decompress_output_file_exists.snap.new", op: Some(WRITE), cookie: None }, PathOp { path: "/home/marcospb19/ouch/tests/snapshots/ui__ui_test_err_decompress_output_file_exists.snap.new", op: Some(CLOSE_WRITE), cookie: None }, PathOp { path: "/home/marcospb19/ouch/tests/snapshots/ui__ui_test_ok_decompress_multiple_files.snap.new", op: Some(WRITE), cookie: None }, PathOp { path: "/home/marcospb19/ouch/tests/snapshots/ui__ui_test_ok_decompress.snap.new", op: Some(WRITE), cookie: None }, PathOp { path: "/home/marcospb19/ouch/tests/snapshots/ui__ui_test_decompress_with_unknown_extension_shows_output_path.snap.new", op: Some(WRITE), cookie: None }, PathOp { path: "/home/marcospb19/ouch/tests/snapshots/ui__ui_test_decompress_with_unknown_extension_shows_output_path.snap.new", op: Some(CLOSE_WRITE), cookie: None }, PathOp { path: "/home/marcospb19/ouch/tests/snapshots/ui__ui_test_ok_decompress_multiple_files.snap.new", op: Some(CLOSE_WRITE), cookie: None }, PathOp { path: "/home/marcospb19/ouch/tests/snapshots/ui__ui_test_ok_decompress.snap.new", op: Some(CLOSE_WRITE), cookie: None }]
+
+    ```
+
+
+    Here''s that but readable:
+
+
+    ```
+
+    /home/marcospb19/ouch/tests/snapshots/ui__ui_test_err_decompress_output_file_exists.snap.new
+
+    /home/marcospb19/ouch/tests/snapshots/ui__ui_test_err_decompress_output_file_exists.snap.new
+
+    /home/marcospb19/ouch/tests/snapshots/ui__ui_test_ok_decompress_multiple_files.snap.new
+
+    /home/marcospb19/ouch/tests/snapshots/ui__ui_test_ok_decompress.snap.new
+
+    /home/marcospb19/ouch/tests/snapshots/ui__ui_test_decompress_with_unknown_extension_shows_output_path.snap.new
+
+    /home/marcospb19/ouch/tests/snapshots/ui__ui_test_decompress_with_unknown_extension_shows_output_path.snap.new
+
+    /home/marcospb19/ouch/tests/snapshots/ui__ui_test_ok_decompress_multiple_files.snap.new
+
+    /home/marcospb19/ouch/tests/snapshots/ui__ui_test_ok_decompress.snap.new
+
+    ```
+
+
+    Does `bacon` have any option that tells me what file change triggered the update? So I can understand why my `ignore` isn''t working.
+
+
+    I wish I could see the file that was updated instead of the "computing..." message, except for the first run (which isn''t caused by any updated files).'
+  ref: ''
+  milestone: ''
+  state: open
+  is_locked: false
+  created: '2026-03-18T21:44:31Z'
+  updated: '2026-03-18T21:44:31Z'
+  closed: null
+  labels: []
+  reactions: []
+  assignees: []

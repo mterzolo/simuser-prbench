@@ -1,0 +1,4 @@
+{
+  "decision": "defer",
+  "reasoning": "@rfcbot fcp postpone\n\nThe Cargo team discussed this RFC last week during triage and unfortunately we concluded that we don't have bandwidth at this time to work through this RFC and review it at this time. As a result I'm going to propose that we close this as postponed. We're still very interested in the motivation behind this RFC but at this time we're not quite equipped to handle it."
+}

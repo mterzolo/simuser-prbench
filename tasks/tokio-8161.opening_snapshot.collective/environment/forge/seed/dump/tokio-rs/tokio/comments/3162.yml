@@ -1,0 +1,554 @@
+- issue_index: 3162
+  index: 1
+  comment_type: comment
+  poster_id: 4852873
+  poster_name: akhilles
+  poster_email: ''
+  created: '2020-11-27T20:37:19Z'
+  updated: '2020-11-27T20:37:19Z'
+  content: related to https://github.com/tokio-rs/tokio/issues/2013
+  reactions: []
+- issue_index: 3162
+  index: 2
+  comment_type: comment
+  poster_id: 928074
+  poster_name: Darksonn
+  poster_email: ''
+  created: '2020-11-28T21:38:01Z'
+  updated: '2020-11-28T21:38:01Z'
+  content: 'I suppose that this would be possible to add as a `block_on` variant. '
+  reactions: []
+- issue_index: 3162
+  index: 3
+  comment_type: comment
+  poster_id: 1354659
+  poster_name: jzrake
+  poster_email: ''
+  created: '2020-12-13T03:16:32Z'
+  updated: '2020-12-13T03:16:32Z'
+  content: 'There is also this, which is no longer maintained: https://github.com/Snnappie/tokio-scoped.'
+  reactions: []
+- issue_index: 3162
+  index: 4
+  comment_type: comment
+  poster_id: 1354659
+  poster_name: jzrake
+  poster_email: ''
+  created: '2020-12-13T18:50:26Z'
+  updated: '2020-12-13T18:50:26Z'
+  content: 'And this: https://docs.rs/async-scoped/0.5.1/async_scoped, although it looks like it''s hard-coded to use the "current thread" runtime.'
+  reactions: []
+- issue_index: 3162
+  index: 5
+  comment_type: comment
+  poster_id: 2284255
+  poster_name: farnz
+  poster_email: ''
+  created: '2020-12-15T10:56:51Z'
+  updated: '2020-12-15T10:56:51Z'
+  content: "I have an initial attempt at \"proper\" scoped tasks in https://github.com/farnz/tokio/commit/0ce475868061e8620fe52fb0d9e026f7db039ac8, but I need advice to continue.\r\n\r\nSpecifically, I'm not clear on how `drop` should forcibly transition a task to `completed` state so that the future it's running can be dropped.\r\n\r\nDo I need to think through the locking so that I can swap the future I'm trying to drop for a \"dummy\" future and let the runtime complete a detached task that no longer owns the future I want to drop, or have I missed a better way to handle it?"
+  reactions: []
+- issue_index: 3162
+  index: 6
+  comment_type: comment
+  poster_id: 928074
+  poster_name: Darksonn
+  poster_email: ''
+  created: '2020-12-15T11:06:09Z'
+  updated: '2020-12-15T11:06:09Z'
+  content: Sorry, scoped tasks cannot rely on `Drop` because you can use `mem::forget` to skip running the destructor. There is no way to write a scoped task API that can be used from async code. The only scoped async API you _can_ write that is also safe is one that allows you to spawn scoped async tasks _from non-async code_. Creating the scope in async code is fundamentally not possible.
+  reactions:
+  - user_id: 2262218
+    user_name: demurgos
+    content: '+1'
+  - user_id: 62841684
+    user_name: not-nullptr
+    content: '+1'
+- issue_index: 3162
+  index: 7
+  comment_type: comment
+  poster_id: 2284255
+  poster_name: farnz
+  poster_email: ''
+  created: '2020-12-15T11:08:45Z'
+  updated: '2020-12-15T11:08:45Z'
+  content: "> Sorry, scoped tasks cannot rely on `Drop` because you can use `mem::forget` to skip running the destructor. There is no way to write a scoped task API that can be used from async code. The only scoped async API you _can_ write that is also safe is one that allows you to spawn scoped async tasks _from non-async code_. Creating the scope in async code is fundamentally not possible.\r\n\r\nDo you mind expanding on this? I would have thought that the same issues apply to crossbeam scoped tasks, which also rely on `Drop` to avoid the scope being lost before the thread can exit.\r\n\r\nI'm on Discord #tokio-dev if you'd rather talk me through it there."
+  reactions: []
+- issue_index: 3162
+  index: 8
+  comment_type: comment
+  poster_id: 928074
+  poster_name: Darksonn
+  poster_email: ''
+  created: '2020-12-15T11:13:36Z'
+  updated: '2020-12-15T11:13:36Z'
+  content: The answer is that crossbeam does not rely on `Drop` for this. They use a `scope` function, and if any of the threads are still running when you return from the closure, the `scope` function will wait for those before `scope` returns.
+  reactions:
+  - user_id: 2284255
+    user_name: farnz
+    content: '+1'
+  - user_id: 19915050
+    user_name: lolbinarycat
+    content: '+1'
+- issue_index: 3162
+  index: 9
+  comment_type: comment
+  poster_id: 2284255
+  poster_name: farnz
+  poster_email: ''
+  created: '2020-12-15T11:29:05Z'
+  updated: '2020-12-15T11:29:05Z'
+  content: FTR, the reason we can't do crossbeam type scoping from an async context is that crossbeam blocks the thread that calls `scope` for the duration of the scoped threads execution. Any async equivalent has to return state so that we can go back to the executor instead of blocking, and that state could be forgotten in error.
+  reactions:
+  - user_id: 1178779
+    user_name: Kixunil
+    content: '+1'
+  - user_id: 992859
+    user_name: mmirate
+    content: '+1'
+  - user_id: 2262218
+    user_name: demurgos
+    content: '+1'
+  - user_id: 79718792
+    user_name: jamescarterbellMSFT
+    content: '+1'
+  - user_id: 6733599
+    user_name: nnkken
+    content: '+1'
+  - user_id: 27663662
+    user_name: luaneko
+    content: '+1'
+- issue_index: 3162
+  index: 10
+  comment_type: comment
+  poster_id: 60034030
+  poster_name: theRookieCoder
+  poster_email: ''
+  created: '2022-12-04T13:39:38Z'
+  updated: '2022-12-04T13:39:38Z'
+  content: Push for this since scoped threads were added in [Rust 1.63.0](https://blog.rust-lang.org/2022/08/11/Rust-1.63.0.html#scoped-threads), and this feature is really awesome! Code is so much cleaner and readable without the use of `Arc`s and `clone()`s all over the place.
+  reactions:
+  - user_id: 107184385
+    user_name: ArsenalAlex108
+    content: '+1'
+- issue_index: 3162
+  index: 11
+  comment_type: comment
+  poster_id: 928074
+  poster_name: Darksonn
+  poster_email: ''
+  created: '2022-12-04T13:55:55Z'
+  updated: '2022-12-04T13:55:55Z'
+  content: The possible scoped tasks that can be implemented in async Rust are very limited for technical reasons. The outer scope would _have_ to be a `block_on` call, but they cannot be used from within the runtime.
+  reactions: []
+- issue_index: 3162
+  index: 12
+  comment_type: comment
+  poster_id: 60034030
+  poster_name: theRookieCoder
+  poster_email: ''
+  created: '2022-12-04T14:02:47Z'
+  updated: '2022-12-04T14:02:47Z'
+  content: Is this some sort of limitation with Rust that could be resolved in the future, or is it a limitation with how Tokio implements async?
+  reactions: []
+- issue_index: 3162
+  index: 13
+  comment_type: comment
+  poster_id: 30436523
+  poster_name: NobodyXu
+  poster_email: ''
+  created: '2022-12-04T14:15:48Z'
+  updated: '2022-12-04T14:15:48Z'
+  content: "> Is this some sort of limitation with Rust that could be resolved in the future, or is it a limitation with how Tokio implements async?\r\n\r\nThis is a problem of how future works.\r\nSince future is always cancellable, tokio just cannot guarantee that the task is done (`.await`ed) before `scoped_spawn` (or sth like that) returns since they can be just cancelled and destruct the variable referenced in the task.\r\n\r\nTo solve this problem, we either need linear type to disallow dropping and requires the future returned bby `scoped_spawn` to be `.await`ed until it is ready, or having a new trait for `Future` that requires to either not be polled, or polled until `Ready`.\r\n\r\nOr, if supports `defer!` or async drop, it can just cancel the task and wait for it to be done."
+  reactions:
+  - user_id: 2057191
+    user_name: vlad-ivanov-name
+    content: '+1'
+  - user_id: 31354274
+    user_name: ldm0
+    content: '+1'
+- issue_index: 3162
+  index: 14
+  comment_type: comment
+  poster_id: 928074
+  poster_name: Darksonn
+  poster_email: ''
+  created: '2022-12-04T14:17:45Z'
+  updated: '2022-12-04T14:17:45Z'
+  content: It's a limitation in Rust itself.
+  reactions:
+  - user_id: 2057191
+    user_name: vlad-ivanov-name
+    content: '+1'
+- issue_index: 3162
+  index: 15
+  comment_type: comment
+  poster_id: 60034030
+  poster_name: theRookieCoder
+  poster_email: ''
+  created: '2022-12-04T14:18:27Z'
+  updated: '2022-12-04T14:18:27Z'
+  content: Interesting, thanks for the clarity!
+  reactions: []
+- issue_index: 3162
+  index: 16
+  comment_type: comment
+  poster_id: 22013952
+  poster_name: mattbork
+  poster_email: ''
+  created: '2022-12-09T23:46:13Z'
+  updated: '2022-12-09T23:46:13Z'
+  content: "> The possible scoped tasks that can be implemented in async Rust are very limited for technical reasons. The outer scope would _have_ to be a `block_on` call, but they cannot be used from within the runtime.\r\n\r\nDoes this mean that a variant of `LocalSet::block_on` like the `block_on_scoped` originally suggested is possible or is not possible? Because if even just that is possible, it doesn't seem too limiting to me. My use case is that I want to write single-threaded servers using async code, much as one does with Node.js. With the server being single-threaded and structured entirely as a local task set, mutable state can be shared among the tasks with only a `RefCell` wrapper, which is quite nice. In this case, all my async code is naturally run within `LocalSet::block_on` using a current-thread runtime, so a `block_on_scoped` here would be perfect.\r\n"
+  reactions: []
+- issue_index: 3162
+  index: 17
+  comment_type: comment
+  poster_id: 928074
+  poster_name: Darksonn
+  poster_email: ''
+  created: '2022-12-10T09:50:47Z'
+  updated: '2022-12-10T09:50:47Z'
+  content: A `block_on_scoped` is possible since it can, you know, block the thread. Though for the use-case you mention, you can easily achieve the same with an `Rc`.
+  reactions: []
+- issue_index: 3162
+  index: 18
+  comment_type: comment
+  poster_id: 11533479
+  poster_name: npuichigo
+  poster_email: ''
+  created: '2023-08-28T04:49:32Z'
+  updated: '2023-08-28T04:49:32Z'
+  content: "What about the async scope (scoped spawn) design for C++'s p2300 sender/receiver async proposal? https://github.com/kirkshoop/async_scope/blob/main/asyncscope.md\r\n\r\nAs the paper says, since not every async-function has a clear chain of work to consume or block on the result, spawn is indeed useful. But the problem with spawn is that they provide unstructured concurrency. This is an unnecessary and unwelcome and undesirable property for concurrency. Using these algorithms leads to problems with lifetimes that are often 'fixed' using shared_ptr for ad-hoc garbage collection.\r\n\r\nStructured Programming [Dahl72] transformed the software world by making it easier to reason about the code and build large software from simpler constructs. We want to achieve the same effect on concurrent programming by ensuring that we structure our concurrent code. The spawn algorithm fails the `single entry, single exit point principle` by behaving like a GOTO instruction. By calling spawn we essentially continue in two places: in the same function, and on different thread that executes the given work. Moreover, the lifetime of the work started by spawn cannot be bound to the local context. This will prevent local reasoning, which will make the program harder to understand.\r\n\r\nTo properly structure our concurrency, we need an abstraction that ensures that all the async-functions being spawned are attached to an enclosing async-function. This is the goal of scoped spawn.\r\n\r\n@Darksonn "
+  reactions:
+  - user_id: 11533479
+    user_name: npuichigo
+    content: '+1'
+- issue_index: 3162
+  index: 19
+  comment_type: comment
+  poster_id: 928074
+  poster_name: Darksonn
+  poster_email: ''
+  created: '2023-08-28T07:13:09Z'
+  updated: '2023-08-28T07:13:09Z'
+  content: '@npuichigo The problem we are facing here is that an async scope can be subject to `mem::forget`, which makes any async scope API unsound. It''s not the kind of problem that a C++ proposal can help with.'
+  reactions:
+  - user_id: 30436523
+    user_name: NobodyXu
+    content: '+1'
+  - user_id: 47633543
+    user_name: oriongonza
+    content: '+1'
+- issue_index: 3162
+  index: 20
+  comment_type: comment
+  poster_id: 11533479
+  poster_name: npuichigo
+  poster_email: ''
+  created: '2023-08-28T07:46:23Z'
+  updated: '2023-08-28T07:46:23Z'
+  content: I don't quite get the context. What do you mean we can't depend on Drop?
+  reactions: []
+- issue_index: 3162
+  index: 21
+  comment_type: comment
+  poster_id: 11533479
+  poster_name: npuichigo
+  poster_email: ''
+  created: '2023-08-28T07:47:38Z'
+  updated: '2023-08-28T07:47:38Z'
+  content: "> The answer is that crossbeam does not rely on `Drop` for this. They use a `scope` function, and if any of the threads are still running when you return from the closure, the `scope` function will wait for those before `scope` returns.\r\n\r\n@Darksonn Can we build a crossbeam like `spawn` which does not rely on Drop but wait for completes?\r\n\r\nOr something like:\r\n```\r\nlet task = use_resources(\r\n   |scope| {\r\n      async {\r\n         let data = get_data().await;\r\n         for i in 0..10 {\r\n             scope.spawn(do_work(data[i]));\r\n         }\r\n      }\r\n   },\r\n   AsyncScope::new()\r\n)\r\nrt::block_on(task);\r\n```\r\n\r\nspawn may be eager or lazy here, but will keep track of all the tasks it spawned and wait until they are completed."
+  reactions: []
+- issue_index: 3162
+  index: 22
+  comment_type: comment
+  poster_id: 928074
+  poster_name: Darksonn
+  poster_email: ''
+  created: '2023-08-28T08:03:37Z'
+  updated: '2023-08-28T08:03:37Z'
+  content: "Either the scope function is not async, in which case it will [block the thread](https://ryhl.io/blog/async-what-is-blocking/), or the scope function is async, in which case it will be subject to the `mem::forget` issue and be unsound.\r\n\r\nNeither is really an acceptable solution in async code."
+  reactions: []
+- issue_index: 3162
+  index: 23
+  comment_type: comment
+  poster_id: 11533479
+  poster_name: npuichigo
+  poster_email: ''
+  created: '2023-08-28T08:17:25Z'
+  updated: '2023-08-28T08:17:25Z'
+  content: '@Darksonn you mentioned [here](https://www.reddit.com/r/rust/comments/wltcf8/comment/ijwx3mz/) it''s related to cancelation. Can u explain that? Thanks.'
+  reactions: []
+- issue_index: 3162
+  index: 24
+  comment_type: comment
+  poster_id: 928074
+  poster_name: Darksonn
+  poster_email: ''
+  created: '2023-08-28T08:21:59Z'
+  updated: '2023-08-28T08:21:59Z'
+  content: Let's say that you call `scope`, which borrows from a local variable called `data`. If the `scope` function is async, then it returns a future. You can poll that future once, which ensures that the background task is spawned. Then you can `mem::forget` the future returned by `scope`. Once its been forgotten, you can destroy `data`. However, the background task is still running, and if it tries to touch `data`, that's a use-after-free.
+  reactions:
+  - user_id: 346355
+    user_name: sourcefrog
+    content: heart
+  - user_id: 38193617
+    user_name: lucaato
+    content: heart
+- issue_index: 3162
+  index: 25
+  comment_type: comment
+  poster_id: 11533479
+  poster_name: npuichigo
+  poster_email: ''
+  created: '2023-08-28T08:44:37Z'
+  updated: '2023-08-28T08:44:37Z'
+  content: "@Darksonn What about add one layer of abstraction like [async resource](https://github.com/kirkshoop/async_scope/blob/main/async-resource.md) to make sure attached resources like `data` will only be destroyed after all tasks complete. \r\n```\r\nrt::block_on(use_resource(\r\n        |scope, data| async {\r\n            scope.spawn(|| do_work(data));\r\n        },\r\n        AsyncScope::new(),\r\n        data,\r\n    ));\r\n```"
+  reactions: []
+- issue_index: 3162
+  index: 26
+  comment_type: comment
+  poster_id: 928074
+  poster_name: Darksonn
+  poster_email: ''
+  created: '2023-08-28T08:51:02Z'
+  updated: '2023-08-28T08:51:02Z'
+  content: If you have ownership of `data`, then you can already implement something similar today with the existing APIs.
+  reactions: []
+- issue_index: 3162
+  index: 27
+  comment_type: comment
+  poster_id: 11533479
+  poster_name: npuichigo
+  poster_email: ''
+  created: '2023-08-28T09:04:26Z'
+  updated: '2023-08-28T09:04:26Z'
+  content: "You are right @Darksonn , but tokio's spawn is eager only, which will start running in the background immediately when spawn is called, even if you don’t await the returned JoinHandle.\r\n\r\nWith scoped spawn, since the scope is the root of all spawned tasks, it can be lazy and only start the works when the parent future is polled.\r\n\r\nIn [async scope proposal](https://github.com/kirkshoop/async_scope/blob/main/asyncscope.md), it has three spawn methods `spawn`, `spawn_future` and `nest`\r\n1. `spawn` plays a fire and forget role and is eager. It's return value is void and the return value of async function will be disgarded.\r\n2. `spawn_future` is eager too, but will return a future, which can be used to await the result.\r\n3. `nest` is lazy, the async work will be started only when the root future is polled or be blocked on.\r\n\r\nIn terms of performance, nest() does not introduce any penalty. spawn() is more expensive than nest() as it needs to allocate memory for the operation. spawn_future() is even more expensive than spawn(); there's possible race condition needs to be resolved. nest() does not require allocations, so it can be used in a free-standing environment.\r\n\r\nThat is what the advantage of structured concurrency I mentioned before. Unstructured concurrency like fire-and-forget leads to problems with lifetimes that are often 'fixed' using reference count or something else."
+  reactions: []
+- issue_index: 3162
+  index: 28
+  comment_type: comment
+  poster_id: 928074
+  poster_name: Darksonn
+  poster_email: ''
+  created: '2023-08-28T09:58:30Z'
+  updated: '2023-08-28T09:58:30Z'
+  content: The `nest` method sounds similar to `FuturesUnordered` and similar utilities from the futures crate. They don't enable parallelism, since everything runs within the same task, but is the closest you can get to scoped tasks.
+  reactions: []
+- issue_index: 3162
+  index: 29
+  comment_type: comment
+  poster_id: 11533479
+  poster_name: npuichigo
+  poster_email: ''
+  created: '2023-08-28T10:09:08Z'
+  updated: '2023-08-28T10:09:08Z'
+  content: The `nest` still allow parallelism. The future returned by a call to nest() holds a reference to the async_scope in order to actually spawn the task for scheduling when it is started. Start the future returned from nest() will start the given future and add it to the count of futures that the async_scope object will require to complete before it will destruct.
+  reactions: []
+- issue_index: 3162
+  index: 30
+  comment_type: comment
+  poster_id: 928074
+  poster_name: Darksonn
+  poster_email: ''
+  created: '2023-08-28T10:22:36Z'
+  updated: '2023-08-28T10:22:36Z'
+  content: "Even if you prevent the scope from being destroyed with a reference count, that's not enough. Consider:\r\n```rs\r\nuse std::sync::Arc;\r\n\r\nfn main() {\r\n    let my_data = Box::new(10);\r\n    \r\n    // Some reference counted object that internally contains a pointer\r\n    // to the allocation of `my_data`.\r\n    let my_arc = Arc::new(&*my_data);\r\n    \r\n    // Forgetting the arc leaks the reference counted object, and it lives\r\n    // forever.\r\n    std::mem::forget(my_arc);\r\n    \r\n    // However, we can still free the allocation of `my_data`.\r\n    drop(my_data);\r\n}\r\n```\r\nIf you've given away a clone of `my_arc` to another thread before you forget it, then you're now in trouble. That thread could use the value after `my_data` is dropped."
+  reactions: []
+- issue_index: 3162
+  index: 31
+  comment_type: comment
+  poster_id: 11533479
+  poster_name: npuichigo
+  poster_email: ''
+  created: '2023-08-28T10:53:40Z'
+  updated: '2023-08-28T10:53:40Z'
+  content: You mean you are not the owner of `data`? Since the scope must outlive all the tasks' completion (async scope's implementation requirements), can we just add lifetime restriction on data to outlive the lifetime of scope?
+  reactions: []
+- issue_index: 3162
+  index: 32
+  comment_type: comment
+  poster_id: 11533479
+  poster_name: npuichigo
+  poster_email: ''
+  created: '2023-08-28T11:04:07Z'
+  updated: '2023-08-28T11:04:07Z'
+  content: It seems that the `spawn` in [`async-task`](https://docs.rs/async-task/4.4.0/async_task/fn.spawn.html) is lazy and only schedule if you ask. What's the difference between the lazy/eager scheduling implementation?
+  reactions:
+  - user_id: 10090234
+    user_name: benkay86
+    content: '+1'
+- issue_index: 3162
+  index: 33
+  comment_type: comment
+  poster_id: 928074
+  poster_name: Darksonn
+  poster_email: ''
+  created: '2023-08-28T11:24:33Z'
+  updated: '2023-08-28T11:24:33Z'
+  content: "> can we just add lifetime restriction on data to outlive the lifetime of scope?\r\n\r\nLifetime annotations can only talk about durations in which variables are borrowed. You can make the scope borrow from data to ensure that data stays alive, but that borrow only lasts until the last use of the scope, which `mem::forget` counts as."
+  reactions: []
+- issue_index: 3162
+  index: 34
+  comment_type: comment
+  poster_id: 11533479
+  poster_name: npuichigo
+  poster_email: ''
+  created: '2023-08-28T11:34:27Z'
+  updated: '2023-08-28T11:34:27Z'
+  content: Since It's a limitation in Rust itself. Does Rust have any rfc or maybe something related to async drop which may address this?
+  reactions: []
+- issue_index: 3162
+  index: 35
+  comment_type: comment
+  poster_id: 30436523
+  poster_name: NobodyXu
+  poster_email: ''
+  created: '2023-08-28T11:58:50Z'
+  updated: '2023-08-28T11:58:50Z'
+  content: "> Since It's a limitation in Rust itself. Does Rust have any rfc or maybe something related to async drop which may address this?\r\n\r\nOther than async drop, the most reasonable addition is probably linear type, which enforces must_use or must_use exactly once logic."
+  reactions: []
+- issue_index: 3162
+  index: 36
+  comment_type: comment
+  poster_id: 11533479
+  poster_name: npuichigo
+  poster_email: ''
+  created: '2023-08-29T06:24:28Z'
+  updated: '2023-08-29T06:24:28Z'
+  content: "> > Is this some sort of limitation with Rust that could be resolved in the future, or is it a limitation with how Tokio implements async?\r\n> \r\n> This is a problem of how future works. Since future is always cancellable, tokio just cannot guarantee that the task is done (`.await`ed) before `scoped_spawn` (or sth like that) returns since they can be just cancelled and destruct the variable referenced in the task.\r\n> \r\n> To solve this problem, we either need linear type to disallow dropping and requires the future returned bby `scoped_spawn` to be `.await`ed until it is ready, or having a new trait for `Future` that requires to either not be polled, or polled until `Ready`.\r\n> \r\n> Or, if supports `defer!` or async drop, it can just cancel the task and wait for it to be done.\r\n\r\n@NobodyXu sounds like the `operation_state` in [P2300](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2023/p2300r7.html#design-states) which describe the whole async work. It can either not start or start to completion/error/cancelation.\r\n"
+  reactions: []
+- issue_index: 3162
+  index: 37
+  comment_type: comment
+  poster_id: 30436523
+  poster_name: NobodyXu
+  poster_email: ''
+  created: '2023-08-29T07:44:45Z'
+  updated: '2023-08-29T07:44:45Z'
+  content: '> @NobodyXu sounds like the `operation_state` in [P2300](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2023/p2300r7.html#design-states) which describe the whole async work. It can either not start or start to completion/error/cancelation.
+
+
+
+    I haven''t read the paper, but its true that idea of linear type is to make sure the object created is always consumed by associated functions.
+
+
+    It doesn''t have to poll completion, it can stop in middle and call async_drop or other function that consumed the object.
+
+
+    Must-complete is another linear type that is useful but less general since cancellation will be much harder.
+
+
+    Another big difference between Rust and C++ is that Rust guarantees that you can''t get UBs in safe code, meaning they must enforce the must_consume or must_poll_to_complete, that''s part of the reason why it''s taking so long.
+
+
+    Another reason is that Rust language development is also open-source, unlike C++ which lock it behind committee which you have to pay and attend meeting to access.
+
+
+    It generates much more discussion and often discover flaws, combined with first nightly, then slow stabilisation, it usually takes longer and is better done than C++.
+
+
+    Just checkout C++''s complex overload rules, initialization rules and extreme complex ways of coroutine works (it seems to involve assmebly to define how task/context switching is done), I would rather to move slower than getting flaws into languages which can''t break.'
+  reactions: []
+- issue_index: 3162
+  index: 38
+  comment_type: comment
+  poster_id: 11533479
+  poster_name: npuichigo
+  poster_email: ''
+  created: '2023-08-29T07:58:21Z'
+  updated: '2023-08-29T07:58:21Z'
+  content: "@NobodyXu Thanks. So maybe that's the reason why [`async-task`](https://docs.rs/async-task/4.4.0/async_task/fn.spawn.html) returns an `runnable` which delays the scheduling to make sure the `spawn` return first? \r\n\r\n```\r\n// A future that will be spawned.\r\nlet future = async { 1 + 2 };\r\n\r\n// A function that schedules the task when it gets woken up.\r\nlet schedule = move |runnable| sender.send(runnable).unwrap();\r\n\r\n// Construct a task.\r\nlet (runnable, task) = async_task::spawn(future, schedule);\r\n\r\n// Push the task into the queue by invoking its schedule function.\r\nrunnable.schedule();\r\n```"
+  reactions: []
+- issue_index: 3162
+  index: 39
+  comment_type: comment
+  poster_id: 30436523
+  poster_name: NobodyXu
+  poster_email: ''
+  created: '2023-08-29T08:01:24Z'
+  updated: '2023-08-29T08:01:24Z'
+  content: '@npuichigo Yes, without linear type or async drop, the only way to do this safely is to block the thread in a similar manner to std::thread::scope.'
+  reactions: []
+- issue_index: 3162
+  index: 40
+  comment_type: comment
+  poster_id: 11533479
+  poster_name: npuichigo
+  poster_email: ''
+  created: '2023-08-29T10:50:37Z'
+  updated: '2023-08-29T10:50:37Z'
+  content: Thanks. This blog gives me some insights and is useful to me https://carllerche.com/2021/06/17/six-ways-to-make-async-rust-easier/
+  reactions:
+  - user_id: 30436523
+    user_name: NobodyXu
+    content: '+1'
+  - user_id: 24620923
+    user_name: wangweixuan
+    content: '+1'
+- issue_index: 3162
+  index: 41
+  comment_type: comment
+  poster_id: 16152305
+  poster_name: acgski
+  poster_email: ''
+  created: '2024-05-28T04:53:22Z'
+  updated: '2024-05-28T04:53:22Z'
+  content: "We would really like an async version of `std::thread::scope`.\r\n\r\nIf this could be a part of tokio it would be awesome.\r\n\r\nhttps://docs.rs/async-scoped/latest/async_scoped/"
+  reactions:
+  - user_id: 47633543
+    user_name: oriongonza
+    content: confused
+- issue_index: 3162
+  index: 42
+  comment_type: comment
+  poster_id: 928074
+  poster_name: Darksonn
+  poster_email: ''
+  created: '2024-05-28T06:01:26Z'
+  updated: '2024-05-28T06:01:26Z'
+  content: "Scoped tasks are impossible. There's a good blog post about it: [The Scoped Task trilemma](https://without.boats/blog/the-scoped-task-trilemma/)\r\n\r\nAs for the `tokio-scoped` crate, that does *not* do what you think it does. It blocks the thread, which means that it's only suitable for use from *outside* from a runtime. And the `async-scoped` crate requires unsafe, which you are extremely likely to get wrong in the face of cancellation.\r\n\r\nI'm going to close this. We can reopen if the Rust language ever gets a feature that makes it possible."
+  reactions: []
+- issue_index: 3162
+  index: 43
+  comment_type: comment
+  poster_id: 4267674
+  poster_name: randommm
+  poster_email: ''
+  created: '2026-01-18T20:47:54Z'
+  updated: '2026-01-18T20:47:54Z'
+  content: "If I understand correctly the problem here is something like this:\n\n```\nlet mut var = String::from(\"\");\nlet fut = scope(|scope| {\n        scope.spawn(async {\n            var.push('.');\n        });\n});\n\n// ignoring the Pin interface for simplicity\n// another option is select against future::ready(1)\nfut.poll(...)\ndrop(fut.poll(...)); \ndrop(var);\n```\n\nCould we have the scope function marked as unsafe and then have a macro with the unsafe {...} and that certifies that we can call await on an owned value of the scope?\n\n```\nlet mut var = String::from(\"\");\nlet not_a_fut_but_also_not_blocking = scope_wrapper!(|scope| {\n        scope.spawn(async {\n            var.push('.');\n        });\n});\ndrop(var);\n```\n\ncompiles to\n```\nlet mut var = String::from(\"\");\nlet not_a_fut_but_also_not_blocking = unsafe {\nscope(|scope| {\n        scope.spawn(async {\n            var.push('.');\n        });\n}).await };\ndrop(var);\n```"
+  reactions: []
+- issue_index: 3162
+  index: 44
+  comment_type: comment
+  poster_id: 4267674
+  poster_name: randommm
+  poster_email: ''
+  created: '2026-01-18T21:33:03Z'
+  updated: '2026-01-18T21:33:03Z'
+  content: 'now thinking about it, I suppose the scoped task handler can still be cancelled by some upper event while the scoped tasks are still running, so maybe the macro could add a small check after the await that checks if the tasks have completed and if not cancel them and await for their cancellation (in a while loop until they are shown are completed)
+
+
+    EDIT: never mind, the whole thing can be part of a larger future and the code checking for the cancellation won''t execute while the task might still run, so it''s unsound.'
+  reactions: []
+- issue_index: 3162
+  index: 45
+  comment_type: comment
+  poster_id: 14251481
+  poster_name: ruoru
+  poster_email: ''
+  created: '2026-02-09T04:45:06Z'
+  updated: '2026-02-09T04:45:06Z'
+  content: any new news？
+  reactions: []
+- issue_index: 3162
+  index: 46
+  comment_type: comment
+  poster_id: 928074
+  poster_name: Darksonn
+  poster_email: ''
+  created: '2026-02-09T12:24:23Z'
+  updated: '2026-02-09T12:24:23Z'
+  content: Situation has not changed since https://github.com/tokio-rs/tokio/issues/3162#issuecomment-2134405903.
+  reactions: []
