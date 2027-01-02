@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/python/cpython/blob/5552850f8e6ad6bf610c2633c74ed42dacc81b46/.github/workflows/build.yml",
+    "author": "web-flow",
+    "created_at": "2020-06-06T11:21:46Z",
+    "last_edited_at": null,
+    "body": "on:\n  push:\n    branches:\n    - master\n    - 3.9\n    - 3.8\n    - 3.7\n  pull_request:\n    branches:\n    - master\n    - 3.9\n    - 3.8"
+  },
+  {
+    "url": "https://github.com/python/cpython/commit/2fc857a5721a5b42bcb696c9cae1bbcc82a91b17",
+    "author": "web-flow",
+    "created_at": "2021-05-03T22:36:55Z",
+    "last_edited_at": null,
+    "body": "Update CI files to account for the master -> main rename (GH-25860)"
+  }
+]

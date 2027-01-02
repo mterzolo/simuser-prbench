@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/kubernetes/org/issues/1474",
+    "author": "justaugustus",
+    "created_at": "2019-12-10T20:38:14Z",
+    "last_edited_at": null,
+    "body": "The Release Engineering subproject uses various tools to manipulate the content in the kubernetes/kubernetes repo.\r\n\r\nAs we work to [refactor existing bash scripts into go tools](https://github.com/kubernetes/release/issues/918), we need a playground that we can use, reset, destroy to target integration testing against."
+  },
+  {
+    "url": "https://github.com/kubernetes/org/issues/2222",
+    "author": "justaugustus",
+    "created_at": "2020-09-24T16:32:01Z",
+    "last_edited_at": null,
+    "body": "As of today (9/24):\r\n- Starting on October 1, 2020: newly-created repositories will default to `main`: https://github.com/github/renaming#on-october-1-2020-newly-created-repositories-will-default-to-main\r\n- If you are a maintainer of an existing repo, do **NOT** rename your existing default branch\r\n  - We're waiting for later in the year when the change will be less disruptive for consumers: https://github.com/github/renaming#later-this-year-seamless-move-for-existing-repositories-"
+  }
+]

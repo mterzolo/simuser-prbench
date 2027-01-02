@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/ohmyzsh/ohmyzsh/blob/f7bf566555a2c0e87deba5dfb3e344f23f4a51bb/tools/upgrade.sh",
+    "author": "web-flow",
+    "created_at": "2020-05-19T12:47:30Z",
+    "last_edited_at": null,
+    "body": "if git pull --rebase --stat origin master"
+  },
+  {
+    "url": "https://github.com/ohmyzsh/ohmyzsh/issues/9015#issuecomment-5547456253",
+    "author": "robbyrussell",
+    "created_at": "2026-09-04T23:05:54Z",
+    "last_edited_at": null,
+    "body": "I closed this back in January because it had been sitting around for years, and I still couldn't see a clean path forward that didn't risk creating problems for a whole lot of existing installs."
+  }
+]
